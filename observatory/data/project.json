@@ -3,11 +3,11 @@
   "name": "UNIJUD Security Reference Architecture",
   "provenance": "declarado",
   "source": "docs/IMPLEMENTATION-PLAN.md",
-  "phase": "UC-01 a UC-07 verificados para los criterios de la PoC. SEC-001 a SEC-035 tienen estado verificado en la matriz. ASVS requisito a requisito, escaneos importados y cierre operativo siguen abiertos.",
-  "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-10T22:43:00-03:00 con perfil h2. Surefire XML importado: 55 casos, 54 aprobados, 0 fallos, 0 errores, 1 omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
+  "phase": "UC-01 a UC-07 verificados para los criterios de la PoC. SEC-001 a SEC-035 tienen estado verificado en la matriz. Siguen abiertos ASVS requisito a requisito, el gate integral de suministro y el cierre operativo.",
+  "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-10T22:43:00-03:00 con perfil h2. Surefire XML importado: 55 casos, 54 aprobados, 0 fallos, 0 errores, 1 omitido. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
   "revision": {
-    "label": "SIN COMMIT",
-    "detail": "git rev-parse no encontró un repositorio. El JAR citado por G7 no acredita el árbol actual.",
+    "label": "8ab3d67 · main",
+    "detail": "GitHub confirma 8ab3d67d91b392e38d32efd246704948d5b2616d en main. El historial se escaneó para ese commit. El JAR de G7 identifica un corte anterior.",
     "artifact": {
       "name": "JAR del corte G7",
       "sha256": "b2e88b85ee9110d51218b3c5fc16cd4a354015d09c5b677bb7956ecd8840c374",
@@ -21,14 +21,14 @@
     "La bitácora usa cuentas separadas y el arranque Docker falla si falta el acceso a una bitácora ya inicializada."
   ],
   "weaknesses": [
-    "UC-01 permanece en progreso y nueve ítems SEC de la matriz mínima no tienen ejecución evidenciada.",
-    "ASVS 5.0.0 está citado, no evaluado requisito a requisito. No hay SBOM ni reportes SAST, SCA o de secretos.",
-    "No hay commit que ate la evidencia al árbol, y la matriz y el modelo de amenazas quedaron detrás de cortes posteriores."
+    "La integración de la aplicación con Oracle en Compose sigue pendiente de evidencia E2E.",
+    "Falta evaluar ASVS 5.0.0 requisito a requisito. G5 registra avisos altos en el toolchain pese a contar con SBOM y reportes.",
+    "El commit identifica el historial escaneado. Los builds y pruebas anteriores conservan su identidad de corte."
   ],
   "milestones": [
-    "Cerrar el catálogo de UC-01 y las pruebas de inactividad y revocación por cuenta.",
-    "Completar los SEC sin evidencia, en especial auto-otorgamiento, DTO y renderizado.",
-    "Importar SBOM y escaneos locales sin declararlos aprobados por anticipado.",
+    "Verificar en Compose los flujos de la aplicación y la persistencia con Oracle.",
+    "Resolver la evaluación requisito a requisito de ASVS.",
+    "Confirmar el resultado de CI y mantener los avisos de suministro trazables.",
     "Preparar el cierre operativo y la aceptación humana."
   ]
 }

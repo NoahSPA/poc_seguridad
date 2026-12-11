@@ -78,7 +78,7 @@
       {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-HEAP"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
-    {"id": "DIM-SUPPLY", "name": "Seguridad de la cadena de suministro", "critical": false, "pillarId": null, "target": 3, "limitation": "Hay inventario y lock. No hay SBOM ni escaneo.", "rules": [
+    {"id": "DIM-SUPPLY", "name": "Seguridad de la cadena de suministro", "critical": false, "pillarId": null, "target": 3, "limitation": "Se incorporaron SBOM y escaneos. El gate integral conserva avisos altos y el primer CI falló.", "rules": [
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-INVENTORY"]},
       {"level": 2, "kind": "factPresent", "fact": "toolsPinned"},
       {"level": 3, "kind": "factPresent", "fact": "sbom"},
@@ -92,7 +92,7 @@
       {"level": 4, "kind": "factPresent", "fact": "coverageReport"},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
-    {"id": "DIM-REPRO", "name": "Reproducibilidad", "critical": false, "pillarId": null, "target": 3, "limitation": "Hay comandos y huella de un JAR. Sin commit, el nivel 3 no se concede.", "rules": [
+    {"id": "DIM-REPRO", "name": "Reproducibilidad", "critical": false, "pillarId": null, "target": 3, "limitation": "Hay commit para la publicación y el historial escaneado. Los builds previos se identifican por la huella de su JAR.", "rules": [
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-DOCKER-START"]},
       {"level": 2, "kind": "factPresent", "fact": "scriptsPresent"},
       {"level": 3, "kind": "factPresent", "fact": "currentTreeBound"},

@@ -14,7 +14,7 @@ assert.equal(snapshot.maturity.average, null);
 assert.equal(snapshot.issues.length, 0);
 assert.equal(snapshot.gates.find((gate) => gate.id === "G3").calculatedStatus, "APROBADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G4").calculatedStatus, "NO EVALUADO");
-assert.equal(snapshot.gates.find((gate) => gate.id === "G5").calculatedStatus, "NO EVALUADO");
+assert.equal(snapshot.gates.find((gate) => gate.id === "G5").calculatedStatus, "FALLIDO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G7").calculatedStatus, "APROBADO");
 assert.equal(snapshot.indicators.find((item) => item.id === "asvs-met").value, 0);
 assert.ok(snapshot.tallies.tests.NO_EJECUTADO > 0);

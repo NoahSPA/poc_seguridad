@@ -1,7 +1,7 @@
 [
   {"id": "S01", "title": "Problema y objetivos", "minutes": "1–2", "panels": ["purpose", "verdict"], "notes": "La PoC demuestra consulta, reserva y contenido protegido. El veredicto de la pantalla sale de las reglas."},
   {"id": "S02", "title": "Alcance", "minutes": "2", "panels": ["scope"], "notes": "Siete casos obligatorios. UC-01 sigue en progreso. Lo demás no se declara no aplicable."},
-  {"id": "S03", "title": "Arquitectura", "minutes": "2", "panels": ["architecture"], "notes": "Monolito modular. Oracle y el KMS institucional no están conectados."},
+  {"id": "S03", "title": "Arquitectura", "minutes": "2", "panels": ["architecture"], "notes": "Monolito modular con perfil Oracle en Compose. Queda pendiente el E2E integrado y la conexión con KMS institucional."},
   {"id": "S04", "title": "Modelo de seguridad", "minutes": "2", "panels": ["boundaries"], "notes": "PEP en el servidor. El cliente no es fuente de autoridad."},
   {"id": "S05", "title": "Autorización dinámica", "minutes": "2", "panels": ["grants"], "notes": "Cada solicitud reevalúa. El auto-otorgamiento no tiene evidencia de ejecución."},
   {"id": "S06", "title": "Información reservada", "minutes": "2", "panels": ["crypto"], "notes": "Envelope y fallo cerrado. El descifrado agregado no es una cifra del informe."},

@@ -1,5 +1,13 @@
 [
   {
+    "id": "TOOL-CI-G5",
+    "tool": "GitHub Actions · G5",
+    "estado": "FALLIDO",
+    "note": "En el build del Dockerfile, SEC-026 devolvió NoSuchFile al leer la plantilla Angular. La ejecución anterior del mismo job desde el checkout aprobó 54 casos.",
+    "provenance": "extraido",
+    "source": "evidence/g5/G5-PUBLICACION.md"
+  },
+  {
     "id": "TOOL-SUREFIRE-XML",
     "tool": "Maven Surefire XML",
     "estado": "IMPORTADO",
@@ -42,18 +50,18 @@
   {
     "id": "TOOL-SAST",
     "tool": "SAST",
-    "estado": "NO_EJECUTADO",
-    "note": "Semgrep u otro SAST no tiene reporte local.",
-    "provenance": "declarado",
-    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+    "estado": "IMPORTADO",
+    "note": "Semgrep informó dos advertencias SQL revisadas como falsos positivos.",
+    "provenance": "extraido",
+    "source": "evidence/g5/toolchain/source/semgrep.json"
   },
   {
     "id": "TOOL-SCA",
     "tool": "SCA",
-    "estado": "NO_EJECUTADO",
-    "note": "Dependency-Check o Trivy no tienen reporte local.",
-    "provenance": "declarado",
-    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+    "estado": "IMPORTADO",
+    "note": "OSV y Trivy tienen reportes. El informe del toolchain registra tres avisos altos.",
+    "provenance": "extraido",
+    "source": "evidence/g5/G5-TOOLCHAIN.md"
   },
   {
     "id": "TOOL-DAST",
@@ -66,10 +74,10 @@
   {
     "id": "TOOL-SECRETS",
     "tool": "Secret scanning",
-    "estado": "NO_EJECUTADO",
-    "note": "Gitleaks no tiene reporte local.",
-    "provenance": "declarado",
-    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+    "estado": "IMPORTADO",
+    "note": "Gitleaks verificó el historial inicial publicado, con cero hallazgos.",
+    "provenance": "extraido",
+    "source": "evidence/g5/history-main.json"
   },
   {
     "id": "TOOL-K6",
@@ -82,9 +90,9 @@
   {
     "id": "TOOL-SBOM",
     "tool": "CycloneDX",
-    "estado": "NO_EJECUTADO",
-    "note": "No hay SBOM en el árbol.",
-    "provenance": "declarado",
-    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+    "estado": "IMPORTADO",
+    "note": "CycloneDX cuenta con SBOM de aplicaciones y del toolchain Maven.",
+    "provenance": "extraido",
+    "source": "evidence/g5/G5-TOOLCHAIN.md"
   }
 ]

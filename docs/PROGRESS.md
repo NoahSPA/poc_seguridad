@@ -95,3 +95,7 @@ UC-04 verificado con SEC-020 y SEC-021. 38 pruebas aprobadas y revisión indepen
 ## 2026-12-10 22:43 UTC-3
 
 **VERIFICADO EN POC** el cierre de los casos que faltaban para G3 y para la matriz SEC de G4. `mvn -B -ntp -f backend/pom.xml test` terminó con salida 0: 55 casos, 54 aprobados, 0 fallos, 0 errores y 1 omitido. La primera pasada falló `sec009` porque el salto de 30 minutos vencía la inactividad; se renovó la actividad dentro de los 15 minutos y la segunda pasada aprobó. UC-01 a UC-07 quedan declarados verificados para los criterios de la PoC. G3 queda **APROBADO**. G4 sigue **NO EVALUADO**: los requisitos ASVS exactos no se evaluaron y no hay reporte de escaneo importado. No hay revisión independiente. [Evidencia](../evidence/g4/SEC-006-030.md)
+
+## 2026-12-11 12:41 UTC
+
+Se verificó el historial del commit inicial publicado con cero hallazgos de Gitleaks. El primer workflow G5 falló en el build Docker por la ausencia de una plantilla que usa SEC-026. El Observatorio incorpora los SBOM, los escaneos locales, el historial y el resultado remoto. El gate integral G5 sigue fallido por el resultado de CI y los avisos altos del toolchain. [Publicación y verificación](../evidence/g5/G5-PUBLICACION.md)

@@ -21,6 +21,8 @@ WORKDIR /build/backend
 COPY backend/pom.xml ./
 COPY backend/src/ src/
 COPY --from=frontend /build/frontend/dist/ /build/frontend/dist/
+# SEC-026 inspecciona la plantilla Angular y su componente durante Maven verify.
+COPY --from=frontend /build/frontend/src/app/app.html /build/frontend/src/app/app.ts /build/frontend/src/app/
 RUN --mount=type=cache,target=/root/.m2/repository,sharing=locked mvn -B -ntp clean verify
 
 FROM eclipse-temurin:21.0.13.1_2-jre-noble@sha256:d8c4be3c3bfbb003cf84ce7ad32dd73533cee8f21bd8a0a1f9a38eaddcdfd443

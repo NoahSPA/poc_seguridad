@@ -1,0 +1,8 @@
+{
+  "revision": "8ab3d67d91b392e38d32efd246704948d5b2616d",
+  "exitCode": 0,
+  "image": "ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+  "findings": [],
+  "references": 3,
+  "utc": "2026-12-11T12:40:50.7836363Z"
+}

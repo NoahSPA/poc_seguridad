@@ -51,11 +51,11 @@ Los indicadores del tablero salen de `scripts/lib/evaluate.mjs`. No hay una segu
 
 ## Límites de esta versión
 
-- El árbol no es un repositorio Git. La vigencia de cada evidencia queda `NO_CALCULABLE`.
+- El catálogo identifica el commit publicado y escaneado. Los resultados previos conservan sus hashes y fechas de ejecución.
 - Las horas del catálogo y del portal están en UTC-3 fijo (`-03:00`).
 - El estado de cada SEC sigue saliendo de los documentos. `node scripts/import-surefire.mjs` añade la columna XML y solo la ata si el método empieza por ese identificador. No copia volcados ni propiedades.
 - ASVS 5.0.0 está citado. El texto oficial de cada requisito no fue copiado y ninguno está cerrado.
-- No hay SBOM ni reportes SAST, SCA, DAST o de secretos.
+- Se incorporaron SBOM y reportes SAST, SCA y de secretos. DAST sigue pendiente. Los avisos altos del toolchain mantienen fallido el gate integral G5.
 - El modo presentación se imprime con el diálogo del navegador. No hay un generador PDF aparte.
 
 ## Mantenerlo

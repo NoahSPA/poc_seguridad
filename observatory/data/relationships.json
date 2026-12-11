@@ -18,5 +18,5 @@
   {"id": "R17", "from": "CMP-CRYPTO", "to": "CMP-AUDIT", "label": "Evento antes de entregar", "views": ["component", "security"], "implemented": true, "provenance": "declarado", "source": "docs/architecture/ADR-005-bitacora-durable.md"},
   {"id": "R18", "from": "CMP-DEVICE", "to": "CMP-CRYPTO", "label": "Posesión en la descarga", "views": ["component"], "implemented": true, "provenance": "declarado", "source": "docs/architecture/ADR-008-posesion-local.md"},
   {"id": "R19", "from": "CMP-SIM", "to": "CMP-GRANTS", "label": "Grant excepcional", "views": ["component"], "implemented": true, "provenance": "declarado", "source": "docs/architecture/ADR-007-simulacion-excepcional.md"},
-  {"id": "R20", "from": "CMP-ORACLE", "to": "CMP-SPRING", "label": "Sin enlace", "views": ["infra"], "implemented": false, "provenance": "declarado", "source": "docs/PROGRESS.md"}
+  {"id": "R20", "from": "CMP-SPRING", "to": "CMP-ORACLE", "label": "JDBC en perfil Oracle", "views": ["infra"], "implemented": true, "provenance": "extraido", "source": "docker/compose/compose.yaml"}
 ]

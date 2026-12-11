@@ -1,12 +1,5 @@
 [
   {
-    "id": "INC-GIT",
-    "title": "No hay repositorio Git",
-    "detail": "git rev-parse falló en la raíz. La evidencia con hash de JAR no identifica el árbol actual.",
-    "provenance": "extraido",
-    "source": "git rev-parse"
-  },
-  {
     "id": "INC-MATRIX",
     "title": "La matriz ASVS quedó detrás de cortes posteriores",
     "detail": "T05 sigue en progreso y T06 todavía menciona pendiente la simulación, aunque UC-04 y las delegaciones tienen informes posteriores.",
@@ -19,13 +12,6 @@
     "detail": "A08 dice que no hay datos de rendimiento. evidence/g7 sí publica resultados de 1 y 10 sesiones.",
     "provenance": "extraido",
     "source": "docs/architecture/THREAT-MODEL.md"
-  },
-  {
-    "id": "INC-FLYWAY",
-    "title": "Dos versiones de Flyway en el inventario",
-    "detail": "La tabla vigente dice Flyway 13.13.0. El listado del JAR de SEC-002 todavía dice flyway-core 11.14.1.",
-    "provenance": "extraido",
-    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
   },
   {
     "id": "INC-G3",
