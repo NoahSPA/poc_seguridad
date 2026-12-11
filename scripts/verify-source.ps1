@@ -22,13 +22,22 @@ $artifact = Join-Path $stage 'artifact'
 $jar = if ($JarPath) { [IO.Path]::GetFullPath($JarPath) } else { Join-Path $root 'backend/target/unijud-poc-0.1.0-SNAPSHOT.jar' }
 if (-not (Test-Path -LiteralPath $jar -PathType Leaf)) { throw 'Ejecuta scripts/start.ps1 -BuildOnly primero.' }
 New-Item -ItemType Directory -Path $source, $canary, $artifact, $Results | Out-Null
+$excludedDirectories = @('.git', '.tools', '.poc', 'node_modules', 'target', 'dist', '.angular', '.cache', 'history', 'export', 'g5')
+function Get-SourceFiles([string]$Directory) {
+    foreach ($entry in Get-ChildItem -LiteralPath $Directory -Force) {
+        if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+        if ($entry.PSIsContainer) {
+            if ($entry.Name -notin $excludedDirectories) { Get-SourceFiles $entry.FullName }
+        } else {
+            [IO.Path]::GetRelativePath($root, $entry.FullName).Replace('\', '/')
+        }
+    }
+}
+
 Push-Location -LiteralPath $root
 try {
-    $exclude = @('.git', '.tools', '.poc', 'node_modules', 'target', 'dist', '.angular', '.cache', 'history', 'export', 'g5')
-    $rgOptions = @('--files', '--hidden', '--no-ignore')
-    foreach ($directory in $exclude) { $rgOptions += @('-g', "!**/$directory/**") }
-    $files = @(& rg @rgOptions)
-    if ($LASTEXITCODE -ne 0 -or $files.Count -eq 0) { throw 'Inventario de archivos vacío o incompleto.' }
+    $files = @(Get-SourceFiles $root)
+    if ($files.Count -eq 0) { throw 'Inventario de archivos vacío.' }
     foreach ($file in $files) {
         $target = Join-Path $source $file
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
