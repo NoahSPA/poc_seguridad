@@ -51,20 +51,18 @@ try {
     } finally { $testKey.Dispose() }
 
     function RunGitleaks([string]$Folder, [int]$ArchiveDepth = 0) {
-        $reportDir = Join-Path $stage "report-$([guid]::NewGuid())"
-        New-Item -ItemType Directory -Path $reportDir | Out-Null
         $dockerArgs = @('run','--pull','never','--rm','--network','none','--read-only','--cap-drop','ALL',
-            '--mount',"type=bind,source=$reportDir,target=/report",
             '--mount',"type=bind,source=$Folder,target=/scan,readonly",$GitleaksImage,'dir','/scan',
             '--no-banner','--log-level','error','--redact=100','--max-archive-depth',"$ArchiveDepth",
-            '--report-format','json','--report-path','/report/gitleaks.json')
-        & docker @dockerArgs | Out-Null
+            '--report-format','json','--report-path=-')
+        $raw = & docker @dockerArgs
         $status = $LASTEXITCODE
-        if ($status -notin 0, 1) { throw "Gitleaks no terminó el análisis. Código $status." }
-        $report = Get-Content -LiteralPath (Join-Path $reportDir 'gitleaks.json') -Raw | ConvertFrom-Json
+        if ($status -notin 0, 1 -or -not $raw) { throw "Gitleaks no terminó el análisis. Código $status." }
+        $report = ($raw -join "`n") | ConvertFrom-Json
         $locations = @($report | Where-Object { $_ } | ForEach-Object {
             @{rule=$_.RuleID; file=($_.File -replace '^/scan/', ''); line=$_.StartLine}
         })
+        if ($status -eq 1 -and $locations.Count -eq 0) { throw 'Gitleaks devolvió un código de hallazgo sin evidencia.' }
         @{exitCode=$status; findings=$locations}
     }
 

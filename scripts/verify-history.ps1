@@ -23,26 +23,20 @@ if ($LASTEXITCODE -ne 0) { throw 'No se pudieron contar las referencias locales.
 $Report = [IO.Path]::GetFullPath($Report)
 if (Test-Path -LiteralPath $Report) { throw 'Usa una ruta de reporte nueva.' }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Report) | Out-Null
-$raw = New-TemporaryFile
-try {
-    $run = @('run','--pull','never','--rm','--network','none','--read-only','--cap-drop','ALL',
-        '--env','GIT_CONFIG_COUNT=1','--env','GIT_CONFIG_KEY_0=safe.directory','--env','GIT_CONFIG_VALUE_0=/scan',
-        '--mount',"type=bind,source=$repo,target=/scan,readonly",
-        '--mount',"type=bind,source=$($raw.FullName),target=/report.json",
-        $GitleaksImage,'git','/scan','--log-opts=--all HEAD','--no-banner','--log-level','error',
-        '--redact=100','--report-format','json','--report-path','/report.json')
-    & docker @run | Out-Null
-    $status = $LASTEXITCODE
-    if ($status -notin 0, 1 -or $raw.Length -eq 0 -and (Get-Item -LiteralPath $raw.FullName).Length -eq 0) {
-        throw "No se completó el análisis histórico. Código $status."
-    }
-    $findings = @(Get-Content -LiteralPath $raw.FullName -Raw | ConvertFrom-Json | Where-Object { $_ } | ForEach-Object {
-        @{rule=$_.RuleID; file=$_.File; line=$_.StartLine; commit=$_.Commit}
-    })
-    if ($status -eq 1 -and $findings.Count -eq 0) { throw 'Gitleaks devolvió un código de hallazgo sin evidencia.' }
-    @{utc=[DateTime]::UtcNow.ToString('o'); image=$GitleaksImage; revision=$revision;
-        references=$refCount; exitCode=$status; findings=$findings} |
-        ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Report
-} finally {
-    Remove-Item -LiteralPath $raw.FullName
+$run = @('run','--pull','never','--rm','--network','none','--read-only','--cap-drop','ALL',
+    '--env','GIT_CONFIG_COUNT=1','--env','GIT_CONFIG_KEY_0=safe.directory','--env','GIT_CONFIG_VALUE_0=/scan',
+    '--mount',"type=bind,source=$repo,target=/scan,readonly",
+    $GitleaksImage,'git','/scan','--log-opts=--all HEAD','--no-banner','--log-level','error',
+    '--redact=100','--report-format','json','--report-path=-')
+$raw = & docker @run
+$status = $LASTEXITCODE
+if ($status -notin 0, 1 -or -not $raw) {
+    throw "No se completó el análisis histórico. Código $status."
 }
+$findings = @(($raw -join "`n") | ConvertFrom-Json | Where-Object { $_ } | ForEach-Object {
+    @{rule=$_.RuleID; file=$_.File; line=$_.StartLine; commit=$_.Commit}
+})
+if ($status -eq 1 -and $findings.Count -eq 0) { throw 'Gitleaks devolvió un código de hallazgo sin evidencia.' }
+@{utc=[DateTime]::UtcNow.ToString('o'); image=$GitleaksImage; revision=$revision;
+    references=$refCount; exitCode=$status; findings=$findings} |
+    ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Report
