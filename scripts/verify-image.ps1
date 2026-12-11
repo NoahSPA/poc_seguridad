@@ -22,8 +22,15 @@ try {
     $archive = Join-Path $temp 'image.tar'
     docker image save --output $archive $imageId
     $cacheMount = "type=bind,source=$cache,target=/cache"
-    docker run --pull never --rm --cap-drop ALL --mount $cacheMount $TrivyImage image --cache-dir /cache --download-db-only
+    $containerUser = @()
+    if ($IsLinux) {
+        $uid = id -u
+        $gid = id -g
+        $containerUser = @('--user', "${uid}:${gid}")
+    }
+    docker run --pull never --rm --cap-drop ALL @containerUser --mount $cacheMount $TrivyImage image --cache-dir /cache --download-db-only
     $base = @('run','--pull','never','--rm','--network','none','--cap-drop','ALL',
+        $containerUser
         '--mount',"type=bind,source=$temp,target=/input,readonly",
         '--mount',$cacheMount,'--mount',"type=bind,source=$Results,target=/result",
         $TrivyImage,'image','--cache-dir','/cache','--input','/input/image.tar',
