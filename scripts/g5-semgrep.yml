@@ -1,0 +1,40 @@
+rules:
+  - id: unijud.java.string-built-sql
+    message: Revisar construcción de SQL por concatenación.
+    languages: [java]
+    severity: WARNING
+    pattern: $JDBC.sql($LEFT + $RIGHT)
+  - id: unijud.java.native-deserialization
+    message: Revisar uso de deserialización nativa.
+    languages: [java]
+    severity: ERROR
+    pattern: new ObjectInputStream(...)
+  - id: unijud.java.process-execution
+    message: Revisar límites de las entradas en la ejecución de procesos.
+    languages: [java]
+    severity: ERROR
+    pattern-either:
+      - pattern: Runtime.getRuntime().exec(...)
+      - pattern: new ProcessBuilder(...)
+  - id: unijud.java.disabled-csrf
+    message: Revisar configuración de CSRF desactivado.
+    languages: [java]
+    severity: ERROR
+    pattern-either:
+      - pattern: $HTTP.csrf($CSRF -> $CSRF.disable())
+      - pattern: $HTTP.csrf(AbstractHttpConfigurer::disable)
+  - id: unijud.web.raw-html
+    message: Revisar origen y codificación del contenido escrito como HTML.
+    languages: [javascript, typescript]
+    severity: WARNING
+    pattern-either:
+      - pattern: $EL.innerHTML = $HTML
+      - pattern: $EL.insertAdjacentHTML(...)
+      - pattern: $SANITIZER.bypassSecurityTrustHtml(...)
+  - id: unijud.web.dynamic-code
+    message: Revisar evaluación de código JavaScript dinámico.
+    languages: [javascript, typescript]
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)

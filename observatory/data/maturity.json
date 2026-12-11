@@ -1,0 +1,110 @@
+{
+  "model": "Niveles internos 0 a 5, acumulativos. No son una certificación ni el puntaje del concurso.",
+  "dimensions": [
+    {"id": "DIM-AUTH", "name": "Autenticación", "critical": true, "pillarId": "A", "target": 3, "limitation": "SEC-013 cubre el logout narrado y deja fuera inactividad y revocación por cuenta.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-002"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-IDENTITY"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-001", "SEC-002", "SEC-013"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-AUTHZ", "name": "Autorización", "critical": true, "pillarId": "B", "target": 3, "limitation": "Las denegaciones por rol, tribunal, expiración y revocación están narradas. El auto-otorgamiento no.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-003"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-AUTHZ"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-003", "SEC-004", "SEC-005", "SEC-008", "SEC-009", "SEC-010", "SEC-011"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-AUTHZ-P95"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-INT", "name": "Integridad", "critical": true, "pillarId": "C", "target": 3, "limitation": "Hay límite y desafío de un solo uso. La validación de campos no admitidos no está evidenciada.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-008"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-DEVICE"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-025", "SEC-027", "SEC-015"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-FE", "name": "Seguridad frontend", "critical": true, "pillarId": "D", "target": 3, "limitation": "CSRF de mutaciones está narrado. SEC-026 no tiene resultado publicado.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ASVS"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-ANGULAR"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-014", "SEC-026"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-CRYPTO", "name": "Criptografía", "critical": true, "pillarId": "E", "target": 4, "limitation": "El descifrado por lote existe en CSV, pero el agregado no lo publicó el informe y por eso no sube el nivel.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-004"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-CRYPTO"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-017", "SEC-018", "SEC-019", "SEC-033"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-LOGS", "name": "Logs operacionales", "critical": true, "pillarId": "F", "target": 3, "limitation": "Hay identificador de solicitud. No hay prueba citada de ausencia de secretos en logs.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-AUDIT-CATALOG"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-LOGS"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["GAP-LOG-SECRETS"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-AUDIT", "name": "Auditoría", "critical": true, "pillarId": "G", "target": 4, "limitation": "La retención sigue propuesta. El p95 de auditoría sí está publicado.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-005"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-AUDIT"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-022", "SEC-023", "SEC-024", "SEC-032"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-AUDIT-P95"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-API", "name": "Seguridad de APIs", "critical": true, "pillarId": "H", "target": 3, "limitation": "Hay inventario y deny default narrado. Faltan pruebas de DTO y de atributos del cliente.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-API"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-SPRING"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-001", "SEC-003", "SEC-015", "SEC-016", "SEC-028"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-PUBLIC-P95"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-PERF", "name": "Rendimiento y resiliencia", "critical": false, "pillarId": "I", "target": 4, "limitation": "El cierre publicado cubre 1 y 10 sesiones. 25 y 50 no se midieron.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-PLAN"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-SPRING"]},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-024", "SEC-035"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-PUBLIC-P95", "MEAS-RESERVED-P95", "MEAS-AUTHZ-P95", "MEAS-AUDIT-P95"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-MAINT", "name": "Mantenibilidad", "critical": false, "pillarId": null, "target": 3, "limitation": "Hay módulos y ADR. No hay pruebas de arquitectura.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ARCH"]},
+      {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-SPRING", "CMP-ANGULAR"]},
+      {"level": 3, "kind": "factPresent", "fact": "archTests"},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-OPS", "name": "Operabilidad", "critical": false, "pillarId": null, "target": 5, "limitation": "El arranque Docker está narrado, incluida la falla si falta la bitácora. Falta aceptación humana.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-OPS"]},
+      {"level": 2, "kind": "factPresent", "fact": "scriptsPresent"},
+      {"level": 3, "kind": "evidencePresent", "ids": ["EV-DOCKER-REV"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-HEAP"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-SUPPLY", "name": "Seguridad de la cadena de suministro", "critical": false, "pillarId": null, "target": 3, "limitation": "Hay inventario y lock. No hay SBOM ni escaneo.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-INVENTORY"]},
+      {"level": 2, "kind": "factPresent", "fact": "toolsPinned"},
+      {"level": 3, "kind": "factPresent", "fact": "sbom"},
+      {"level": 4, "kind": "factPresent", "fact": "scannerReports"},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-QTEST", "name": "Calidad de las pruebas", "critical": false, "pillarId": null, "target": 4, "limitation": "Hay pruebas positivas y negativas narradas. Cobertura y mutación no tienen reporte.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-PLAN"]},
+      {"level": 2, "kind": "factPresent", "fact": "suiteNarrated"},
+      {"level": 3, "kind": "testsVerified", "ids": ["SEC-002", "SEC-003", "SEC-018", "SEC-024"]},
+      {"level": 4, "kind": "factPresent", "fact": "coverageReport"},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-REPRO", "name": "Reproducibilidad", "critical": false, "pillarId": null, "target": 3, "limitation": "Hay comandos y huella de un JAR. Sin commit, el nivel 3 no se concede.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-DOCKER-START"]},
+      {"level": 2, "kind": "factPresent", "fact": "scriptsPresent"},
+      {"level": 3, "kind": "factPresent", "fact": "currentTreeBound"},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-PUBLIC-P95"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]},
+    {"id": "DIM-GOV", "name": "Gobernabilidad arquitectónica", "critical": false, "pillarId": null, "target": 3, "limitation": "Los ADR existen como propuestas materializadas. No consta aprobación formal.", "rules": [
+      {"level": 1, "kind": "evidencePresent", "ids": ["EV-ARCH"]},
+      {"level": 2, "kind": "factPresent", "fact": "decisionsApproved"},
+      {"level": 3, "kind": "factPresent", "fact": "humanAcceptance"},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-PUBLIC-P95"]},
+      {"level": 5, "kind": "humanAcceptance"}
+    ]}
+  ]
+}

@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "SEC-001",
+    "name": "Sin sesión en recurso protegido",
+    "esperado": "401",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "El plan atribuye el corte al informe SEC-002. El observatorio no releyó el cuerpo.",
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "controlIds": [
+      "T01"
+    ],
+    "useCaseIds": [
+      "UC-01"
+    ],
+    "pillarIds": [
+      "A",
+      "H"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec001RejectsPublicLookupWithoutSession"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-002",
+    "name": "Consulta pública autenticada",
+    "esperado": "200 con DTO público",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con componentes reales y Chrome.",
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "controlIds": [
+      "T01",
+      "T04"
+    ],
+    "useCaseIds": [
+      "UC-01"
+    ],
+    "pillarIds": [
+      "A",
+      "H"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec002ReturnsOnlyPublicFieldsForAuthenticatedRitLookup"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-003",
+    "name": "Reservada sin autorización",
+    "esperado": "403 vacío",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con rol y tribunal en H2.",
+    "evidenceIds": [
+      "EV-UC02"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "B",
+      "H"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec003DeniesSameCourtWithoutRequiredRoleAndConcealsAbsence"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-004",
+    "name": "Reservada autorizada",
+    "esperado": "200 con confirmación",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con lector del mismo tribunal.",
+    "evidenceIds": [
+      "EV-UC02"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec004AuthorizesReadersInTheirCourtWithOnlyAConfirmation"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-005",
+    "name": "Otro tribunal sin permiso",
+    "esperado": "403 vacío",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en ambos cruces de fixtures.",
+    "evidenceIds": [
+      "EV-UC02"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec005DeniesReadersInAnotherCourt"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-006",
+    "name": "Visualizador directo sin permiso",
+    "esperado": "Denegado",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "B",
+      "D"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec006DeniesDirectContentLinkWithoutPermission"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-007",
+    "name": "Operación administrativa sin autoridad",
+    "esperado": "403",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-04"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec007DeniesAdministrativeGrantWithoutAuthority"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-008",
+    "name": "Grant durante sesión activa",
+    "esperado": "Acceso por causa sin relogin",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en UC-06.",
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "controlIds": [
+      "T06"
+    ],
+    "useCaseIds": [
+      "UC-06"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec008DelegationEnablesOnlyTheGrantedCauseDuringAnExistingSession"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-009",
+    "name": "Grant expirado",
+    "esperado": "403 desde el instante de expiración",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con la sesión aún activa.",
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "controlIds": [
+      "T06"
+    ],
+    "useCaseIds": [
+      "UC-05",
+      "UC-06"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec009DelegationExpiresAtItsBoundaryWithoutChangingTheSession"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-010",
+    "name": "Grant revocado",
+    "esperado": "403 tras el commit",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con la sesión aún activa.",
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "controlIds": [
+      "T06"
+    ],
+    "useCaseIds": [
+      "UC-05",
+      "UC-06"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec010ConcurrentRevocationsEmitOneEventAndBlockSubsequentRequests"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-011",
+    "name": "Auto-otorgamiento",
+    "esperado": "Denegado",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T06"
+    ],
+    "useCaseIds": [
+      "UC-06"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec011DeniesSelfGrant"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-012",
+    "name": "Delegación fuera de alcance",
+    "esperado": "Denegado",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T06"
+    ],
+    "useCaseIds": [
+      "UC-06"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec012DeniesDelegationOutsideScopeAndDuration"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-013",
+    "name": "Logout y revocación de sesión",
+    "esperado": "401 tras cerrar sesión",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-002",
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T03"
+    ],
+    "useCaseIds": [
+      "UC-05"
+    ],
+    "pillarIds": [
+      "A"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec013ExpiresIdleSessionsAndInvalidatesLogoutAndAdministrativeRevocation"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-014",
+    "name": "Mutación sin CSRF válido",
+    "esperado": "Denegada",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Atribuida al corte de SEC-002.",
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "controlIds": [
+      "T03"
+    ],
+    "useCaseIds": [
+      "UC-05"
+    ],
+    "pillarIds": [
+      "D"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-015",
+    "name": "Campos no admitidos en DTO",
+    "esperado": "Rechazados",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T04"
+    ],
+    "useCaseIds": [
+      "UC-01"
+    ],
+    "pillarIds": [
+      "C",
+      "H"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec015RejectsUnknownDelegationFields"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-016",
+    "name": "Identidad, rol o tribunal del cliente",
+    "esperado": "No confiable",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "H"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec016IgnoresClientSuppliedIdentityRoleAndCourt"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-017",
+    "name": "Lectura directa de base sin claves",
+    "esperado": "Ciphertext y DEK envuelta",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con cuenta H2 segregada.",
+    "evidenceIds": [
+      "EV-UC03"
+    ],
+    "controlIds": [
+      "T07"
+    ],
+    "useCaseIds": [
+      "UC-03"
+    ],
+    "pillarIds": [
+      "E"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec017ReadOnlyDatabaseAccountSeesOnlyEncryptedEnvelope"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-018",
+    "name": "Integridad criptográfica inválida",
+    "esperado": "503 vacío",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con etiqueta GCM alterada.",
+    "evidenceIds": [
+      "EV-UC03"
+    ],
+    "controlIds": [
+      "T07"
+    ],
+    "useCaseIds": [
+      "UC-03"
+    ],
+    "pillarIds": [
+      "E"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec018AuthenticatedDecryptionRejectsAnAlteredTagWithoutContent"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-019",
+    "name": "KeyProvider indisponible",
+    "esperado": "503 vacío y sobre intacto",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada como fallo cerrado.",
+    "evidenceIds": [
+      "EV-UC03"
+    ],
+    "controlIds": [
+      "T07"
+    ],
+    "useCaseIds": [
+      "UC-03"
+    ],
+    "pillarIds": [
+      "E",
+      "I"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec019UnavailableKekFailsClosedWithoutChangingTheStoredEnvelope"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-020",
+    "name": "Simulador sin grant",
+    "esperado": "Ejemplo sintético y 403 en modo excepcional",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en UC-04.",
+    "evidenceIds": [
+      "EV-UC04"
+    ],
+    "controlIds": [
+      "T09"
+    ],
+    "useCaseIds": [
+      "UC-04"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec020SupportWithoutGrantGetsOnlyTheDefaultSyntheticFixture"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-021",
+    "name": "Simulador con grant excepcional",
+    "esperado": "Fixture protegido, auditoría, expiración y revocación",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en UC-04.",
+    "evidenceIds": [
+      "EV-UC04"
+    ],
+    "controlIds": [
+      "T09"
+    ],
+    "useCaseIds": [
+      "UC-04"
+    ],
+    "pillarIds": [
+      "B",
+      "G"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec021AdministrativeGrantUnlocksOnlyTheAuditedFixtureWithinItsWindow"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-022",
+    "name": "Pesquisa sin rol auditor",
+    "esperado": "403 con sesión y 401 sin sesión",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en UC-07.",
+    "evidenceIds": [
+      "EV-UC07"
+    ],
+    "controlIds": [
+      "T08"
+    ],
+    "useCaseIds": [
+      "UC-07"
+    ],
+    "pillarIds": [
+      "G"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec022DeniesSearchForUnauthenticatedAndNonAuditorSessions"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-023",
+    "name": "Pesquisa auditor",
+    "esperado": "200 con filtros y evento de consulta",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en UC-07.",
+    "evidenceIds": [
+      "EV-UC07"
+    ],
+    "controlIds": [
+      "T08"
+    ],
+    "useCaseIds": [
+      "UC-07"
+    ],
+    "pillarIds": [
+      "G"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec023FiltersSearchAndCommitsItsOwnCorrelatedEventBeforeReply"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-024",
+    "name": "Auditoría crítica indisponible",
+    "esperado": "503 vacío, sin entrega",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada para entrega y pesquisa.",
+    "evidenceIds": [
+      "EV-UC07"
+    ],
+    "controlIds": [
+      "T08"
+    ],
+    "useCaseIds": [
+      "UC-03",
+      "UC-07"
+    ],
+    "pillarIds": [
+      "G",
+      "I"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec024WithholdsDocumentAndSearchResultsWhenAuditWriteIsUnavailable"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-025",
+    "name": "Exceso de límite de solicitudes",
+    "esperado": "429 y recuperación de cupo",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en B06.",
+    "evidenceIds": [
+      "EV-B06"
+    ],
+    "controlIds": [
+      "T09"
+    ],
+    "useCaseIds": [
+      "UC-02",
+      "UC-04"
+    ],
+    "pillarIds": [
+      "C"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec025CapsDeliveryAndChallengeRequestsAndResetsAfterTheWindow"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-026",
+    "name": "Renderizado de entrada no confiable",
+    "esperado": "Seguro",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T10"
+    ],
+    "useCaseIds": [
+      "UC-01"
+    ],
+    "pillarIds": [
+      "D"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec026ReturnsUntrustedPublicTextAsJsonAndTheTemplateDoesNotInjectHtml"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-027",
+    "name": "Desafío criptográfico reutilizado",
+    "esperado": "403 tras el primer uso",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en B06.",
+    "evidenceIds": [
+      "EV-B06"
+    ],
+    "controlIds": [
+      "T09"
+    ],
+    "useCaseIds": [
+      "UC-02",
+      "UC-04"
+    ],
+    "pillarIds": [
+      "C"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec027RejectsProofReuseAndBindsItToSessionActionResourceAndExpiry"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-028",
+    "name": "Endpoint no inventariado",
+    "esperado": "Deny default",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Atribuido al corte de SEC-002.",
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "controlIds": [
+      "T04"
+    ],
+    "useCaseIds": [
+      "UC-01"
+    ],
+    "pillarIds": [
+      "H"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-029",
+    "name": "Cambio de roles durante la sesión",
+    "esperado": "Reevaluación",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec029ReevaluatesRoleChangeOnTheSameSession"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-030",
+    "name": "Administrador sin permiso de lectura",
+    "esperado": "Denegado",
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "evidenceIds": [
+      "EV-SEC-G4"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-02",
+      "UC-04"
+    ],
+    "pillarIds": [
+      "B"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.PublicCaseIntegrationTest#sec030DeniesAdminRoleWithoutReservedReadPermission"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-031",
+    "name": "Revocación concurrente",
+    "esperado": "Una sola revocación efectiva",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "La sección 18 narra la prueba. La fila de la matriz mínima no dice VERIFICADO.",
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "controlIds": [
+      "T06"
+    ],
+    "useCaseIds": [
+      "UC-06"
+    ],
+    "pillarIds": [
+      "B",
+      "G"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-032",
+    "name": "Modificación de auditoría por la cuenta de aplicación",
+    "esperado": "Modificación denegada",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con credenciales de la bitácora.",
+    "evidenceIds": [
+      "EV-UC07"
+    ],
+    "controlIds": [
+      "T08"
+    ],
+    "useCaseIds": [
+      "UC-07"
+    ],
+    "pillarIds": [
+      "G"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-033",
+    "name": "Rotación de KEK",
+    "esperado": "Reenvoltura y reapertura",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada en H2 persistente de prueba.",
+    "evidenceIds": [
+      "EV-UC03"
+    ],
+    "controlIds": [
+      "T07"
+    ],
+    "useCaseIds": [
+      "UC-03"
+    ],
+    "pillarIds": [
+      "E"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-034",
+    "name": "Reinicio de la aplicación",
+    "esperado": "Conserva auditoría y delegación",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con volumen H2 de Compose.",
+    "evidenceIds": [
+      "EV-DOCKER-START"
+    ],
+    "controlIds": [
+      "T08"
+    ],
+    "useCaseIds": [
+      "UC-06",
+      "UC-07"
+    ],
+    "pillarIds": [
+      "G",
+      "I"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-035",
+    "name": "Repositorio de permisos indisponible",
+    "esperado": "503 y recuperación con la misma sesión",
+    "estado": "VERIFICADO",
+    "tipo": "integracion_narrada",
+    "clasificacion": "Narrada con fallas acotadas de H2.",
+    "evidenceIds": [
+      "EV-SEC-035"
+    ],
+    "controlIds": [
+      "T09"
+    ],
+    "useCaseIds": [
+      "UC-02"
+    ],
+    "pillarIds": [
+      "B",
+      "I"
+    ],
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec035WithholdsContentWhenAnActiveGrantCannotBeRead",
+        "cl.unijud.poc.audit.AuditIntegrationTest#sec035WithholdsContentWhenThePolicyRepositoryIsUnavailable"
+      ],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "GAP-LOG-SECRETS",
+    "name": "Ausencia de secretos en logs operacionales",
+    "esperado": "Logs sin credenciales ni contenido reservado",
+    "estado": "NO_EJECUTADO",
+    "tipo": "sin_reporte",
+    "clasificacion": "Brecha registrada por el observatorio. No es un ítem de la matriz mínima.",
+    "evidenceIds": [],
+    "controlIds": [
+      "T10"
+    ],
+    "useCaseIds": [
+      "UC-07"
+    ],
+    "pillarIds": [
+      "F"
+    ],
+    "provenance": "declarado",
+    "source": "docs/security/ASVS-MATRIX.md",
+    "xml": {
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  }
+]

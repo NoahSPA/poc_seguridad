@@ -1,0 +1,24 @@
+{
+  "name": "unijud-observatory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Observatorio estático de la PoC UNIJUD. Tailwind se compila en el build. Lucide y ECharts se copian a dist y no se cargan por CDN.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "update": "node scripts/update.mjs",
+    "validate": "node scripts/validate.mjs",
+    "serve": "node scripts/serve.mjs",
+    "export": "node scripts/export.mjs",
+    "test": "node --test tests/rules.test.mjs tests/surefire.test.mjs tests/clock.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "echarts": "6.1.0",
+    "lucide": "1.89.0",
+    "tailwindcss": "4.3.5"
+  }
+}

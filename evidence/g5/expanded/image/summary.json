@@ -1,0 +1,37 @@
+{
+  "os": {
+    "Family": "ubuntu",
+    "Name": "24.04"
+  },
+  "blocking": 3,
+  "image": "unijud-poc:g5-final",
+  "user": "10001:10001",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-11T19:09:16.908624977Z",
+    "UpdatedAt": "2026-12-10T19:09:16.908625157Z",
+    "DownloadedAt": "2026-12-10T22:36:13.323625417Z"
+  },
+  "repoDigests": [
+    "unijud-poc@sha256:5ac10a780c1411ced1c8c541e886572d16d2e888655d38f720a76b9c58cf5529"
+  ],
+  "platform": "linux/amd64",
+  "counts": [
+    {
+      "severity": "HIGH",
+      "count": 3
+    },
+    {
+      "severity": "LOW",
+      "count": 15
+    },
+    {
+      "severity": "MEDIUM",
+      "count": 89
+    }
+  ],
+  "scanner": "aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+  "components": 137,
+  "utc": "2026-12-10T22:36:51.6231815Z",
+  "imageId": "sha256:5ac10a780c1411ced1c8c541e886572d16d2e888655d38f720a76b9c58cf5529"
+}

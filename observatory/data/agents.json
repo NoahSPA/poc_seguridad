@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AGT-2026-12-10-OBS",
+    "agent": "Agente de observatorio en Cursor, modelo Grok 4.7",
+    "objective": "Inspeccionar el árbol y publicar la primera versión navegable del observatorio.",
+    "date": "2026-12-10",
+    "files": ["observatory/", "docs/architecture/OBSERVATORY-ARCHITECTURE.md", "docs/OBSERVATORY-IMPLEMENTATION-PLAN.md", "docs/PROGRESS.md", ".gitignore"],
+    "decisionsProposed": ["ADR-OBS-001"],
+    "codeGenerated": "Portal estático, catálogo y reglas de evaluación.",
+    "tests": "node --test observatory/tests",
+    "results": "node --test tests/rules.test.mjs aprobó 1 prueba del portal. La interfaz usa Tailwind, Lucide y ECharts copiados en dist, sin CDN. No se reejecutaron las pruebas de la PoC.",
+    "humanCorrections": "Ninguna registrada.",
+    "limitations": ["Sin commit.", "ASVS no transcrito.", "Surefire XML no importado.", "Estados de casos leídos de documentos."],
+    "pendingValidation": ["Aprobación humana de ADR-OBS-001.", "Contraste del catálogo con el equipo."],
+    "provenance": "declarado",
+    "source": "observatory/data/agents.json"
+  },
+  {
+    "id": "AGT-2026-12-10-SUREFIRE",
+    "agent": "Agente de observatorio en Cursor, modelo Grok 4.7",
+    "objective": "Ejecutar la suite Maven de la PoC e importar el XML de Surefire sin cambiar controles.",
+    "date": "2026-12-10",
+    "files": ["observatory/", "docs/architecture/OBSERVATORY-ARCHITECTURE.md", "docs/OBSERVATORY-IMPLEMENTATION-PLAN.md", "docs/PROGRESS.md"],
+    "decisionsProposed": [],
+    "codeGenerated": "Adaptador Surefire que lee etiquetas y atributos y descarta texto embebido.",
+    "tests": "mvn -B -ntp -f backend/pom.xml clean test; node --test observatory/tests",
+    "results": "Salida de Maven 0. XML: 46 casos, 45 aprobados, 0 fallos, 0 errores, 1 omitido. El estado de la matriz SEC no se reescribió.",
+    "humanCorrections": "Ninguna registrada.",
+    "limitations": ["Sin commit.", "JaCoCo y CycloneDX sin reporte.", "Seis SEC verificados en documentos no tienen método homónimo.", "PowerShell 5.1 no pudo lanzar bootstrap.ps1; Maven se invocó desde .tools."],
+    "pendingValidation": ["Aprobación humana de ADR-OBS-001.", "Contraste del catálogo con el equipo."],
+    "provenance": "declarado",
+    "source": "observatory/data/agents.json"
+  },
+  {
+    "id": "AGT-2026-12-10-G3G4",
+    "agent": "Agente de observatorio en Cursor, modelo Grok 4.7",
+    "objective": "Cerrar los casos que dejaban G3 fallido y la matriz SEC de G4 sin verificación.",
+    "date": "2026-12-10",
+    "files": ["backend/src/main/java/cl/unijud/poc/security/", "backend/src/main/java/cl/unijud/poc/judicial/DelegationController.java", "backend/src/test/java/", "evidence/g4/SEC-006-030.md", "docs/IMPLEMENTATION-PLAN.md", "observatory/data/"],
+    "decisionsProposed": [],
+    "codeGenerated": "Inactividad con el reloj de la aplicación, revocación de sesiones por ADMIN_PERMISOS y rechazo de campos ajenos al DTO de delegación.",
+    "tests": "mvn -B -ntp -f backend/pom.xml test",
+    "results": "Segunda corrida con salida 0: 55 casos, 54 aprobados, 0 fallos, 0 errores, 1 omitido. G3 queda APROBADO. G4 sigue NO EVALUADO por ASVS exacto y ausencia de reporte de escaneo.",
+    "humanCorrections": "Ninguna registrada.",
+    "limitations": ["Sin commit.", "Sin revisión independiente.", "ASVS exacto no evaluado.", "El benchmark B08 sigue omitido."],
+    "pendingValidation": ["Aceptación humana del catálogo público y de la revocación administrativa."],
+    "provenance": "declarado",
+    "source": "observatory/data/agents.json"
+  }
+]

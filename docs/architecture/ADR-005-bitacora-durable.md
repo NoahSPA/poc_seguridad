@@ -1,0 +1,11 @@
+# ADR-005 · Auditoría durable y pesquisa de la PoC
+
+Decisión aplicada en la PoC sintética del 10 de diciembre de 2026. La aceptación institucional del almacenamiento, retención e identidad de dispositivo sigue a cargo del equipo.
+
+La bitácora usa un H2 de archivo separado del H2 judicial. El aprovisionamiento establece `WRITE_DELAY=0` y la URL JDBC fija `WRITE_DELAY=0` y `ACCESS_MODE_DATA=rws` para cada reapertura. H2 2.4.240 aplica la demora efectiva al abrir el archivo y vuelve a intentar `SET WRITE_DELAY` en la sesión. La URL fija de las dos cuentas limitadas ignora el rechazo de ese segundo paso. El `INSERT` valida que los valores persistido y efectivo que expone H2 sean cero. La cuenta escritora tiene `INSERT`, la lectora tiene `SELECT` y el propietario se usa para aprovisionar antes del servidor HTTP. [Apertura en H2 2.4.240](https://github.com/h2database/h2database/blob/version-2.4.240/h2/src/main/org/h2/engine/Database.java#L368-L372) · [Inicialización JDBC en H2 2.4.240](https://github.com/h2database/h2database/blob/version-2.4.240/h2/src/main/org/h2/engine/Engine.java#L232-L260)
+
+La entrega tiene tres requisitos consecutivos y excluyentes: sesión y autorización por rol/tribunal, descifrado GCM autenticado, y confirmación de una fila durable de auditoría. El servicio recibe bytes del descifrado y solo los entrega al controlador si la inserción se confirma. Si falla la inserción, descarta el búfer y devuelve `503` vacío. La ruta de verificación de UC-03 permanece separada y responde con estado, mientras la ruta de entrega envía un adjunto sin caché.
+
+La pesquisa reevalúa la pertenencia al perfil auditor en la BD judicial antes de usar la credencial lectora. Los filtros son parámetros enlazados y los resultados se ordenan por fecha e ID con límites de 100 filas por respuesta y 10 000 filas de desplazamiento. Se confirma un segundo evento de auditoría al completar la consulta y antes de responder con los resultados. Una indisponibilidad de lectura o escritura deja la respuesta sin datos.
+
+La separación no constituye un almacén externo resistente a un administrador de la BD o al host. El proyecto debe acordar custodia, retención y análisis fuera del proceso para un entorno compartido. [Catálogo](../security/AUDIT-EVENT-CATALOG.md) · [Operación](../operations/AUDITORIA-LOCAL.md)

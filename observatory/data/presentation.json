@@ -1,0 +1,16 @@
+[
+  {"id": "S01", "title": "Problema y objetivos", "minutes": "1–2", "panels": ["purpose", "verdict"], "notes": "La PoC demuestra consulta, reserva y contenido protegido. El veredicto de la pantalla sale de las reglas."},
+  {"id": "S02", "title": "Alcance", "minutes": "2", "panels": ["scope"], "notes": "Siete casos obligatorios. UC-01 sigue en progreso. Lo demás no se declara no aplicable."},
+  {"id": "S03", "title": "Arquitectura", "minutes": "2", "panels": ["architecture"], "notes": "Monolito modular. Oracle y el KMS institucional no están conectados."},
+  {"id": "S04", "title": "Modelo de seguridad", "minutes": "2", "panels": ["boundaries"], "notes": "PEP en el servidor. El cliente no es fuente de autoridad."},
+  {"id": "S05", "title": "Autorización dinámica", "minutes": "2", "panels": ["grants"], "notes": "Cada solicitud reevalúa. El auto-otorgamiento no tiene evidencia de ejecución."},
+  {"id": "S06", "title": "Información reservada", "minutes": "2", "panels": ["crypto"], "notes": "Envelope y fallo cerrado. El descifrado agregado no es una cifra del informe."},
+  {"id": "S07", "title": "Auditoría", "minutes": "2", "panels": ["audit"], "notes": "El evento se confirma antes de entregar. Un operador privilegiado queda fuera de ese control."},
+  {"id": "S08", "title": "Casos de uso", "minutes": "2", "panels": ["usecases"], "notes": "Distinguir verificado declarado, inferido y en progreso."},
+  {"id": "S09", "title": "Evidencia", "minutes": "2", "panels": ["evidence"], "notes": "Las cifras de pruebas son narrativas. No hay XML de Surefire en el árbol."},
+  {"id": "S10", "title": "Rendimiento", "minutes": "2", "panels": ["performance"], "notes": "G7 cubre 1 y 10 sesiones con controles activos. 25 y 50 no se midieron."},
+  {"id": "S11", "title": "Madurez", "minutes": "2", "panels": ["maturity"], "notes": "El mínimo crítico manda. No hay promedio."},
+  {"id": "S12", "title": "Riesgos", "minutes": "1", "panels": ["risks"], "notes": "Mostrar huecos de ASVS, suministro y commit."},
+  {"id": "S13", "title": "Proyección", "minutes": "1", "panels": ["next"], "notes": "IdP, KMS y competencias quedan fuera de esta PoC."},
+  {"id": "S14", "title": "Cierre", "minutes": "1", "panels": ["verdict"], "notes": "El observatorio no pide aceptar la PoC. Esa decisión es del equipo."}
+]

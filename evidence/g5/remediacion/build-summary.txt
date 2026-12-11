@@ -1,0 +1,13 @@
+=== docker ===
+#22 41.65 [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.806 s -- in cl.unijud.poc.cryptography.EnvelopeCryptoTest
+#22 50.95 [INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.302 s -- in cl.unijud.poc.PublicCaseIntegrationTest
+#22 51.07 [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 1
+#22 53.31 [INFO] BUILD SUCCESS
+#22 53.31 [INFO] Finished at: 2026-12-10T22:59:04Z
+#26 exporting manifest list sha256:065c88b166d7f1289f2a36dcc62979e4f224f6e38db43c972bdf9ccf12e83937 0.0s done
+=== maven ===
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.828 s -- in cl.unijud.poc.cryptography.EnvelopeCryptoTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.057 s -- in cl.unijud.poc.PublicCaseIntegrationTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-10T20:00:22-03:00

@@ -1,0 +1,10 @@
+{
+  "id": "TM-01",
+  "methodology": "STRIDE cualitativo tomado de THREAT-MODEL.md. No hay escala numérica aprobada.",
+  "matrix": "La matriz 5×5 se muestra sin celdas ocupadas. Inventar probabilidad o impacto violaría la regla de no fabricar datos.",
+  "assets": ["Credenciales y sesiones", "Metadatos y contenido reservado", "Grants", "KEK y DEK", "Eventos forenses", "Artefactos de build"],
+  "actors": ["Consulta", "Lectores de tribunales distintos", "Administrador de permisos", "Soporte", "Auditor", "Mantenedor de base", "Operador del host"],
+  "boundaries": ["F1 cliente a servidor", "F2 sesión", "F3 dominio y base", "F4 claves", "F5 bitácora", "F6 logs operacionales"],
+  "provenance": "extraido",
+  "source": "docs/architecture/THREAT-MODEL.md"
+}

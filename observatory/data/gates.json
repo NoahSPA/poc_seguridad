@@ -1,0 +1,92 @@
+[
+  {
+    "id": "G1",
+    "name": "Build",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G1-TOOLS", "mandatory": true, "kind": "factPresent", "fact": "toolsPinned", "text": "Herramientas y dependencias fijadas."},
+      {"id": "G1-BUILD", "mandatory": true, "kind": "factPresent", "fact": "buildExecuted", "text": "Build y arranque evidenciados."},
+      {"id": "G1-CLEAN", "mandatory": true, "kind": "factPresent", "fact": "cleanInstall", "text": "Instalación limpia repetida como cierre."},
+      {"id": "G1-REV", "mandatory": true, "kind": "factPresent", "fact": "currentTreeBound", "text": "Hash o commit que identifica el árbol evaluado."}
+    ]
+  },
+  {
+    "id": "G2",
+    "name": "Arquitectura",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G2-DOCS", "mandatory": true, "kind": "evidencePresent", "ids": ["EV-ARCH"], "text": "Límites y decisiones documentados."},
+      {"id": "G2-TESTS", "mandatory": true, "kind": "factPresent", "fact": "archTests", "text": "Pruebas de separación y dependencias."}
+    ]
+  },
+  {
+    "id": "G3",
+    "name": "Funcionalidad",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G3-UC", "mandatory": true, "kind": "everyUseCaseVerified", "text": "UC-01 a UC-07 verificados. El párrafo del plan no fue actualizado tras los cortes posteriores."}
+    ]
+  },
+  {
+    "id": "G4",
+    "name": "Seguridad",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G4-SEC", "mandatory": true, "kind": "testsVerified", "ids": ["SEC-001", "SEC-002", "SEC-003", "SEC-004", "SEC-005", "SEC-006", "SEC-007", "SEC-008", "SEC-009", "SEC-010", "SEC-011", "SEC-012", "SEC-013", "SEC-014", "SEC-015", "SEC-016", "SEC-017", "SEC-018", "SEC-019", "SEC-020", "SEC-021", "SEC-022", "SEC-023", "SEC-024", "SEC-025", "SEC-026", "SEC-027", "SEC-028", "SEC-029", "SEC-030", "SEC-031", "SEC-032", "SEC-033", "SEC-034", "SEC-035"], "text": "Matriz mínima SEC-001 a SEC-035 verificada."},
+      {"id": "G4-ASVS", "mandatory": true, "kind": "asvsExactClosed", "text": "Requisitos ASVS de identificador exacto evaluados y cerrados."},
+      {"id": "G4-SCAN", "mandatory": true, "kind": "factPresent", "fact": "scannerReports", "text": "Escaneos locales con hallazgos clasificados."}
+    ]
+  },
+  {
+    "id": "G5",
+    "name": "Cadena de suministro",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G5-SBOM", "mandatory": true, "kind": "factPresent", "fact": "sbom", "text": "SBOM de front y back."},
+      {"id": "G5-SCA", "mandatory": true, "kind": "factPresent", "fact": "scannerReports", "text": "SAST y SCA con resultados versionados."},
+      {"id": "G5-SECRETS", "mandatory": true, "kind": "factPresent", "fact": "secretsScan", "text": "Escaneo de secretos con resultados versionados."}
+    ]
+  },
+  {
+    "id": "G6",
+    "name": "Resiliencia",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G6-CLOSED", "mandatory": true, "kind": "testsVerified", "ids": ["SEC-019", "SEC-024", "SEC-034", "SEC-035"], "text": "Fallo de claves, de auditoría, reinicio y fallo de permisos."},
+      {"id": "G6-IDENTITY", "mandatory": true, "kind": "factPresent", "fact": "identityOutageTested", "text": "Indisponibilidad de identidad evidenciada."},
+      {"id": "G6-STORE", "mandatory": true, "kind": "factPresent", "fact": "storeOutageTested", "text": "Indisponibilidad del almacén documental evidenciada."}
+    ]
+  },
+  {
+    "id": "G7",
+    "name": "Rendimiento",
+    "planStatus": "VERIFICADO EN POC",
+    "planSource": "evidence/g7/PERFORMANCE-REPORT.md",
+    "criteria": [
+      {"id": "G7-PUBLIC", "mandatory": true, "kind": "measurementThreshold", "measurementId": "MEAS-PUBLIC-P95", "metric": "p95_ms", "operator": "<=", "threshold": 150, "text": "p95 público, peor lote con pool, 1 o 10 sesiones."},
+      {"id": "G7-RESERVED", "mandatory": true, "kind": "measurementThreshold", "measurementId": "MEAS-RESERVED-P95", "metric": "p95_ms", "operator": "<=", "threshold": 250, "text": "p95 reservado de 1 MiB, peor lote con pool."},
+      {"id": "G7-AUTHZ", "mandatory": true, "kind": "measurementThreshold", "measurementId": "MEAS-AUTHZ-P95", "metric": "p95_ms", "operator": "<=", "threshold": 25, "text": "p95 de autorización, peor lote con pool."},
+      {"id": "G7-AUDIT", "mandatory": true, "kind": "measurementThreshold", "measurementId": "MEAS-AUDIT-P95", "metric": "p95_ms", "operator": "<=", "threshold": 30, "text": "p95 de auditoría durable, peor lote con pool."},
+      {"id": "G7-ERRORS", "mandatory": true, "kind": "measurementThreshold", "measurementId": "MEAS-ERRORS", "metric": "errores", "operator": "==", "threshold": 0, "text": "Errores en las 640 operaciones con pool."},
+      {"id": "G7-LOSS", "mandatory": true, "kind": "measurementThreshold", "measurementId": "MEAS-LOST-EVENTS", "metric": "eventos_faltantes", "operator": "==", "threshold": 0, "text": "Eventos críticos faltantes en esas 640 operaciones."},
+      {"id": "G7-CONTROLS", "mandatory": true, "kind": "factPresent", "fact": "controlsNotDisabled", "text": "Los controles permanecieron activos."},
+      {"id": "G7-50", "mandatory": false, "kind": "factPresent", "fact": "load25", "text": "Ampliación a 25 y 50 sesiones. No forma parte del cierre publicado de este gate."}
+    ]
+  },
+  {
+    "id": "G8",
+    "name": "Documentación y operación",
+    "planStatus": "EN PROGRESO",
+    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "criteria": [
+      {"id": "G8-MANUAL", "mandatory": true, "kind": "factPresent", "fact": "manualExists", "text": "Manual y evidencia suficientes para operar."},
+      {"id": "G8-HUMAN", "mandatory": true, "kind": "humanAcceptance", "text": "Otro integrante opera y el equipo acepta."}
+    ]
+  }
+]

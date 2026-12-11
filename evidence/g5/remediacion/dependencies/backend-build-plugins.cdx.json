@@ -1,0 +1,2858 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "unijud-poc",
+      "group": "cl.unijud.poc",
+      "version": "0.1.0-SNAPSHOT"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "group": "aopalliance",
+      "name": "aopalliance",
+      "version": "1.0",
+      "purl": "pkg:maven/aopalliance/aopalliance@1.0",
+      "bom-ref": "pkg:maven/aopalliance/aopalliance@1.0",
+      "hashes": [
+        {
+          "content": "0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.21",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21",
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21",
+      "hashes": [
+        {
+          "content": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.github.luben",
+      "name": "zstd-jni",
+      "version": "1.5.5-11",
+      "purl": "pkg:maven/com.github.luben/zstd-jni@1.5.5-11",
+      "bom-ref": "pkg:maven/com.github.luben/zstd-jni@1.5.5-11",
+      "hashes": [
+        {
+          "content": "d75b2ced6059f81ad23e021c554259b906b6c4f2991cb772409827569ead4c1a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.google.code.findbugs",
+      "name": "jsr305",
+      "version": "3.0.2",
+      "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "bom-ref": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "hashes": [
+        {
+          "content": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.google.collections",
+      "name": "google-collections",
+      "version": "1.0",
+      "purl": "pkg:maven/com.google.collections/google-collections@1.0",
+      "bom-ref": "pkg:maven/com.google.collections/google-collections@1.0",
+      "hashes": [
+        {
+          "content": "81b8d638af0083c4b877099d56aa0fee714485cd2ace1b6a09cab867cadb375d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "16.0.1",
+      "purl": "pkg:maven/com.google.guava/guava@16.0.1",
+      "bom-ref": "pkg:maven/com.google.guava/guava@16.0.1",
+      "hashes": [
+        {
+          "content": "a896857d07845d38c7dc5bbc0457b6d9b0f62ecffda010e5e9ec12d561f676d3",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.thoughtworks.qdox",
+      "name": "qdox",
+      "version": "2.2.0",
+      "purl": "pkg:maven/com.thoughtworks.qdox/qdox@2.2.0",
+      "bom-ref": "pkg:maven/com.thoughtworks.qdox/qdox@2.2.0",
+      "hashes": [
+        {
+          "content": "c260c3230b2340af97d54bf01f7f67ebc57c901922736c881bb11cb981302be2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-all",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-all@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-all@0.42.14",
+      "hashes": [
+        {
+          "content": "b4b221c5515d70ed258de75e44dd79d851794afd83d223595a4a8bca4fd4647e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-abbreviation",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-abbreviation@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-abbreviation@0.42.14",
+      "hashes": [
+        {
+          "content": "6c11c50d91a73e5ee83e58c25b124acf5fdfcec8006357c100aa5daa1a40a036",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-admonition",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-admonition@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-admonition@0.42.14",
+      "hashes": [
+        {
+          "content": "1c919c8cb3db778ce63c1cceb121e06492ffc5c2f8cdd1508b6a88d2060d77c7",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-anchorlink",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-anchorlink@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-anchorlink@0.42.14",
+      "hashes": [
+        {
+          "content": "49bb421d40d45dad315a68b691ecfee8b80a843bf1626d52b945743a6a656ca1",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-aside",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-aside@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-aside@0.42.14",
+      "hashes": [
+        {
+          "content": "b568313f16bdeb0338e72d64b32974be18c7abc5ee84331a6db02f04c08ffaae",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-attributes",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-attributes@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-attributes@0.42.14",
+      "hashes": [
+        {
+          "content": "ee64456a07cf1c06597bede3afccfbdc014688ce66328d863b4cf4055abc8eb0",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-autolink",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-autolink@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-autolink@0.42.14",
+      "hashes": [
+        {
+          "content": "99e84fbccc0d75e476e16d3df4466f666ed5446a1c2e9f382ec1b8fb834def8e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-definition",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-definition@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-definition@0.42.14",
+      "hashes": [
+        {
+          "content": "28d7739d1e922fbc391942dfc2e4061a65ca864c48577bc82a23fc7576be118e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-emoji",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-emoji@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-emoji@0.42.14",
+      "hashes": [
+        {
+          "content": "9aef7c6edf2128731e7a438a4b4c65ed4a39699bd21ff3d2c6cda4805ec0e019",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-enumerated-reference",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-enumerated-reference@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-enumerated-reference@0.42.14",
+      "hashes": [
+        {
+          "content": "ccbdb429d3bbad3bca0ba1282ba41c48325d3eefff0879c7f0e0623cb0046451",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-escaped-character",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-escaped-character@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-escaped-character@0.42.14",
+      "hashes": [
+        {
+          "content": "2513d4fde1af9fb8a81cbddb1d473807cab07908b0fea9e3b32b628f7b9b4126",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-footnotes",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-footnotes@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-footnotes@0.42.14",
+      "hashes": [
+        {
+          "content": "bc883ca8fa1c0593da7d3e18864315ae5455d72707af335da7d222e79ec96557",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-gfm-issues",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-issues@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-issues@0.42.14",
+      "hashes": [
+        {
+          "content": "8c7deb8f8d65addbb7ebc5fb7f1f2b4c145a46a2608f6830318a6c2cd3b56012",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-gfm-strikethrough",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-strikethrough@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-strikethrough@0.42.14",
+      "hashes": [
+        {
+          "content": "141d0056dafb323ece1c75933fd88bdbea7617f94f76cc374ee5c76cd1958904",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-gfm-tables",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-tables@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-tables@0.42.14",
+      "hashes": [
+        {
+          "content": "808bc5ddbc8936cb31555731f5e9962bf21a164abc11977ef40af049d4b6c4e9",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-gfm-tasklist",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-tasklist@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-tasklist@0.42.14",
+      "hashes": [
+        {
+          "content": "1b73d98bee812030d139f90fd7cdb95a6bead5f04a79a5f020d619dc23a47e69",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-gfm-users",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-users@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gfm-users@0.42.14",
+      "hashes": [
+        {
+          "content": "625ac18ae795a55bad0d99dcf84385d17c2a5acdc82dbd59ae71553fbe6dad04",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-gitlab",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gitlab@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-gitlab@0.42.14",
+      "hashes": [
+        {
+          "content": "9e658f078109772daaae325c28a83abd14f9e733c52967506326aa25ac0612c5",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-ins",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-ins@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-ins@0.42.14",
+      "hashes": [
+        {
+          "content": "5b49b1c81093a6efaef384376c063ff69b019c6e11a21509799bd023aff12e98",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-jekyll-front-matter",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-jekyll-front-matter@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-jekyll-front-matter@0.42.14",
+      "hashes": [
+        {
+          "content": "6d8ebded61a9667a1daaa47ed0014693204eabb57ee17a4c54e0b677ec1b7d3f",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-jekyll-tag",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-jekyll-tag@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-jekyll-tag@0.42.14",
+      "hashes": [
+        {
+          "content": "6d648333da0645814d7ad0f2b990770cb051a948ef3aa8e9c7493313b50bb0e3",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-macros",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-macros@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-macros@0.42.14",
+      "hashes": [
+        {
+          "content": "9916cd2470331b4f1ec01f830d52d4302ad1b19770ea15250a97658cdd6b8181",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-media-tags",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-media-tags@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-media-tags@0.42.14",
+      "hashes": [
+        {
+          "content": "4181f97ba125999941ec558b51e5e73e7d19fad2880f370393a8f5ee992acee2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-superscript",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-superscript@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-superscript@0.42.14",
+      "hashes": [
+        {
+          "content": "bd41751827b5359a44bc69ef67c75fbd87057f699a61e1d996f0ad38e61f0f11",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-tables",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-tables@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-tables@0.42.14",
+      "hashes": [
+        {
+          "content": "d33267faac807ed9b3b9cc0eba7964659bbcd32e7a9aaf1c2440fc7377c4da0d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-toc",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-toc@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-toc@0.42.14",
+      "hashes": [
+        {
+          "content": "a2682d036948fc008a1cf765a917d9b64df413bddd12a0f4c3e73d3c1daa4cf6",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-typographic",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-typographic@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-typographic@0.42.14",
+      "hashes": [
+        {
+          "content": "423ee0ff4d3656b1eb348e23ac8982540717fbd90474c3b3158daf1fa162a503",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-wikilink",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-wikilink@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-wikilink@0.42.14",
+      "hashes": [
+        {
+          "content": "a9a0865d7fbd10e6705dcacf846aa5efc242c6e5198b918875a5e72db094607c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-xwiki-macros",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-xwiki-macros@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-xwiki-macros@0.42.14",
+      "hashes": [
+        {
+          "content": "d96cddc45be4ba3b61f5e4b1e00137ddeef27fc1f9f31f13706a8bffddb5f6df",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-yaml-front-matter",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-yaml-front-matter@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-yaml-front-matter@0.42.14",
+      "hashes": [
+        {
+          "content": "211e75e9ea83127840405d115d392aea7eb3a7c04d92d016a1fe2f2032be358f",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-ext-youtube-embedded",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-ext-youtube-embedded@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-ext-youtube-embedded@0.42.14",
+      "hashes": [
+        {
+          "content": "3ffcd2a138bc98579cc46edbae894939ccb9b15bdbf3251b2483edf00ad76756",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-formatter",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-formatter@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-formatter@0.42.14",
+      "hashes": [
+        {
+          "content": "ef152baa6dbba7bcf814595b1919ecde7d3fae2f98f5b5bb760b9fd3d8384d0a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-html-parser",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-html-parser@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-html-parser@0.42.14",
+      "hashes": [
+        {
+          "content": "6f7803127310a9f52203a71ed6a38fd06832df57dc5fadd140441982678fbc01",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-jira-converter",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-jira-converter@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-jira-converter@0.42.14",
+      "hashes": [
+        {
+          "content": "2f0a689a5e34acf54a754fe6bab63ab9f949f7155d130bb257f4284bb9e27fd1",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-profile-pegdown",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-profile-pegdown@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-profile-pegdown@0.42.14",
+      "hashes": [
+        {
+          "content": "b604e9868583f6fbc2c5ae2e82c8a4fd0613b30f634f3abfcfc211a3b0118f65",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-util",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-util@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-util@0.42.14",
+      "hashes": [
+        {
+          "content": "c3bf31fd86312df7a0ca2fe686d5c628941872be596c5a0182f39cadd541b76e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark-youtrack-converter",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark-youtrack-converter@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark-youtrack-converter@0.42.14",
+      "hashes": [
+        {
+          "content": "58293f598b6a5c810ffcb46c3eaeded783a72ddc10371e058acddc7009812ce1",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.vladsch.flexmark",
+      "name": "flexmark",
+      "version": "0.42.14",
+      "purl": "pkg:maven/com.vladsch.flexmark/flexmark@0.42.14",
+      "bom-ref": "pkg:maven/com.vladsch.flexmark/flexmark@0.42.14",
+      "hashes": [
+        {
+          "content": "0f317b4487f1728bd774484294ca2c6bda47222bf6798d2e3180d19fb943176c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-beanutils",
+      "name": "commons-beanutils",
+      "version": "1.7.0",
+      "purl": "pkg:maven/commons-beanutils/commons-beanutils@1.7.0",
+      "bom-ref": "pkg:maven/commons-beanutils/commons-beanutils@1.7.0",
+      "hashes": [
+        {
+          "content": "24bcaa20ccbdc7c856ce0c0aea144566943403e2e9f27bd9779cda1d76823ef4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-chain",
+      "name": "commons-chain",
+      "version": "1.1",
+      "purl": "pkg:maven/commons-chain/commons-chain@1.1",
+      "bom-ref": "pkg:maven/commons-chain/commons-chain@1.1",
+      "hashes": [
+        {
+          "content": "e408f72da5ed4c5db6ae19e8c3b7ee36259c36c05f7a77f15509a014bfe7bcaa",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-codec",
+      "name": "commons-codec",
+      "version": "1.11",
+      "purl": "pkg:maven/commons-codec/commons-codec@1.11",
+      "bom-ref": "pkg:maven/commons-codec/commons-codec@1.11",
+      "hashes": [
+        {
+          "content": "e599d5318e97aa48f42136a2927e6dfa4e8881dff0e6c8e3109ddbbff51d7b7d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-codec",
+      "name": "commons-codec",
+      "version": "1.16.1",
+      "purl": "pkg:maven/commons-codec/commons-codec@1.16.1",
+      "bom-ref": "pkg:maven/commons-codec/commons-codec@1.16.1",
+      "hashes": [
+        {
+          "content": "ec87bfb55f22cbd1b21e2190eeda28b2b312ed2a431ee49fbdcc01812d04a5e4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-codec",
+      "name": "commons-codec",
+      "version": "1.17.1",
+      "purl": "pkg:maven/commons-codec/commons-codec@1.17.1",
+      "bom-ref": "pkg:maven/commons-codec/commons-codec@1.17.1",
+      "hashes": [
+        {
+          "content": "f9f6cb103f2ddc3c99a9d80ada2ae7bf0685111fd6bffccb72033d1da4e6ff23",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-collections",
+      "name": "commons-collections",
+      "version": "3.2.2",
+      "purl": "pkg:maven/commons-collections/commons-collections@3.2.2",
+      "bom-ref": "pkg:maven/commons-collections/commons-collections@3.2.2",
+      "hashes": [
+        {
+          "content": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-digester",
+      "name": "commons-digester",
+      "version": "1.8",
+      "purl": "pkg:maven/commons-digester/commons-digester@1.8",
+      "bom-ref": "pkg:maven/commons-digester/commons-digester@1.8",
+      "hashes": [
+        {
+          "content": "05662373044f3dff112567b7bb5dfa1174e91e074c0c727b4412788013f49d56",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-io",
+      "name": "commons-io",
+      "version": "2.14.0",
+      "purl": "pkg:maven/commons-io/commons-io@2.14.0",
+      "bom-ref": "pkg:maven/commons-io/commons-io@2.14.0",
+      "hashes": [
+        {
+          "content": "e35d1df7232568ed4b81d9a9ed94a0159b3ff6cf1915cc21eef5cb55d7b157a2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-io",
+      "name": "commons-io",
+      "version": "2.16.1",
+      "purl": "pkg:maven/commons-io/commons-io@2.16.1",
+      "bom-ref": "pkg:maven/commons-io/commons-io@2.16.1",
+      "hashes": [
+        {
+          "content": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-io",
+      "name": "commons-io",
+      "version": "2.6",
+      "purl": "pkg:maven/commons-io/commons-io@2.6",
+      "bom-ref": "pkg:maven/commons-io/commons-io@2.6",
+      "hashes": [
+        {
+          "content": "f877d304660ac2a142f3865badfc971dec7ed73c747c7f8d5d2f5139ca736513",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-lang",
+      "name": "commons-lang",
+      "version": "2.4",
+      "purl": "pkg:maven/commons-lang/commons-lang@2.4",
+      "bom-ref": "pkg:maven/commons-lang/commons-lang@2.4",
+      "hashes": [
+        {
+          "content": "2c73b940c91250bc98346926270f13a6a10bb6e29d2c9316a70d134e382c873e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-logging",
+      "name": "commons-logging",
+      "version": "1.2",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.2",
+      "bom-ref": "pkg:maven/commons-logging/commons-logging@1.2",
+      "hashes": [
+        {
+          "content": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "commons-logging",
+      "name": "commons-logging",
+      "version": "1.3.5",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.3.5",
+      "bom-ref": "pkg:maven/commons-logging/commons-logging@1.3.5",
+      "hashes": [
+        {
+          "content": "6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "dom4j",
+      "name": "dom4j",
+      "version": "1.1",
+      "purl": "pkg:maven/dom4j/dom4j@1.1",
+      "bom-ref": "pkg:maven/dom4j/dom4j@1.1",
+      "hashes": [
+        {
+          "content": "50bd5c21b5fbd27b8bbb5f8050544b53f49a4480fd347ce9c46d55c706015156",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "io.micrometer",
+      "name": "micrometer-commons",
+      "version": "1.16.9",
+      "purl": "pkg:maven/io.micrometer/micrometer-commons@1.16.9",
+      "bom-ref": "pkg:maven/io.micrometer/micrometer-commons@1.16.9",
+      "hashes": [
+        {
+          "content": "3ea89e8df962ff2d87dd831558df6fc58fb084c8ef9e1230928033772eb623c5",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "io.micrometer",
+      "name": "micrometer-observation",
+      "version": "1.16.9",
+      "purl": "pkg:maven/io.micrometer/micrometer-observation@1.16.9",
+      "bom-ref": "pkg:maven/io.micrometer/micrometer-observation@1.16.9",
+      "hashes": [
+        {
+          "content": "68f23f0b3f0b1504dbe0f38e0b0a9490a482c529898ba7b9a0af571d4ef77982",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "javax.annotation",
+      "name": "javax.annotation-api",
+      "version": "1.2",
+      "purl": "pkg:maven/javax.annotation/javax.annotation-api@1.2",
+      "bom-ref": "pkg:maven/javax.annotation/javax.annotation-api@1.2",
+      "hashes": [
+        {
+          "content": "5909b396ca3a2be10d0eea32c74ef78d816e1b4ead21de1d78de1f890d033e04",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "javax.enterprise",
+      "name": "cdi-api",
+      "version": "1.2",
+      "purl": "pkg:maven/javax.enterprise/cdi-api@1.2",
+      "bom-ref": "pkg:maven/javax.enterprise/cdi-api@1.2",
+      "hashes": [
+        {
+          "content": "cc5ce2cbc62fe96bf59af00bba00bde823a1094462b4364747863510b76c0518",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "javax.inject",
+      "name": "javax.inject",
+      "version": "1",
+      "purl": "pkg:maven/javax.inject/javax.inject@1",
+      "bom-ref": "pkg:maven/javax.inject/javax.inject@1",
+      "hashes": [
+        {
+          "content": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "javax.servlet",
+      "name": "javax.servlet-api",
+      "version": "3.1.0",
+      "purl": "pkg:maven/javax.servlet/javax.servlet-api@3.1.0",
+      "bom-ref": "pkg:maven/javax.servlet/javax.servlet-api@3.1.0",
+      "hashes": [
+        {
+          "content": "af456b2dd41c4e82cf54f3e743bc678973d9fe35bd4d3071fa05c7e5333b8482",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "net.java.dev.jna",
+      "name": "jna-platform",
+      "version": "5.17.0",
+      "purl": "pkg:maven/net.java.dev.jna/jna-platform@5.17.0",
+      "bom-ref": "pkg:maven/net.java.dev.jna/jna-platform@5.17.0",
+      "hashes": [
+        {
+          "content": "b7e3d46c87bad2eb409b0e704916bcd81206168e357312dfddd0e253679cd9e0",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "net.java.dev.jna",
+      "name": "jna",
+      "version": "5.17.0",
+      "purl": "pkg:maven/net.java.dev.jna/jna@5.17.0",
+      "bom-ref": "pkg:maven/net.java.dev.jna/jna@5.17.0",
+      "hashes": [
+        {
+          "content": "b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.antlr",
+      "name": "antlr4-runtime",
+      "version": "4.7.2",
+      "purl": "pkg:maven/org.antlr/antlr4-runtime@4.7.2",
+      "bom-ref": "pkg:maven/org.antlr/antlr4-runtime@4.7.2",
+      "hashes": [
+        {
+          "content": "4c518b87d4bdff8b44cd8cbc1af816e944b62a3fe5b80b781501cf1f4759bbc4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-compress",
+      "version": "1.20",
+      "purl": "pkg:maven/org.apache.commons/commons-compress@1.20",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-compress@1.20",
+      "hashes": [
+        {
+          "content": "0aeb625c948c697ea7b205156e112363b59ed5e2551212cd4e460bdb72c7c06e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-compress",
+      "version": "1.26.1",
+      "purl": "pkg:maven/org.apache.commons/commons-compress@1.26.1",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-compress@1.26.1",
+      "hashes": [
+        {
+          "content": "27bb5d40f37c3bb7205b4a0540247df057715e9f6cbbd97d626ab8b50318bb04",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-compress",
+      "version": "1.27.1",
+      "purl": "pkg:maven/org.apache.commons/commons-compress@1.27.1",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-compress@1.27.1",
+      "hashes": [
+        {
+          "content": "293d80f54b536b74095dcd7ea3cf0a29bbfc3402519281332495f4420d370d16",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-lang3",
+      "version": "3.18.0",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.18.0",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-lang3@3.18.0",
+      "hashes": [
+        {
+          "content": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-lang3",
+      "version": "3.8.1",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.8.1",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-lang3@3.8.1",
+      "hashes": [
+        {
+          "content": "dac807f65b07698ff39b1b07bfef3d87ae3fd46d91bbf8a2bc02b2a831616f68",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-text",
+      "version": "1.3",
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.3",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-text@1.3",
+      "hashes": [
+        {
+          "content": "8185b3a5311092d83ed1f184c2d093b3105d726bbd76867c32b3511542bb99a8",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents.client5",
+      "name": "httpclient5",
+      "version": "5.6.3",
+      "purl": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.3",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.3",
+      "hashes": [
+        {
+          "content": "80712ff129210d7c73d9fcc1195cbee5c3c34744965c7a05ea107b3648922f18",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents.core5",
+      "name": "httpcore5-h2",
+      "version": "5.4.3",
+      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.4.3",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.4.3",
+      "hashes": [
+        {
+          "content": "c7db7026b8e2dea39132b04a6069f6671e2858309b20a146ec5c7dd6ed73a0b6",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents.core5",
+      "name": "httpcore5",
+      "version": "5.4.3",
+      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.4.3",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.4.3",
+      "hashes": [
+        {
+          "content": "18bfbbabb478dfb67f31aeaf428c387f3c3df654582e1309f708ee1f3086830a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents",
+      "name": "httpclient",
+      "version": "4.5.13",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.13",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.13",
+      "hashes": [
+        {
+          "content": "6fe9026a566c6a5001608cf3fc32196641f6c1e5e1986d1037ccdbd5f31ef743",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents",
+      "name": "httpcore",
+      "version": "4.4.14",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.14",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.14",
+      "hashes": [
+        {
+          "content": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-core",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-core@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-core@1.11.1",
+      "hashes": [
+        {
+          "content": "d79801594566bdd7168b1adf927c3cc40cf17a95dd4480b4151e45eb30128cd7",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-decoration-model",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-decoration-model@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-decoration-model@1.11.1",
+      "hashes": [
+        {
+          "content": "411fc167774f2e3573f280c57a278fbe7bae677ee596a8ad24bd6c6bb2c5bbce",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-integration-tools",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-integration-tools@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-integration-tools@1.11.1",
+      "hashes": [
+        {
+          "content": "eee789dcb86f37f290c6c22198ea56bf529edf21590294e549a77a490ed21dbe",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-logging-api",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-logging-api@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-logging-api@1.11.1",
+      "hashes": [
+        {
+          "content": "243c66f842cd2b3ded7c6d2c36b177a65c3f5d94800cef988ba3e29ec8cf60c9",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-apt",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-apt@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-apt@1.11.1",
+      "hashes": [
+        {
+          "content": "90b63fa6add0da37b5e81339f1c17fd5d6d50faf90695bb42b56108f3f1818bb",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-confluence",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-confluence@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-confluence@1.11.1",
+      "hashes": [
+        {
+          "content": "70015b7593c961bbfce4947b9f7eae8528708ae204a7a073c5e235a936d6f627",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-docbook-simple",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-docbook-simple@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-docbook-simple@1.11.1",
+      "hashes": [
+        {
+          "content": "f7225cd90b02360459bf3b8bac1721b359c1d086a067068a09241c3097ee0046",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-fml",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-fml@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-fml@1.11.1",
+      "hashes": [
+        {
+          "content": "60cb34c21d9f9d1b7728711ef268bd68bde07f228167555800d098b69ce76f57",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-markdown",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-markdown@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-markdown@1.11.1",
+      "hashes": [
+        {
+          "content": "1d3367a26d1d33aa14ecb55e052989df4bc99d6b39be45548e5da9d9aa3c5b75",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-twiki",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-twiki@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-twiki@1.11.1",
+      "hashes": [
+        {
+          "content": "a7e31a73a8cb6d72a25bd1f221b9a8a65dd399a794cb246d065713ff05f291f2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-xdoc",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-xdoc@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-xdoc@1.11.1",
+      "hashes": [
+        {
+          "content": "b223389f551590c49ae1ad4b0521dc50ed5239b00e60ab535791752d246091e2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-xhtml",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-xhtml@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-xhtml@1.11.1",
+      "hashes": [
+        {
+          "content": "3d298e2da1e11dba952cf4e5d750fafc41713470767b57c4f6969123c0892a23",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-module-xhtml5",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-module-xhtml5@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-module-xhtml5@1.11.1",
+      "hashes": [
+        {
+          "content": "3583ae17f9ae97db41da038dc67552a386e7a9f850f45fa6fdb0d2b9ef36a31c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-sink-api",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-sink-api@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-sink-api@1.11.1",
+      "hashes": [
+        {
+          "content": "39ac38bb7d752ea003be17a0065522e4e1b076a4f7e374bea55259f3e133f28f",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-site-renderer",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-site-renderer@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-site-renderer@1.11.1",
+      "hashes": [
+        {
+          "content": "f279a087910d3e0728daad9114da8f3211cfb49b5e8457d05ee9ee5f04284527",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.doxia",
+      "name": "doxia-skin-model",
+      "version": "1.11.1",
+      "purl": "pkg:maven/org.apache.maven.doxia/doxia-skin-model@1.11.1",
+      "bom-ref": "pkg:maven/org.apache.maven.doxia/doxia-skin-model@1.11.1",
+      "hashes": [
+        {
+          "content": "5337efbe45413d24b71422d145062f84bde96271dab9f3a5caa3fab461974bf4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-clean-plugin",
+      "version": "3.5.0",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-clean-plugin@3.5.0",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-clean-plugin@3.5.0",
+      "hashes": [
+        {
+          "content": "a15977e3457ff8cd803c1a37e1e53aad76e4609cd23bbca8e8f783e5c78e5fa8",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-compiler-plugin",
+      "version": "3.14.1",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-compiler-plugin@3.14.1",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-compiler-plugin@3.14.1",
+      "hashes": [
+        {
+          "content": "85bc857c3bf91c87b65dfc15235154eb83b8f4539f0afbc7e6c93eb4a0bcdd38",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-deploy-plugin",
+      "version": "3.1.4",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-deploy-plugin@3.1.4",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-deploy-plugin@3.1.4",
+      "hashes": [
+        {
+          "content": "3be1d369703884116300b57abda1c46b8c712faf9a3778960d21dd27af73b650",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-install-plugin",
+      "version": "3.1.4",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-install-plugin@3.1.4",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-install-plugin@3.1.4",
+      "hashes": [
+        {
+          "content": "130c4b4ab3c81c5c2f6d0307091bcd363c1a266c4b20dd01c808ff2c15cb8350",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-jar-plugin",
+      "version": "3.4.2",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-jar-plugin@3.4.2",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-jar-plugin@3.4.2",
+      "hashes": [
+        {
+          "content": "e02b19fb8e7ea10baed4878a8c51e4ea21f16ef927efcfb2681a8faea86c7abb",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-resources-plugin",
+      "version": "3.3.1",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-resources-plugin@3.3.1",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-resources-plugin@3.3.1",
+      "hashes": [
+        {
+          "content": "eb4069c7fe50a313b3f5295ccd214f30402f63971c26f443f7f3e798be8cc2a7",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-shade-plugin",
+      "version": "3.6.0",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-shade-plugin@3.6.0",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-shade-plugin@3.6.0",
+      "hashes": [
+        {
+          "content": "f66fa16d7db430097c222ed82e84d9a1304cab973caf818168f1251695b7e007",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-site-plugin",
+      "version": "3.12.1",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-site-plugin@3.12.1",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-site-plugin@3.12.1",
+      "hashes": [
+        {
+          "content": "f7bd8e943977ca85022e1252d52575b769d12d49565375550251d2f471aa350c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.plugins",
+      "name": "maven-surefire-plugin",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.plugins/maven-surefire-plugin@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.plugins/maven-surefire-plugin@3.5.6",
+      "hashes": [
+        {
+          "content": "5fea3d2f0ad1d790717d66aa31d995c22ca528612316f8380d67c40367af3464",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.reporting",
+      "name": "maven-reporting-api",
+      "version": "3.1.1",
+      "purl": "pkg:maven/org.apache.maven.reporting/maven-reporting-api@3.1.1",
+      "bom-ref": "pkg:maven/org.apache.maven.reporting/maven-reporting-api@3.1.1",
+      "hashes": [
+        {
+          "content": "25be6603c97d28fa3dcd122073054271c8fcaf667d220dce7a26a61a6f3cffd1",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.reporting",
+      "name": "maven-reporting-exec",
+      "version": "1.6.0",
+      "purl": "pkg:maven/org.apache.maven.reporting/maven-reporting-exec@1.6.0",
+      "bom-ref": "pkg:maven/org.apache.maven.reporting/maven-reporting-exec@1.6.0",
+      "hashes": [
+        {
+          "content": "6606c53b2087a4f5f535db5ec80d151e743b99cf4e6d9f87c3e307c0c97a7a86",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.resolver",
+      "name": "maven-resolver-api",
+      "version": "1.4.1",
+      "purl": "pkg:maven/org.apache.maven.resolver/maven-resolver-api@1.4.1",
+      "bom-ref": "pkg:maven/org.apache.maven.resolver/maven-resolver-api@1.4.1",
+      "hashes": [
+        {
+          "content": "33dc67306cc95da14e5444e8b494d967924abf1d01bae1894676164cbd3f6112",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.resolver",
+      "name": "maven-resolver-api",
+      "version": "1.9.22",
+      "purl": "pkg:maven/org.apache.maven.resolver/maven-resolver-api@1.9.22",
+      "bom-ref": "pkg:maven/org.apache.maven.resolver/maven-resolver-api@1.9.22",
+      "hashes": [
+        {
+          "content": "63f5f665e44a09ef55463b3b91fda0b78ff07dd24b1060d56e79c10b6e32cbfb",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.resolver",
+      "name": "maven-resolver-util",
+      "version": "1.4.1",
+      "purl": "pkg:maven/org.apache.maven.resolver/maven-resolver-util@1.4.1",
+      "bom-ref": "pkg:maven/org.apache.maven.resolver/maven-resolver-util@1.4.1",
+      "hashes": [
+        {
+          "content": "6b2184872fa7cc2ef5a90481b56af9711c15b371e69ab52f0f31bf24e910dd82",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.resolver",
+      "name": "maven-resolver-util",
+      "version": "1.9.22",
+      "purl": "pkg:maven/org.apache.maven.resolver/maven-resolver-util@1.9.22",
+      "bom-ref": "pkg:maven/org.apache.maven.resolver/maven-resolver-util@1.9.22",
+      "hashes": [
+        {
+          "content": "4aaea1584c39294ca926fc474723d9684473609ef4490c4eb169d6ea7daca6b5",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.shared",
+      "name": "file-management",
+      "version": "3.1.0",
+      "purl": "pkg:maven/org.apache.maven.shared/file-management@3.1.0",
+      "bom-ref": "pkg:maven/org.apache.maven.shared/file-management@3.1.0",
+      "hashes": [
+        {
+          "content": "2e8cb2d546a01c2259cb17f1e06732db3d14b079d19622bf8400c82cb1ee6b96",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.shared",
+      "name": "maven-common-artifact-filters",
+      "version": "3.4.0",
+      "purl": "pkg:maven/org.apache.maven.shared/maven-common-artifact-filters@3.4.0",
+      "bom-ref": "pkg:maven/org.apache.maven.shared/maven-common-artifact-filters@3.4.0",
+      "hashes": [
+        {
+          "content": "931a77aa9dad6c91f10fcfafa70adc7608c004576b4924c74ecbffb27568a880",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.shared",
+      "name": "maven-filtering",
+      "version": "3.3.1",
+      "purl": "pkg:maven/org.apache.maven.shared/maven-filtering@3.3.1",
+      "bom-ref": "pkg:maven/org.apache.maven.shared/maven-filtering@3.3.1",
+      "hashes": [
+        {
+          "content": "b12663187d9ffc6a1ee76139c0ef497fe9400efbe2ebe01616fe2703656fb4f0",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.shared",
+      "name": "maven-shared-incremental",
+      "version": "1.1",
+      "purl": "pkg:maven/org.apache.maven.shared/maven-shared-incremental@1.1",
+      "bom-ref": "pkg:maven/org.apache.maven.shared/maven-shared-incremental@1.1",
+      "hashes": [
+        {
+          "content": "61988e54486a5dc38f06c70fdae5b108556c63bd433697b9f4305fcdb30fa40e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.shared",
+      "name": "maven-shared-utils",
+      "version": "3.3.4",
+      "purl": "pkg:maven/org.apache.maven.shared/maven-shared-utils@3.3.4",
+      "bom-ref": "pkg:maven/org.apache.maven.shared/maven-shared-utils@3.3.4",
+      "hashes": [
+        {
+          "content": "7925d9c5a0e2040d24b8fae3f612eb399cbffe5838b33ba368777dc7bddf6dda",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.shared",
+      "name": "maven-shared-utils",
+      "version": "3.4.2",
+      "purl": "pkg:maven/org.apache.maven.shared/maven-shared-utils@3.4.2",
+      "bom-ref": "pkg:maven/org.apache.maven.shared/maven-shared-utils@3.4.2",
+      "hashes": [
+        {
+          "content": "b613357e1bad4dfc1dead801691c9460f9585fe7c6b466bc25186212d7d18487",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "maven-surefire-common",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/maven-surefire-common@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/maven-surefire-common@3.5.6",
+      "hashes": [
+        {
+          "content": "30c9e2bb7f1bb800482e42c208c144124132ec3c3b4b87ab5abda8b60c9f29b9",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "surefire-api",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/surefire-api@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/surefire-api@3.5.6",
+      "hashes": [
+        {
+          "content": "331defab7586a785e541a476f08112881b07068981ece3239676e1b3aa58ca14",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "surefire-booter",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/surefire-booter@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/surefire-booter@3.5.6",
+      "hashes": [
+        {
+          "content": "5b1c75591b42467926b22ba0e80e2e68cb4779024097694f34a53321ba5acf9d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "surefire-extensions-api",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/surefire-extensions-api@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/surefire-extensions-api@3.5.6",
+      "hashes": [
+        {
+          "content": "57ce1a7a9eb87f8ba2eda7f7449877d8c03da8e541e9036cd9c5cdfb1b7a1c08",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "surefire-extensions-spi",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/surefire-extensions-spi@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/surefire-extensions-spi@3.5.6",
+      "hashes": [
+        {
+          "content": "ae22348985e0acdf223f11615846290704899f12aeec8ad82b4d1db38a0767db",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "surefire-logger-api",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/surefire-logger-api@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/surefire-logger-api@3.5.6",
+      "hashes": [
+        {
+          "content": "ac67f08b58d5e490272f3f41ed511ea0ee8ef177d515b93d392e144251ad856c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven.surefire",
+      "name": "surefire-shared-utils",
+      "version": "3.5.6",
+      "purl": "pkg:maven/org.apache.maven.surefire/surefire-shared-utils@3.5.6",
+      "bom-ref": "pkg:maven/org.apache.maven.surefire/surefire-shared-utils@3.5.6",
+      "hashes": [
+        {
+          "content": "b21563bce49411d872bd48a402af06dfc07670464bfdaa2ef7918f216c42758a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-aether-provider",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-aether-provider@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-aether-provider@3.2.5",
+      "hashes": [
+        {
+          "content": "703944b922d5351aad53b842f7dd38439b7213425f13c6c7f034b8b699b7d578",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-archiver",
+      "version": "3.5.2",
+      "purl": "pkg:maven/org.apache.maven/maven-archiver@3.5.2",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-archiver@3.5.2",
+      "hashes": [
+        {
+          "content": "8d0a075ba6662041287b6807a8ea14b66b5e1b7da7db96ea322849672c536ca2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-archiver",
+      "version": "3.6.2",
+      "purl": "pkg:maven/org.apache.maven/maven-archiver@3.6.2",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-archiver@3.6.2",
+      "hashes": [
+        {
+          "content": "1f895a587df4844d9b7565e8e9a6352afe1d55532458a0dbeb746bc1d02e9216",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-artifact",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-artifact@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-artifact@3.2.5",
+      "hashes": [
+        {
+          "content": "270385907ecfbcb256fe5afb883869fd57a5c021b5242693743ef787605c6335",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-core",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-core@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-core@3.2.5",
+      "hashes": [
+        {
+          "content": "4f1a0af8997e1daf778b91c5ae9e973f92df699439d909fdec7fc6055c09de12",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-model-builder",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-model-builder@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-model-builder@3.2.5",
+      "hashes": [
+        {
+          "content": "cc5321269d080ad6694458f53186be5391a21c488ab3a7d6dd73123c7681879d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-model",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-model@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-model@3.2.5",
+      "hashes": [
+        {
+          "content": "8d439cc1661349dab1c69eed0f831336d187e162cc6d68aa4deefcff57ee0624",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-plugin-api",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-plugin-api@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-plugin-api@3.2.5",
+      "hashes": [
+        {
+          "content": "194a6f0ce889ed3b0d8a9bc4d3c79541e878098b7e303e4ac76c1031850772c3",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-repository-metadata",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-repository-metadata@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-repository-metadata@3.2.5",
+      "hashes": [
+        {
+          "content": "62b517b77f24edebdee0e382ecddb44bb6632b7c08c528d625aed7d2980df12b",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-settings-builder",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-settings-builder@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-settings-builder@3.2.5",
+      "hashes": [
+        {
+          "content": "9c5a014ceb8abb55e997dcc41d17bbe0ae145db574be6b7186e75950c241269f",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.maven",
+      "name": "maven-settings",
+      "version": "3.2.5",
+      "purl": "pkg:maven/org.apache.maven/maven-settings@3.2.5",
+      "bom-ref": "pkg:maven/org.apache.maven/maven-settings@3.2.5",
+      "hashes": [
+        {
+          "content": "1874d4ee660b935675a60bdb2ef63e0ff5a81769f4fc04a035fa9d4c4e238224",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.velocity",
+      "name": "velocity-tools",
+      "version": "2.0",
+      "purl": "pkg:maven/org.apache.velocity/velocity-tools@2.0",
+      "bom-ref": "pkg:maven/org.apache.velocity/velocity-tools@2.0",
+      "hashes": [
+        {
+          "content": "b174eb36bc48c25dce10571c7d3d5dca4e4c1b3e2e31a92b9ed68fe9dea688d9",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.velocity",
+      "name": "velocity",
+      "version": "1.7",
+      "purl": "pkg:maven/org.apache.velocity/velocity@1.7",
+      "bom-ref": "pkg:maven/org.apache.velocity/velocity@1.7",
+      "hashes": [
+        {
+          "content": "ec92dae810034f4b46dbb16ef4364a4013b0efb24a8c5dd67435cae46a290d8e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.apache.xbean",
+      "name": "xbean-reflect",
+      "version": "3.7",
+      "purl": "pkg:maven/org.apache.xbean/xbean-reflect@3.7",
+      "bom-ref": "pkg:maven/org.apache.xbean/xbean-reflect@3.7",
+      "hashes": [
+        {
+          "content": "104e5e9bb5a669f86722f32281960700f7ec8e3209ef51b23eb9b6d23d1629cb",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-archiver",
+      "version": "4.2.7",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-archiver@4.2.7",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-archiver@4.2.7",
+      "hashes": [
+        {
+          "content": "5e0c49de4c56a25aa242e2de2b5fea1c0368826c2a8ab73764a0c91d3631633b",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-archiver",
+      "version": "4.9.2",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-archiver@4.9.2",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-archiver@4.9.2",
+      "hashes": [
+        {
+          "content": "a837bd7d73291564dc8e8c826de0fede75896527a35bdcddb77b0545ee656a4c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-classworlds",
+      "version": "2.5.2",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-classworlds@2.5.2",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-classworlds@2.5.2",
+      "hashes": [
+        {
+          "content": "b2931d41740490a8d931cbe0cfe9ac20deb66cca606e679f52522f7f534c9fd7",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-compiler-api",
+      "version": "2.15.0",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-compiler-api@2.15.0",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-compiler-api@2.15.0",
+      "hashes": [
+        {
+          "content": "d31d744eb69f77dffd3722dca4094758e0f90e79918a7b3b9fdc37ce49b60342",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-compiler-javac",
+      "version": "2.15.0",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-compiler-javac@2.15.0",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-compiler-javac@2.15.0",
+      "hashes": [
+        {
+          "content": "89603334988453b9cf4d7ec404d4b54f140de28b678d6a8e8edc448240dd0e90",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-compiler-manager",
+      "version": "2.15.0",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-compiler-manager@2.15.0",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-compiler-manager@2.15.0",
+      "hashes": [
+        {
+          "content": "c13b12c32a18b00e457de9b93cfc3d5593bfa1fb992b2c46a3498be1a77c4889",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-component-annotations",
+      "version": "2.1.1",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-component-annotations@2.1.1",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-component-annotations@2.1.1",
+      "hashes": [
+        {
+          "content": "623711b3db0d3c6beaaf22578aea8b2706baee8b26ea328dfe94d96cbe2835dd",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-container-default",
+      "version": "2.1.0",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-container-default@2.1.0",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-container-default@2.1.0",
+      "hashes": [
+        {
+          "content": "6dceb1246b188153bdcb6f962d543d51ddb672cca07cad94a78fbabc9edf0a39",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-i18n",
+      "version": "1.0-beta-10",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-i18n@1.0-beta-10",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-i18n@1.0-beta-10",
+      "hashes": [
+        {
+          "content": "b87f25b512ffafcafbf4a05ab943812e9c6915291370c6b46016eb3836886c41",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-interpolation",
+      "version": "1.26",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-interpolation@1.26",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-interpolation@1.26",
+      "hashes": [
+        {
+          "content": "b3b5412ce17889103ea564bcdfcf9fb3dfa540344ffeac6b538a73c9d7182662",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-interpolation",
+      "version": "1.27",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-interpolation@1.27",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-interpolation@1.27",
+      "hashes": [
+        {
+          "content": "3fb4fb6143fdf964024c3cb738551524b9ea84e5c211cd660c559ad0703e5230",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-io",
+      "version": "3.2.0",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-io@3.2.0",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-io@3.2.0",
+      "hashes": [
+        {
+          "content": "15cf8cbd9e014b7156482bbb48e515613158bdd9b4b908d21e6b900f7876f6ff",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-io",
+      "version": "3.4.2",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-io@3.4.2",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-io@3.4.2",
+      "hashes": [
+        {
+          "content": "6ba7fb0db6bfa348c248df3f983ae31318e9c14f35a86a932af5ffd7450aa62a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-java",
+      "version": "1.5.0",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-java@1.5.0",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-java@1.5.0",
+      "hashes": [
+        {
+          "content": "df1186d2fc652c4bedd9809638292000787f21a157a1e15e880134fa9fcbedb2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-java",
+      "version": "1.5.2",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-java@1.5.2",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-java@1.5.2",
+      "hashes": [
+        {
+          "content": "1e6a4298e145c1e23af430b04ac53d76dc11077e0f3d36ef9c027ce790d96505",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-utils",
+      "version": "3.4.2",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-utils@3.4.2",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-utils@3.4.2",
+      "hashes": [
+        {
+          "content": "f957f13604ea1686de805801862f339dbbb6eab9a66f9cc7e4a5c5b27e4fcecc",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-utils",
+      "version": "3.6.1",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-utils@3.6.1",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-utils@3.6.1",
+      "hashes": [
+        {
+          "content": "05a63effd67e2d6b9d610cc82e2bd7473289d34802e57a529b28110f28af5679",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-utils",
+      "version": "4.0.1",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-utils@4.0.1",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-utils@4.0.1",
+      "hashes": [
+        {
+          "content": "96b9cc44439191d2d0635974e2d44e768736b4fb2abcb65f94cd95e41912fa8b",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-utils",
+      "version": "4.0.3",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-utils@4.0.3",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-utils@4.0.3",
+      "hashes": [
+        {
+          "content": "421ff6ed146c53a9d4eaade8f629b52b12af7187101f1bd06c2c64e904019f3c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-velocity",
+      "version": "1.2",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-velocity@1.2",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-velocity@1.2",
+      "hashes": [
+        {
+          "content": "b4c4a0dbeacad54306a1ae230eff5ab45d58e3ab88c86ab7245d3a0772be57ab",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.plexus",
+      "name": "plexus-xml",
+      "version": "3.0.1",
+      "purl": "pkg:maven/org.codehaus.plexus/plexus-xml@3.0.1",
+      "bom-ref": "pkg:maven/org.codehaus.plexus/plexus-xml@3.0.1",
+      "hashes": [
+        {
+          "content": "c1a510a87a62bd2d74ac1472dd31c3f9e9b0b8b8568f37d77c0f135415bebd05",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.aether",
+      "name": "aether-api",
+      "version": "1.0.0.v20140518",
+      "purl": "pkg:maven/org.eclipse.aether/aether-api@1.0.0.v20140518",
+      "bom-ref": "pkg:maven/org.eclipse.aether/aether-api@1.0.0.v20140518",
+      "hashes": [
+        {
+          "content": "84b98521684ab22f9528470fa6d8ab68a230e1b211623c989ba7016c306eb773",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.aether",
+      "name": "aether-impl",
+      "version": "1.0.0.v20140518",
+      "purl": "pkg:maven/org.eclipse.aether/aether-impl@1.0.0.v20140518",
+      "bom-ref": "pkg:maven/org.eclipse.aether/aether-impl@1.0.0.v20140518",
+      "hashes": [
+        {
+          "content": "9a9b60e685385225f08e662cb9f60d96610b0987f0f47bbf3f0c92df8a897d00",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.aether",
+      "name": "aether-spi",
+      "version": "1.0.0.v20140518",
+      "purl": "pkg:maven/org.eclipse.aether/aether-spi@1.0.0.v20140518",
+      "bom-ref": "pkg:maven/org.eclipse.aether/aether-spi@1.0.0.v20140518",
+      "hashes": [
+        {
+          "content": "a3266d127a4e9f4aa9c4fa0986e31eec784e866f79112e1840d1667e17c10fb2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.aether",
+      "name": "aether-util",
+      "version": "1.0.0.v20140518",
+      "purl": "pkg:maven/org.eclipse.aether/aether-util@1.0.0.v20140518",
+      "bom-ref": "pkg:maven/org.eclipse.aether/aether-util@1.0.0.v20140518",
+      "hashes": [
+        {
+          "content": "aff0951639837c4e3a4699a421fa79f410032f603f5c6a5bba435e98531f3984",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-http",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-http@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-http@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "9ef45ccee991c35ce50bb78f0733aab5e8bceb770c4abecef95c52c42753e4f6",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-io",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-io@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-io@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "72b060ab6afa645660212880a7c073315cd4ca5022be85a16c749dac4e2f9726",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-security",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-security@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-security@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "ee01b1b6e926b9f2da3b49b0828b618c96e4b153b97c63b357788924d1a8fe04",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-server",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-server@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "da8100240eef4b493c6bdb6a794bbc26bca1dbd115ca35d15764fb3a4220e533",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-servlet",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-servlet@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-servlet@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "02c12885ac250e685eafe7130846077222a7ec1776123f13c2c04f086abdb995",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-util-ajax",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-util-ajax@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-util-ajax@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "45fa58ac969758ad96b2636df91f588596cc35c8a0abeb0710e776cfc64d0cb4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-util",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-util@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-util@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "09410f674d2a2bb532b1bf92f80ad5b8412317589308da13bf9362fbedf1d572",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-webapp",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-webapp@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-webapp@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "4cca9a1e25ad0de5ef85aeba29a28f851442119af3090fa3c3a4e16f673fd234",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.jetty",
+      "name": "jetty-xml",
+      "version": "9.4.46.v20220331",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-xml@9.4.46.v20220331",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-xml@9.4.46.v20220331",
+      "hashes": [
+        {
+          "content": "ae42e2a0e7ac6bb13cb1b7e1895572b6a1a2c38193786a0ea070eb35147ac480",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.sisu",
+      "name": "org.eclipse.sisu.inject",
+      "version": "0.3.5",
+      "purl": "pkg:maven/org.eclipse.sisu/org.eclipse.sisu.inject@0.3.5",
+      "bom-ref": "pkg:maven/org.eclipse.sisu/org.eclipse.sisu.inject@0.3.5",
+      "hashes": [
+        {
+          "content": "c5994010bcdce1d2bd603a4d50c47191ddbd7875d1157b23aaa26d33c82fda13",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.eclipse.sisu",
+      "name": "org.eclipse.sisu.plexus",
+      "version": "0.3.5",
+      "purl": "pkg:maven/org.eclipse.sisu/org.eclipse.sisu.plexus@0.3.5",
+      "bom-ref": "pkg:maven/org.eclipse.sisu/org.eclipse.sisu.plexus@0.3.5",
+      "hashes": [
+        {
+          "content": "7e4c61096d70826f20f7a7d55c59a5528e7aa5ad247ee2dfe544e4dd25f6a784",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.iq80.snappy",
+      "name": "snappy",
+      "version": "0.4",
+      "purl": "pkg:maven/org.iq80.snappy/snappy@0.4",
+      "bom-ref": "pkg:maven/org.iq80.snappy/snappy@0.4",
+      "hashes": [
+        {
+          "content": "46a0c87d504ce9d6063e1ff6e4d20738feb49d8abf85b5071a7d18df4f11bac9",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.iq80.snappy",
+      "name": "snappy",
+      "version": "0.5",
+      "purl": "pkg:maven/org.iq80.snappy/snappy@0.5",
+      "bom-ref": "pkg:maven/org.iq80.snappy/snappy@0.5",
+      "hashes": [
+        {
+          "content": "55355f6cf2c7de9fc574ebaf0791a130c0199cc124e3f00ab45da05648f15873",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.jdom",
+      "name": "jdom2",
+      "version": "2.0.6.1",
+      "purl": "pkg:maven/org.jdom/jdom2@2.0.6.1",
+      "bom-ref": "pkg:maven/org.jdom/jdom2@2.0.6.1",
+      "hashes": [
+        {
+          "content": "0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.jsoup",
+      "name": "jsoup",
+      "version": "1.10.2",
+      "purl": "pkg:maven/org.jsoup/jsoup@1.10.2",
+      "bom-ref": "pkg:maven/org.jsoup/jsoup@1.10.2",
+      "hashes": [
+        {
+          "content": "6ebe6abd7775c10a49407ae22db45c840cd2cdaf715866a5b0b5af70941c3f4a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.jspecify",
+      "name": "jspecify",
+      "version": "1.0.1",
+      "purl": "pkg:maven/org.jspecify/jspecify@1.0.1",
+      "bom-ref": "pkg:maven/org.jspecify/jspecify@1.0.1",
+      "hashes": [
+        {
+          "content": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.nibor.autolink",
+      "name": "autolink",
+      "version": "0.6.0",
+      "purl": "pkg:maven/org.nibor.autolink/autolink@0.6.0",
+      "bom-ref": "pkg:maven/org.nibor.autolink/autolink@0.6.0",
+      "hashes": [
+        {
+          "content": "a80be030f6386f18111cad9161c0b6983157352a1b59a59e6002172f0d321c04",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.7",
+      "purl": "pkg:maven/org.ow2.asm/asm-commons@9.7",
+      "bom-ref": "pkg:maven/org.ow2.asm/asm-commons@9.7",
+      "hashes": [
+        {
+          "content": "389bc247958e049fc9a0408d398c92c6d370c18035120395d4cba1d9d9304b7a",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.7",
+      "purl": "pkg:maven/org.ow2.asm/asm-tree@9.7",
+      "bom-ref": "pkg:maven/org.ow2.asm/asm-tree@9.7",
+      "hashes": [
+        {
+          "content": "62f4b3bc436045c1acb5c3ba2d8ec556ec3369093d7f5d06c747eb04b56d52b1",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.7",
+      "purl": "pkg:maven/org.ow2.asm/asm@9.7",
+      "bom-ref": "pkg:maven/org.ow2.asm/asm@9.7",
+      "hashes": [
+        {
+          "content": "adf46d5e34940bdf148ecdd26a9ee8eea94496a72034ff7141066b3eea5c4e9d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.8",
+      "purl": "pkg:maven/org.ow2.asm/asm@9.8",
+      "bom-ref": "pkg:maven/org.ow2.asm/asm@9.8",
+      "hashes": [
+        {
+          "content": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.9.1",
+      "purl": "pkg:maven/org.ow2.asm/asm@9.9.1",
+      "bom-ref": "pkg:maven/org.ow2.asm/asm@9.9.1",
+      "hashes": [
+        {
+          "content": "6f3828a215c920059a5efa2fb55c233d6c54ec5cadca99ce1b1bdd10077c7ddd",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.slf4j",
+      "name": "slf4j-api",
+      "version": "1.7.36",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@1.7.36",
+      "bom-ref": "pkg:maven/org.slf4j/slf4j-api@1.7.36",
+      "hashes": [
+        {
+          "content": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.sonatype.plexus",
+      "name": "plexus-build-api",
+      "version": "0.0.7",
+      "purl": "pkg:maven/org.sonatype.plexus/plexus-build-api@0.0.7",
+      "bom-ref": "pkg:maven/org.sonatype.plexus/plexus-build-api@0.0.7",
+      "hashes": [
+        {
+          "content": "934171640fbd3d2495c50b79b0d9adb11e2c83e65bad157df8fe34bcac0ff798",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.sonatype.plexus",
+      "name": "plexus-cipher",
+      "version": "1.4",
+      "purl": "pkg:maven/org.sonatype.plexus/plexus-cipher@1.4",
+      "bom-ref": "pkg:maven/org.sonatype.plexus/plexus-cipher@1.4",
+      "hashes": [
+        {
+          "content": "5a15fdba22669e0fdd06e10dcce6320879e1f7398fbc910cd0677b50672a78c4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.sonatype.plexus",
+      "name": "plexus-sec-dispatcher",
+      "version": "1.3",
+      "purl": "pkg:maven/org.sonatype.plexus/plexus-sec-dispatcher@1.3",
+      "bom-ref": "pkg:maven/org.sonatype.plexus/plexus-sec-dispatcher@1.3",
+      "hashes": [
+        {
+          "content": "3b0559bb8432f28937efe6ca193ef54a8506d0075d73fd7406b9b116c6a11063",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.sonatype.sisu",
+      "name": "sisu-guice",
+      "version": "3.2.3",
+      "purl": "pkg:maven/org.sonatype.sisu/sisu-guice@3.2.3?classifier=no_aop",
+      "bom-ref": "pkg:maven/org.sonatype.sisu/sisu-guice@3.2.3?classifier=no_aop",
+      "hashes": [
+        {
+          "content": "004af7012b6d11ab585ae841130ff091dcad6531d7bf13db4d7deac91589eef4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework.boot",
+      "name": "spring-boot-buildpack-platform",
+      "version": "4.0.10",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-buildpack-platform@4.0.10",
+      "bom-ref": "pkg:maven/org.springframework.boot/spring-boot-buildpack-platform@4.0.10",
+      "hashes": [
+        {
+          "content": "c280eb15fe7013ba9e1f02c2b2b5b2d258246afb19e230b0e4cd108921fbc1e2",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework.boot",
+      "name": "spring-boot-loader-tools",
+      "version": "4.0.10",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-loader-tools@4.0.10",
+      "bom-ref": "pkg:maven/org.springframework.boot/spring-boot-loader-tools@4.0.10",
+      "hashes": [
+        {
+          "content": "ea25c17a1f966b33a7520fef771f23168ea89f43a7245b45fcdce24dd9dbfd68",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework.boot",
+      "name": "spring-boot-maven-plugin",
+      "version": "4.0.10",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-maven-plugin@4.0.10",
+      "bom-ref": "pkg:maven/org.springframework.boot/spring-boot-maven-plugin@4.0.10",
+      "hashes": [
+        {
+          "content": "8e16bc3003f4a304511819aab06c54881ef095e2cf5d415c2fe3832b0815e6a9",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework",
+      "name": "spring-aop",
+      "version": "7.0.11",
+      "purl": "pkg:maven/org.springframework/spring-aop@7.0.11",
+      "bom-ref": "pkg:maven/org.springframework/spring-aop@7.0.11",
+      "hashes": [
+        {
+          "content": "28d59e3ae4a1ee80732afec263e5d8f491e7afd3e4a99afeadba01ff912dc211",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework",
+      "name": "spring-beans",
+      "version": "7.0.11",
+      "purl": "pkg:maven/org.springframework/spring-beans@7.0.11",
+      "bom-ref": "pkg:maven/org.springframework/spring-beans@7.0.11",
+      "hashes": [
+        {
+          "content": "3e9e2d03bae9f4b728e776ce08e5a17dcdf88cf6b1dcd0ce2a9ecd98f36bac68",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework",
+      "name": "spring-context",
+      "version": "7.0.11",
+      "purl": "pkg:maven/org.springframework/spring-context@7.0.11",
+      "bom-ref": "pkg:maven/org.springframework/spring-context@7.0.11",
+      "hashes": [
+        {
+          "content": "23a1e8889b4e17acdac8b56011abe6bb760e5450fe6e2e6954cbeca7d1a2a09d",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework",
+      "name": "spring-core",
+      "version": "7.0.11",
+      "purl": "pkg:maven/org.springframework/spring-core@7.0.11",
+      "bom-ref": "pkg:maven/org.springframework/spring-core@7.0.11",
+      "hashes": [
+        {
+          "content": "0a062b6d1a31b75edb016f79ddb0c70387aa3b5331de0a3b768a70ed3e3aaf26",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.springframework",
+      "name": "spring-expression",
+      "version": "7.0.11",
+      "purl": "pkg:maven/org.springframework/spring-expression@7.0.11",
+      "bom-ref": "pkg:maven/org.springframework/spring-expression@7.0.11",
+      "hashes": [
+        {
+          "content": "a01dcd8612b8312bcc11eddfa55c0ef8f099b3e85604797d426cfd1d226eb9bc",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.tomlj",
+      "name": "tomlj",
+      "version": "1.0.0",
+      "purl": "pkg:maven/org.tomlj/tomlj@1.0.0",
+      "bom-ref": "pkg:maven/org.tomlj/tomlj@1.0.0",
+      "hashes": [
+        {
+          "content": "32697c7567b2921c473678a820b13fc64700aa87bb14576eeb48d0ed5847cfd4",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.tukaani",
+      "name": "xz",
+      "version": "1.9",
+      "purl": "pkg:maven/org.tukaani/xz@1.9",
+      "bom-ref": "pkg:maven/org.tukaani/xz@1.9",
+      "hashes": [
+        {
+          "content": "211b306cfc44f8f96df3a0a3ddaf75ba8c5289eed77d60d72f889bb855f535e5",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "org.vafer",
+      "name": "jdependency",
+      "version": "2.10",
+      "purl": "pkg:maven/org.vafer/jdependency@2.10",
+      "bom-ref": "pkg:maven/org.vafer/jdependency@2.10",
+      "hashes": [
+        {
+          "content": "1dcd8355ab9ebced687715bf1252eb2aee5d0e74497a2014fd3387cfce8df85f",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "oro",
+      "name": "oro",
+      "version": "2.0.8",
+      "purl": "pkg:maven/oro/oro@2.0.8",
+      "bom-ref": "pkg:maven/oro/oro@2.0.8",
+      "hashes": [
+        {
+          "content": "e00ccdad5df7eb43fdee44232ef64602bf63807c2d133a7be83ba09fd49af26e",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "tools.jackson.core",
+      "name": "jackson-core",
+      "version": "3.1.8",
+      "purl": "pkg:maven/tools.jackson.core/jackson-core@3.1.8",
+      "bom-ref": "pkg:maven/tools.jackson.core/jackson-core@3.1.8",
+      "hashes": [
+        {
+          "content": "762caa009970e8c35527fcc2cfbde50afed0d6a195ee4a7fac22d80fea72c471",
+          "alg": "SHA-256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "tools.jackson.core",
+      "name": "jackson-databind",
+      "version": "3.1.8",
+      "purl": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8",
+      "bom-ref": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8",
+      "hashes": [
+        {
+          "content": "2e7583c96f3eaf11591a727c75278b25a0f1227d29a7c5e8306f252f441bfb58",
+          "alg": "SHA-256"
+        }
+      ]
+    }
+  ]
+}

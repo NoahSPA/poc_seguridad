@@ -1,0 +1,9 @@
+[
+  {"id": "BASE-UC-01", "useCaseId": "UC-01", "text": "Consulta de causa pública por RIT y metadatos acordados.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "BASE-UC-02", "useCaseId": "UC-02", "text": "Reservada o sensible: sin permiso, denegación o resumen no identificable; con permiso, flujo acotado.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "BASE-UC-03", "useCaseId": "UC-03", "text": "Contenido reservado cifrado en base con envelope AES-GCM y descifrado en servidor autorizado.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "BASE-UC-04", "useCaseId": "UC-04", "text": "Simulación con sintéticos y acceso excepcional acotado, temporal, justificado, auditado y revocable.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "BASE-UC-05", "useCaseId": "UC-05", "text": "Logout y revocación de sesión. Un grant expirado se deniega aunque el front no se actualice.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "BASE-UC-06", "useCaseId": "UC-06", "text": "Delegación temporal de lectura reservada, evaluada en cada API.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "BASE-UC-07", "useCaseId": "UC-07", "text": "Pesquisa por usuario, fecha, IP, dispositivo, acción y resultado, solo auditor y auditada.", "provenance": "extraido", "source": "docs/BASES-CONCURSO.md"}
+]

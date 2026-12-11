@@ -1,0 +1,532 @@
+[
+  {
+    "id": "F01",
+    "title": "Autenticación",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "componentIds": [
+      "CMP-IDENTITY"
+    ],
+    "stages": [
+      {
+        "component": "CMP-ANGULAR",
+        "processes": "Formulario de acceso",
+        "control": "CSRF",
+        "results": [
+          "Continúa",
+          "Se detiene"
+        ],
+        "deny": "Token ausente",
+        "audit": "No hay evento de login en el catálogo cerrado",
+        "evidence": "EV-SEC-002"
+      },
+      {
+        "component": "CMP-IDENTITY",
+        "processes": "Credencial sintética",
+        "control": "Sesión opaca y límite",
+        "results": [
+          "204",
+          "401",
+          "429"
+        ],
+        "deny": "Credencial inválida",
+        "audit": "Pendiente de catálogo",
+        "evidence": "EV-SEC-002"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F02",
+    "title": "Creación de sesión",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "componentIds": [
+      "CMP-IDENTITY"
+    ],
+    "stages": [
+      {
+        "component": "CMP-IDENTITY",
+        "processes": "Renovación del identificador",
+        "control": "Cookie restringida",
+        "results": [
+          "Sesión nueva"
+        ],
+        "deny": "Fallo de autenticación",
+        "audit": "No catalogado como evento forense",
+        "evidence": "EV-SEC-002"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F03",
+    "title": "Consulta de causa pública",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "componentIds": [
+      "CMP-JUDICIAL"
+    ],
+    "stages": [
+      {
+        "component": "CMP-IDENTITY",
+        "processes": "Sesión",
+        "control": "401 sin sesión",
+        "results": [
+          "Sigue",
+          "401"
+        ],
+        "deny": "Sin sesión",
+        "audit": "No aplica",
+        "evidence": "EV-SEC-002"
+      },
+      {
+        "component": "CMP-JUDICIAL",
+        "processes": "RIT y proyección pública",
+        "control": "DTO mínimo",
+        "results": [
+          "200",
+          "404"
+        ],
+        "deny": "Sin permiso de consulta",
+        "audit": "No exigido para público",
+        "evidence": "EV-SEC-002"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F04",
+    "title": "Consulta reservada autorizada",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC02"
+    ],
+    "componentIds": [
+      "CMP-AUTHZ"
+    ],
+    "stages": [
+      {
+        "component": "CMP-AUTHZ",
+        "processes": "Rol y tribunal",
+        "control": "Decisión por solicitud",
+        "results": [
+          "200 con confirmación"
+        ],
+        "deny": "Rol o tribunal distinto",
+        "audit": "Denegación descrita en el catálogo de contenido",
+        "evidence": "EV-UC02"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F05",
+    "title": "Consulta reservada denegada",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC02"
+    ],
+    "componentIds": [
+      "CMP-AUTHZ"
+    ],
+    "stages": [
+      {
+        "component": "CMP-AUTHZ",
+        "processes": "Clasificación reservada",
+        "control": "403 vacío",
+        "results": [
+          "403"
+        ],
+        "deny": "Sin alcance",
+        "audit": "No se entrega cuerpo",
+        "evidence": "EV-UC02"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F06",
+    "title": "Evaluación de permisos efectivos",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "componentIds": [
+      "CMP-AUTHZ",
+      "CMP-GRANTS"
+    ],
+    "stages": [
+      {
+        "component": "CMP-AUTHZ",
+        "processes": "Rol y tribunal vigentes",
+        "control": "Restricción obligatoria",
+        "results": [
+          "Sigue",
+          "Niega"
+        ],
+        "deny": "Restricción",
+        "audit": "Según la operación",
+        "evidence": "EV-UC06"
+      },
+      {
+        "component": "CMP-GRANTS",
+        "processes": "Grants no revocados",
+        "control": "Vigencia actual",
+        "results": [
+          "Incluye",
+          "Ignora"
+        ],
+        "deny": "Expirado o revocado",
+        "audit": "GRANT_CREATED o GRANT_REVOKED en la mutación",
+        "evidence": "EV-UC06"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F07",
+    "title": "Otorgamiento de grant",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "componentIds": [
+      "CMP-GRANTS"
+    ],
+    "stages": [
+      {
+        "component": "CMP-GRANTS",
+        "processes": "Alcance, motivo y vigencia",
+        "control": "Autoridad del otorgante y CSRF",
+        "results": [
+          "201",
+          "403",
+          "503"
+        ],
+        "deny": "Sin autoridad",
+        "audit": "GRANT_CREATED en la misma transacción",
+        "evidence": "EV-UC06"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F08",
+    "title": "Expiración de grant",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "componentIds": [
+      "CMP-GRANTS"
+    ],
+    "stages": [
+      {
+        "component": "CMP-GRANTS",
+        "processes": "Reloj de la solicitud",
+        "control": "Extremo exclusivo",
+        "results": [
+          "403"
+        ],
+        "deny": "Vencido",
+        "audit": "El vencimiento se deriva; no hay fila de expiración obligatoria",
+        "evidence": "EV-UC06"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F09",
+    "title": "Revocación de grant",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC06"
+    ],
+    "componentIds": [
+      "CMP-GRANTS"
+    ],
+    "stages": [
+      {
+        "component": "CMP-GRANTS",
+        "processes": "Revocación del otorgante",
+        "control": "Transacción con el evento",
+        "results": [
+          "204",
+          "403"
+        ],
+        "deny": "Identificador ajeno",
+        "audit": "GRANT_REVOKED",
+        "evidence": "EV-UC06"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F10",
+    "title": "Acceso excepcional desde simulación",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC04"
+    ],
+    "componentIds": [
+      "CMP-SIM"
+    ],
+    "stages": [
+      {
+        "component": "CMP-SIM",
+        "processes": "Ejemplo por defecto",
+        "control": "Perfil de soporte",
+        "results": [
+          "200 ejemplo"
+        ],
+        "deny": "Sin perfil",
+        "audit": "No en el ejemplo",
+        "evidence": "EV-UC04"
+      },
+      {
+        "component": "CMP-SIM",
+        "processes": "Grant excepcional",
+        "control": "Motivo, ticket y TTL",
+        "results": [
+          "200 adjunto",
+          "403"
+        ],
+        "deny": "Sin grant",
+        "audit": "SIMULATION_ACCESS",
+        "evidence": "EV-UC04"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F11",
+    "title": "Cifrado de contenido reservado",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC03"
+    ],
+    "componentIds": [
+      "CMP-CRYPTO"
+    ],
+    "stages": [
+      {
+        "component": "CMP-CRYPTO",
+        "processes": "DEK y envoltura",
+        "control": "AES-GCM y AES-KW",
+        "results": [
+          "Ciphertext en base"
+        ],
+        "deny": "No persiste texto claro",
+        "audit": "No es el evento de lectura",
+        "evidence": "EV-UC03"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F12",
+    "title": "Descifrado autorizado",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC03",
+      "EV-UC07"
+    ],
+    "componentIds": [
+      "CMP-CRYPTO",
+      "CMP-AUDIT"
+    ],
+    "stages": [
+      {
+        "component": "CMP-AUTHZ",
+        "processes": "Autorización previa",
+        "control": "Rol y tribunal",
+        "results": [
+          "Sigue",
+          "403"
+        ],
+        "deny": "Sin permiso",
+        "audit": "DENIED si corresponde",
+        "evidence": "EV-UC02"
+      },
+      {
+        "component": "CMP-CRYPTO",
+        "processes": "Tag y AAD",
+        "control": "No libera contenido no autenticado",
+        "results": [
+          "Bytes",
+          "503"
+        ],
+        "deny": "Tag inválido o KEK ausente",
+        "audit": "Espera confirmación",
+        "evidence": "EV-UC03"
+      },
+      {
+        "component": "CMP-AUDIT",
+        "processes": "Fila durable",
+        "control": "Antes de responder",
+        "results": [
+          "200",
+          "503"
+        ],
+        "deny": "Bitácora no confirma",
+        "audit": "RESERVED_CONTENT_ACCESS",
+        "evidence": "EV-UC07"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F13",
+    "title": "Auditoría de acceso",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC07"
+    ],
+    "componentIds": [
+      "CMP-AUDIT"
+    ],
+    "stages": [
+      {
+        "component": "CMP-AUDIT",
+        "processes": "Request ID, sujeto, recurso y resultado",
+        "control": "Append-only de la aplicación",
+        "results": [
+          "Fila",
+          "503"
+        ],
+        "deny": "Escritura fallida en entrega crítica",
+        "audit": "La fila es el evento",
+        "evidence": "EV-UC07"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F14",
+    "title": "Pesquisa de eventos",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC07"
+    ],
+    "componentIds": [
+      "CMP-AUDIT"
+    ],
+    "stages": [
+      {
+        "component": "CMP-AUDIT",
+        "processes": "Filtros acotados",
+        "control": "Perfil auditor",
+        "results": [
+          "200",
+          "403",
+          "401"
+        ],
+        "deny": "Sin perfil",
+        "audit": "AUDIT_QUERY_EXECUTED antes de los resultados",
+        "evidence": "EV-UC07"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F15",
+    "title": "Logout",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-SEC-002"
+    ],
+    "componentIds": [
+      "CMP-IDENTITY"
+    ],
+    "stages": [
+      {
+        "component": "CMP-IDENTITY",
+        "processes": "Invalidación de servidor",
+        "control": "CSRF y borrado de cookie",
+        "results": [
+          "204",
+          "401 posterior"
+        ],
+        "deny": "CSRF ausente",
+        "audit": "SESSION_REVOKED está en el diseño y no en el catálogo implementado de esta lectura",
+        "evidence": "EV-SEC-002"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  },
+  {
+    "id": "F16",
+    "title": "Indisponibilidad de un componente crítico",
+    "conceptualTour": true,
+    "evidenceIds": [
+      "EV-UC03",
+      "EV-UC07",
+      "EV-SEC-035"
+    ],
+    "componentIds": [
+      "CMP-KEYS",
+      "CMP-AUDIT",
+      "CMP-AUTHZ"
+    ],
+    "stages": [
+      {
+        "component": "CMP-KEYS",
+        "processes": "KEK ausente",
+        "control": "Fallo cerrado",
+        "results": [
+          "503"
+        ],
+        "deny": "Sin clave",
+        "audit": "Sobre intacto",
+        "evidence": "EV-UC03"
+      },
+      {
+        "component": "CMP-AUDIT",
+        "processes": "Escritura no disponible",
+        "control": "No entregar",
+        "results": [
+          "503"
+        ],
+        "deny": "Sin confirmación",
+        "audit": "No hay liberación",
+        "evidence": "EV-UC07"
+      },
+      {
+        "component": "CMP-AUTHZ",
+        "processes": "Permisos no disponibles",
+        "control": "503 y recuperación",
+        "results": [
+          "503",
+          "Recupera la sesión"
+        ],
+        "deny": "Repositorio caído",
+        "audit": "Narrado en SEC-035",
+        "evidence": "EV-SEC-035"
+      }
+    ],
+    "provenance": "declarado",
+    "source": "docs/architecture/DATA-FLOW.md"
+  }
+]

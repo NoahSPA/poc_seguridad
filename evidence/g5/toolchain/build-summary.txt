@@ -1,0 +1,15 @@
+=== final-docker ===
+#21 30.46 [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 1
+#21 31.09 [INFO] BUILD SUCCESS
+#21 31.10 [INFO] Finished at: 2026-12-10T23:11:43Z
+#26 exporting manifest list sha256:368d45f7f2765bd915a4c8788bb3b7ba8f9a56fe88c2281ce271576427e95ed8 0.0s done
+=== maven ===
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 1
+[INFO] --- install:3.1.4:install (default-install) @ unijud-poc ---
+[INFO] --- deploy:3.1.4:deploy (default-deploy) @ unijud-poc ---
+[INFO] Using alternate deployment repository g5-local::file:///C:/Projects/CAPJ/PoC_Seguridad/.poc/g5-local-deploy-4e8399ae-3552-4a06-b880-57490f6a4691
+[INFO] --- site:3.22.0:site (default-site) @ unijud-poc ---
+=== site-offline ===
+[INFO] --- site:3.22.0:site (default-cli) @ unijud-poc ---
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-10T20:15:24-03:00

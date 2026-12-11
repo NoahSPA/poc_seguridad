@@ -1,0 +1,146 @@
+{
+  "source": "https://api.osv.dev/v1/querybatch",
+  "matches": [
+    {
+      "ecosystem": "Maven",
+      "advisory": "GHSA-xxph-c9ww-hj94",
+      "package": "com.google.guava:guava",
+      "version": "33.6.0-jre",
+      "modified": "2026-12-01T16:30:34.141113Z"
+    },
+    {
+      "ecosystem": "Maven",
+      "advisory": "GHSA-355h-qmc2-wpwf",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.58.v20250814",
+      "modified": "2026-09-10T03:50:42.440988Z"
+    },
+    {
+      "ecosystem": "Maven",
+      "advisory": "GHSA-qh8g-58pp-2wxh",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.58.v20250814",
+      "modified": "2026-09-10T03:50:19.940231Z"
+    },
+    {
+      "ecosystem": "Maven",
+      "advisory": "GHSA-2fvj-hgj9-j2gr",
+      "package": "org.eclipse.jetty:jetty-security",
+      "version": "9.4.58.v20250814",
+      "modified": "2026-09-10T03:51:10.292148Z"
+    },
+    {
+      "ecosystem": "Maven",
+      "advisory": "GHSA-7p3p-8qv8-m2vh",
+      "package": "org.eclipse.jetty:jetty-server",
+      "version": "9.4.58.v20250814",
+      "modified": "2026-09-10T03:51:11.096731Z"
+    }
+  ],
+  "queried": 687,
+  "utc": "2026-12-10T23:14:10.4948422Z",
+  "advisories": [
+    {
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "summary": "Eclipse Jetty Digest Authentication: ISO-8859-1 lossy encoding allows authentication bypass via character substitution",
+      "aliases": [
+        "CVE-2026-10050"
+      ],
+      "id": "GHSA-2fvj-hgj9-j2gr",
+      "withdrawn": null,
+      "level": "HIGH"
+    },
+    {
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "summary": "Jetty has HTTP Request Smuggling via Chunked Extension Quoted-String Parsing",
+      "aliases": [
+        "CVE-2026-2332"
+      ],
+      "id": "GHSA-355h-qmc2-wpwf",
+      "withdrawn": null,
+      "level": "HIGH"
+    },
+    {
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "summary": "Eclipse Jetty: HTTP Authority/Host mismatch",
+      "aliases": [
+        "CVE-2026-6790"
+      ],
+      "id": "GHSA-7p3p-8qv8-m2vh",
+      "withdrawn": null,
+      "level": "MODERATE"
+    },
+    {
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "summary": "Eclipse Jetty URI parsing of invalid authority",
+      "aliases": [
+        "CVE-2024-6763"
+      ],
+      "id": "GHSA-qh8g-58pp-2wxh",
+      "withdrawn": null,
+      "level": "MODERATE"
+    },
+    {
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation",
+      "aliases": [
+        "CVE-2026-102554"
+      ],
+      "id": "GHSA-xxph-c9ww-hj94",
+      "withdrawn": null,
+      "level": "HIGH"
+    }
+  ],
+  "positiveControl": {
+    "advisories": [
+      "GHSA-3pxv-7cmr-fjr4",
+      "GHSA-6hg6-v5c8-fphq",
+      "GHSA-7rjr-3q55-vv33",
+      "GHSA-8489-44mv-ggj8",
+      "GHSA-h383-gmxw-35v2",
+      "GHSA-jfh8-c2jp-5v3q",
+      "GHSA-p6xc-xr62-6r2g",
+      "GHSA-vc5p-v9hr-52mj"
+    ],
+    "query": {
+      "version": "2.14.1",
+      "package": {
+        "name": "org.apache.logging.log4j:log4j-core",
+        "ecosystem": "Maven"
+      }
+    }
+  }
+}

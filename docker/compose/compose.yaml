@@ -1,0 +1,145 @@
+name: unijud-poc
+
+x-runtime: &runtime
+  image: unijud-poc:local
+  pull_policy: never
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:mode=1777,size=64m
+
+x-oracle-jdbc: &oracle-jdbc jdbc:oracle:thin:@//oracle:1521/UNIJUDPDB
+
+services:
+  audit-init:
+    <<: *runtime
+    command: [--provision-audit]
+    depends_on:
+      oracle:
+        condition: service_healthy
+    networks:
+      - database
+    environment:
+      POC_AUDIT_JDBC_URL: *oracle-jdbc
+    secrets:
+      - POC_AUDIT_DB_OWNER_PASSWORD
+      - POC_AUDIT_DB_WRITER_PASSWORD
+      - POC_AUDIT_DB_READER_PASSWORD
+
+  app:
+    <<: *runtime
+    build:
+      context: ../..
+      dockerfile: docker/image/Dockerfile
+    depends_on:
+      oracle:
+        condition: service_healthy
+      audit-init:
+        condition: service_completed_successfully
+    ports:
+      - '127.0.0.1:${UNIJUD_PORT:-8443}:8443'
+    networks:
+      - database
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+      SPRING_DATASOURCE_URL: *oracle-jdbc
+      SPRING_DATASOURCE_USERNAME: UNIJUD_APP
+      POC_AUDIT_JDBC_URL: *oracle-jdbc
+      POC_AUDIT_VERIFY_ON_STARTUP: 'true'
+      POC_READY_FILE: /tmp/unijud-tls/ready
+      POC_CRYPTO_SEED_FIXTURES: 'true'
+      POC_CRYPTO_EPHEMERAL_KEK: 'false'
+      POC_ACTIVE_KEK_VERSION: V1
+      SERVER_ADDRESS: 0.0.0.0
+      POC_POSSESSION_CONSULTA_DEMO:
+      POC_POSSESSION_LECTOR_CIVIL:
+      POC_POSSESSION_LECTOR_LABORAL:
+      POC_POSSESSION_SOPORTE_DEMO:
+    secrets:
+      - POC_LOGIN_PASSWORD
+      - POC_RESERVED_CIVIL_PASSWORD
+      - POC_RESERVED_LABOR_PASSWORD
+      - POC_AUDITOR_PASSWORD
+      - POC_ADMIN_PASSWORD
+      - POC_SOPORTE_PASSWORD
+      - ORACLE_JUDICIAL_PASSWORD
+      - POC_KEK_V1
+      - POC_AUDIT_DB_WRITER_PASSWORD
+      - POC_AUDIT_DB_READER_PASSWORD
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          test -f /tmp/unijud-tls/ready &&
+          curl --fail --silent --show-error --output /dev/null
+          --cacert /tmp/unijud-tls/localhost.pem https://127.0.0.1:8443/
+      interval: 5s
+      timeout: 3s
+      start_period: 120s
+      retries: 12
+
+  oracle:
+    image: ${ORACLE_19C_IMAGE:?Define ORACLE_19C_IMAGE}
+    container_name: poc-oracle19c-compose
+    restart: unless-stopped
+    cpus: '2.0'
+    mem_limit: 4g
+    shm_size: 2gb
+    environment:
+      ORACLE_SID: UNIJUD
+      ORACLE_PDB: UNIJUDPDB
+      ORACLE_PWD: ${ORACLE_PASSWORD:?Define ORACLE_PASSWORD}
+      ORACLE_CHARACTERSET: AL32UTF8
+      INIT_SGA_SIZE: 1024
+      INIT_PGA_SIZE: 512
+    ports:
+      - '127.0.0.1:1521:1521'
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ../oracle/setup:/opt/oracle/scripts/setup:ro
+      - ../../.poc/docker-secrets/bd:/opt/unijud/secrets/bd:ro
+    networks:
+      - database
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          echo 'SELECT 1 FROM dual;' | sqlplus -s "sys/${ORACLE_PASSWORD}@localhost:1521/UNIJUDPDB as sysdba" |
+          grep -q '^1$'
+      interval: 30s
+      timeout: 10s
+      start_period: 600s
+      retries: 40
+
+secrets:
+  POC_LOGIN_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_LOGIN_PASSWORD
+  POC_RESERVED_CIVIL_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_RESERVED_CIVIL_PASSWORD
+  POC_RESERVED_LABOR_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_RESERVED_LABOR_PASSWORD
+  POC_AUDITOR_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_AUDITOR_PASSWORD
+  POC_ADMIN_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_ADMIN_PASSWORD
+  POC_SOPORTE_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_SOPORTE_PASSWORD
+  ORACLE_JUDICIAL_PASSWORD:
+    file: ../../.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD
+  POC_KEK_V1:
+    file: ../../.poc/docker-secrets/crypto/POC_KEK_V1
+  POC_AUDIT_DB_OWNER_PASSWORD:
+    file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_OWNER_PASSWORD
+  POC_AUDIT_DB_WRITER_PASSWORD:
+    file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_WRITER_PASSWORD
+  POC_AUDIT_DB_READER_PASSWORD:
+    file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_READER_PASSWORD
+
+volumes:
+  oracle_data:
+
+networks:
+  database:
+    driver: bridge

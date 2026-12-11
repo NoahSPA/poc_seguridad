@@ -1,0 +1,26 @@
+{
+  "image": "ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+  "scan": {
+    "exitCode": 0,
+    "findings": []
+  },
+  "utc": "2026-12-10T23:00:01.6700632Z",
+  "positiveControl": {
+    "exitCode": 1,
+    "findings": [
+      {
+        "line": 1,
+        "file": "synthetic.pem",
+        "rule": "private-key"
+      }
+    ]
+  },
+  "artifact": {
+    "sha256": "6c5aa013bb02cfdddb88dbfd33fe14e8450ccf322d3a9022732851457898b34b",
+    "scan": {
+      "exitCode": 0,
+      "findings": []
+    }
+  },
+  "files": 184
+}

@@ -1,0 +1,16 @@
+{
+  "id": "CRYPTO-01",
+  "provenance": "declarado",
+  "source": "docs/architecture/ADR-004-cifrado-envelope.md",
+  "steps": [
+    {"id": "dek", "title": "DEK", "text": "Clave de datos por objeto y versión. No se guarda en claro."},
+    {"id": "kek", "title": "KEK", "text": "Clave que envuelve la DEK. Sale del proveedor y no reside en H2."},
+    {"id": "gcm", "title": "AES-256-GCM", "text": "Cifrado autenticado. Un tag alterado no libera contenido."},
+    {"id": "store", "title": "Sobre", "text": "La base guarda ciphertext, DEK envuelta, nonce, tag y versiones."},
+    {"id": "authz", "title": "Antes de abrir", "text": "La autorización precede al descifrado."},
+    {"id": "rotate", "title": "Rotación", "text": "La PoC reenvolvió y reabrió con una KEK nueva. Eso no es un KMS."}
+  ],
+  "covers": ["Lectura de la base sin claves", "Manipulación del ciphertext", "Ausencia de KEK"],
+  "outOfScope": ["Compromiso del proceso que ya tiene la KEK", "Operador del host", "Custodia institucional"],
+  "tests": ["SEC-017", "SEC-018", "SEC-019", "SEC-033"]
+}

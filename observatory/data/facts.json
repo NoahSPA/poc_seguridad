@@ -1,0 +1,20 @@
+[
+  {"id": "toolsPinned", "value": true, "provenance": "declarado", "source": "docs/discovery/TECHNOLOGY-INVENTORY.md", "detail": "El inventario fija Angular 22.3.0, Spring Boot 4.0.10, H2 2.4.240 y Flyway 13.13.0."},
+  {"id": "buildExecuted", "value": true, "provenance": "declarado", "source": "evidence/docker/REVISION.md", "detail": "La revisión Docker narra build y arranque. No sustituye una instalación limpia nueva."},
+  {"id": "cleanInstall", "value": false, "provenance": "declarado", "source": "docs/IMPLEMENTATION-PLAN.md", "detail": "G1 sigue abierto. No consta en esta instantánea una instalación limpia repetida como cierre."},
+  {"id": "currentTreeBound", "value": false, "provenance": "extraido", "source": "git rev-parse", "detail": "El directorio de trabajo no es un repositorio Git."},
+  {"id": "scannerReports", "value": false, "provenance": "declarado", "source": "docs/discovery/TECHNOLOGY-INVENTORY.md", "detail": "El inventario deja SAST, SCA y DAST pendientes. No hay reporte en el árbol."},
+  {"id": "secretsScan", "value": false, "provenance": "declarado", "source": "docs/discovery/TECHNOLOGY-INVENTORY.md", "detail": "No hay reporte de escaneo de secretos importado."},
+  {"id": "sbom", "value": false, "provenance": "declarado", "source": "docs/discovery/TECHNOLOGY-INVENTORY.md", "detail": "No hay SBOM CycloneDX en el árbol."},
+  {"id": "humanAcceptance", "value": false, "provenance": "declarado", "source": "docs/PROGRESS.md", "detail": "La aceptación final corresponde al equipo humano y no está registrada."},
+  {"id": "archTests", "value": false, "provenance": "extraido", "source": "backend/src/test/java", "detail": "Las pruebas Java encontradas no incluyen ArchUnit."},
+  {"id": "coverageReport", "value": false, "provenance": "declarado", "source": "docs/IMPLEMENTATION-PLAN.md", "detail": "No hay reporte JaCoCo ni PIT en el árbol."},
+  {"id": "scriptsPresent", "value": true, "provenance": "declarado", "source": "evidence/g7/PERFORMANCE-REPORT.md", "detail": "Las evidencias citan scripts de arranque y de medición."},
+  {"id": "suiteNarrated", "value": true, "provenance": "declarado", "source": "evidence/g7/PERFORMANCE-REPORT.md", "detail": "Se declaran 43 pruebas aprobadas. El XML de Surefire no está versionado."},
+  {"id": "controlsNotDisabled", "value": true, "provenance": "extraido", "source": "evidence/g7/PERFORMANCE-REPORT.md", "detail": "El informe dice que cada entrega reevalúa permisos y confirma auditoría antes de responder."},
+  {"id": "decisionsApproved", "value": false, "provenance": "extraido", "source": "docs/architecture/ARCHITECTURE.md", "detail": "El documento dice que no consta aprobación formal del equipo."},
+  {"id": "load25", "value": false, "provenance": "extraido", "source": "evidence/g7/PERFORMANCE-REPORT.md", "detail": "25 y 50 sesiones quedan como ampliación no medida."},
+  {"id": "manualExists", "value": true, "provenance": "declarado", "source": "docs/operations/AUDITORIA-LOCAL.md", "detail": "Hay guías locales. G8 no declara que otro integrante haya operado el cierre."},
+  {"id": "identityOutageTested", "value": false, "provenance": "declarado", "source": "docs/IMPLEMENTATION-PLAN.md", "detail": "La indisponibilidad de identidad sigue pendiente."},
+  {"id": "storeOutageTested", "value": false, "provenance": "declarado", "source": "docs/IMPLEMENTATION-PLAN.md", "detail": "La indisponibilidad del almacén documental sigue pendiente."}
+]

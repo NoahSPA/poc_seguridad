@@ -1,0 +1,9 @@
+[
+  {"id": "SRC-PLAN", "path": "docs/IMPLEMENTATION-PLAN.md", "role": "Estados narrados y umbrales", "trust": "documento del equipo", "provenance": "declarado", "source": "docs/IMPLEMENTATION-PLAN.md"},
+  {"id": "SRC-PROGRESS", "path": "docs/PROGRESS.md", "role": "Corte y hashes citados", "trust": "documento del equipo", "provenance": "declarado", "source": "docs/PROGRESS.md"},
+  {"id": "SRC-BASES", "path": "docs/BASES-CONCURSO.md", "role": "Requisitos obligatorios", "trust": "bases", "provenance": "declarado", "source": "docs/BASES-CONCURSO.md"},
+  {"id": "SRC-SECURITY", "path": "SECURITY.md", "role": "Política de la PoC", "trust": "política", "provenance": "declarado", "source": "SECURITY.md"},
+  {"id": "SRC-G7", "path": "evidence/g7/PERFORMANCE-REPORT.md", "role": "Único cierre de rendimiento usado por G7", "trust": "informe", "provenance": "extraido", "source": "evidence/g7/PERFORMANCE-REPORT.md"},
+  {"id": "SRC-CSV", "path": "evidence/g7/percentiles.csv", "role": "Muestras por lote. No se agregan como cifra oficial salvo el descifrado marcado inferido.", "trust": "datos", "provenance": "extraido", "source": "evidence/g7/percentiles.csv"},
+  {"id": "SRC-CODE", "path": "backend/src/main/java", "role": "Anotaciones de API contrastadas de forma puntual", "trust": "código", "provenance": "extraido", "source": "backend/src/main/java"}
+]

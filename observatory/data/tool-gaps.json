@@ -1,0 +1,90 @@
+[
+  {
+    "id": "TOOL-SUREFIRE-XML",
+    "tool": "Maven Surefire XML",
+    "estado": "IMPORTADO",
+    "note": "55 casos en el XML: 54 aprobados, 0 fallos, 0 errores, 1 omitidos. El adaptador no copia mensajes ni propiedades.",
+    "provenance": "extraido",
+    "source": "backend/target/surefire-reports"
+  },
+  {
+    "id": "TOOL-JACOCO",
+    "tool": "JaCoCo",
+    "estado": "NO_EJECUTADO",
+    "note": "clean test no dejó reporte JaCoCo. backend/pom.xml no declara el plugin.",
+    "provenance": "extraido",
+    "source": "backend/pom.xml"
+  },
+  {
+    "id": "TOOL-PIT",
+    "tool": "PIT",
+    "estado": "NO_EJECUTADO",
+    "note": "Sin mutation score.",
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md"
+  },
+  {
+    "id": "TOOL-ARCHUNIT",
+    "tool": "ArchUnit",
+    "estado": "NO_EJECUTADO",
+    "note": "No aparece en las pruebas Java del árbol.",
+    "provenance": "extraido",
+    "source": "backend/src/test/java"
+  },
+  {
+    "id": "TOOL-PLAYWRIGHT",
+    "tool": "Playwright",
+    "estado": "NO_EJECUTADO",
+    "note": "Las comprobaciones de navegador citadas son Chrome manual, no un reporte Playwright.",
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md"
+  },
+  {
+    "id": "TOOL-SAST",
+    "tool": "SAST",
+    "estado": "NO_EJECUTADO",
+    "note": "Semgrep u otro SAST no tiene reporte local.",
+    "provenance": "declarado",
+    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+  },
+  {
+    "id": "TOOL-SCA",
+    "tool": "SCA",
+    "estado": "NO_EJECUTADO",
+    "note": "Dependency-Check o Trivy no tienen reporte local.",
+    "provenance": "declarado",
+    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+  },
+  {
+    "id": "TOOL-DAST",
+    "tool": "DAST",
+    "estado": "NO_EJECUTADO",
+    "note": "ZAP no tiene reporte local.",
+    "provenance": "declarado",
+    "source": "docs/IMPLEMENTATION-PLAN.md"
+  },
+  {
+    "id": "TOOL-SECRETS",
+    "tool": "Secret scanning",
+    "estado": "NO_EJECUTADO",
+    "note": "Gitleaks no tiene reporte local.",
+    "provenance": "declarado",
+    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+  },
+  {
+    "id": "TOOL-K6",
+    "tool": "k6",
+    "estado": "NO_EJECUTADO",
+    "note": "La medición G7 usó un script de la PoC, no k6.",
+    "provenance": "extraido",
+    "source": "evidence/g7/PERFORMANCE-REPORT.md"
+  },
+  {
+    "id": "TOOL-SBOM",
+    "tool": "CycloneDX",
+    "estado": "NO_EJECUTADO",
+    "note": "No hay SBOM en el árbol.",
+    "provenance": "declarado",
+    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+  }
+]

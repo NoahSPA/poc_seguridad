@@ -1,0 +1,979 @@
+{
+  "utc": "2026-12-10T22:35:16.5683514Z",
+  "matches": [
+    {
+      "modified": "2026-09-10T03:49:26.651391Z",
+      "advisory": "GHSA-5mg8-w23w-74h3",
+      "package": "com.google.guava:guava",
+      "version": "16.0.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:53.859811Z",
+      "advisory": "GHSA-7g45-4rm6-3mm3",
+      "package": "com.google.guava:guava",
+      "version": "16.0.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:25.526232Z",
+      "advisory": "GHSA-mvr2-9pj6-7w5j",
+      "package": "com.google.guava:guava",
+      "version": "16.0.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-12-01T16:30:34.141113Z",
+      "advisory": "GHSA-xxph-c9ww-hj94",
+      "package": "com.google.guava:guava",
+      "version": "16.0.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:48:30.075355Z",
+      "advisory": "GHSA-6phf-73q6-gh87",
+      "package": "commons-beanutils:commons-beanutils",
+      "version": "1.7.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:24.755642Z",
+      "advisory": "GHSA-wxr5-93ph-8wr9",
+      "package": "commons-beanutils:commons-beanutils",
+      "version": "1.7.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:19.619589Z",
+      "advisory": "GHSA-78wr-2p64-hpwj",
+      "package": "commons-io:commons-io",
+      "version": "2.11.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:19.619589Z",
+      "advisory": "GHSA-78wr-2p64-hpwj",
+      "package": "commons-io:commons-io",
+      "version": "2.6",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-02-14T20:25:59Z",
+      "advisory": "GHSA-gwrp-pvrq-jmwv",
+      "package": "commons-io:commons-io",
+      "version": "2.6",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:26.176912Z",
+      "advisory": "GHSA-j288-q9x7-2f5v",
+      "package": "commons-lang:commons-lang",
+      "version": "2.4",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-14T05:33:05.821277Z",
+      "advisory": "GHSA-6pcc-3rfx-4gpm",
+      "package": "dom4j:dom4j",
+      "version": "1.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-08T05:17:29.315551Z",
+      "advisory": "GHSA-hwj3-m3p6-hj38",
+      "package": "dom4j:dom4j",
+      "version": "1.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:05.286961Z",
+      "advisory": "GHSA-4g9r-vxhx-9pgx",
+      "package": "org.apache.commons:commons-compress",
+      "version": "1.20",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-08T05:18:24.619639Z",
+      "advisory": "GHSA-7hfm-57qf-j43q",
+      "package": "org.apache.commons:commons-compress",
+      "version": "1.20",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-08T05:19:35.252507Z",
+      "advisory": "GHSA-crv7-7245-f45f",
+      "package": "org.apache.commons:commons-compress",
+      "version": "1.20",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-08T05:19:48.954731Z",
+      "advisory": "GHSA-mc84-pj99-q6hh",
+      "package": "org.apache.commons:commons-compress",
+      "version": "1.20",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-08T05:19:25.295269Z",
+      "advisory": "GHSA-xqfj-vm6h-2x34",
+      "package": "org.apache.commons:commons-compress",
+      "version": "1.20",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:26.176912Z",
+      "advisory": "GHSA-j288-q9x7-2f5v",
+      "package": "org.apache.commons:commons-lang3",
+      "version": "3.12.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:26.176912Z",
+      "advisory": "GHSA-j288-q9x7-2f5v",
+      "package": "org.apache.commons:commons-lang3",
+      "version": "3.14.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:26.176912Z",
+      "advisory": "GHSA-j288-q9x7-2f5v",
+      "package": "org.apache.commons:commons-lang3",
+      "version": "3.16.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:26.176912Z",
+      "advisory": "GHSA-j288-q9x7-2f5v",
+      "package": "org.apache.commons:commons-lang3",
+      "version": "3.8.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:12.358752Z",
+      "advisory": "GHSA-hjcp-jmpx-g3qm",
+      "package": "org.apache.httpcomponents.client5:httpclient5",
+      "version": "5.5.2",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:51:12.247227Z",
+      "advisory": "GHSA-v3jc-474w-2wm6",
+      "package": "org.apache.httpcomponents.core5:httpcore5-h2",
+      "version": "5.3.6",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:52.486045Z",
+      "advisory": "GHSA-hf6x-8p5f-cgmf",
+      "package": "org.apache.httpcomponents.core5:httpcore5",
+      "version": "5.3.6",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:15.144104Z",
+      "advisory": "GHSA-2f88-5hg8-9x2x",
+      "package": "org.apache.maven:maven-core",
+      "version": "3.2.5",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2023-11-08T04:02:24.445339Z",
+      "advisory": "GHSA-fh63-4r66-jc7v",
+      "package": "org.apache.velocity:velocity-tools",
+      "version": "2.0",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2024-03-15T05:20:53.420286Z",
+      "advisory": "GHSA-59j4-wjwp-mw9m",
+      "package": "org.apache.velocity:velocity",
+      "version": "1.7",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:57.364512Z",
+      "advisory": "GHSA-wh3p-fphp-9h2m",
+      "package": "org.codehaus.plexus:plexus-archiver",
+      "version": "4.2.7",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:37.828087Z",
+      "advisory": "GHSA-6fmv-xxpf-w3cw",
+      "package": "org.codehaus.plexus:plexus-utils",
+      "version": "3.4.2",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:37.828087Z",
+      "advisory": "GHSA-6fmv-xxpf-w3cw",
+      "package": "org.codehaus.plexus:plexus-utils",
+      "version": "3.5.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:37.828087Z",
+      "advisory": "GHSA-6fmv-xxpf-w3cw",
+      "package": "org.codehaus.plexus:plexus-utils",
+      "version": "4.0.1",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:37.828087Z",
+      "advisory": "GHSA-6fmv-xxpf-w3cw",
+      "package": "org.codehaus.plexus:plexus-utils",
+      "version": "4.0.2",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:42.440988Z",
+      "advisory": "GHSA-355h-qmc2-wpwf",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:44.874394Z",
+      "advisory": "GHSA-cj7v-27pg-wf7q",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:58.471065Z",
+      "advisory": "GHSA-hmr7-m48g-48f6",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:19.940231Z",
+      "advisory": "GHSA-qh8g-58pp-2wxh",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:41.746719Z",
+      "advisory": "GHSA-wjpw-4j6x-6rwh",
+      "package": "org.eclipse.jetty:jetty-http",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:51:10.292148Z",
+      "advisory": "GHSA-2fvj-hgj9-j2gr",
+      "package": "org.eclipse.jetty:jetty-security",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:51:11.096731Z",
+      "advisory": "GHSA-7p3p-8qv8-m2vh",
+      "package": "org.eclipse.jetty:jetty-server",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:19.9175Z",
+      "advisory": "GHSA-g8m5-722r-8whq",
+      "package": "org.eclipse.jetty:jetty-server",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:01.307364Z",
+      "advisory": "GHSA-p26g-97m4-6q7c",
+      "package": "org.eclipse.jetty:jetty-server",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:24.634051Z",
+      "advisory": "GHSA-q4rv-gq96-w7c5",
+      "package": "org.eclipse.jetty:jetty-server",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:01.303184Z",
+      "advisory": "GHSA-qw69-rqj8-6qw8",
+      "package": "org.eclipse.jetty:jetty-server",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:08.640067Z",
+      "advisory": "GHSA-58qw-p7qm-5rvh",
+      "package": "org.eclipse.jetty:jetty-xml",
+      "version": "9.4.46.v20220331",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:50:15.013963Z",
+      "advisory": "GHSA-8wh2-6qhj-h7j9",
+      "package": "org.iq80.snappy:snappy",
+      "version": "0.4",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-10-05T22:45:05.710363Z",
+      "advisory": "GHSA-65r4-943x-97jj",
+      "package": "org.jsoup:jsoup",
+      "version": "1.10.2",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:45.687546Z",
+      "advisory": "GHSA-gp7f-rwcx-9369",
+      "package": "org.jsoup:jsoup",
+      "version": "1.10.2",
+      "ecosystem": "Maven"
+    },
+    {
+      "modified": "2026-09-10T03:49:08.139637Z",
+      "advisory": "GHSA-m72m-mhq2-9p6c",
+      "package": "org.jsoup:jsoup",
+      "version": "1.10.2",
+      "ecosystem": "Maven"
+    }
+  ],
+  "positiveControl": {
+    "advisories": [
+      "GHSA-3pxv-7cmr-fjr4",
+      "GHSA-6hg6-v5c8-fphq",
+      "GHSA-7rjr-3q55-vv33",
+      "GHSA-8489-44mv-ggj8",
+      "GHSA-h383-gmxw-35v2",
+      "GHSA-jfh8-c2jp-5v3q",
+      "GHSA-p6xc-xr62-6r2g",
+      "GHSA-vc5p-v9hr-52mj"
+    ],
+    "query": {
+      "version": "2.14.1",
+      "package": {
+        "name": "org.apache.logging.log4j:log4j-core",
+        "ecosystem": "Maven"
+      }
+    }
+  },
+  "source": "https://api.osv.dev/v1/querybatch",
+  "queried": 691,
+  "advisories": [
+    {
+      "level": "CRITICAL",
+      "summary": "Origin Validation Error in Apache Maven",
+      "withdrawn": null,
+      "aliases": [
+        "BIT-maven-2021-26291",
+        "CVE-2021-26291"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "id": "GHSA-2f88-5hg8-9x2x"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Eclipse Jetty Digest Authentication: ISO-8859-1 lossy encoding allows authentication bypass via character substitution",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-10050"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "id": "GHSA-2fvj-hgj9-j2gr"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Jetty has HTTP Request Smuggling via Chunked Extension Quoted-String Parsing",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-2332"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "id": "GHSA-355h-qmc2-wpwf"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Apache Commons Compress: Denial of service caused by an infinite loop for a corrupted DUMP file",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2024-25710"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-4g9r-vxhx-9pgx"
+    },
+    {
+      "level": "LOW",
+      "summary": "Eclipse Jetty XmlParser allows arbitrary DOCTYPE declarations",
+      "withdrawn": null,
+      "aliases": [
+        null
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "id": "GHSA-58qw-p7qm-5rvh"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Sandbox Bypass in Apache Velocity Engine",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2020-13936"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "id": "GHSA-59j4-wjwp-mw9m"
+    },
+    {
+      "level": "LOW",
+      "summary": "Information Disclosure in Guava",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2020-8908",
+        "SNYK-JAVA-COMGOOGLEGUAVA-1015415"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "id": "GHSA-5mg8-w23w-74h3"
+    },
+    {
+      "level": "HIGH",
+      "summary": "jsoup XmlTreeBuilder vulnerable to memory exhaustion through deeply nested namespace declarations",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-75140"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "id": "GHSA-65r4-943x-97jj"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Plexus-Utils has a Directory Traversal vulnerability in its extractFile method ",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2025-67030"
+      ],
+      "severity": [
+        null
+      ],
+      "id": "GHSA-6fmv-xxpf-w3cw"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Dom4j contains a XML Injection vulnerability",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2018-1000632"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "id": "GHSA-6pcc-3rfx-4gpm"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Insecure Deserialization in Apache Commons Beanutils",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2019-10086"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "id": "GHSA-6phf-73q6-gh87"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Apache Commons IO: Possible denial of service attack on untrusted input to XmlStreamReader",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2024-47554"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "id": "GHSA-78wr-2p64-hpwj"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Guava vulnerable to insecure use of temporary directory",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2023-2976"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "id": "GHSA-7g45-4rm6-3mm3"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Excessive Iteration in Compress",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2021-35515"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-7hfm-57qf-j43q"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Eclipse Jetty: HTTP Authority/Host mismatch",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-6790"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-7p3p-8qv8-m2vh"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "iq80 Snappy out-of-bounds read when uncompressing data, leading to JVM crash",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2024-36124"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "id": "GHSA-8wh2-6qhj-h7j9"
+    },
+    {
+      "level": "LOW",
+      "summary": "Jetty invalid URI parsing may produce invalid HttpURI.authority",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2022-2047"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-cj7v-27pg-wf7q"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Improper Handling of Length Parameter Inconsistency in Compress",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2021-35516"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-crv7-7245-f45f"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Cross-site scripting (XSS) in Apache Velocity Tools",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2020-13959"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-fh63-4r66-jc7v"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Eclipse Jetty's ThreadLimitHandler.getRemote() vulnerable to remote DoS attacks",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2024-8184"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-g8m5-722r-8whq"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "jsoup may not sanitize code injection XSS attempts if SafeList.preserveRelativeLinks is enabled",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2022-36033"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-gp7f-rwcx-9369"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Path Traversal and Improper Input Validation in Apache Commons IO",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2021-29425"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-gwrp-pvrq-jmwv"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Apache HttpComponents Core HTTP/1 header parsing can cause memory-exhaustion denial of service",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-54399"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-hf6x-8p5f-cgmf"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Apache HttpComponents Client: Connection Leak on Content-Encoding Decode Error Leads to Pool Exhaustion DoS",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-64607"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "id": "GHSA-hjcp-jmpx-g3qm"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Jetty accepts \"+\" prefixed value in Content-Length",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2023-40167"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-hmr7-m48g-48f6"
+    },
+    {
+      "level": "CRITICAL",
+      "summary": "dom4j allows External Entities by default which might enable XXE attacks",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2020-10683"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "id": "GHSA-hwj3-m3p6-hj38"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Apache Commons Lang is vulnerable to Uncontrolled Recursion when processing long inputs",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2025-48924"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-j288-q9x7-2f5v"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Uncaught Exception in jsoup",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2021-37714"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-m72m-mhq2-9p6c"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Improper Handling of Length Parameter Inconsistency in Compress",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2021-36090"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-mc84-pj99-q6hh"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Denial of Service in Google Guava",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2018-10237"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-mvr2-9pj6-7w5j"
+    },
+    {
+      "level": "LOW",
+      "summary": "Eclipse Jetty's cookie parsing of quoted values can exfiltrate values from other cookies",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2023-26049"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "id": "GHSA-p26g-97m4-6q7c"
+    },
+    {
+      "level": "HIGH",
+      "summary": "**UNSUPPORTED WHEN ASSIGNED** GzipHandler causes part of request body to be seen as request body of a separate request",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2024-13009"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-q4rv-gq96-w7c5"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "Eclipse Jetty URI parsing of invalid authority",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2024-6763"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "id": "GHSA-qh8g-58pp-2wxh"
+    },
+    {
+      "level": "MODERATE",
+      "summary": "OutOfMemoryError for large multipart without filename in Eclipse Jetty",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2023-26048"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "id": "GHSA-qw69-rqj8-6qw8"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Apache HttpComponents Core: HPackDecoder Unlimited Header List Size Before SETTINGS ACK",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-54428"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-v3jc-474w-2wm6"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Arbitrary File Creation in AbstractUnArchiver",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2023-37460"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "id": "GHSA-wh3p-fphp-9h2m"
+    },
+    {
+      "level": "LOW",
+      "summary": "org.eclipse.jetty:jetty-http has different parsing of invalid URIs",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2025-11143"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "id": "GHSA-wjpw-4j6x-6rwh"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Apache Commons Improper Access Control vulnerability",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2025-48734"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "id": "GHSA-wxr5-93ph-8wr9"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Improper Handling of Length Parameter Inconsistency in Compress",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2021-35517"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "id": "GHSA-xqfj-vm6h-2x34"
+    },
+    {
+      "level": "HIGH",
+      "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation",
+      "withdrawn": null,
+      "aliases": [
+        "CVE-2026-102554"
+      ],
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "id": "GHSA-xxph-c9ww-hj94"
+    }
+  ]
+}

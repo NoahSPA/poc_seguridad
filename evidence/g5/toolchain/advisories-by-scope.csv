@@ -1,0 +1,6 @@
+"scope","package","version","severity","advisory"
+"distribución Maven","com.google.guava:guava","33.6.0-jre","HIGH","GHSA-xxph-c9ww-hj94"
+"org.apache.maven.plugins:maven-site-plugin:jar:3.22.0","org.eclipse.jetty:jetty-http","9.4.58.v20250814","HIGH","GHSA-355h-qmc2-wpwf"
+"org.apache.maven.plugins:maven-site-plugin:jar:3.22.0","org.eclipse.jetty:jetty-http","9.4.58.v20250814","MODERATE","GHSA-qh8g-58pp-2wxh"
+"org.apache.maven.plugins:maven-site-plugin:jar:3.22.0","org.eclipse.jetty:jetty-security","9.4.58.v20250814","HIGH","GHSA-2fvj-hgj9-j2gr"
+"org.apache.maven.plugins:maven-site-plugin:jar:3.22.0","org.eclipse.jetty:jetty-server","9.4.58.v20250814","MODERATE","GHSA-7p3p-8qv8-m2vh"

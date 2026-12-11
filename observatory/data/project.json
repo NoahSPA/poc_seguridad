@@ -1,0 +1,34 @@
+{
+  "id": "PRJ-UNIJUD",
+  "name": "UNIJUD Security Reference Architecture",
+  "provenance": "declarado",
+  "source": "docs/IMPLEMENTATION-PLAN.md",
+  "phase": "UC-01 a UC-07 verificados para los criterios de la PoC. SEC-001 a SEC-035 tienen estado verificado en la matriz. ASVS requisito a requisito, escaneos importados y cierre operativo siguen abiertos.",
+  "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-10T22:43:00-03:00 con perfil h2. Surefire XML importado: 55 casos, 54 aprobados, 0 fallos, 0 errores, 1 omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
+  "revision": {
+    "label": "SIN COMMIT",
+    "detail": "git rev-parse no encontró un repositorio. El JAR citado por G7 no acredita el árbol actual.",
+    "artifact": {
+      "name": "JAR del corte G7",
+      "sha256": "b2e88b85ee9110d51218b3c5fc16cd4a354015d09c5b677bb7956ecd8840c374",
+      "source": "evidence/g7/PERFORMANCE-REPORT.md",
+      "bindsCurrentTree": false
+    }
+  },
+  "strengths": [
+    "Sesión opaca, denegación por rol y tribunal, grants reevaluados y envelope AES-GCM con auditoría previa a la entrega tienen pruebas narradas en la PoC.",
+    "G7 publicó latencias con los controles activos para 1 y 10 sesiones y un adjunto de 1 MiB.",
+    "La bitácora usa cuentas separadas y el arranque Docker falla si falta el acceso a una bitácora ya inicializada."
+  ],
+  "weaknesses": [
+    "UC-01 permanece en progreso y nueve ítems SEC de la matriz mínima no tienen ejecución evidenciada.",
+    "ASVS 5.0.0 está citado, no evaluado requisito a requisito. No hay SBOM ni reportes SAST, SCA o de secretos.",
+    "No hay commit que ate la evidencia al árbol, y la matriz y el modelo de amenazas quedaron detrás de cortes posteriores."
+  ],
+  "milestones": [
+    "Cerrar el catálogo de UC-01 y las pruebas de inactividad y revocación por cuenta.",
+    "Completar los SEC sin evidencia, en especial auto-otorgamiento, DTO y renderizado.",
+    "Importar SBOM y escaneos locales sin declararlos aprobados por anticipado.",
+    "Preparar el cierre operativo y la aceptación humana."
+  ]
+}

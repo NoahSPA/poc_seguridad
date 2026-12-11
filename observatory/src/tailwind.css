@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@source "./index.html";
+@source "./app.js";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --color-paper: #f4f7fb;
+  --color-ink: #0f172a;
+  --color-card: #ffffff;
+  --color-line: #e2e8f0;
+  --color-pine: #0f766e;
+  --color-muted: #64748b;
+}
+
+@layer base {
+  [data-theme="dark"] {
+    --color-paper: #0b1220;
+    --color-ink: #e8eef6;
+    --color-card: #111827;
+    --color-line: #243044;
+    --color-pine: #2dd4bf;
+    --color-muted: #94a3b8;
+  }
+
+  html { background: var(--color-paper); color: var(--color-ink); }
+  body { margin: 0; font-family: var(--font-sans); }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  h1 { margin: 0; font-size: 1.125rem; }
+  h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+  h3 { margin: 0.35rem 0 0.5rem; font-size: 1rem; }
+  p { line-height: 1.55; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+}
+
+#nav { scrollbar-width: thin; }
+
+svg.arch { width: 100%; height: auto; background: var(--color-card); }
+svg.arch text { fill: var(--color-ink); font-size: 12px; font-family: var(--font-sans); }
+svg.arch rect { fill: var(--color-paper); stroke: var(--color-line); }
+svg.arch line { stroke: var(--color-muted); stroke-width: 1.25; }
+svg.arch rect.proposed { stroke-dasharray: 4 3; }
+svg.arch rect.selected,
+svg.arch rect.neighbor { stroke: var(--color-pine); stroke-width: 3; }
+
+body.presenting nav,
+body.presenting header { display: none; }
+body.executive .technical { display: none; }
+
+@media print {
+  nav, .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

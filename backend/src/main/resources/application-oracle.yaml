@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: oracle
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB}
+    username: ${SPRING_DATASOURCE_USERNAME:UNIJUD_APP}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: oracle.jdbc.OracleDriver
+  flyway:
+    locations: classpath:db/migration-oracle

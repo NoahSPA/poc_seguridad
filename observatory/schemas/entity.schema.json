@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "entity.schema.json",
+  "title": "Entidad del observatorio",
+  "type": "object",
+  "required": ["id", "provenance", "source"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "provenance": {
+      "enum": ["extraido", "declarado", "inferido", "pendiente_validacion", "sin_evidencia"]
+    },
+    "source": { "type": "string" }
+  },
+  "description": "Contrato documental. La validación ejecutable está en observatory/scripts/validate.mjs y no descarga este esquema."
+}

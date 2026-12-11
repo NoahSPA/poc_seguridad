@@ -1,0 +1,51 @@
+[
+  {
+    "id": "INC-GIT",
+    "title": "No hay repositorio Git",
+    "detail": "git rev-parse falló en la raíz. La evidencia con hash de JAR no identifica el árbol actual.",
+    "provenance": "extraido",
+    "source": "git rev-parse"
+  },
+  {
+    "id": "INC-MATRIX",
+    "title": "La matriz ASVS quedó detrás de cortes posteriores",
+    "detail": "T05 sigue en progreso y T06 todavía menciona pendiente la simulación, aunque UC-04 y las delegaciones tienen informes posteriores.",
+    "provenance": "declarado",
+    "source": "docs/security/ASVS-MATRIX.md"
+  },
+  {
+    "id": "INC-A08",
+    "title": "El modelo de amenazas no menciona G7",
+    "detail": "A08 dice que no hay datos de rendimiento. evidence/g7 sí publica resultados de 1 y 10 sesiones.",
+    "provenance": "extraido",
+    "source": "docs/architecture/THREAT-MODEL.md"
+  },
+  {
+    "id": "INC-FLYWAY",
+    "title": "Dos versiones de Flyway en el inventario",
+    "detail": "La tabla vigente dice Flyway 13.13.0. El listado del JAR de SEC-002 todavía dice flyway-core 11.14.1.",
+    "provenance": "extraido",
+    "source": "docs/discovery/TECHNOLOGY-INVENTORY.md"
+  },
+  {
+    "id": "INC-G3",
+    "title": "G3 quedó verificado en la PoC",
+    "detail": "El párrafo del plan ahora declara UC-01 a UC-07 verificados para los criterios de la PoC. El cálculo del gate usa el catálogo, no ese párrafo.",
+    "provenance": "extraido",
+    "source": "docs/IMPLEMENTATION-PLAN.md"
+  },
+  {
+    "id": "INC-XML",
+    "title": "43 pruebas no salen de un XML",
+    "detail": "Los informes narran 43 pruebas. El XML importado de esta ejecución cuenta 55 casos, 54 aprobados, 0 fallos, 0 errores y 1 omitidos. La cifra narrativa se conserva.",
+    "provenance": "extraido",
+    "source": "backend/target/surefire-reports"
+  },
+  {
+    "id": "INC-SEC-XML",
+    "title": "Controles verificados en la matriz sin caso Surefire homónimo",
+    "detail": "SEC-014, SEC-028, SEC-031, SEC-032, SEC-033, SEC-034 siguen VERIFICADO por los documentos. Esta ejecución no tiene un método cuyo nombre empiece por su identificador, así que el XML no los confirma ni los rebaja.",
+    "provenance": "extraido",
+    "source": "backend/target/surefire-reports"
+  }
+]

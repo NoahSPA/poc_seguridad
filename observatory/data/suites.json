@@ -1,0 +1,430 @@
+[
+  {
+    "id": "SUITE-G7",
+    "tool": "Maven Surefire, narrado",
+    "xmlImported": false,
+    "executedAt": "2026-12-10T16:00:00-03:00",
+    "passed": 43,
+    "failed": 0,
+    "errors": 0,
+    "omitted": null,
+    "omittedNote": "La revisión Docker dice que se omitió el benchmark condicionado y no publica cuántos casos fueron.",
+    "duration": null,
+    "revision": "JAR b2e88b85ee9110d51218b3c5fc16cd4a354015d09c5b677bb7956ecd8840c374",
+    "environment": "Windows y, en otra evidencia, contenedor Linux amd64",
+    "provenance": "declarado",
+    "source": "evidence/g7/PERFORMANCE-REPORT.md"
+  },
+  {
+    "id": "SUITE-SUREFIRE",
+    "tool": "Maven Surefire",
+    "xmlImported": true,
+    "executedAt": "2026-12-10T22:42:41-03:00",
+    "finishedAt": "2026-12-10T22:43:00-03:00",
+    "command": "mvn -B -ntp -f backend/pom.xml test",
+    "mavenExit": 0,
+    "tests": 55,
+    "passed": 54,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "durationSeconds": 13.802,
+    "reports": [
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml"
+    ],
+    "environment": "Temurin 21.0.13.1+2; Apache Maven 3.10.3; perfil h2",
+    "revision": "SIN COMMIT",
+    "provenance": "extraido",
+    "source": "backend/target/surefire-reports",
+    "cases": [
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec003DeniesSameCourtWithoutRequiredRoleAndConcealsAbsence",
+        "status": "passed",
+        "secId": "SEC-003"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "unknownPublicRitReturnsNoMetadata",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "rotatesSessionIdAndInvalidatesItOnLogout",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec030DeniesAdminRoleWithoutReservedReadPermission",
+        "status": "passed",
+        "secId": "SEC-030"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec029ReevaluatesRoleChangeOnTheSameSession",
+        "status": "passed",
+        "secId": "SEC-029"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec002ReturnsOnlyPublicFieldsForAuthenticatedRitLookup",
+        "status": "passed",
+        "secId": "SEC-002"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "rejectsMissingOrInvalidRitWithoutReturningData",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "requiresCsrfForLoginAndLogout",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "reservedFixturesAreNotVisibleThroughPublicLookup",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "deniesUnlistedEndpoints",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec017ReadOnlyDatabaseAccountSeesOnlyEncryptedEnvelope",
+        "status": "passed",
+        "secId": "SEC-017"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec026ReturnsUntrustedPublicTextAsJsonAndTheTemplateDoesNotInjectHtml",
+        "status": "passed",
+        "secId": "SEC-026"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec018AuthenticatedDecryptionRejectsAnAlteredTagWithoutContent",
+        "status": "passed",
+        "secId": "SEC-018"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "loginLimitIsBoundedAndReleasesAfterTheWindow",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec001RejectsPublicLookupWithoutSession",
+        "status": "passed",
+        "secId": "SEC-001"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec019UnavailableKekFailsClosedWithoutChangingTheStoredEnvelope",
+        "status": "passed",
+        "secId": "SEC-019"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "restrictedLookupFailsClosedIfPolicyDataIsUnavailable",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "absoluteSessionDeadlineRequiresReauthentication",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec016IgnoresClientSuppliedIdentityRoleAndCourt",
+        "status": "passed",
+        "secId": "SEC-016"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec004AuthorizesReadersInTheirCourtWithOnlyAConfirmation",
+        "status": "passed",
+        "secId": "SEC-004"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec013ExpiresIdleSessionsAndInvalidatesLogoutAndAdministrativeRevocation",
+        "status": "passed",
+        "secId": "SEC-013"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "sec005DeniesReadersInAnotherCourt",
+        "status": "passed",
+        "secId": "SEC-005"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec027RejectsProofReuseAndBindsItToSessionActionResourceAndExpiry",
+        "status": "passed",
+        "secId": "SEC-027"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "auditWriterCannotReadUpdateOrDeleteAndSearchReaderCannotAppend",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "deliveryFailsClosedWhenAuditFlushIsDeferred",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec015RejectsUnknownDelegationFields",
+        "status": "passed",
+        "secId": "SEC-015"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "unavailableAuditReaderRecordsItsFailureWithoutReturningEvents",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "measuresPublicAndDelegatedContentOverHttps",
+        "status": "skipped",
+        "secId": null,
+        "detail": "Environment variable [UNIJUD_B08_RESULTS] does not exist"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec008DelegationEnablesOnlyTheGrantedCauseDuringAnExistingSession",
+        "status": "passed",
+        "secId": "SEC-008"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "delegationIsReevaluatedWhenTheGrantorLosesAuthority",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "grantAndRevocationRollBackWhenTheDurableAuditEventCannotBeInserted",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "g6WithholdsAttachmentsDuringDocumentRepositoryOutage",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "g6BlocksNewProtectedSessionsDuringIdentityOutage",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "startupReadinessRejectsMismatchedCredentialsAndMissingWritePermission",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec023FiltersSearchAndCommitsItsOwnCorrelatedEventBeforeReply",
+        "status": "passed",
+        "secId": "SEC-023"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec035WithholdsContentWhenAnActiveGrantCannotBeRead",
+        "status": "passed",
+        "secId": "SEC-035"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec010ConcurrentRevocationsEmitOneEventAndBlockSubsequentRequests",
+        "status": "passed",
+        "secId": "SEC-010"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec006DeniesDirectContentLinkWithoutPermission",
+        "status": "passed",
+        "secId": "SEC-006"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec024WithholdsDocumentAndSearchResultsWhenAuditWriteIsUnavailable",
+        "status": "passed",
+        "secId": "SEC-024"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec025CapsDeliveryAndChallengeRequestsAndResetsAfterTheWindow",
+        "status": "passed",
+        "secId": "SEC-025"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec020SupportWithoutGrantGetsOnlyTheDefaultSyntheticFixture",
+        "status": "passed",
+        "secId": "SEC-020"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec035WithholdsContentWhenThePolicyRepositoryIsUnavailable",
+        "status": "passed",
+        "secId": "SEC-035"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec007DeniesAdministrativeGrantWithoutAuthority",
+        "status": "passed",
+        "secId": "SEC-007"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec022DeniesSearchForUnauthenticatedAndNonAuditorSessions",
+        "status": "passed",
+        "secId": "SEC-022"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec011DeniesSelfGrant",
+        "status": "passed",
+        "secId": "SEC-011"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec009DelegationExpiresAtItsBoundaryWithoutChangingTheSession",
+        "status": "passed",
+        "secId": "SEC-009"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec012DeniesDelegationOutsideScopeAndDuration",
+        "status": "passed",
+        "secId": "SEC-012"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "sec021AdministrativeGrantUnlocksOnlyTheAuditedFixtureWithinItsWindow",
+        "status": "passed",
+        "secId": "SEC-021"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "delegateCannotSubdelegateAndGrantorCannotExceedScopeOrDuration",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+        "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
+        "name": "automaticTemporaryKekIsRejectedBeforeWritingEnvelopesToAPersistentDatabase(Path)",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+        "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
+        "name": "rotationPersistsNewWrappingAndAllowsReopeningWithOnlyTheNewKey(Path)",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+        "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
+        "name": "authenticatesPlaintextAndUsesDistinctDataKeysForSuccessiveContentVersions",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+        "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
+        "name": "rewrapRejectsReusingTheSameKekUnderANewVersion",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+        "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
+        "name": "rejectsAlteredCiphertextTagAndDifferentResourceOrVersion",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+        "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
+        "name": "rewrapPreservesCiphertextAndUsesTheNewVersionAfterTheOldKeyIsRemoved",
+        "status": "passed",
+        "secId": null
+      }
+    ]
+  }
+]

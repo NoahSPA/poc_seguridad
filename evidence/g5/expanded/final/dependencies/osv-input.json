@@ -1,0 +1,4841 @@
+{
+  "queries": [
+    {
+      "version": "1.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "aopalliance:aopalliance"
+      }
+    },
+    {
+      "version": "1.5.38",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "ch.qos.logback:logback-classic"
+      }
+    },
+    {
+      "version": "1.5.38",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "ch.qos.logback:logback-core"
+      }
+    },
+    {
+      "version": "2.21",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.fasterxml.jackson.core:jackson-annotations"
+      }
+    },
+    {
+      "version": "1.5.5-11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.github.luben:zstd-jni"
+      }
+    },
+    {
+      "version": "3.0.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.google.code.findbugs:jsr305"
+      }
+    },
+    {
+      "version": "1.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.google.collections:google-collections"
+      }
+    },
+    {
+      "version": "16.0.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.google.guava:guava"
+      }
+    },
+    {
+      "version": "2.4.240",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.h2database:h2"
+      }
+    },
+    {
+      "version": "2.10.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.jayway.jsonpath:json-path"
+      }
+    },
+    {
+      "version": "2.2.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.thoughtworks.qdox:qdox"
+      }
+    },
+    {
+      "version": "0.0.20131108.vaadin1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vaadin.external.google:android-json"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-all"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-abbreviation"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-admonition"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-anchorlink"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-aside"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-attributes"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-autolink"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-definition"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-emoji"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-enumerated-reference"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-escaped-character"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-footnotes"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-gfm-issues"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-gfm-strikethrough"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-gfm-tables"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-gfm-tasklist"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-gfm-users"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-gitlab"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-ins"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-jekyll-front-matter"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-jekyll-tag"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-macros"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-media-tags"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-superscript"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-tables"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-toc"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-typographic"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-wikilink"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-xwiki-macros"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-yaml-front-matter"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-ext-youtube-embedded"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-formatter"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-html-parser"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-jira-converter"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-profile-pegdown"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-util"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark-youtrack-converter"
+      }
+    },
+    {
+      "version": "0.42.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.vladsch.flexmark:flexmark"
+      }
+    },
+    {
+      "version": "7.0.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "com.zaxxer:HikariCP"
+      }
+    },
+    {
+      "version": "1.7.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-beanutils:commons-beanutils"
+      }
+    },
+    {
+      "version": "1.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-chain:commons-chain"
+      }
+    },
+    {
+      "version": "1.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-codec:commons-codec"
+      }
+    },
+    {
+      "version": "1.16.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-codec:commons-codec"
+      }
+    },
+    {
+      "version": "1.17.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-codec:commons-codec"
+      }
+    },
+    {
+      "version": "3.2.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-collections:commons-collections"
+      }
+    },
+    {
+      "version": "1.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-digester:commons-digester"
+      }
+    },
+    {
+      "version": "2.11.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-io:commons-io"
+      }
+    },
+    {
+      "version": "2.16.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-io:commons-io"
+      }
+    },
+    {
+      "version": "2.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-io:commons-io"
+      }
+    },
+    {
+      "version": "2.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-lang:commons-lang"
+      }
+    },
+    {
+      "version": "1.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-logging:commons-logging"
+      }
+    },
+    {
+      "version": "1.3.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-logging:commons-logging"
+      }
+    },
+    {
+      "version": "1.3.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "commons-logging:commons-logging"
+      }
+    },
+    {
+      "version": "1.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "dom4j:dom4j"
+      }
+    },
+    {
+      "version": "1.16.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "io.micrometer:micrometer-commons"
+      }
+    },
+    {
+      "version": "1.16.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "io.micrometer:micrometer-observation"
+      }
+    },
+    {
+      "version": "2.1.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "jakarta.activation:jakarta.activation-api"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "jakarta.annotation:jakarta.annotation-api"
+      }
+    },
+    {
+      "version": "4.0.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "jakarta.xml.bind:jakarta.xml.bind-api"
+      }
+    },
+    {
+      "version": "1.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "javax.annotation:javax.annotation-api"
+      }
+    },
+    {
+      "version": "1.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "javax.enterprise:cdi-api"
+      }
+    },
+    {
+      "version": "1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "javax.inject:javax.inject"
+      }
+    },
+    {
+      "version": "3.1.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "javax.servlet:javax.servlet-api"
+      }
+    },
+    {
+      "version": "1.17.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "net.bytebuddy:byte-buddy-agent"
+      }
+    },
+    {
+      "version": "1.17.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "net.bytebuddy:byte-buddy"
+      }
+    },
+    {
+      "version": "5.17.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "net.java.dev.jna:jna-platform"
+      }
+    },
+    {
+      "version": "5.17.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "net.java.dev.jna:jna"
+      }
+    },
+    {
+      "version": "2.6.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "net.minidev:accessors-smart"
+      }
+    },
+    {
+      "version": "2.6.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "net.minidev:json-smart"
+      }
+    },
+    {
+      "version": "4.7.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.antlr:antlr4-runtime"
+      }
+    },
+    {
+      "version": "1.20",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-compress"
+      }
+    },
+    {
+      "version": "1.26.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-compress"
+      }
+    },
+    {
+      "version": "1.27.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-compress"
+      }
+    },
+    {
+      "version": "3.12.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-lang3"
+      }
+    },
+    {
+      "version": "3.14.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-lang3"
+      }
+    },
+    {
+      "version": "3.16.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-lang3"
+      }
+    },
+    {
+      "version": "3.8.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-lang3"
+      }
+    },
+    {
+      "version": "1.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.commons:commons-text"
+      }
+    },
+    {
+      "version": "4.5.13",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.httpcomponents:httpclient"
+      }
+    },
+    {
+      "version": "4.4.14",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.httpcomponents:httpcore"
+      }
+    },
+    {
+      "version": "5.5.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.httpcomponents.client5:httpclient5"
+      }
+    },
+    {
+      "version": "5.3.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.httpcomponents.core5:httpcore5-h2"
+      }
+    },
+    {
+      "version": "5.3.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.httpcomponents.core5:httpcore5"
+      }
+    },
+    {
+      "version": "2.25.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.logging.log4j:log4j-api"
+      }
+    },
+    {
+      "version": "2.25.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.logging.log4j:log4j-to-slf4j"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-aether-provider"
+      }
+    },
+    {
+      "version": "3.5.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-archiver"
+      }
+    },
+    {
+      "version": "3.6.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-archiver"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-artifact"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-core"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-model-builder"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-model"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-plugin-api"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-repository-metadata"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-settings-builder"
+      }
+    },
+    {
+      "version": "3.2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven:maven-settings"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-core"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-decoration-model"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-integration-tools"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-logging-api"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-apt"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-confluence"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-docbook-simple"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-fml"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-markdown"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-twiki"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-xdoc"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-xhtml"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-module-xhtml5"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-sink-api"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-site-renderer"
+      }
+    },
+    {
+      "version": "1.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.doxia:doxia-skin-model"
+      }
+    },
+    {
+      "version": "3.5.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-clean-plugin"
+      }
+    },
+    {
+      "version": "3.14.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-compiler-plugin"
+      }
+    },
+    {
+      "version": "3.1.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-deploy-plugin"
+      }
+    },
+    {
+      "version": "3.1.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-install-plugin"
+      }
+    },
+    {
+      "version": "3.4.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-jar-plugin"
+      }
+    },
+    {
+      "version": "3.3.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-resources-plugin"
+      }
+    },
+    {
+      "version": "3.6.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-shade-plugin"
+      }
+    },
+    {
+      "version": "3.12.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-site-plugin"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.plugins:maven-surefire-plugin"
+      }
+    },
+    {
+      "version": "3.1.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.reporting:maven-reporting-api"
+      }
+    },
+    {
+      "version": "1.6.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.reporting:maven-reporting-exec"
+      }
+    },
+    {
+      "version": "1.4.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.resolver:maven-resolver-api"
+      }
+    },
+    {
+      "version": "1.9.22",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.resolver:maven-resolver-api"
+      }
+    },
+    {
+      "version": "1.4.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.resolver:maven-resolver-util"
+      }
+    },
+    {
+      "version": "1.9.22",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.resolver:maven-resolver-util"
+      }
+    },
+    {
+      "version": "3.1.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.shared:file-management"
+      }
+    },
+    {
+      "version": "3.4.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.shared:maven-common-artifact-filters"
+      }
+    },
+    {
+      "version": "3.3.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.shared:maven-filtering"
+      }
+    },
+    {
+      "version": "1.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.shared:maven-shared-incremental"
+      }
+    },
+    {
+      "version": "3.3.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.shared:maven-shared-utils"
+      }
+    },
+    {
+      "version": "3.4.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.shared:maven-shared-utils"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:maven-surefire-common"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:surefire-api"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:surefire-booter"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:surefire-extensions-api"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:surefire-extensions-spi"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:surefire-logger-api"
+      }
+    },
+    {
+      "version": "3.5.6",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.maven.surefire:surefire-shared-utils"
+      }
+    },
+    {
+      "version": "11.0.27",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.tomcat.embed:tomcat-embed-core"
+      }
+    },
+    {
+      "version": "11.0.27",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.tomcat.embed:tomcat-embed-el"
+      }
+    },
+    {
+      "version": "11.0.27",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.tomcat.embed:tomcat-embed-websocket"
+      }
+    },
+    {
+      "version": "2.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.velocity:velocity-tools"
+      }
+    },
+    {
+      "version": "1.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.velocity:velocity"
+      }
+    },
+    {
+      "version": "3.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.xbean:xbean-reflect"
+      }
+    },
+    {
+      "version": "1.1.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apiguardian:apiguardian-api"
+      }
+    },
+    {
+      "version": "3.27.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.assertj:assertj-core"
+      }
+    },
+    {
+      "version": "4.3.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.awaitility:awaitility"
+      }
+    },
+    {
+      "version": "4.2.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-archiver"
+      }
+    },
+    {
+      "version": "4.9.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-archiver"
+      }
+    },
+    {
+      "version": "2.5.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-classworlds"
+      }
+    },
+    {
+      "version": "2.15.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-compiler-api"
+      }
+    },
+    {
+      "version": "2.15.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-compiler-javac"
+      }
+    },
+    {
+      "version": "2.15.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-compiler-manager"
+      }
+    },
+    {
+      "version": "2.1.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-component-annotations"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-container-default"
+      }
+    },
+    {
+      "version": "1.0-beta-10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-i18n"
+      }
+    },
+    {
+      "version": "1.26",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-interpolation"
+      }
+    },
+    {
+      "version": "1.27",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-interpolation"
+      }
+    },
+    {
+      "version": "3.2.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-io"
+      }
+    },
+    {
+      "version": "3.4.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-io"
+      }
+    },
+    {
+      "version": "1.5.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-java"
+      }
+    },
+    {
+      "version": "1.5.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-java"
+      }
+    },
+    {
+      "version": "3.4.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-utils"
+      }
+    },
+    {
+      "version": "3.5.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-utils"
+      }
+    },
+    {
+      "version": "4.0.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-utils"
+      }
+    },
+    {
+      "version": "4.0.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-utils"
+      }
+    },
+    {
+      "version": "1.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-velocity"
+      }
+    },
+    {
+      "version": "3.0.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.codehaus.plexus:plexus-xml"
+      }
+    },
+    {
+      "version": "1.0.0.v20140518",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.aether:aether-api"
+      }
+    },
+    {
+      "version": "1.0.0.v20140518",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.aether:aether-impl"
+      }
+    },
+    {
+      "version": "1.0.0.v20140518",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.aether:aether-spi"
+      }
+    },
+    {
+      "version": "1.0.0.v20140518",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.aether:aether-util"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-http"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-io"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-security"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-server"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-servlet"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-util-ajax"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-util"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-webapp"
+      }
+    },
+    {
+      "version": "9.4.46.v20220331",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.jetty:jetty-xml"
+      }
+    },
+    {
+      "version": "0.3.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.sisu:org.eclipse.sisu.inject"
+      }
+    },
+    {
+      "version": "0.3.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.eclipse.sisu:org.eclipse.sisu.plexus"
+      }
+    },
+    {
+      "version": "13.13.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.flywaydb:flyway-core"
+      }
+    },
+    {
+      "version": "3.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.hamcrest:hamcrest"
+      }
+    },
+    {
+      "version": "0.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.iq80.snappy:snappy"
+      }
+    },
+    {
+      "version": "2.0.6.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.jdom:jdom2"
+      }
+    },
+    {
+      "version": "1.10.2",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.jsoup:jsoup"
+      }
+    },
+    {
+      "version": "1.0.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.jspecify:jspecify"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.junit.jupiter:junit-jupiter-api"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.junit.jupiter:junit-jupiter-engine"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.junit.jupiter:junit-jupiter-params"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.junit.jupiter:junit-jupiter"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.junit.platform:junit-platform-commons"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.junit.platform:junit-platform-engine"
+      }
+    },
+    {
+      "version": "5.20.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.mockito:mockito-core"
+      }
+    },
+    {
+      "version": "5.20.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.mockito:mockito-junit-jupiter"
+      }
+    },
+    {
+      "version": "0.6.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.nibor.autolink:autolink"
+      }
+    },
+    {
+      "version": "3.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.objenesis:objenesis"
+      }
+    },
+    {
+      "version": "1.3.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.opentest4j:opentest4j"
+      }
+    },
+    {
+      "version": "9.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.ow2.asm:asm-commons"
+      }
+    },
+    {
+      "version": "9.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.ow2.asm:asm-tree"
+      }
+    },
+    {
+      "version": "9.11.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.ow2.asm:asm"
+      }
+    },
+    {
+      "version": "9.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.ow2.asm:asm"
+      }
+    },
+    {
+      "version": "9.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.ow2.asm:asm"
+      }
+    },
+    {
+      "version": "9.9.1",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.ow2.asm:asm"
+      }
+    },
+    {
+      "version": "1.5.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.skyscreamer:jsonassert"
+      }
+    },
+    {
+      "version": "2.0.20",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.slf4j:jul-to-slf4j"
+      }
+    },
+    {
+      "version": "1.7.36",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.slf4j:slf4j-api"
+      }
+    },
+    {
+      "version": "2.0.20",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.slf4j:slf4j-api"
+      }
+    },
+    {
+      "version": "0.0.7",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.sonatype.plexus:plexus-build-api"
+      }
+    },
+    {
+      "version": "1.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.sonatype.plexus:plexus-cipher"
+      }
+    },
+    {
+      "version": "1.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.sonatype.plexus:plexus-sec-dispatcher"
+      }
+    },
+    {
+      "version": "3.2.3",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.sonatype.sisu:sisu-guice"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-aop"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-beans"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-context"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-core"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-expression"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-jdbc"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-test"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-tx"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-web"
+      }
+    },
+    {
+      "version": "7.0.11",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework:spring-webmvc"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-autoconfigure"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-buildpack-platform"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-flyway"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-http-converter"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-jackson"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-jarmode-tools"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-jdbc"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-loader-tools"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-maven-plugin"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-persistence"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-security"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-servlet"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-sql"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-flyway"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-jackson"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-jdbc"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-logging"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-security"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-test"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-tomcat-runtime"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-tomcat"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter-webmvc"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-starter"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-test-autoconfigure"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-test"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-tomcat"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-transaction"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-web-server"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot-webmvc"
+      }
+    },
+    {
+      "version": "4.0.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.boot:spring-boot"
+      }
+    },
+    {
+      "version": "7.0.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.security:spring-security-config"
+      }
+    },
+    {
+      "version": "7.0.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.security:spring-security-core"
+      }
+    },
+    {
+      "version": "7.0.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.security:spring-security-crypto"
+      }
+    },
+    {
+      "version": "7.0.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.springframework.security:spring-security-web"
+      }
+    },
+    {
+      "version": "1.0.0",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.tomlj:tomlj"
+      }
+    },
+    {
+      "version": "1.9",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.tukaani:xz"
+      }
+    },
+    {
+      "version": "2.10",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.vafer:jdependency"
+      }
+    },
+    {
+      "version": "2.10.4",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.xmlunit:xmlunit-core"
+      }
+    },
+    {
+      "version": "2.5",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.yaml:snakeyaml"
+      }
+    },
+    {
+      "version": "2.0.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "oro:oro"
+      }
+    },
+    {
+      "version": "3.1.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "tools.jackson.core:jackson-core"
+      }
+    },
+    {
+      "version": "3.1.8",
+      "package": {
+        "ecosystem": "Maven",
+        "name": "tools.jackson.core:jackson-databind"
+      }
+    },
+    {
+      "version": "2.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@ampproject/remapping"
+      }
+    },
+    {
+      "version": "0.2203.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular-devkit/architect"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular-devkit/core"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular-devkit/schematics"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/build"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/cli"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/common"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/compiler-cli"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/compiler"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/core"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/forms"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@angular/platform-browser"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/code-frame"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/compat-data"
+      }
+    },
+    {
+      "version": "8.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/core"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/generator"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/helper-compilation-targets"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/helper-globals"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/helper-string-parser"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/helper-validator-identifier"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/helper-validator-option"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/helpers"
+      }
+    },
+    {
+      "version": "8.1.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/parser"
+      }
+    },
+    {
+      "version": "8.1.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/template"
+      }
+    },
+    {
+      "version": "8.1.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/traverse"
+      }
+    },
+    {
+      "version": "8.1.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@babel/types"
+      }
+    },
+    {
+      "version": "2.17.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@bufbuild/protobuf"
+      }
+    },
+    {
+      "version": "1.11.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/core"
+      }
+    },
+    {
+      "version": "2.0.0-alpha.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/core"
+      }
+    },
+    {
+      "version": "2.0.0-beta.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/core"
+      }
+    },
+    {
+      "version": "1.11.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/runtime"
+      }
+    },
+    {
+      "version": "2.0.0-alpha.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/runtime"
+      }
+    },
+    {
+      "version": "2.0.0-beta.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/runtime"
+      }
+    },
+    {
+      "version": "1.2.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/wasi-threads"
+      }
+    },
+    {
+      "version": "2.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/wasi-threads"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/aix-ppc64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/android-arm"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/android-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/android-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/darwin-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/darwin-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/freebsd-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/freebsd-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-arm"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-ia32"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-loong64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-mips64el"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-ppc64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-riscv64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-s390x"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/linux-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/netbsd-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/netbsd-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/openbsd-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/openbsd-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/openharmony-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/sunos-x64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/win32-arm64"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/win32-ia32"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@esbuild/win32-x64"
+      }
+    },
+    {
+      "version": "1.0.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@harperfast/extended-iterable"
+      }
+    },
+    {
+      "version": "2.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/ansi"
+      }
+    },
+    {
+      "version": "5.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/checkbox"
+      }
+    },
+    {
+      "version": "6.4.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/confirm"
+      }
+    },
+    {
+      "version": "12.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/core"
+      }
+    },
+    {
+      "version": "5.5.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/editor"
+      }
+    },
+    {
+      "version": "5.2.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/expand"
+      }
+    },
+    {
+      "version": "3.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/external-editor"
+      }
+    },
+    {
+      "version": "2.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/figures"
+      }
+    },
+    {
+      "version": "5.2.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/input"
+      }
+    },
+    {
+      "version": "4.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/number"
+      }
+    },
+    {
+      "version": "5.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/password"
+      }
+    },
+    {
+      "version": "8.8.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/prompts"
+      }
+    },
+    {
+      "version": "5.4.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/rawlist"
+      }
+    },
+    {
+      "version": "4.4.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/search"
+      }
+    },
+    {
+      "version": "5.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/select"
+      }
+    },
+    {
+      "version": "4.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/type"
+      }
+    },
+    {
+      "version": "4.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@inquirer/type"
+      }
+    },
+    {
+      "version": "0.3.13",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jridgewell/gen-mapping"
+      }
+    },
+    {
+      "version": "0.4.0-beta.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jridgewell/gen-mapping"
+      }
+    },
+    {
+      "version": "2.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jridgewell/remapping"
+      }
+    },
+    {
+      "version": "3.1.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jridgewell/resolve-uri"
+      }
+    },
+    {
+      "version": "1.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jridgewell/sourcemap-codec"
+      }
+    },
+    {
+      "version": "0.3.31",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jridgewell/trace-mapping"
+      }
+    },
+    {
+      "version": "4.3.4",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@listr2/prompt-adapter-inquirer"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-darwin-arm64"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-darwin-x64"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-linux-arm"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-linux-arm64"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-linux-x64"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-win32-arm64"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lmdb/lmdb-win32-x64"
+      }
+    },
+    {
+      "version": "2.4.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@modelcontextprotocol/core"
+      }
+    },
+    {
+      "version": "2.4.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@modelcontextprotocol/server"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@msgpackr-extract/msgpackr-extract-darwin-arm64"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@msgpackr-extract/msgpackr-extract-darwin-x64"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@msgpackr-extract/msgpackr-extract-linux-arm"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@msgpackr-extract/msgpackr-extract-linux-arm64"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@msgpackr-extract/msgpackr-extract-linux-x64"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@msgpackr-extract/msgpackr-extract-win32-x64"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-android-arm-eabi"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-android-arm64"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-darwin-arm64"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-darwin-x64"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-freebsd-x64"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-arm-gnueabihf"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-arm64-gnu"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-ppc64-gnu"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-riscv64-gnu"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-s390x-gnu"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-x64-gnu"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-linux-x64-musl"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-openharmony-arm64"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-win32-arm64-msvc"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-win32-ia32-msvc"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice-win32-x64-msvc"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/nice"
+      }
+    },
+    {
+      "version": "1.2.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/wasm-runtime"
+      }
+    },
+    {
+      "version": "1.2.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/wasm-runtime"
+      }
+    },
+    {
+      "version": "1.2.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/wasm-runtime"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-android-arm-eabi"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-android-arm64"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-darwin-arm64"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-darwin-x64"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-freebsd-x64"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-arm-gnueabihf"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-arm-musleabihf"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-arm64-gnu"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-ppc64-gnu"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-riscv64-gnu"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-riscv64-musl"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-s390x-gnu"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-x64-gnu"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-linux-x64-musl"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-openharmony-arm64"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-wasm32-wasi"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-win32-arm64-msvc"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-win32-ia32-msvc"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-parser/binding-win32-x64-msvc"
+      }
+    },
+    {
+      "version": "0.156.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-project/types"
+      }
+    },
+    {
+      "version": "0.157.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-project/types"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-project/types"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-android-arm64"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-darwin-arm64"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-darwin-x64"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-freebsd-x64"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-linux-arm-glibc"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-linux-arm-musl"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-linux-arm64-glibc"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-linux-x64-glibc"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-linux-x64-musl"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-win32-arm64"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher-win32-x64"
+      }
+    },
+    {
+      "version": "2.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@parcel/watcher"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-android-arm-eabi"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-android-arm-eabi"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-android-arm64"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-android-arm64"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-darwin-arm64"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-darwin-arm64"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-darwin-x64"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-darwin-x64"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-freebsd-x64"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-freebsd-x64"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm-gnueabihf"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm-gnueabihf"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm64-gnu"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm64-gnu"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-ppc64-gnu"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-ppc64-gnu"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-s390x-gnu"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-s390x-gnu"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-x64-gnu"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-x64-gnu"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-x64-musl"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-x64-musl"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-openharmony-arm64"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-openharmony-arm64"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-wasm32-wasi"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-wasm32-wasi"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-win32-arm64-msvc"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-win32-arm64-msvc"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-win32-x64-msvc"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-win32-x64-msvc"
+      }
+    },
+    {
+      "version": "1.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/pluginutils"
+      }
+    },
+    {
+      "version": "22.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@schematics/angular"
+      }
+    },
+    {
+      "version": "1.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@standard-schema/spec"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/cli"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/node"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-android-arm64"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-darwin-arm64"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-darwin-x64"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-freebsd-x64"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-linux-arm-gnueabihf"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-linux-arm64-gnu"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-linux-x64-gnu"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-linux-x64-musl"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-wasm32-wasi"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-win32-arm64-msvc"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide-win32-x64-msvc"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tailwindcss/oxide"
+      }
+    },
+    {
+      "version": "0.10.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tybys/wasm-util"
+      }
+    },
+    {
+      "version": "0.10.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tybys/wasm-util"
+      }
+    },
+    {
+      "version": "1.0.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@types/gensync"
+      }
+    },
+    {
+      "version": "2.5.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@types/jsesc"
+      }
+    },
+    {
+      "version": "2.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vitejs/plugin-basic-ssl"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yuku-toolchain/darwin-arm64"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yuku-toolchain/darwin-x64"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yuku-toolchain/linux-arm64"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yuku-toolchain/linux-x64"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yuku-toolchain/win32-arm64"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yuku-toolchain/win32-x64"
+      }
+    },
+    {
+      "version": "9.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "agent-base"
+      }
+    },
+    {
+      "version": "3.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ajv-formats"
+      }
+    },
+    {
+      "version": "8.20.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ajv"
+      }
+    },
+    {
+      "version": "7.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ansi-escapes"
+      }
+    },
+    {
+      "version": "6.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ansi-regex"
+      }
+    },
+    {
+      "version": "6.2.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ansi-styles"
+      }
+    },
+    {
+      "version": "7.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ansi-styles"
+      }
+    },
+    {
+      "version": "2.11.43",
+      "package": {
+        "ecosystem": "npm",
+        "name": "baseline-browser-mapping"
+      }
+    },
+    {
+      "version": "0.5.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "beasties"
+      }
+    },
+    {
+      "version": "2.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "boolbase"
+      }
+    },
+    {
+      "version": "4.29.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "browserslist"
+      }
+    },
+    {
+      "version": "1.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "buffer-from"
+      }
+    },
+    {
+      "version": "1.0.30001832",
+      "package": {
+        "ecosystem": "npm",
+        "name": "caniuse-lite"
+      }
+    },
+    {
+      "version": "6.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "chalk"
+      }
+    },
+    {
+      "version": "2.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "chardet"
+      }
+    },
+    {
+      "version": "5.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "chokidar"
+      }
+    },
+    {
+      "version": "6.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "chokidar"
+      }
+    },
+    {
+      "version": "5.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "cli-cursor"
+      }
+    },
+    {
+      "version": "3.4.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "cli-spinners"
+      }
+    },
+    {
+      "version": "6.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "cli-truncate"
+      }
+    },
+    {
+      "version": "4.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "cli-width"
+      }
+    },
+    {
+      "version": "9.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "cliui"
+      }
+    },
+    {
+      "version": "0.7.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "colorjs.io"
+      }
+    },
+    {
+      "version": "1.9.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "convert-source-map"
+      }
+    },
+    {
+      "version": "2.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "convert-source-map"
+      }
+    },
+    {
+      "version": "7.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "css-select"
+      }
+    },
+    {
+      "version": "8.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "css-what"
+      }
+    },
+    {
+      "version": "4.4.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "debug"
+      }
+    },
+    {
+      "version": "2.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "detect-libc"
+      }
+    },
+    {
+      "version": "3.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "dom-serializer"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "domelementtype"
+      }
+    },
+    {
+      "version": "6.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "domhandler"
+      }
+    },
+    {
+      "version": "4.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "domutils"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "dts-resolver"
+      }
+    },
+    {
+      "version": "6.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "echarts"
+      }
+    },
+    {
+      "version": "1.5.505",
+      "package": {
+        "ecosystem": "npm",
+        "name": "electron-to-chromium"
+      }
+    },
+    {
+      "version": "10.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "emoji-regex"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "empathic"
+      }
+    },
+    {
+      "version": "5.27.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "enhanced-resolve"
+      }
+    },
+    {
+      "version": "8.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "entities"
+      }
+    },
+    {
+      "version": "9.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "entities"
+      }
+    },
+    {
+      "version": "1.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "environment"
+      }
+    },
+    {
+      "version": "0.28.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "esbuild"
+      }
+    },
+    {
+      "version": "3.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "escalade"
+      }
+    },
+    {
+      "version": "3.1.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fast-deep-equal"
+      }
+    },
+    {
+      "version": "3.0.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fast-string-truncated-width"
+      }
+    },
+    {
+      "version": "3.0.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fast-string-width"
+      }
+    },
+    {
+      "version": "3.1.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fast-uri"
+      }
+    },
+    {
+      "version": "0.2.4",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fast-wrap-ansi"
+      }
+    },
+    {
+      "version": "6.5.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fdir"
+      }
+    },
+    {
+      "version": "1.0.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "flru"
+      }
+    },
+    {
+      "version": "2.3.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "fsevents"
+      }
+    },
+    {
+      "version": "1.0.0-beta.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "gensync"
+      }
+    },
+    {
+      "version": "2.0.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "get-caller-file"
+      }
+    },
+    {
+      "version": "1.7.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "get-east-asian-width"
+      }
+    },
+    {
+      "version": "5.0.0-beta.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "get-tsconfig"
+      }
+    },
+    {
+      "version": "4.2.12",
+      "package": {
+        "ecosystem": "npm",
+        "name": "graceful-fs"
+      }
+    },
+    {
+      "version": "4.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "has-flag"
+      }
+    },
+    {
+      "version": "10.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "hosted-git-info"
+      }
+    },
+    {
+      "version": "12.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "htmlparser2"
+      }
+    },
+    {
+      "version": "9.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "https-proxy-agent"
+      }
+    },
+    {
+      "version": "0.7.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "iconv-lite"
+      }
+    },
+    {
+      "version": "5.2.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "immutable"
+      }
+    },
+    {
+      "version": "4.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "import-meta-resolve"
+      }
+    },
+    {
+      "version": "2.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "is-extglob"
+      }
+    },
+    {
+      "version": "5.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "is-fullwidth-code-point"
+      }
+    },
+    {
+      "version": "4.0.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "is-glob"
+      }
+    },
+    {
+      "version": "2.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "is-interactive"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "is-unicode-supported"
+      }
+    },
+    {
+      "version": "2.7.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "jiti"
+      }
+    },
+    {
+      "version": "10.0.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "js-tokens"
+      }
+    },
+    {
+      "version": "3.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "jsesc"
+      }
+    },
+    {
+      "version": "1.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "json-schema-traverse"
+      }
+    },
+    {
+      "version": "2.2.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "json5"
+      }
+    },
+    {
+      "version": "3.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "jsonc-parser"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-android-arm64"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-darwin-arm64"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-darwin-x64"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-freebsd-x64"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-arm-gnueabihf"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-arm64-gnu"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-arm64-musl"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-x64-gnu"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-x64-musl"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-win32-arm64-msvc"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-win32-x64-msvc"
+      }
+    },
+    {
+      "version": "1.33.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss"
+      }
+    },
+    {
+      "version": "11.4.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "listr2"
+      }
+    },
+    {
+      "version": "3.5.9",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lmdb"
+      }
+    },
+    {
+      "version": "7.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "log-symbols"
+      }
+    },
+    {
+      "version": "8.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "log-update"
+      }
+    },
+    {
+      "version": "11.6.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lru-cache"
+      }
+    },
+    {
+      "version": "1.89.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "lucide"
+      }
+    },
+    {
+      "version": "1.4.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "magic-string"
+      }
+    },
+    {
+      "version": "5.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "mimic-function"
+      }
+    },
+    {
+      "version": "1.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "mri"
+      }
+    },
+    {
+      "version": "2.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "mrmime"
+      }
+    },
+    {
+      "version": "2.1.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ms"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "msgpackr-extract"
+      }
+    },
+    {
+      "version": "1.12.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "msgpackr"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "mute-stream"
+      }
+    },
+    {
+      "version": "3.3.20",
+      "package": {
+        "ecosystem": "npm",
+        "name": "nanoid"
+      }
+    },
+    {
+      "version": "6.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "node-addon-api"
+      }
+    },
+    {
+      "version": "7.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "node-addon-api"
+      }
+    },
+    {
+      "version": "5.2.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "node-gyp-build-optional-packages"
+      }
+    },
+    {
+      "version": "2.0.68",
+      "package": {
+        "ecosystem": "npm",
+        "name": "node-releases"
+      }
+    },
+    {
+      "version": "14.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-package-arg"
+      }
+    },
+    {
+      "version": "3.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "nth-check"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "obug"
+      }
+    },
+    {
+      "version": "7.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "onetime"
+      }
+    },
+    {
+      "version": "10.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ora"
+      }
+    },
+    {
+      "version": "1.6.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "ordered-binary"
+      }
+    },
+    {
+      "version": "0.158.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "oxc-parser"
+      }
+    },
+    {
+      "version": "8.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "parse5-html-rewriting-stream"
+      }
+    },
+    {
+      "version": "8.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "parse5-sax-parser"
+      }
+    },
+    {
+      "version": "8.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "parse5"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "picocolors"
+      }
+    },
+    {
+      "version": "4.0.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "picomatch"
+      }
+    },
+    {
+      "version": "5.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "piscina"
+      }
+    },
+    {
+      "version": "0.2.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "postcss-media-query-parser"
+      }
+    },
+    {
+      "version": "7.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "postcss-safe-parser"
+      }
+    },
+    {
+      "version": "8.5.34",
+      "package": {
+        "ecosystem": "npm",
+        "name": "postcss"
+      }
+    },
+    {
+      "version": "7.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "proc-log"
+      }
+    },
+    {
+      "version": "1.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "proxy-agent-negotiate"
+      }
+    },
+    {
+      "version": "5.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "readdirp"
+      }
+    },
+    {
+      "version": "0.2.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "reflect-metadata"
+      }
+    },
+    {
+      "version": "2.0.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "require-from-string"
+      }
+    },
+    {
+      "version": "1.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "resolve-pkg-maps"
+      }
+    },
+    {
+      "version": "5.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "restore-cursor"
+      }
+    },
+    {
+      "version": "0.30.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "rolldown-plugin-dts"
+      }
+    },
+    {
+      "version": "1.2.19",
+      "package": {
+        "ecosystem": "npm",
+        "name": "rolldown"
+      }
+    },
+    {
+      "version": "1.3.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "rolldown"
+      }
+    },
+    {
+      "version": "7.8.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "rxjs"
+      }
+    },
+    {
+      "version": "2.1.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "safer-buffer"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-all-unknown"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-android-arm"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-android-arm64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-android-riscv64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-android-x64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-darwin-arm64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-darwin-x64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-arm"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-arm64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-musl-arm"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-musl-arm64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-musl-riscv64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-musl-x64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-riscv64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-linux-x64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-unknown-all"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-win32-arm64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded-win32-x64"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass-embedded"
+      }
+    },
+    {
+      "version": "1.108.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sass"
+      }
+    },
+    {
+      "version": "7.8.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "semver"
+      }
+    },
+    {
+      "version": "4.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "signal-exit"
+      }
+    },
+    {
+      "version": "10.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "slice-ansi"
+      }
+    },
+    {
+      "version": "9.0.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "slice-ansi"
+      }
+    },
+    {
+      "version": "1.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "source-map-js"
+      }
+    },
+    {
+      "version": "0.5.21",
+      "package": {
+        "ecosystem": "npm",
+        "name": "source-map-support"
+      }
+    },
+    {
+      "version": "0.6.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "source-map"
+      }
+    },
+    {
+      "version": "0.8.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "source-map"
+      }
+    },
+    {
+      "version": "0.3.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "stdin-discarder"
+      }
+    },
+    {
+      "version": "7.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "string-width"
+      }
+    },
+    {
+      "version": "8.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "string-width"
+      }
+    },
+    {
+      "version": "7.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "strip-ansi"
+      }
+    },
+    {
+      "version": "8.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "supports-color"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sync-child-process"
+      }
+    },
+    {
+      "version": "1.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "sync-message-port"
+      }
+    },
+    {
+      "version": "4.3.5",
+      "package": {
+        "ecosystem": "npm",
+        "name": "tailwindcss"
+      }
+    },
+    {
+      "version": "2.3.6",
+      "package": {
+        "ecosystem": "npm",
+        "name": "tapable"
+      }
+    },
+    {
+      "version": "0.2.17",
+      "package": {
+        "ecosystem": "npm",
+        "name": "tinyglobby"
+      }
+    },
+    {
+      "version": "2.3.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "tslib"
+      }
+    },
+    {
+      "version": "2.8.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "tslib"
+      }
+    },
+    {
+      "version": "2.9.1",
+      "package": {
+        "ecosystem": "npm",
+        "name": "tslib"
+      }
+    },
+    {
+      "version": "6.0.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "typescript"
+      }
+    },
+    {
+      "version": "1.4.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "update-browserslist-db"
+      }
+    },
+    {
+      "version": "8.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "validate-npm-package-name"
+      }
+    },
+    {
+      "version": "6.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "varint"
+      }
+    },
+    {
+      "version": "0.5.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "verkit"
+      }
+    },
+    {
+      "version": "8.3.8",
+      "package": {
+        "ecosystem": "npm",
+        "name": "vite"
+      }
+    },
+    {
+      "version": "1.2.3",
+      "package": {
+        "ecosystem": "npm",
+        "name": "weak-lru-cache"
+      }
+    },
+    {
+      "version": "10.0.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "wrap-ansi"
+      }
+    },
+    {
+      "version": "9.0.2",
+      "package": {
+        "ecosystem": "npm",
+        "name": "wrap-ansi"
+      }
+    },
+    {
+      "version": "1.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "xxhash-wasm"
+      }
+    },
+    {
+      "version": "5.0.8",
+      "package": {
+        "ecosystem": "npm",
+        "name": "y18n"
+      }
+    },
+    {
+      "version": "22.0.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "yargs-parser"
+      }
+    },
+    {
+      "version": "18.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "yargs"
+      }
+    },
+    {
+      "version": "2.2.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "yoctocolors"
+      }
+    },
+    {
+      "version": "0.27.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "yuku"
+      }
+    },
+    {
+      "version": "4.6.7",
+      "package": {
+        "ecosystem": "npm",
+        "name": "zod"
+      }
+    },
+    {
+      "version": "6.1.0",
+      "package": {
+        "ecosystem": "npm",
+        "name": "zrender"
+      }
+    }
+  ]
+}

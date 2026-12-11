@@ -1,0 +1,85 @@
+name: G5 supply-chain
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+      SEMGREP_IMAGE: semgrep/semgrep@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
+      TRIVY_IMAGE: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.24.0'
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Build backend and resolve Maven plugins
+        shell: bash
+        run: |
+          mkdir -p .poc/maven .poc/g5
+          docker build --target maven-toolchain -t unijud-poc:g5-maven -f docker/image/Dockerfile .
+          builder=$(docker image inspect --format '{{.Id}}' unijud-poc:g5-maven)
+          [[ "$builder" =~ ^sha256:[0-9a-f]{64}$ ]]
+          mkdir -p .poc/maven-distribution
+          builder_container=$(docker create "$builder")
+          trap 'docker rm "$builder_container" >/dev/null' EXIT
+          docker cp "$builder_container:/usr/share/maven/lib" .poc/maven-distribution/lib
+          docker cp "$builder_container:/usr/share/maven/boot" .poc/maven-distribution/boot
+          maven=(docker run --rm --user "$(id -u):$(id -g)" -e HOME=/workspace/.poc
+                 --mount "type=bind,source=$PWD,target=/workspace"
+                 --workdir /workspace --entrypoint mvn "$builder"
+                 -B -ntp -Dmaven.repo.local=/workspace/.poc/maven -f backend/pom.xml)
+          "${maven[@]}" clean verify
+          "${maven[@]}" org.apache.maven.plugins:maven-dependency-plugin:3.9.0:resolve-plugins \
+            -DexcludeTransitive=false -DoutputFile=/workspace/.poc/g5/maven-resolution.txt
+      - name: Acquire pinned scanners and build final image
+        shell: bash
+        run: |
+          docker pull "$GITLEAKS_IMAGE"
+          docker pull "$SEMGREP_IMAGE"
+          docker pull "$TRIVY_IMAGE"
+          docker build -t unijud-poc:g5-ci -f docker/image/Dockerfile .
+          image_container=$(docker create unijud-poc:g5-ci)
+          trap 'docker rm "$image_container" >/dev/null' EXIT
+          docker cp "$image_container:/app/app.jar" .poc/g5-final.jar
+      - name: Generate SBOM and query advisories
+        shell: pwsh
+        run: |
+          ./scripts/verify-dependencies.ps1 -Results .poc/g5/dependencies -QueryOsv -PluginResolution .poc/g5/maven-resolution.txt -MavenRepository .poc/maven -ContainerMavenRepository /workspace/.poc/maven -MavenDistribution .poc/maven-distribution -JarPath .poc/g5-final.jar
+      - name: Analyze source, artifacts and local Git references
+        shell: pwsh
+        run: |
+          ./scripts/verify-source.ps1 -GitleaksImage $env:GITLEAKS_IMAGE -SemgrepImage $env:SEMGREP_IMAGE -Results .poc/g5/source -JarPath .poc/g5-final.jar
+          ./scripts/verify-history.ps1 -GitleaksImage $env:GITLEAKS_IMAGE -Report .poc/g5/history.json
+      - name: Analyze operating-system packages
+        shell: pwsh
+        run: |
+          ./scripts/verify-image.ps1 -Image unijud-poc:g5-ci -TrivyImage $env:TRIVY_IMAGE -Results .poc/g5/image
+      - name: Enforce gate
+        shell: pwsh
+        run: ./scripts/assert-g5.ps1 -Reports .poc/g5
+      - name: Preserve sanitized evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: g5-evidence
+          path: .poc/g5/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
