@@ -22,7 +22,7 @@ if (-not (Test-Path -LiteralPath $jar) -or -not (Test-Path -LiteralPath $testRep
 }
 if ($MavenRepository) {
     $repo = (Resolve-Path -LiteralPath $MavenRepository).Path
-    $npmCommand = (Get-Command npm -CommandType Application).Source
+    $npmCommand = Get-Command npm -CommandType Application | Select-Object -First 1 -ExpandProperty Source
     $npmPrefix = @()
 } else {
     $tools = & (Join-Path $PSScriptRoot 'bootstrap.ps1') -PassThru
