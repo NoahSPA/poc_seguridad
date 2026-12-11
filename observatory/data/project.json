@@ -6,13 +6,13 @@
   "phase": "UC-01 a UC-07 verificados para los criterios de la PoC. SEC-001 a SEC-035 tienen estado verificado en la matriz. Siguen abiertos ASVS requisito a requisito, el gate integral de suministro y el cierre operativo.",
   "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-10T22:43:00-03:00 con perfil h2. Surefire XML importado: 55 casos, 54 aprobados, 0 fallos, 0 errores, 1 omitido. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
   "revision": {
-    "label": "8ab3d67 · main",
-    "detail": "GitHub confirma 8ab3d67d91b392e38d32efd246704948d5b2616d en main. El historial se escaneó para ese commit. El JAR de G7 identifica un corte anterior.",
+    "label": "796edfb · ejecución G5",
+    "detail": "El workflow G5 evalúa 796edfb3c3fb702f03f93b0d65b2974b6957ee18. Gitleaks escaneó su historial. El JAR de CI coincide con el build local del corte de SEC-026.",
     "artifact": {
-      "name": "JAR del corte G7",
-      "sha256": "b2e88b85ee9110d51218b3c5fc16cd4a354015d09c5b677bb7956ecd8840c374",
-      "source": "evidence/g7/PERFORMANCE-REPORT.md",
-      "bindsCurrentTree": false
+      "name": "JAR local del corte SEC-026",
+      "sha256": "eec3b4755e0572aa8db5783264d59cfedd5f68f0e588a9b8b3ce1a1150a3b22a",
+      "source": "evidence/g5/G5-SEC026.md",
+      "bindsCurrentTree": true
     }
   },
   "strengths": [

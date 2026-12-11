@@ -767,9 +767,10 @@
     "esperado": "Seguro",
     "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Aprobado en Maven local y dentro del Dockerfile en GitHub Actions tras copiar las fuentes de Angular requeridas por la prueba.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC026-DOCKER"
     ],
     "controlIds": [
       "T10"

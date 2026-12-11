@@ -551,14 +551,33 @@
     "source": "docs/architecture/THREAT-MODEL.md"
   },
   {
+    "id": "EV-SEC026-DOCKER",
+    "type": "prueba",
+    "tool": "Maven Surefire en Docker",
+    "command": "docker build -f docker/image/Dockerfile .",
+    "path": "evidence/g5/G5-SEC026.md",
+    "result": "SEC-026 pasó. El build de la imagen terminó con 54 pruebas aprobadas, cero fallos, cero errores y una prueba de rendimiento omitida.",
+    "executedAt": "2026-12-11T09:53:22-03:00",
+    "revision": "9b424ace505783e66974b8c7571f1e8d42293a8b",
+    "environment": "Docker Desktop Linux amd64 y GitHub Actions",
+    "toolVersion": "Maven 3.10.3",
+    "owner": null,
+    "controlIds": ["T10"],
+    "sha256": "eec3b4755e0572aa8db5783264d59cfedd5f68f0e588a9b8b3ce1a1150a3b22a",
+    "validation": "salida_maven_0",
+    "vigencia": "NO_CALCULABLE",
+    "provenance": "extraido",
+    "source": "evidence/g5/G5-SEC026.md"
+  },
+  {
     "id": "EV-G5-HISTORY",
     "type": "escaneo",
     "tool": "Gitleaks",
     "command": "scripts/verify-history.ps1",
-    "path": "evidence/g5/history-main.json",
-    "result": "Cero hallazgos, salida 0 en el historial inicial publicado y tres referencias locales.",
-    "executedAt": "2026-12-11T09:40:50-03:00",
-    "revision": "8ab3d67d91b392e38d32efd246704948d5b2616d",
+    "path": "evidence/g5/history-sec026.json",
+    "result": "Cero hallazgos, salida 0 en el historial del commit que corrige los permisos de Trivy, con cuatro referencias locales.",
+    "executedAt": "2026-12-11T10:11:00-03:00",
+    "revision": "796edfb3c3fb702f03f93b0d65b2974b6957ee18",
     "environment": "Windows y Docker Desktop, contenedor sin red",
     "toolVersion": "8.30.1",
     "owner": null,
@@ -567,7 +586,7 @@
     "validation": "salida_gitleaks_0",
     "vigencia": "NO_CALCULABLE",
     "provenance": "extraido",
-    "source": "evidence/g5/G5-PUBLICACION.md"
+    "source": "evidence/g5/G5-SEC026.md"
   },
   {
     "id": "EV-G5-TOOLCHAIN",

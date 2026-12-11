@@ -99,3 +99,7 @@ UC-04 verificado con SEC-020 y SEC-021. 38 pruebas aprobadas y revisión indepen
 ## 2026-12-11 12:41 UTC
 
 Se verificó el historial del commit inicial publicado con cero hallazgos de Gitleaks. El primer workflow G5 falló en el build Docker por la ausencia de una plantilla que usa SEC-026. El Observatorio incorpora los SBOM, los escaneos locales, el historial y el resultado remoto. El gate integral G5 sigue fallido por el resultado de CI y los avisos altos del toolchain. [Publicación y verificación](../evidence/g5/G5-PUBLICACION.md)
+
+## 2026-12-11 13:15 UTC
+
+**SEC-026 VERIFICADO EN DOCKER**. El build local y el remoto aprobaron 54 pruebas y omitieron el benchmark condicionado. G5 completó los inventarios y los escaneos. El evaluador rechazó dos avisos altos de Jetty en Maven Site y una advertencia Semgrep en aprovisionamiento Oracle. Se actualizaron la evidencia y el Observatorio. [Ejecución y resultados](../evidence/g5/G5-SEC026.md)

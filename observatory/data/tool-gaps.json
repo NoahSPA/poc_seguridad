@@ -3,9 +3,9 @@
     "id": "TOOL-CI-G5",
     "tool": "GitHub Actions · G5",
     "estado": "FALLIDO",
-    "note": "En el build del Dockerfile, SEC-026 devolvió NoSuchFile al leer la plantilla Angular. La ejecución anterior del mismo job desde el checkout aprobó 54 casos.",
+    "note": "SEC-026 pasó dentro del build Docker. El evaluador G5 rechazó dos avisos altos de Jetty y una advertencia Semgrep en aprovisionamiento Oracle.",
     "provenance": "extraido",
-    "source": "evidence/g5/G5-PUBLICACION.md"
+    "source": "evidence/g5/G5-SEC026.md"
   },
   {
     "id": "TOOL-SUREFIRE-XML",
@@ -51,15 +51,15 @@
     "id": "TOOL-SAST",
     "tool": "SAST",
     "estado": "IMPORTADO",
-    "note": "Semgrep informó dos advertencias SQL revisadas como falsos positivos.",
+    "note": "Semgrep conservó dos advertencias SQL previamente revisadas y reportó una tercera en el aprovisionamiento Oracle.",
     "provenance": "extraido",
-    "source": "evidence/g5/toolchain/source/semgrep.json"
+    "source": "evidence/g5/G5-SEC026.md"
   },
   {
     "id": "TOOL-SCA",
     "tool": "SCA",
     "estado": "IMPORTADO",
-    "note": "OSV y Trivy tienen reportes. El informe del toolchain registra tres avisos altos.",
+    "note": "OSV registró dos avisos altos de Jetty. Trivy registró cero altos o críticos en la imagen.",
     "provenance": "extraido",
     "source": "evidence/g5/G5-TOOLCHAIN.md"
   },
@@ -75,9 +75,9 @@
     "id": "TOOL-SECRETS",
     "tool": "Secret scanning",
     "estado": "IMPORTADO",
-    "note": "Gitleaks verificó el historial inicial publicado, con cero hallazgos.",
+    "note": "Gitleaks verificó el historial del commit evaluado por G5, con cero hallazgos.",
     "provenance": "extraido",
-    "source": "evidence/g5/history-main.json"
+    "source": "evidence/g5/history-sec026.json"
   },
   {
     "id": "TOOL-K6",
