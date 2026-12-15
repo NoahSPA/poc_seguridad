@@ -7,9 +7,9 @@ COPY frontend/angular.json frontend/tsconfig.json ./
 COPY frontend/src/ src/
 RUN npm run build
 
-FROM eclipse-temurin:21.0.13.1_2-jdk-noble@sha256:43151467884a80872f6b3683c08969a8d07188ce3d0c357da52bb7e931c350c1 AS maven-toolchain
-RUN curl -fSsL https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.tar.gz -o /tmp/maven.tar.gz \
-    && echo '7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff  /tmp/maven.tar.gz' | sha512sum -c - \
+FROM eclipse-temurin:25.0.5.1_2-jdk-noble@sha256:acc4d8b32758e9f7d0b00de5ac67a44d84681a4e771f2e7b4519f6d35446614d AS maven-toolchain
+ADD https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.tar.gz /tmp/maven.tar.gz
+RUN echo '7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff  /tmp/maven.tar.gz' | sha512sum -c - \
     && mkdir -p /usr/share/maven \
     && tar -xzf /tmp/maven.tar.gz -C /usr/share/maven --strip-components=1 \
     && rm /tmp/maven.tar.gz
@@ -22,13 +22,16 @@ COPY backend/pom.xml ./
 COPY backend/src/ src/
 COPY --from=frontend /build/frontend/dist/ /build/frontend/dist/
 # SEC-026 inspecciona la plantilla Angular y su componente durante Maven verify.
-COPY --from=frontend /build/frontend/src/app/app.html /build/frontend/src/app/app.ts /build/frontend/src/app/
-RUN --mount=type=cache,target=/root/.m2/repository,sharing=locked mvn -B -ntp clean verify
+COPY --from=frontend /build/frontend/src/app/ /build/frontend/src/app/
+ARG G5_MAVEN_TRACE=0
+RUN --mount=type=cache,target=/root/.m2/repository,sharing=locked \
+    if [ "$G5_MAVEN_TRACE" = 1 ]; then set -- -X; else set --; fi \
+    && mvn -B -ntp "$@" clean verify
 
-FROM eclipse-temurin:21.0.13.1_2-jre-noble@sha256:d8c4be3c3bfbb003cf84ce7ad32dd73533cee8f21bd8a0a1f9a38eaddcdfd443
+FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:5136db48248b6159e43f6f1ce535fa5d06eb8848f1afbb13d31f4ac1c7f8cc66
 # USN-9730-1: fijar la misma versión corregida en los paquetes de glibc presentes.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade \
+    && apt-get install -y --no-install-recommends curl \
        libc6=2.39-0ubuntu8.13 libc-bin=2.39-0ubuntu8.13 locales=2.39-0ubuntu8.13 \
     && for package in libc6 libc-bin locales; do \
          test "$(dpkg-query -W -f='${Version}' "$package")" = '2.39-0ubuntu8.13' || exit 1; \

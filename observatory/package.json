@@ -10,7 +10,7 @@
     "validate": "node scripts/validate.mjs",
     "serve": "node scripts/serve.mjs",
     "export": "node scripts/export.mjs",
-    "test": "node --test tests/rules.test.mjs tests/surefire.test.mjs tests/clock.test.mjs"
+    "test": "node --test tests/rules.test.mjs tests/surefire.test.mjs tests/clock.test.mjs tests/transit-metrics.test.mjs"
   },
   "engines": {
     "node": ">=20"

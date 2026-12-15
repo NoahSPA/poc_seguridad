@@ -187,7 +187,7 @@ if (Test-Path -LiteralPath $jar -PathType Leaf) {
     $env:POC_AUDIT_DB_OWNER_PASSWORD = $newValues['POC_AUDIT_DB_OWNER_PASSWORD']
     $env:POC_AUDIT_DB_WRITER_PASSWORD = $newValues['POC_AUDIT_DB_WRITER_PASSWORD']
     $env:POC_AUDIT_DB_READER_PASSWORD = $newValues['POC_AUDIT_DB_READER_PASSWORD']
-    $javaHome = Join-Path $projectRoot '.tools/jdk-21.0.13.1+2'
+    $javaHome = Join-Path $projectRoot '.tools/jdk-25.0.5.1+2'
     $java = if (Test-Path -LiteralPath (Join-Path $javaHome 'bin/java.exe')) {
         Join-Path $javaHome 'bin/java.exe'
     } else {

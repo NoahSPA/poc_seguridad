@@ -14,7 +14,7 @@ O con PowerShell explícito, desde la raíz del repositorio:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\docker\scripts\test-oracle-sys.ps1
 ```
 
-Si reporta `SYS autenticado: OK`, la clave en `.poc/docker-secrets/bd/ORACLE_PASSWORD` es la correcta para el contenedor `poc-oracle19c`. El fallo suele estar en el cliente (rol, service name o puerto).
+Si reporta `SYS autenticado: OK`, la clave en `.poc/docker-secrets/bd/ORACLE_PASSWORD` corresponde al contenedor indicado. El arranque completo usa `unijud-oracle`. La base suelta de depuración usa `poc-oracle19c`. Pasa ese nombre con `-ContainerName` si no es el predeterminado del script. El fallo suele estar en el cliente (rol, service name o puerto).
 
 ## SQL Developer (recomendado)
 

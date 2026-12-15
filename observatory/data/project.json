@@ -3,15 +3,15 @@
   "name": "UNIJUD Security Reference Architecture",
   "provenance": "declarado",
   "source": "docs/IMPLEMENTATION-PLAN.md",
-  "phase": "UC-01 a UC-07 verificados para los criterios de la PoC. SEC-001 a SEC-035 tienen estado verificado en la matriz. Siguen abiertos ASVS requisito a requisito, el gate integral de suministro y el cierre operativo.",
-  "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-10T22:43:00-03:00 con perfil h2. Surefire XML importado: 55 casos, 54 aprobados, 0 fallos, 0 errores, 1 omitido. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
+  "phase": "En la PoC se verificaron UC-01 a UC-07, SEC-001 a SEC-035, 21 requisitos ASVS exactos y GAP-LOG-SECRETS. G1 verificó dos builds limpios y UC-01 por HTTPS contra un PDB Oracle nuevo.",
+  "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-11T12:42:00-03:00 con perfil h2. Surefire XML importado: 74 casos, 73 aprobados, 0 fallos, 0 errores, 1 omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
   "revision": {
-    "label": "796edfb · ejecución G5",
-    "detail": "El workflow G5 evalúa 796edfb3c3fb702f03f93b0d65b2974b6957ee18. Gitleaks escaneó su historial. El JAR de CI coincide con el build local del corte de SEC-026.",
+    "label": "43c74b8 · G1 con Oracle",
+    "detail": "El manifiesto de G1 identifica los 102 archivos congelados del corte. El JAR de ambos builds coincide con el ejecutado contra el PDB. G5 conserva la evidencia de su propia revisión.",
     "artifact": {
-      "name": "JAR local del corte SEC-026",
-      "sha256": "eec3b4755e0572aa8db5783264d59cfedd5f68f0e588a9b8b3ce1a1150a3b22a",
-      "source": "evidence/g5/G5-SEC026.md",
+      "name": "JAR de G1 ejecutado contra Oracle",
+      "sha256": "3aa57c2c953804f629abd6471ae7cc3a559a5f460cfadb13734efe3c798b332b",
+      "source": "evidence/g1/ORACLE.md",
       "bindsCurrentTree": true
     }
   },
@@ -21,13 +21,13 @@
     "La bitácora usa cuentas separadas y el arranque Docker falla si falta el acceso a una bitácora ya inicializada."
   ],
   "weaknesses": [
-    "La integración de la aplicación con Oracle en Compose sigue pendiente de evidencia E2E.",
-    "Falta evaluar ASVS 5.0.0 requisito a requisito. G5 registra avisos altos en el toolchain pese a contar con SBOM y reportes.",
+    "La creación de una CDB nueva en el Compose principal agotó la espera. Queda pendiente la entrega reservada con auditoría durable en Oracle.",
+    "Los capítulos ASVS siguen pendientes de evaluación requisito a requisito. G5 registra avisos altos de Jetty en Maven Site pese a contar con SBOM y reportes.",
     "El commit identifica el historial escaneado. Los builds y pruebas anteriores conservan su identidad de corte."
   ],
   "milestones": [
-    "Verificar en Compose los flujos de la aplicación y la persistencia con Oracle.",
-    "Resolver la evaluación requisito a requisito de ASVS.",
+    "Repetir la creación de una CDB nueva en Compose y verificar la entrega reservada y la persistencia con Oracle.",
+    "Evaluar los requisitos ASVS representados por capítulo.",
     "Confirmar el resultado de CI y mantener los avisos de suministro trazables.",
     "Preparar el cierre operativo y la aceptación humana."
   ]

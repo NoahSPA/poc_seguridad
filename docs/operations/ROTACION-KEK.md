@@ -2,9 +2,9 @@
 
 ## Prueba con fixtures en memoria
 
-Ejecuta `.\scripts\start.ps1 -ReservedFixtures -EncryptedFixtures`. Define las claves temporales de login y entra como `lector-civil`. En HTTPS local consulta `GET /api/v1/causas/reservadas/contenido/verificacion?rit=C-310-2026` con esa sesión. La API devuelve `204` vacío tras autenticar el documento en el servidor. El arranque por defecto genera una KEK temporal de 32 bytes para `V1` si el operador no ha configurado una, y usa H2 en memoria. Las siguientes ejecuciones pueden generar otros fixtures y otras claves.
+Ejecuta `.\scripts\start.ps1 -ReservedFixtures -EncryptedFixtures` con el Oracle aislado ya creado. Define las claves temporales de login y entra como `lector-civil`. En HTTPS local consulta `GET /api/v1/causas/reservadas/contenido/verificacion?rit=C-310-2026` con esa sesión. La API devuelve `204` vacío tras autenticar el documento en el servidor. La KEK sale de `.poc/docker-secrets/crypto/POC_KEK_V1`. El lanzador no genera una clave temporal.
 
-Las variables `POC_KEK_V1`, `POC_KEK_V2` y equivalentes se aprovisionan fuera del repositorio. Cada una contiene 32 bytes aleatorios codificados Base64. `POC_ACTIVE_KEK_VERSION` elige el identificador de escritura. El arranque consulta las variables existentes antes de generar una clave para la BD en memoria. La aplicación verifica la URL JDBC efectiva antes de usar una clave generada automáticamente para sembrar o rotar sobres. El operador de un entorno persistente proporciona y custodia las claves requeridas.
+Las variables `POC_KEK_V1`, `POC_KEK_V2` y equivalentes se aprovisionan fuera del repositorio. Cada una contiene 32 bytes aleatorios codificados Base64. `POC_ACTIVE_KEK_VERSION` elige el identificador de escritura. El operador custodia esas claves. Una clave nueva no se inventa para sembrar sobres en Oracle.
 
 ## Rotación en una BD aislada persistente
 
@@ -15,4 +15,4 @@ Las variables `POC_KEK_V1`, `POC_KEK_V2` y equivalentes se aprovisionan fuera de
 
 Cada cambio de envoltura se aplica a la fila correspondiente. Una interrupción puede dejar temporalmente una mezcla de versiones válidas. Al restaurar las claves requeridas, repetir la rotación con la misma versión objetivo procesa las filas pendientes. Ante indisponibilidad de KEK, falta de integridad o versiones desconocidas, el acceso a contenido falla de forma cerrada. Una clave nueva no sustituye material perdido para los sobres antiguos.
 
-Para auditar la prueba SEC-017, ejecuta `.\scripts\start.ps1 -BuildOnly`. La suite crea una cuenta separada con `SELECT` sobre `documento_reservado` por el tiempo de la prueba y la elimina al concluir. La PoC conserva H2 embebida. La demostración de acceso al sobre no requiere abrir la consola H2 a red.
+Para auditar la prueba SEC-017, ejecuta `.\scripts\start.ps1 -BuildOnly`. La suite crea una cuenta separada con `SELECT` sobre `documento_reservado` por el tiempo de la prueba y la elimina al concluir. Esa suite no abre el listener de Oracle.

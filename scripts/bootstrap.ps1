@@ -1,6 +1,6 @@
 #Requires -Version 7.4
 [CmdletBinding()]
-param([switch]$PassThru)
+param([switch]$PassThru, [switch]$NodeOnly)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -52,9 +52,13 @@ function Install-ToolArchive {
 $nodeRoot = Install-ToolArchive -Name 'Node.js 24.24.0' -Directory 'node-v24.24.0-win-x64' `
     -Url 'https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip' -Algorithm SHA256 `
     -Hash '97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc'
-$javaRoot = Install-ToolArchive -Name 'Temurin 21.0.13.1+2' -Directory 'jdk-21.0.13.1+2' `
-    -Url 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip' -Algorithm SHA256 `
-    -Hash 'bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2'
+if ($NodeOnly) {
+    if ($PassThru) { [pscustomobject]@{ Node = $nodeRoot; Cache = (Join-Path $toolRoot 'cache') } }
+    return
+}
+$javaRoot = Install-ToolArchive -Name 'Temurin 25.0.5.1+2' -Directory 'jdk-25.0.5.1+2' `
+    -Url 'https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip' -Algorithm SHA256 `
+    -Hash '849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b'
 $mavenRoot = Install-ToolArchive -Name 'Apache Maven 3.10.3' -Directory 'apache-maven-3.10.3' `
     -Url 'https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.zip' -Algorithm SHA512 `
     -Hash '008350813d96c3c8acfb9aab794f4ee6604d6834a48b313201a4dbd37836b65b1a116dd1f70a6352155fd9cde0296574beb00ee74e9d3484ecd233932d298fe9'

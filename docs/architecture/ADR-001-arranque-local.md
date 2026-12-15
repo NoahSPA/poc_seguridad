@@ -16,4 +16,4 @@ El arranque requiere acceso a los orígenes oficiales en la primera compilación
 
 ## Seguimiento del arranque con Compose
 
-La modalidad Docker conserva el origen HTTPS único y el catálogo H2 en memoria. La bitácora persiste en un volumen separado y su disponibilidad se comprueba con los roles limitados de la aplicación antes de indicar que el arranque terminó. Se fijó Flyway 13.13.0 mediante la propiedad del BOM para conservar H2 2.4.240 y el formato del archivo existente. Se verificaron las cinco migraciones del catálogo y la reapertura de la bitácora. [Revisión y evidencia](../../evidence/docker/REVISION.md)
+La modalidad vigente conserva el origen HTTPS único y el catálogo en Oracle 19c aislado. La bitácora persiste en el mismo servicio, con cuentas separadas, y su disponibilidad se comprueba con los roles limitados de la aplicación antes de indicar que el arranque terminó. [Revisión y evidencia](../../evidence/docker/REVISION.md) · [ADR-009](ADR-009-oracle-runtime.md)

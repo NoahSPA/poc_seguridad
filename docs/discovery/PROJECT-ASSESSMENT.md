@@ -2,6 +2,14 @@
 
 La demo está prevista para el viernes 18 de diciembre de 2026. El diagnóstico del estado actual está **VERIFICADO**. Las secciones de inspección inicial conservan la línea base histórica del 10 de diciembre.
 
+## Reevaluación de Transit · 14 de diciembre de 2026
+
+La base Git `43c74b8dfd9f0c81fc44c44616fecc92356517bc` tenía cambios locales, incluido el movimiento a `shareds/cryptography/transit`. El vertical se apoya en Spring Boot 4, Java 25, Oracle 19c y OpenBao 2.7.3. La consulta TLS confirmó instancia inicializada y desellada, Raft y Shamir 3 de 5. El respaldo Oracle, la restauración conjunta y la activación quedan pendientes. Se prioriza UC-03 con las dependencias de autorización y auditoría de UC-02 y UC-07, y se mantienen los criterios existentes de UC-01 y UC-04–06. [Auditoría](../security/crypto/AUDITORIA-JAVA-OPENBAO.md) · [Evidencia](../../evidence/crypto/HARDENING-2026-12-14.md)
+
+## Reevaluación de G1 · 11 de diciembre de 2026
+
+El bootstrap verifica las herramientas, Angular instala desde el lockfile y Maven empaqueta el frontend. El corte Oracle mantiene H2 para la suite. Dos instalaciones limpias produjeron el mismo JAR y UC-01 pasó por HTTPS contra un PDB Oracle 19c nuevo. La creación completa de una CDB nueva en Docker sigue pendiente de repetición. [Evidencia G1](../../evidence/g1/ORACLE.md) · [Inventario vigente](TECHNOLOGY-INVENTORY.md) · [ADR-009](../architecture/ADR-009-oracle-runtime.md)
+
 ## Reinspección previa al corte de identidad
 
 El 10 de diciembre de 2026 a las 15:02 UTC se encontraron el backend Spring Boot, el frontend Angular, scripts de arranque y el JAR local de la primera demostración. `git status --short` confirmó que el directorio aún carece de metadatos Git. El paquete de skills dejó `AGENTS.md` y `SECURITY.md` en la raíz y restauró el texto inicial del plan maestro. El plan actualizado conserva esos requisitos y propuestas, con un enlace a la [evidencia histórica del arranque](../../evidence/uc-01/ARRANQUE-LOCAL.md).
@@ -94,3 +102,7 @@ Estructura mínima propuesta al iniciar el código: `backend/` y `frontend/` con
 | `SECURITY.md` | `9e502ccd36764e7ef437599a89334a04841d6d6d3269af2c32f393a8ea4435ed` |
 
 El espacio de trabajo carece de aplicación ejecutable. El alcance de la verificación fue documental y de disponibilidad de herramientas.
+
+## Seguimiento de operabilidad del 14/12/2026
+
+El checkout contiene `backend/`, `frontend/` y `observatory/`. La distribución histórica, un solo JAR con Angular integrado, sigue disponible. Los nuevos lanzadores permiten procesos Angular y observatorio separados. Oracle y el aprovisionamiento de auditoría son dependencias del backend. La matriz RUN conserva las diferencias entre inicio de procesos, build, validación de evidencia y cobertura funcional. [Matriz RUN](../../evidence/run/VALIDACION.md)

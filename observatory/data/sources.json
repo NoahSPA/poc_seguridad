@@ -6,7 +6,10 @@
   {"id": "SRC-PUBLISH", "path": "evidence/g5/G5-PUBLICACION.md", "role": "Publicación, commit y alcance del escaneo histórico", "trust": "informe", "provenance": "extraido", "source": "evidence/g5/history-main.json"},
   {"id": "SRC-G5-TOOLCHAIN", "path": "evidence/g5/G5-TOOLCHAIN.md", "role": "Inventarios, escaneos y estado del gate integral", "trust": "informe", "provenance": "extraido", "source": "evidence/g5/G5-TOOLCHAIN.md"},
   {"id": "SRC-G5-SEC026", "path": "evidence/g5/G5-SEC026.md", "role": "Corrección de SEC-026 y nueva ejecución de G5", "trust": "informe", "provenance": "extraido", "source": "evidence/g5/G5-SEC026.md"},
+  {"id": "SRC-G5-REEJECUCION", "path": "evidence/g5/G5-REEJECUCION-2026-12-11.md", "role": "Reejecución local, aviso Oracle y vigencia de Jetty y Guava", "trust": "informe", "provenance": "extraido", "source": "evidence/g5/G5-REEJECUCION-2026-12-11.md"},
+  {"id": "SRC-G5-ALCANCE", "path": "evidence/g5/alcance-2026-12-11/gate.json", "role": "Resultado del evaluador de G5 y clasificación por alcance", "trust": "informe", "provenance": "extraido", "source": "evidence/g5/G5-ALCANCE-2026-12-11.md"},
   {"id": "SRC-G7", "path": "evidence/g7/PERFORMANCE-REPORT.md", "role": "Único cierre de rendimiento usado por G7", "trust": "informe", "provenance": "extraido", "source": "evidence/g7/PERFORMANCE-REPORT.md"},
   {"id": "SRC-CSV", "path": "evidence/g7/percentiles.csv", "role": "Muestras por lote. No se agregan como cifra oficial salvo el descifrado marcado inferido.", "trust": "datos", "provenance": "extraido", "source": "evidence/g7/percentiles.csv"},
-  {"id": "SRC-CODE", "path": "backend/src/main/java", "role": "Anotaciones de API contrastadas de forma puntual", "trust": "código", "provenance": "extraido", "source": "backend/src/main/java"}
+  {"id": "SRC-CODE", "path": "backend/src/main/java", "role": "Anotaciones de API contrastadas de forma puntual", "trust": "código", "provenance": "extraido", "source": "backend/src/main/java"},
+  {"id": "SRC-GUIA", "path": "docs/operations/GUIA-RAPIDA.md", "role": "Pasos de Docker, front, back y carga de tablas.", "trust": "documento del equipo", "provenance": "declarado", "source": "docs/operations/GUIA-RAPIDA.md"}
 ]

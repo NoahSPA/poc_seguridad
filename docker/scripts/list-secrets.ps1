@@ -5,6 +5,7 @@ param([switch]$GenerateMissing)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . (Join-Path $PSScriptRoot 'secrets-layout.ps1')
+. (Join-Path $projectRoot 'scripts/totp-code.ps1')
 $layout = Initialize-UnijudSecretLayout -ProjectRoot $projectRoot
 
 $appSecrets = $layout.SistemaNames | ForEach-Object {
@@ -15,6 +16,12 @@ $appSecrets = $layout.SistemaNames | ForEach-Object {
             'POC_AUDITOR_PASSWORD' { 'auditor-demo' }
             'POC_ADMIN_PASSWORD' { 'admin-demo' }
             'POC_SOPORTE_PASSWORD' { 'soporte-demo' }
+            'POC_LOGIN_TOTP_SECRET' { 'TOTP consulta-demo' }
+            'POC_RESERVED_CIVIL_TOTP_SECRET' { 'TOTP lector-civil' }
+            'POC_RESERVED_LABOR_TOTP_SECRET' { 'TOTP lector-laboral' }
+            'POC_AUDITOR_TOTP_SECRET' { 'TOTP auditor-demo' }
+            'POC_ADMIN_TOTP_SECRET' { 'TOTP admin-demo' }
+            'POC_SOPORTE_TOTP_SECRET' { 'TOTP soporte-demo' }
         } }
 }
 $dbSecrets = $layout.DbNames | ForEach-Object {
@@ -30,6 +37,11 @@ $cryptoSecrets = @(@{ Name = 'POC_KEK_V1'; Kind = 'crypto'; Detail = 'KEK V1 Bas
 $all = $appSecrets + $dbSecrets + $cryptoSecrets
 
 function New-SyntheticSecretValue([string]$name) {
+    if ($name -like '*_TOTP_SECRET') {
+        $bytes = New-Object byte[] 20
+        [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+        return ConvertTo-UnijudBase32 -Bytes $bytes
+    }
     if ($name -eq 'POC_KEK_V1') {
         $bytes = New-Object byte[] 32
         [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)

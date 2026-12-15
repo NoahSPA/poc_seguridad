@@ -1,0 +1,25 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); create()">
+  <div>
+    <label for="rit-alta-reservada">RIT de la causa</label>
+    <input id="rit-alta-reservada" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-521-2026" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Crear causa reservada</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else {
+    @if (activity.message()) {
+      <p class="notice">{{ activity.message() }}</p>
+    }
+    @if (reservedCase(); as reserved) {
+      <section class="panel" aria-labelledby="reserved-heading">
+        <h2 id="reserved-heading">Causa {{ reserved.rit }}</h2>
+        <dl>
+          <div><dt>Clasificación</dt><dd>{{ reserved.clasificacion }}</dd></div>
+        </dl>
+      </section>
+    }
+  }
+</div>

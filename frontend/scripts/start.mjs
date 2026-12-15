@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const frontend = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendored = join(frontend, '..', '.tools', 'node-v24.24.0-win-x64', 'node.exe');
 const node = existsSync(vendored) ? vendored : process.execPath;
-const child = spawn(node, [join(frontend, 'node_modules', '@angular', 'cli', 'bin', 'ng.js'), 'serve'], {
+const child = spawn(node, [join(frontend, 'node_modules', '@angular', 'cli', 'bin', 'ng.js'), 'serve', ...process.argv.slice(2)], {
   cwd: frontend,
   stdio: 'inherit',
 });

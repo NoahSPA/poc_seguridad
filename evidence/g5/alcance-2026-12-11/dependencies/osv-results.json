@@ -1,0 +1,120 @@
+{
+  "matches": [
+    {
+      "ecosystem": "Maven",
+      "package": "org.eclipse.jetty:jetty-http",
+      "modified": "2026-09-10T03:50:42.440988Z",
+      "advisory": "GHSA-355h-qmc2-wpwf",
+      "version": "9.4.58.v20250814"
+    },
+    {
+      "ecosystem": "Maven",
+      "package": "org.eclipse.jetty:jetty-http",
+      "modified": "2026-09-10T03:50:19.940231Z",
+      "advisory": "GHSA-qh8g-58pp-2wxh",
+      "version": "9.4.58.v20250814"
+    },
+    {
+      "ecosystem": "Maven",
+      "package": "org.eclipse.jetty:jetty-security",
+      "modified": "2026-09-10T03:51:10.292148Z",
+      "advisory": "GHSA-2fvj-hgj9-j2gr",
+      "version": "9.4.58.v20250814"
+    },
+    {
+      "ecosystem": "Maven",
+      "package": "org.eclipse.jetty:jetty-server",
+      "modified": "2026-09-10T03:51:11.096731Z",
+      "advisory": "GHSA-7p3p-8qv8-m2vh",
+      "version": "9.4.58.v20250814"
+    }
+  ],
+  "positiveControl": {
+    "query": {
+      "package": {
+        "name": "org.apache.logging.log4j:log4j-core",
+        "ecosystem": "Maven"
+      },
+      "version": "2.14.1"
+    },
+    "advisories": [
+      "GHSA-3pxv-7cmr-fjr4",
+      "GHSA-6hg6-v5c8-fphq",
+      "GHSA-7rjr-3q55-vv33",
+      "GHSA-8489-44mv-ggj8",
+      "GHSA-h383-gmxw-35v2",
+      "GHSA-jfh8-c2jp-5v3q",
+      "GHSA-p6xc-xr62-6r2g",
+      "GHSA-vc5p-v9hr-52mj"
+    ]
+  },
+  "utc": "2026-12-11T19:38:22.6499342Z",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "advisories": [
+    {
+      "aliases": [
+        "CVE-2026-10050"
+      ],
+      "withdrawn": null,
+      "id": "GHSA-2fvj-hgj9-j2gr",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "level": "HIGH",
+      "summary": "Eclipse Jetty Digest Authentication: ISO-8859-1 lossy encoding allows authentication bypass via character substitution"
+    },
+    {
+      "aliases": [
+        "CVE-2026-2332"
+      ],
+      "withdrawn": null,
+      "id": "GHSA-355h-qmc2-wpwf",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "level": "HIGH",
+      "summary": "Jetty has HTTP Request Smuggling via Chunked Extension Quoted-String Parsing"
+    },
+    {
+      "aliases": [
+        "CVE-2026-6790"
+      ],
+      "withdrawn": null,
+      "id": "GHSA-7p3p-8qv8-m2vh",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "level": "MODERATE",
+      "summary": "Eclipse Jetty: HTTP Authority/Host mismatch"
+    },
+    {
+      "aliases": [
+        "CVE-2024-6763"
+      ],
+      "withdrawn": null,
+      "id": "GHSA-qh8g-58pp-2wxh",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "level": "MODERATE",
+      "summary": "Eclipse Jetty URI parsing of invalid authority"
+    }
+  ],
+  "queried": 697
+}

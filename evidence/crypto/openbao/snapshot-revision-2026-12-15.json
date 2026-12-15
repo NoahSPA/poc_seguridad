@@ -1,0 +1,14 @@
+{
+  "scriptSha256": "840071305bf15c93afa2a6ed92b1b55d88c1abac6e76485be9b9efefe1012bb9",
+  "limitations": "Prueba con CLI y snapshot simulados. La primera ejecución en sandbox falló por ACL; la repetición con permisos de Windows aprobó. No demuestra respaldo ni restauración de la instancia activa.",
+  "revision": "43c74b8dfd9f0c81fc44c44616fecc92356517bc",
+  "command": "pwsh -NoProfile -File infra/crypto-poc/tests/test-save-snapshot.ps1",
+  "results": [
+    "SNAPSHOT-LOCAL-PRELIMINARY-PASS",
+    "SNAPSHOT-DOCKER-CANDIDATE-PASS",
+    "SNAPSHOT-WRONG-CLUSTER-PASS",
+    "SNAPSHOT-REVOCATION-FAIL-CLOSED-PASS"
+  ],
+  "exitCode": 0,
+  "utc": "2026-12-15T00:53:29.4307433Z"
+}

@@ -1,0 +1,16 @@
+spring:
+  config:
+    activate:
+      on-profile: crypto-lab
+  datasource:
+    username: UNIJUD_APP
+    hikari:
+      connection-init-sql: ALTER SESSION SET CURRENT_SCHEMA=JUDICIAL_OWNER
+  flyway:
+    enabled: false
+
+poc:
+  crypto:
+    seed-fixtures: false
+    rotate-keys: false
+    ephemeral-kek: false

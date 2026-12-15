@@ -1,0 +1,99 @@
+{
+  "recordedUtc": "2026-12-15T00:21:17.2118341Z",
+  "revision": "43c74b8dfd9f0c81fc44c44616fecc92356517bc",
+  "state": "working-tree-with-listed-file-hashes",
+  "environment": {
+    "host": "Windows, Docker Desktop Linux",
+    "powershell": "7.7.0",
+    "docker": "Docker version 29.7.2, build a7dcaa6"
+  },
+  "originalReadOnlyStatus": {
+    "initialized": true,
+    "sealed": false,
+    "command": "docker exec unijud-crypto-poc-openbao-1 bao status -format=json",
+    "limits": "Estado con TLS y sin operación Transit. El resultado filtrado omite el ID del clúster. Sin comprobación de la custodia, snapshot o Oracle.",
+    "hasClusterId": true,
+    "version": "2.7.3",
+    "utc": "2026-12-15T00:20:03.2207349Z",
+    "exitCode": 0,
+    "storage": "raft"
+  },
+  "identity": {
+    "tokenInitialTtlSeconds": 20,
+    "results": [
+      "ACL-06-REJECTIONS-PASS",
+      "ID-LOGIN-PASS",
+      "ID-ONE-USE-PASS",
+      "ID-AGENT-SINK-PASS",
+      "ID-RENEWAL-BEYOND-INITIAL-TTL-PASS",
+      "ID-EXPIRED-AND-NO-IDENTITY-REJECTED-PASS",
+      "ID-REAUTH-SAME-PROCESS-PASS"
+    ],
+    "command": "./infra/crypto-poc/tests/test-identity-contract.ps1",
+    "tokenMaximumTtlSeconds": 50,
+    "limits": "OpenBao y Agent reales aislados; CLI de la prueba emite el wrapping. No se ejecutó el publicador PowerShell en Linux ni el flujo Spring Boot conectado al Agent. No se aplicaron ACL al original.",
+    "network": "none",
+    "exitCode": 0,
+    "image": "quay.io/openbao/openbao@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9",
+    "tls": "CA efímera verificada; loopback interno del contenedor"
+  },
+  "snapshot": {
+    "command": "./infra/crypto-poc/tests/test-save-snapshot.ps1",
+    "exitCode": 0,
+    "limits": "CLI y Raft simulados. ACL, sistema de archivos, hashes y lógica del script ejecutados en Windows. Sin snapshot real, prueba positiva de ACL backup, revocación real, respaldo Oracle ni restauración.",
+    "results": [
+      "SNAPSHOT-LOCAL-PRELIMINARY-PASS",
+      "SNAPSHOT-DOCKER-CANDIDATE-PASS",
+      "SNAPSHOT-WRONG-CLUSTER-PASS",
+      "SNAPSHOT-REVOCATION-FAIL-CLOSED-PASS"
+    ],
+    "reverifiedUtc": "2026-12-15T00:45:26.5645687Z"
+  },
+  "powershellSyntax": {
+    "result": "CRYPTO-POWERSHELL-PARSE-PASS",
+    "command": "Parser.ParseFile para infra/crypto-poc/scripts/*.ps1 e infra/crypto-poc/tests/*.ps1",
+    "exitCode": 0
+  },
+  "files": [
+    {
+      "path": "infra/crypto-poc/config/app-agent.hcl",
+      "sha256": "0f883b576a1c26df4d2fa16405bc5d3c92a1a8426ea6b9adf3619c86e8bcad09"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app.hcl",
+      "sha256": "8f2f4a06831f3eada58f78517abaea1e33af79a04df4e7a1002a45484a4164a3"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app-secret-id-issuer.hcl",
+      "sha256": "328a0d424c49b486ac778c101a751d29b95c8e2c146030c8da29098365ce3af8"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app-renewal.hcl",
+      "sha256": "8ad42171cfa98028c29bc65cd16ac7c1c0c0f1bc5548afc44ab26f06c620bd80"
+    },
+    {
+      "path": "infra/crypto-poc/policies/backup-cleanup.hcl",
+      "sha256": "52e49af2915a6e10251a77a4d40f51f19ff2247c99bb0ccad6e02ee67ae15ee8"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/publish-app-secret-id.ps1",
+      "sha256": "ef7526b2c6b6ec2240bb66823fb8688bf6701b9560b4ec094ec9d5700e6f1622"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/save-snapshot.ps1",
+      "sha256": "840071305bf15c93afa2a6ed92b1b55d88c1abac6e76485be9b9efefe1012bb9"
+    },
+    {
+      "path": "infra/crypto-poc/tests/identity-contract.sh",
+      "sha256": "5e9cd2bda27e25a00628beb7d4667e7485881e094ad67a364f6b61f2b86e4cc4"
+    },
+    {
+      "path": "infra/crypto-poc/tests/test-identity-contract.ps1",
+      "sha256": "60055b5b2b2a58ff741d1c9f4e8267d88ff756a37604c94fc8e024342647fa86"
+    },
+    {
+      "path": "infra/crypto-poc/tests/test-save-snapshot.ps1",
+      "sha256": "1636d252266fc73ae29f61695d58c846091b8bf5dc57681f7bc087e9f23212c3"
+    }
+  ]
+}

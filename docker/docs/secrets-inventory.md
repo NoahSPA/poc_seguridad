@@ -5,7 +5,7 @@ Estructura obligatoria bajo `.poc/docker-secrets/`:
 | Carpeta | Contenido | No debe incluir |
 | --- | --- | --- |
 | **`bd/`** | Oracle: `ORACLE_PASSWORD`, `ORACLE_JUDICIAL_PASSWORD`, `POC_AUDIT_DB_*` | Claves de login HTTP |
-| **`sistema/`** | Cuentas demo UI: `POC_LOGIN_PASSWORD`, `POC_RESERVED_*`, `POC_AUDITOR_PASSWORD`, `POC_ADMIN_PASSWORD`, `POC_SOPORTE_PASSWORD` | Usuarios Oracle |
+| **`sistema/`** | Cuentas demo UI: claves `POC_*_PASSWORD` y secretos TOTP `POC_*_TOTP_SECRET` | Usuarios Oracle |
 | **`crypto/`** | `POC_KEK_V1` (cifrado de sobres) | Contraseñas de login ni de BD |
 
 Compose y scripts **solo** leen cada archivo desde su carpeta (`docker/scripts/secrets-layout.ps1`). Un layout antiguo con archivos sueltos en la raíz se migra al arrancar `scripts/start.ps1` o `scripts/list-secrets.ps1`.
@@ -30,6 +30,12 @@ Compose y scripts **solo** leen cada archivo desde su carpeta (`docker/scripts/s
 | `POC_AUDITOR_PASSWORD` | `auditor-demo` |
 | `POC_ADMIN_PASSWORD` | `admin-demo` |
 | `POC_SOPORTE_PASSWORD` | `soporte-demo` |
+| `POC_LOGIN_TOTP_SECRET` | TOTP de `consulta-demo` |
+| `POC_RESERVED_CIVIL_TOTP_SECRET` | TOTP de `lector-civil` |
+| `POC_RESERVED_LABOR_TOTP_SECRET` | TOTP de `lector-laboral` |
+| `POC_AUDITOR_TOTP_SECRET` | TOTP de `auditor-demo` |
+| `POC_ADMIN_TOTP_SECRET` | TOTP de `admin-demo` |
+| `POC_SOPORTE_TOTP_SECRET` | TOTP de `soporte-demo` |
 
 ## `crypto/`
 

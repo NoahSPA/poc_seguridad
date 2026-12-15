@@ -1,0 +1,18 @@
+<form class="form-grid" (submit)="$event.preventDefault(); load()">
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Ver ejemplo sintético</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else {
+    @if (activity.message()) {
+      <p class="notice">{{ activity.message() }}</p>
+    }
+    @if (simulation(); as sample) {
+      <section class="panel">
+        <h2>Modo {{ sample.modo }}</h2>
+        <p>{{ sample.ejemplo }}</p>
+      </section>
+    }
+  }
+</div>

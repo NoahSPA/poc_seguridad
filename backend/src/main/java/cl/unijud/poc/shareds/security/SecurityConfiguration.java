@@ -1,0 +1,134 @@
+package cl.unijud.poc.shareds.security;
+
+import java.time.Clock;
+import java.time.Duration;
+
+import cl.unijud.poc.shareds.audit.AuditSession;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+
+@Configuration(proxyBeanMethods = false)
+public class SecurityConfiguration {
+    public static final String SESSION = "/api/v1/sesion";
+    public static final String CSRF = "/api/v1/csrf";
+    static final String RESERVED_CONTENT = "/api/v1/causas/reservadas/contenido";
+    static final String TRANSIT_VERSION = "/api/v1/causas/reservadas/version-documental";
+    private static final String SESSION_COOKIE = "__Host-UNIJUD";
+    private static final String CONTENT_SECURITY_POLICY = "default-src 'none'; "
+            + "script-src 'self'; style-src 'self'; connect-src 'self'; "
+            + "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
+            + "require-trusted-types-for 'script'; trusted-types angular angular#bundler";
+
+    @Bean
+    Clock identityClock() {
+        return Clock.systemUTC();
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new Pbkdf2PasswordEncoder("", 16, 600_000,
+                Pbkdf2PasswordEncoder.SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256);
+    }
+
+    @Bean
+    DemoIdentity identities(Environment environment, PasswordEncoder passwordEncoder) {
+        return DemoIdentity.load(environment, passwordEncoder);
+    }
+
+    @Bean
+    UserDetailsService demoIdentity(DemoIdentity identities) {
+        return identities.users();
+    }
+
+    @Bean
+    LoginTotp loginTotp(DemoIdentity identities) {
+        return identities.totp();
+    }
+
+    @Bean
+    AuthenticationProvider loginAuthentication(UserDetailsService users, PasswordEncoder passwordEncoder, LoginTotp totp,
+            Clock clock) {
+        var passwords = new DaoAuthenticationProvider(users);
+        passwords.setPasswordEncoder(passwordEncoder);
+        return new MfaAuthenticationProvider(passwords, totp, clock);
+    }
+
+    @Bean
+    AccountSessions accountSessions() {
+        return new AccountSessions();
+    }
+
+    @Bean
+    SecurityFilterChain publicLookupSecurity(HttpSecurity http, Clock clock, AccountSessions accounts,
+            @Value("${poc.session.max-age:PT8H}") Duration maxAge,
+            @Value("${poc.session.idle:PT15M}") Duration idle,
+            @Value("${poc.login.max-attempts:20}") int maxAttempts,
+            @Value("${unijud.transit.enabled:false}") boolean transitEnabled,
+            @Value("${poc.content.max-requests:60}") int maxContentRequests) throws Exception {
+        var lifetime = new SessionLifetime(clock, maxAge, idle);
+        return http
+                .authorizeHttpRequests(requests -> requests
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/main.js", "/styles.css",
+                                CSRF).permitAll()
+                        .requestMatchers(HttpMethod.POST, SESSION).permitAll()
+                        .requestMatchers(HttpMethod.POST, SESSION + "/revocacion").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/posesion/desafio").authenticated()
+                        .requestMatchers(request -> transitEnabled && TRANSIT_VERSION.equals(request.getServletPath())
+                                && ("GET".equals(request.getMethod()) || "POST".equals(request.getMethod()))).authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/delegaciones",
+                                "/api/v1/delegaciones/*/revocacion", "/api/v1/simulacion/grants",
+                                "/api/v1/causas/publicas", "/api/v1/causas/reservadas").authenticated()
+                        .requestMatchers(HttpMethod.GET, SESSION, "/api/v1/perfil", "/api/v1/causas/publicas").hasRole("CONSULTA")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/causas/reservadas",
+                                "/api/v1/causas/reservadas/contenido/verificacion", RESERVED_CONTENT,
+                                "/api/v1/auditoria/eventos", "/api/v1/simulacion", "/api/v1/simulacion/excepcional/contenido").authenticated()
+                        .anyRequest().denyAll())
+                .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                        .sessionFixation(fixation -> fixation.changeSessionId())
+                        .addSessionAuthenticationStrategy((authentication, request, response) -> {
+                            var session = request.getSession();
+                            lifetime.begin(session);
+                            accounts.register(authentication.getName(), session);
+                            AuditSession.initialize(session);
+                            DevicePossession.initialize(session);
+                        }))
+                .requestCache(cache -> cache.disable())
+                .exceptionHandling(errors -> errors
+                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                        .accessDeniedHandler((request, response, denied) -> response.setStatus(HttpStatus.FORBIDDEN.value())))
+                .formLogin(login -> login.loginPage("/").loginProcessingUrl(SESSION)
+                        .authenticationDetailsSource(TotpDetails::new)
+                        .successHandler((request, response, authentication) -> response.setStatus(HttpStatus.NO_CONTENT.value()))
+                        .failureHandler((request, response, error) -> response.setStatus(HttpStatus.UNAUTHORIZED.value())))
+                .logout(logout -> logout.logoutUrl(SESSION + "/logout").deleteCookies(SESSION_COOKIE)
+                        .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
+                .headers(headers -> headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY)))
+                .addFilterAfter(lifetime, SecurityContextHolderFilter.class)
+                .addFilterBefore(new RequestRateLimit(clock, maxAttempts, "POST", SESSION), UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "GET", RESERVED_CONTENT), AuthorizationFilter.class)
+                .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "GET", TRANSIT_VERSION), AuthorizationFilter.class)
+                .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "POST", TRANSIT_VERSION), AuthorizationFilter.class)
+                .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "GET", RESERVED_CONTENT + "/verificacion"), AuthorizationFilter.class)
+                .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "GET", "/api/v1/simulacion/excepcional/contenido"), AuthorizationFilter.class)
+                .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "POST", "/api/v1/posesion/desafio"), AuthorizationFilter.class)
+                .addFilterAfter(new FetchMetadataGuard(), AuthorizationFilter.class)
+                .build();
+    }
+}

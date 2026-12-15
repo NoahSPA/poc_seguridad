@@ -7,6 +7,7 @@ param(
     [string]$MavenRepository,
     [string]$ContainerMavenRepository,
     [string]$JarPath,
+    [string]$TestReportPath,
     [string]$MavenDistribution
 )
 
@@ -16,7 +17,9 @@ $root = Split-Path -Parent $PSScriptRoot
 $Results = [IO.Path]::GetFullPath($Results)
 if (Test-Path -LiteralPath $Results) { throw 'Usa un directorio nuevo para esta ejecución.' }
 $jar = if ($JarPath) { [IO.Path]::GetFullPath($JarPath) } else { Join-Path $root 'backend/target/unijud-poc-0.1.0-SNAPSHOT.jar' }
-$testReport = Join-Path $root 'backend/target/surefire-reports/TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml'
+$testReport = if ($TestReportPath) { [IO.Path]::GetFullPath($TestReportPath) } else {
+    Join-Path $root 'backend/target/surefire-reports/TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml'
+}
 if (-not (Test-Path -LiteralPath $jar) -or -not (Test-Path -LiteralPath $testReport)) {
     throw 'Ejecuta scripts/start.ps1 -BuildOnly antes de generar el inventario.'
 }
@@ -88,7 +91,8 @@ WriteBom 'backend-runtime' $runtime ((Get-FileHash -LiteralPath $jar).Hash.ToLow
 
 [xml]$report = Get-Content -LiteralPath $testReport -Raw
 $classpath = ($report.testsuite.properties.property | Where-Object name -CEQ 'surefire.test.class.path').value
-$testDependencies = foreach ($entry in ($classpath.Split([IO.Path]::PathSeparator) | Sort-Object -Unique)) {
+$separator = if ($ContainerMavenRepository) { ':' } else { [IO.Path]::PathSeparator }
+$testDependencies = foreach ($entry in ($classpath.Split($separator) | Sort-Object -Unique)) {
     if ($entry -notlike '*.jar') { continue }
     $path = $entry
     if ($ContainerMavenRepository) {

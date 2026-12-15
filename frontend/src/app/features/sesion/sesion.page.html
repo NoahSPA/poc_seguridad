@@ -1,0 +1,25 @@
+<h1>Iniciar sesión</h1>
+<p class="intro">Ingresa con una cuenta sintética para ejecutar las pruebas.</p>
+<form class="panel login-panel" [formGroup]="credentials" novalidate (ngSubmit)="signIn()">
+  <div>
+    <label for="username">Usuario</label>
+    <input id="username" name="username" type="text" formControlName="username" autocomplete="username"
+      maxlength="64" [readOnly]="activity.authPending()">
+  </div>
+  <div>
+    <label for="password">Clave</label>
+    <input id="password" name="password" type="password" formControlName="password" autocomplete="current-password"
+      maxlength="256" [readOnly]="activity.authPending()">
+  </div>
+  <div>
+    <label for="otp">Código</label>
+    <input id="otp" name="otp" type="text" formControlName="otp" autocomplete="one-time-code" inputmode="numeric"
+      maxlength="6" spellcheck="false" [readOnly]="activity.authPending()">
+  </div>
+  <button type="submit" [disabled]="activity.authPending()">{{ activity.authPending() ? 'Ingresando…' : 'Ingresar' }}</button>
+  @if (activity.authMessage()) {
+    <p class="notice" role="status">{{ activity.authMessage() }}</p>
+  }
+</form>
+<p class="hint">Código de Microsoft Authenticator. Cambia cada 30 segundos.</p>
+<p class="hint">Cuentas: consulta-demo, lector-civil, lector-laboral, auditor-demo, admin-demo y soporte-demo.</p>

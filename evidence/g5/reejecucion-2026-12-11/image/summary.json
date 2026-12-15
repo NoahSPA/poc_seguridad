@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-11T19:21:44.3957720Z",
+  "image": "unijud-poc:g5-t11-final-20261211",
+  "imageId": "sha256:4fed3250c757a168a29485774b82163248bbd974b1d1607e4ce67ed4c949b613",
+  "platform": "linux/amd64",
+  "user": "10001:10001",
+  "scanner": "aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-12T13:30:51.445317345Z",
+    "UpdatedAt": "2026-12-11T13:30:51.445317516Z",
+    "DownloadedAt": "2026-12-11T19:20:25.575224732Z"
+  },
+  "acquisition": "Trivy DB descargada en la misma corrida desde mirror.gcr.io",
+  "os": {
+    "Family": "ubuntu",
+    "Name": "24.04"
+  },
+  "components": 137,
+  "counts": [
+    {
+      "severity": "LOW",
+      "count": 15
+    },
+    {
+      "severity": "MEDIUM",
+      "count": 76
+    }
+  ],
+  "blocking": 0
+}

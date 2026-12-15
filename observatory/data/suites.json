@@ -19,22 +19,25 @@
     "id": "SUITE-SUREFIRE",
     "tool": "Maven Surefire",
     "xmlImported": true,
-    "executedAt": "2026-12-10T22:42:41-03:00",
-    "finishedAt": "2026-12-10T22:43:00-03:00",
+    "executedAt": "2026-12-11T12:40:48-03:00",
+    "finishedAt": "2026-12-11T12:42:00-03:00",
     "command": "mvn -B -ntp -f backend/pom.xml test",
     "mavenExit": 0,
-    "tests": 55,
-    "passed": 54,
+    "tests": 74,
+    "passed": 73,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "durationSeconds": 13.802,
+    "durationSeconds": 53.296,
     "reports": [
       "backend/target/surefire-reports/TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.TlsProtocolTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
-      "backend/target/surefire-reports/TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml"
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.security.TotpTest.xml"
     ],
-    "environment": "Temurin 21.0.13.1+2; Apache Maven 3.10.3; perfil h2",
+    "environment": "Temurin 21.0.13.1; Maven 3.10.3; perfil h2",
     "revision": "SIN COMMIT",
     "provenance": "extraido",
     "source": "backend/target/surefire-reports",
@@ -161,6 +164,13 @@
       {
         "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
         "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
+        "name": "loginRequiresTotpAndRejectsAReusedCode",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
+        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
         "name": "absoluteSessionDeadlineRequiresReauthentication",
         "status": "passed",
         "secId": null
@@ -194,6 +204,111 @@
         "secId": "SEC-005"
       },
       {
+        "report": "TEST-cl.unijud.poc.TlsProtocolTest.xml",
+        "classname": "cl.unijud.poc.TlsProtocolTest",
+        "name": "onlyTls12AndTls13AreEnabledAndTls13IsNegotiated",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "cl.unijud.poc.architecture.ModuleBoundariesTest",
+        "name": "reservedDocumentTableIsNamedOnlyInsideCryptography",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "modulesHaveNoCycles",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "supportDoesNotDependOnOtherModules",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "auditDoesNotDecideOrDecrypt",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "authorizationDoesNotDecryptOrServeHttp",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "identityDoesNotCallPolicyOrCrypto",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "applicationRootDoesNotOrchestrateCases",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "envelopePrimitivesDoNotAuthorize",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "releaseIsTheOnlyCryptoFlowThatAuthorizes",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "envelopeTypesStayInsideCryptography",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "cipherStaysInsideCryptography",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "controllersDoNotTouchTheEnvelopeOrAuditStorage",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "onlyGrantsAndAuditShareTheAuditStore",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+        "classname": "ModuleBoundariesTest",
+        "name": "theSixModulesArePresent",
+        "status": "passed",
+        "secId": null
+      },
+      {
         "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
         "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
         "name": "sec027RejectsProofReuseAndBindsItToSessionActionResourceAndExpiry",
@@ -225,6 +340,13 @@
         "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
         "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
         "name": "unavailableAuditReaderRecordsItsFailureWithoutReturningEvents",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.audit.AuditIntegrationTest.xml",
+        "classname": "cl.unijud.poc.audit.AuditIntegrationTest",
+        "name": "exportRejectsCrossSiteFetchMetadataWithoutConsumingTheProof",
         "status": "passed",
         "secId": null
       },
@@ -422,6 +544,20 @@
         "report": "TEST-cl.unijud.poc.cryptography.EnvelopeCryptoTest.xml",
         "classname": "cl.unijud.poc.cryptography.EnvelopeCryptoTest",
         "name": "rewrapPreservesCiphertextAndUsesTheNewVersionAfterTheOldKeyIsRemoved",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.security.TotpTest.xml",
+        "classname": "cl.unijud.poc.security.TotpTest",
+        "name": "matchesRfc6238Sha1Vectors",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.security.TotpTest.xml",
+        "classname": "cl.unijud.poc.security.TotpTest",
+        "name": "rejectsAConsumedStepAndAcceptsTheFollowingOne",
         "status": "passed",
         "secId": null
       }

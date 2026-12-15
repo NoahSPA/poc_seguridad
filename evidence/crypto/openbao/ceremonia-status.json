@@ -1,0 +1,16 @@
+{
+  "raft": "active",
+  "seal": "shamir",
+  "threshold": 3,
+  "initialized": true,
+  "source": "Consulta bao status independiente y salida de ceremonia entregada por operador",
+  "rotationStatus": "sin operación iniciada según salida del operador",
+  "limitations": [
+    "Distribución de participaciones y roles administrativos sin evidencia revisada.",
+    "Respaldo, restauración de canario y manifiesto firmado pendientes de verificar."
+  ],
+  "sealed": false,
+  "version": "2.7.3",
+  "shares": 5,
+  "utc": "2026-12-14T20:58:36.8823854Z"
+}

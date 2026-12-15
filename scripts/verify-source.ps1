@@ -38,12 +38,14 @@ Push-Location -LiteralPath $root
 try {
     $files = @(Get-SourceFiles $root)
     if ($files.Count -eq 0) { throw 'Inventario de archivos vacío.' }
-    foreach ($file in $files) {
+    $manifest = foreach ($file in ($files | Sort-Object)) {
         $target = Join-Path $source $file
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
         Copy-Item -LiteralPath $file -Destination $target
+        "$((Get-FileHash -LiteralPath $target).Hash.ToLowerInvariant())  $file"
     }
     $files | Sort-Object | Set-Content -LiteralPath (Join-Path $Results 'source-files.txt')
+    $manifest | Set-Content -LiteralPath (Join-Path $Results 'source-files.sha256') -Encoding utf8
 
     $testKey = [Security.Cryptography.RSA]::Create(2048)
     try {
@@ -74,6 +76,7 @@ try {
     Copy-Item -LiteralPath $jar -Destination $artifact
     $archiveScan = RunGitleaks $artifact 1
     @{image=$GitleaksImage; utc=[DateTime]::UtcNow.ToString('o'); files=$files.Count;
+        sourceManifestSha256=(Get-FileHash -LiteralPath (Join-Path $Results 'source-files.sha256')).Hash.ToLowerInvariant();
         positiveControl=$positive; scan=$scan;
         artifact=@{sha256=(Get-FileHash -LiteralPath $jar).Hash.ToLowerInvariant(); scan=$archiveScan}} | ConvertTo-Json -Depth 10 |
         Set-Content -LiteralPath (Join-Path $Results 'gitleaks.json')

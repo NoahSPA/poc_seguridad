@@ -13,6 +13,8 @@ La bitácora de B05 se guarda en un archivo H2 separado del almacén judicial. E
 
 `GRANT_CREATED` y `GRANT_REVOKED` registran `COMPLETED` con el RIT y `delegacionId`. Cada evento comparte la transacción de la fila que crea o revoca el grant. El vencimiento se deriva de la ventana temporal en cada solicitud.
 
+`PUBLIC_CASE_CREATED` y `RESERVED_CASE_CREATED` registran `COMPLETED` con el RIT. La fila judicial se revierte si la bitácora no confirma el evento. El almacén judicial y la bitácora no comparten una transacción: si el proceso cae después de confirmar el evento y antes del commit judicial, puede quedar un evento sin fila. El alta reservada no escribe documento.
+
 `EXCEPTIONAL_ACCESS_GRANTED` identifica el alta administrativa y comparte la transacción del grant. La revocación usa `GRANT_REVOKED` con el mismo identificador. `SIMULATION_ACCESS` registra autorización de envío, denegación o indisponibilidad del modo excepcional. Motivo y ticket quedan en el grant, fuera del evento pesquisable.
 
 Cada fila tiene ID y UTC de servidor, identificador de solicitud generado por el servidor, usuario, referencia aleatoria de sesión exclusiva de auditoría, acción, recurso cuando aplica, resultado, decisión de política y versión cuando corresponde, IP de la conexión y referencia de dispositivo si existe. La referencia de auditoría se genera al autenticar y nunca actúa como credencial. La IP proviene de la conexión de Tomcat. `X-Forwarded-For` y otras cabeceras de proxy carecen de autoridad en la PoC.

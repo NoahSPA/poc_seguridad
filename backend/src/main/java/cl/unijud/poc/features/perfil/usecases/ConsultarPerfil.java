@@ -1,0 +1,103 @@
+package cl.unijud.poc.features.perfil.usecases;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import cl.unijud.poc.features.perfil.repositories.PerfilRepository;
+import cl.unijud.poc.features.perfil.repositories.PerfilRepository.Assignment;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ConsultarPerfil {
+    private final PerfilRepository profiles;
+
+    public ConsultarPerfil(PerfilRepository profiles) {
+        this.profiles = profiles;
+    }
+
+    public View execute(String username) {
+        Assignment judicial = profiles.judicial(username).orElse(null);
+        Assignment simulation = profiles.simulation(username).orElse(null);
+        boolean auditor = profiles.auditor(username);
+        String tribunal = judicial != null ? judicial.tribunal() : simulation == null ? null : simulation.tribunal();
+        return new View(username, role(judicial, simulation, auditor), tribunal,
+                purpose(judicial, simulation, auditor), permissions(judicial, simulation, auditor));
+    }
+
+    private static String role(Assignment judicial, Assignment simulation, boolean auditor) {
+        var roles = new ArrayList<String>();
+        if (judicial != null) {
+            roles.add(judicial.rol());
+        }
+        if (simulation != null) {
+            roles.add(simulation.rol());
+        }
+        if (auditor) {
+            roles.add("AUDITOR");
+        }
+        if (roles.isEmpty()) {
+            roles.add("CONSULTA");
+        }
+        return String.join(" · ", roles);
+    }
+
+    private static String purpose(Assignment judicial, Assignment simulation, boolean auditor) {
+        var parts = new ArrayList<String>();
+        if (judicial != null) {
+            parts.add(switch (judicial.rol()) {
+                case "LECTOR_RESERVADO" -> "Lee causas reservadas de su tribunal, registra causas reservadas de ese tribunal y puede delegar esa lectura.";
+                case "CONSULTA" -> "Consulta causas públicas, registra causas públicas de su tribunal y puede recibir lectura reservada delegada.";
+                case "ADMIN_PERMISOS" -> "Su rol judicial no autoriza lectura reservada.";
+                default -> "Perfil judicial sin permiso adicional.";
+            });
+        }
+        if (simulation != null) {
+            parts.add(switch (simulation.rol()) {
+                case "ADMIN_PERMISOS" -> "Administra permisos excepcionales. No lee contenido reservado.";
+                case "SOPORTE" -> "Revisa el ejemplo sintético y el adjunto excepcional con un permiso vigente.";
+                default -> "Perfil de simulación sin permiso adicional.";
+            });
+        }
+        if (auditor) {
+            parts.add("Pesquisa la bitácora forense. No lee contenido reservado.");
+        }
+        if (parts.isEmpty()) {
+            return "Consulta causas públicas con la sesión autenticada.";
+        }
+        return String.join(" ", parts);
+    }
+
+    private static List<Permission> permissions(Assignment judicial, Assignment simulation, boolean auditor) {
+        var rows = new ArrayList<Permission>();
+        rows.add(new Permission("Consulta pública", "Catálogo sintético", "Vigente"));
+        if (judicial != null && "LECTOR_RESERVADO".equals(judicial.rol())) {
+            String court = "Tribunal " + judicial.tribunal();
+            rows.add(new Permission("Alta de causa reservada", court, "Vigente"));
+            rows.add(new Permission("Lectura reservada", court, "Vigente"));
+            rows.add(new Permission("Verificar documento", court, "Vigente"));
+            rows.add(new Permission("Descargar documento", court + ", con prueba de posesión", "Vigente"));
+            rows.add(new Permission("Delegar lectura", "Consulta del mismo tribunal", "Vigente"));
+            rows.add(new Permission("Revocar delegación", "Permisos otorgados por esta cuenta", "Vigente"));
+        } else if (judicial != null && "CONSULTA".equals(judicial.rol())) {
+            rows.add(new Permission("Alta de causa pública", "Tribunal " + judicial.tribunal(), "Vigente"));
+            rows.add(new Permission("Lectura reservada",
+                    "Tribunal " + judicial.tribunal() + ", solo con delegación vigente", "Condicionado"));
+        }
+        if (auditor) {
+            rows.add(new Permission("Pesquisa de auditoría", "Bitácora forense", "Vigente"));
+        }
+        if (simulation != null && "ADMIN_PERMISOS".equals(simulation.rol())) {
+            rows.add(new Permission("Conceder acceso excepcional", "Soporte del tribunal " + simulation.tribunal(), "Vigente"));
+            rows.add(new Permission("Revocar sesiones", "Cuentas de prueba", "Vigente"));
+        }
+        if (simulation != null && "SOPORTE".equals(simulation.rol())) {
+            rows.add(new Permission("Simulación", "Ejemplo sintético", "Vigente"));
+            rows.add(new Permission("Descarga excepcional", "Causa con permiso vigente y prueba de posesión", "Condicionado"));
+        }
+        return List.copyOf(rows);
+    }
+
+    public record View(String usuario, String rol, String tribunal, String proposito, List<Permission> permisos) {}
+
+    public record Permission(String nombre, String alcance, String estado) {}
+}

@@ -9,6 +9,7 @@
   const catalog = snapshot.catalog;
   const routes = [
     ["", "Inicio", "layout-dashboard"],
+    ["levantamiento", "Levantamiento", "list-ordered"],
     ["arquitectura", "Arquitectura", "boxes"],
     ["flujos", "Flujos", "workflow"],
     ["casos", "Casos de uso", "list-checks"],
@@ -68,7 +69,7 @@
   }
 
   function pill(text) {
-    const tone = /APROBADO|VERIFICADO|PASS|ok/i.test(text) ? "border-emerald-700 bg-emerald-50 text-emerald-900 dark:border-emerald-300 dark:bg-emerald-950 dark:text-emerald-100"
+    const tone = /APTO PARA PRUEBA|APROBADO|VERIFICADO|PASS|ok/i.test(text) ? "border-emerald-700 bg-emerald-50 text-emerald-900 dark:border-emerald-300 dark:bg-emerald-950 dark:text-emerald-100"
       : /FALLIDO|FAIL|NO APTO|PARCIAL/i.test(text) ? "border-red-800 bg-red-50 text-red-900 dark:border-red-300 dark:bg-red-950 dark:text-red-100"
       : /NO EVALUADO|NO_EJECUTADO|SIN |inferido|PENDIENTE|EN PROGRESO|MISSING/i.test(text) ? "border-amber-700 bg-amber-50 text-amber-950 dark:border-amber-200 dark:bg-amber-950 dark:text-amber-100"
       : "border-sky-800 bg-sky-50 text-sky-950 dark:border-sky-200 dark:bg-sky-950 dark:text-sky-100";
@@ -89,7 +90,7 @@
 
   function entityIndex() {
     const map = new Map();
-    const groups = ["components", "useCases", "pillars", "controls", "tests", "evidence", "threats", "requirements", "decisions", "endpoints", "auditEvents", "dependencies", "measurements", "flows", "risks", "bases"];
+    const groups = ["components", "useCases", "pillars", "controls", "tests", "evidence", "threats", "requirements", "decisions", "endpoints", "auditEvents", "dependencies", "measurements", "flows", "risks", "bases", "inconsistencies", "resilience", "vulnerabilities", "toolGaps"];
     groups.forEach(function (group) {
       (catalog[group] || []).forEach(function (item) { map.set(item.id, item); });
     });
@@ -99,6 +100,49 @@
   }
 
   const entities = entityIndex();
+  const linkable = new Set(entities.keys());
+  const idRe = new RegExp("(?<![A-Za-z0-9])(?:" + [...linkable].filter(function (id) { return id.length >= 2; }).sort(function (a, b) { return b.length - a.length; }).map(function (id) {
+    return id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }).join("|") + ")(?![A-Za-z0-9])", "g");
+
+  function expandSecRanges(text) {
+    return text.replace(/SEC-(\d{3})\s*[/–—-]\s*(\d{3})/g, function (all, from, to) {
+      const start = Number(from);
+      const end = Number(to);
+      if (end < start || end - start > 40) return all;
+      const ids = [];
+      for (let n = start; n <= end; n += 1) {
+        const id = "SEC-" + String(n).padStart(3, "0");
+        if (!linkable.has(id)) return all;
+        ids.push(id);
+      }
+      return ids.join(", ");
+    });
+  }
+
+  function linkedText(value) {
+    if (value == null || value === false) return "";
+    if (typeof value !== "string" && typeof value !== "number") return value;
+    const text = expandSecRanges(String(value));
+    const pieces = text.split(/\s*,\s*|\s+y\s+/);
+    if (pieces.length > 1 && pieces.every(function (part) { return linkable.has(part); })) {
+      return pieces.flatMap(function (part, index) {
+        return index ? [", ", link("#/ficha/" + encodeURIComponent(part), part)] : [link("#/ficha/" + encodeURIComponent(part), part)];
+      });
+    }
+    const parts = [];
+    let last = 0;
+    idRe.lastIndex = 0;
+    let match;
+    while ((match = idRe.exec(text))) {
+      if (match.index > last) parts.push(text.slice(last, match.index));
+      parts.push(link("#/ficha/" + encodeURIComponent(match[0]), match[0]));
+      last = match.index + match[0].length;
+    }
+    if (!parts.length) return text;
+    if (last < text.length) parts.push(text.slice(last));
+    return parts;
+  }
 
   function refs(ids) {
     return h("p", { class: "flex flex-wrap gap-2" }, (ids || []).map(function (id) {
@@ -259,8 +303,12 @@
       return snapshot.indicators.find(function (item) { return item.id === id; });
     }).filter(Boolean);
     const rest = snapshot.indicators.filter(function (item) { return featuredIds.indexOf(item.id) < 0; });
+    const missingReports = [];
+    if (!catalog.supplyScope.result) missingReports.push("cadena de suministro (G5)");
+    if (!catalog.crypto.execution) missingReports.push("ejecución criptográfica");
     return [
       banner(),
+      missingReports.length ? h("p", { class: cardClass }, "Sin índices disponibles en esta instantánea para: ", missingReports.join(", "), ".") : null,
       h("section", { class: "mb-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" }, featured.map(metricCard)),
       h("section", { class: "mb-6 grid grid-cols-1 gap-3 xl:grid-cols-2" },
         h("article", { class: cardClass },
@@ -270,7 +318,7 @@
         ),
         h("article", { class: cardClass },
           h("h2", { class: "mb-1 text-base" }, "Quality gates"),
-          h("p", { class: "mb-2 mt-0 text-sm text-muted" }, "Estado calculado. Un gate no aprobado deja el veredicto en no apto."),
+          h("p", { class: "mb-2 mt-0 text-sm text-muted" }, "Estado calculado. G8 puede quedar sin evaluar: la aceptación humana es otro proceso."),
           chartHost(gateChartOption, "Barras de gates por estado", "h-72")
         )
       ),
@@ -305,7 +353,7 @@
         h("caption", { class: "sr-only" }, headers[0]),
         h("thead", {}, h("tr", {}, headers.map(function (header) { return h("th", { scope: "col", class: "border-b border-line bg-paper px-3 py-2.5 text-xs font-medium uppercase tracking-wide text-muted" }, header); }))),
         h("tbody", {}, rows.map(function (row) {
-          return h("tr", { class: "hover:bg-paper/70" }, row.map(function (cell) { return h("td", { class: "border-b border-line px-3 py-2.5 align-top" }, cell); }));
+          return h("tr", { class: "hover:bg-paper/70" }, row.map(function (cell) { return h("td", { class: "border-b border-line px-3 py-2.5 align-top" }, linkedText(cell)); }));
         }))
       )
     );
@@ -436,22 +484,70 @@
     ];
   }
 
+  function levelMeter(level, target) {
+    return h("div", { class: "mt-3 flex gap-1", role: "img", "aria-label": "Nivel " + level + " de 5. Meta " + target + "." }, [1, 2, 3, 4, 5].map(function (step) {
+      const reached = step <= level;
+      const goal = step === target;
+      return h("span", { class: "h-2 flex-1 rounded-full " + (reached ? "bg-pine" : "bg-line") + (goal ? " ring-2 ring-amber-700 dark:ring-amber-200" : "") });
+    }));
+  }
+
   function pillars() {
+    const rows = catalog.pillars.map(function (item) {
+      const dimension = snapshot.maturity.dimensions.find(function (entry) { return entry.id === item.dimensionId; });
+      return { item: item, dimension: dimension };
+    });
+    const behind = rows.filter(function (row) { return row.dimension && row.dimension.gap > 0; });
+    const named = behind.flatMap(function (row, index) {
+      const node = link("#/ficha/" + row.item.id, row.item.id);
+      if (index === 0) return [node];
+      if (index === behind.length - 1) return [" y ", node];
+      return [", ", node];
+    });
     return [
       h("h2", {}, "Pilares A–I"),
-      h("div", {}, catalog.pillars.map(function (item) {
-        const dimension = snapshot.maturity.dimensions.find(function (entry) { return entry.id === item.dimensionId; });
-        return h("article", { class: cardClass },
-          h("h3", {}, item.id + " · " + item.name),
-          dimension ? pill("Madurez " + dimension.level + " " + dimension.nameAtLevel) : "",
-          h("p", {}, item.objetivo),
-          h("p", {}, "Bases: ", item.bases),
-          h("p", {}, "Diseño: ", item.diseno),
-          h("p", {}, "Implementación: ", item.implementacion),
-          h("p", {}, "Estándares: ", item.estandares),
-          h("p", {}, "Brechas: ", item.brechas.join("; ")),
-          h("p", {}, "Recomendación: ", item.recomendacion),
-          refs(item.controlIds)
+      h("p", {}, behind.length
+        ? named.concat([behind.length === 1 ? " no llega a la meta del catálogo. " : " no llegan a la meta del catálogo. ", "El nivel 5 sigue pendiente de aceptación humana en todos."])
+        : "Los nueve pilares cubren la meta del catálogo. El nivel 5 sigue pendiente de aceptación humana."),
+      table(["Pilar", "Nivel", "Meta", "Hueco", "Siguiente"], rows.map(function (row) {
+        const dimension = row.dimension;
+        const item = row.item;
+        if (!dimension) return [link("#/ficha/" + item.id, item.id + " " + item.name), "sin regla", "—", "—", "—"];
+        return [
+          link("#/ficha/" + item.id, item.id + " " + item.name),
+          dimension.level + " " + dimension.nameAtLevel,
+          String(dimension.target),
+          String(dimension.gap),
+          dimension.next ? dimension.next.detail : "Nivel objetivo alcanzado en la regla, sujeto a validación humana."
+        ];
+      })),
+      h("div", { class: "mt-4 grid gap-3" }, rows.map(function (row) {
+        const item = row.item;
+        const dimension = row.dimension;
+        const controls = (item.controlIds || []).map(function (id) {
+          return catalog.controls.find(function (control) { return control.id === id; }) || { id: id, estado: "SIN FICHA" };
+        });
+        return h("article", { class: cardClass, id: "pilar-" + item.id },
+          h("div", { class: "flex flex-wrap items-center justify-between gap-2" },
+            h("h3", { class: "m-0" }, link("#/ficha/" + item.id, item.id + " · " + item.name)),
+            dimension ? pill(dimension.gap > 0 ? "Falta " + dimension.gap : "Meta cubierta") : ""
+          ),
+          h("p", { class: "mb-0 mt-2" }, item.objetivo),
+          dimension ? levelMeter(dimension.level, dimension.target) : "",
+          dimension ? h("p", { class: "mb-0 mt-2 text-sm text-muted" }, "Nivel ", String(dimension.level), " · meta ", String(dimension.target), ". ", dimension.limitation) : "",
+          dimension && dimension.next ? h("p", { class: "mb-0 mt-2 text-sm" }, "Siguiente: ", linkedText(dimension.next.detail)) : "",
+          h("ul", { class: "mb-0 mt-3 list-disc space-y-1 pl-5 text-sm" }, item.brechas.map(function (gap) { return h("li", {}, gap); })),
+          h("div", { class: "mt-3 flex flex-wrap gap-2" }, controls.map(function (control) {
+            return h("span", { class: "inline-flex items-center gap-2" }, link("#/ficha/" + control.id, control.id), pill(control.estado));
+          })),
+          h("details", { class: "mt-3 text-sm" },
+            h("summary", { class: "cursor-pointer text-muted" }, "Bases, diseño y estándares"),
+            h("p", {}, "Bases: ", item.bases),
+            h("p", {}, "Diseño: ", item.diseno),
+            h("p", {}, "Implementación: ", item.implementacion),
+            h("p", {}, "Estándares: ", item.estandares),
+            h("p", { class: "mb-0" }, "Recomendación: ", item.recomendacion)
+          )
         );
       }))
     ];
@@ -524,7 +620,7 @@
       h("h2", {}, "OWASP ASVS 5.0.0"),
       h("p", {}, "Cobertura de evaluación de identificadores exactos: ", String(snapshot.coverage.exactRequirements ? snapshot.indicators.find(function (item) { return item.id === "asvs-exact"; }).value : 0), " de ", String(exact.length), ". Cumplimiento evidenciado: ", String(snapshot.indicators.find(function (item) { return item.id === "asvs-met"; }).value), "."),
       h("p", {}, snapshot.coverage.chapterNote, " Referencias de capítulo: ", String(chapters.length), "."),
-      h("p", {}, "No se declara ASVS nivel 2 ni 3. El texto oficial de cada requisito no fue transcrito."),
+      h("p", {}, "Cada resultado se limita a un requisito exacto en la PoC. Las referencias por capítulo quedan pendientes de desglosar. El texto normativo está en OWASP ASVS 5.0.0."),
       table(["Requisito", "Resultado", "Controles"], exact.map(function (item) {
         return [link("#/ficha/" + item.id, item.id), pill(item.resultado), item.controlIds.join(", ")];
       })),
@@ -535,18 +631,69 @@
     ];
   }
 
+  function bandClass(name) {
+    if (name === "bajo") return "bg-emerald-50 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100";
+    if (name === "medio") return "bg-amber-50 text-amber-950 dark:bg-amber-950 dark:text-amber-100";
+    if (name === "alto") return "bg-red-50 text-red-950 dark:bg-red-950 dark:text-red-100";
+    return "bg-red-200 text-red-950 dark:bg-red-900 dark:text-red-50";
+  }
+
   function threats() {
-    const cells = [];
-    for (let index = 0; index < 25; index += 1) cells.push(h("span", { class: "grid min-h-10 place-items-center rounded border border-dashed border-line text-sm text-muted" }, "—"));
+    const matrix = snapshot.threatMatrix;
+    const placed = new Map();
+    matrix.items.forEach(function (item) {
+      const key = item.impact + ":" + item.probability;
+      if (!placed.has(key)) placed.set(key, []);
+      placed.get(key).push(item);
+    });
+    const header = h("tr", {},
+      h("th", { scope: "col", class: "border border-line bg-paper px-2 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted" }, "Impacto \\ probabilidad"),
+      [1, 2, 3, 4, 5].map(function (probability) {
+        return h("th", { scope: "col", class: "border border-line bg-paper px-2 py-2 text-center text-xs font-medium uppercase tracking-wide text-muted" }, String(probability));
+      })
+    );
+    const body = [5, 4, 3, 2, 1].map(function (impact) {
+      return h("tr", {},
+        h("th", { scope: "row", class: "border border-line bg-paper px-2 py-2 text-center text-sm font-medium" }, String(impact)),
+        [1, 2, 3, 4, 5].map(function (probability) {
+          const items = placed.get(impact + ":" + probability) || [];
+          const band = items[0] ? items[0].band : "";
+          return h("td", { class: "min-w-24 border border-line px-2 py-2 align-top text-sm " + (band ? bandClass(band) : "") },
+            items.length
+              ? items.map(function (item) { return h("div", {}, link("#/ficha/" + item.id, item.id)); })
+              : h("span", { class: "text-muted" }, "—")
+          );
+        })
+      );
+    });
+    const scoreOf = function (id) {
+      return matrix.items.find(function (item) { return item.id === id; });
+    };
     return [
       h("h2", {}, "STRIDE"),
       h("p", {}, catalog.threatContext.methodology),
-      h("p", {}, catalog.threatContext.matrix),
-      h("div", { class: "mb-4 grid max-w-xl grid-cols-5 gap-1", role: "img", "aria-label": "Matriz 5 por 5 sin valores estimados" }, cells),
+      h("p", {}, catalog.threatContext.matrix, " ", matrix.note),
+      h("div", { class: "mb-4 overflow-x-auto rounded-xl border border-line" },
+        h("table", { class: "w-full border-collapse bg-card text-left" },
+          h("caption", { class: "sr-only" }, "Matriz de impacto por probabilidad"),
+          h("thead", {}, header),
+          h("tbody", {}, body)
+        )
+      ),
+      h("h3", {}, "Probabilidad"),
+      h("ul", { class: "list-disc space-y-1 pl-5 text-sm" }, matrix.probability.map(function (item) {
+        return h("li", {}, String(item.value), ". ", item.text);
+      })),
+      h("h3", {}, "Impacto"),
+      h("ul", { class: "list-disc space-y-1 pl-5 text-sm" }, matrix.impact.map(function (item) {
+        return h("li", {}, String(item.value), ". ", item.assets.join(", "), ". ", item.text);
+      })),
+      h("p", {}, "Banda del producto: 1 a 4 bajo, 5 a 9 medio, 10 a 15 alto, 16 a 25 crítico."),
       h("p", {}, "Activos: ", catalog.threatContext.assets.join(", ")),
       h("p", {}, "Fronteras: ", catalog.threatContext.boundaries.join(", ")),
-      table(["Amenaza", "Estado", "¿Vulnerabilidad confirmada?", "Residual"], catalog.threats.map(function (item) {
-        return [link("#/ficha/" + item.id, item.id + " " + item.name), item.estado, item.confirmedVulnerability ? "sí" : "no", item.residual];
+      table(["Amenaza", "Estado", "Probabilidad", "Impacto", "Banda", "Residual"], catalog.threats.map(function (item) {
+        const score = scoreOf(item.id);
+        return [link("#/ficha/" + item.id, item.id + " " + item.name), item.estado, score.probability + ". " + score.probabilityReason, score.impact + ". " + score.impactReason, score.band, item.residual];
       }))
     ];
   }
@@ -579,7 +726,8 @@
           h("p", {}, "Estado escrito en el plan o informe: ", gate.planStatus),
           table(["Criterio", "Obligatorio", "Resultado", "Detalle"], gate.criteria.map(function (item) {
             return [item.text, item.mandatory ? "sí" : "no", pill(item.result), item.detail];
-          }))
+          })),
+          gate.id === "G5" ? link("#/suministro", "Ver alcance, hallazgos y evidencia") : null
         );
       }))
     ];
@@ -612,6 +760,11 @@
 
   function crypto() {
     const data = catalog.crypto;
+    const execution = data.execution;
+    const progressTable = function (rows) {
+      return table(["ID", "Actividad", "Estado", "Evidencia o condición pendiente"],
+        rows.map(function (row) { return [row.id, row.name, row.status, row.detail]; }));
+    };
     return [
       h("h2", {}, "Criptografía"),
       h("ol", {}, data.steps.map(function (step) {
@@ -619,14 +772,91 @@
       })),
       h("p", {}, "Cubre: ", data.covers.join("; ")),
       h("p", {}, "Fuera de alcance: ", data.outOfScope.join("; ")),
-      refs(data.tests)
+      refs(data.tests),
+      h("h3", {}, "Cifrado y recuperación con Oracle y OpenBao"),
+      ...(execution?.hardening ? [
+        h("p", {}, "Actualización de evidencia ", hora(execution.hardening.utc)),
+        table(["Control operativo", "Estado"], [
+          ["Activación", execution.hardening.activation],
+          ["Identidad", execution.hardening.identity],
+          ["Último respaldo verificado", execution.hardening.lastVerifiedBackup],
+          ["Última restauración exitosa", execution.hardening.lastSuccessfulRestore],
+          ["Rewrap", execution.hardening.rewrap]
+        ])
+      ] : []),
+      ...(data.hardening ? [
+        h("details", { open: true }, h("summary", {}, "Madurez del corte Transit"),
+          h("p", {}, "0 ausente · 1 diseñado · 2 implementado · 3 verificado · 4 operacional y medible · 5 validado mediante recuperación"),
+          table(["Control", "Nivel", "Fecha de evaluación", "Prueba y evidencia", "Riesgo y acción pendiente"],
+            data.hardening.map(function (item) {
+              return [item.name, String(item.level), item.date, item.evidence, item.pending];
+            })))
+      ] : []),
+      ...(data.metrics ? [
+        h("details", {}, h("summary", {}, "Mediciones Transit de la captura JFR"),
+          h("p", {}, "Ventana ", hora(data.metrics.fromUtc), " a ", hora(data.metrics.toUtc)),
+          table(["Estado observado", "Valor"], [
+            ["Salud OpenBao", data.metrics.health ?? "Sin muestra"],
+            ["Backoff", data.metrics.backoff == null ? "Sin muestra" : data.metrics.backoff ? "Activo" : "Inactivo"],
+            ["Versión KEK observada", String(data.metrics.observedVersion ?? "Sin muestra")],
+            ["Versión KEK aprobada observada", String(data.metrics.approvedVersion ?? "Sin muestra")]
+          ]),
+          table(["Componente", "Operación", "Total", "p50 (ms)", "p95 (ms)", "Resultados"], data.metrics.operations.map(function (item) {
+            return [item.domain, item.operation, String(item.count), String(item.p50Ms), String(item.p95Ms),
+              Object.entries(item.results).map(function ([result, count]) { return result + " (" + count + ")"; }).join(", ")];
+          })))
+      ] : []),
+      ...(execution ? [
+        h("p", {}, execution.decision, " · ", hora(execution.utc)),
+        h("p", {}, "La autorización por causa precede al descifrado. Una escritura protegida exige una versión de KEK con recuperación aprobada."),
+        progressTable(execution.gates || []),
+        h("details", {}, h("summary", {}, "Ejecución por tarea"), progressTable(execution.tasks)),
+        h("details", {}, h("summary", {}, "Pruebas E01–E28"), progressTable(execution.tests)),
+        h("details", {}, h("summary", {}, "Recuperación, métricas y riesgos"), list(execution.observations || []))
+      ] : [h("p", {}, "Sin índice de evidencia criptográfica disponible.")])
     ];
   }
 
   function supply() {
+    const scope = catalog.supplyScope;
+    const result = scope.result;
+    if (!result) return [
+      h("h2", {}, "Cadena de suministro"),
+      h("p", {}, "Sin reporte de ejecución de G5 disponible."),
+      refs(["G5", "T11", "ADR-012"])
+    ];
+    const groups = [
+      ["Bloqueantes dentro del alcance", result.blocking],
+      ["Fuera del alcance, no bloqueantes", result.auxiliary],
+      ["Riesgos residuales", result.residual],
+      ["Pendientes de clasificación", result.pending]
+    ];
+    const domainName = function (finding) {
+      return (finding.domain || "").split(", ").map(function (id) {
+        return scope.domains.find(function (domain) { return domain.id === id; })?.name || id;
+      }).join(", ");
+    };
     return [
       h("h2", {}, "Cadena de suministro"),
-      h("p", {}, "No hay SBOM. Una vulnerabilidad no listada aquí no significa cero hallazgos."),
+      h("p", {}, "Evaluación local de G5 ", pill(result.status), " ", hora(result.utc)),
+      refs(["G5", "T11", "ADR-012", "EV-G5-ALCANCE"]),
+      h("p", { class: "technical" }, "JAR SHA-256 ", result.jarSha256),
+      h("h3", {}, "Dominios de evaluación"),
+      table(["Dominio", "Evidencia"], scope.domains.map(function (domain) {
+        return [link(domain.href, domain.name), domain.evidence];
+      })),
+      ...groups.map(function ([label, findings]) {
+        return h("details", { class: cardClass, open: findings.length > 0 && findings.length <= 10 ? true : null },
+          h("summary", {}, label + " (" + String(findings.length) + ")"),
+          findings.length ? table(["Aviso", "Componente", "Severidad", "Dominio", "Detalle"], findings.map(function (finding) {
+            const advisory = entities.has(finding.id) ? link("#/ficha/" + finding.id, finding.id) : finding.id;
+            return [advisory, [finding.component, finding.version].filter(Boolean).join(" "), finding.severity, domainName(finding), finding.reason];
+          })) : h("p", {}, "Sin hallazgos en esta categoría.")
+        );
+      }),
+      h("p", {}, "La ejecución remota con el criterio actualizado queda pendiente para la publicación."),
+      h("p", {}, "Antecedente de Guava ", link("#/ficha/GHSA-xxph-c9ww-hj94", "GHSA-xxph-c9ww-hj94"), ". Maven 3.10.3 usa Guava 33.8.0-jre, fuera del rango afectado."),
+      h("h3", {}, "Inventario de dependencias"),
       table(["Componente", "Versión", "Vulnerabilidades", "Licencia"], catalog.dependencies.map(function (item) {
         return [item.name, item.version, item.vulnerabilities, item.license];
       }))
@@ -730,7 +960,15 @@
       const text = Array.isArray(value) ? value.join(", ") : (value && typeof value === "object" ? JSON.stringify(value) : String(value));
       return [key, hora(text)];
     });
-    return [h("h2", {}, id), h("p", { class: "technical" }, "Ficha literal del catálogo o del cálculo."), table(["Campo", "Valor"], rows)];
+    const score = (snapshot.threatMatrix.items || []).find(function (entry) { return entry.id === id; });
+    return [
+      h("h2", {}, id),
+      h("p", { class: "technical" }, "Ficha literal del catálogo o del cálculo."),
+      table(["Campo", "Valor"], rows),
+      score ? h("h3", {}, "Colocación por la regla") : "",
+      score ? h("p", {}, score.probabilityReason, " ", score.impactReason) : "",
+      score ? table(["Probabilidad", "Impacto", "Producto", "Banda"], [[String(score.probability), String(score.impact), String(score.product), score.band]]) : ""
+    ];
   }
 
   function presentation() {
@@ -772,8 +1010,58 @@
     return [box];
   }
 
+  function stepTrack(section, via) {
+    if (section.tracks && section.tracks.length) {
+      return section.tracks.find(function (item) { return item.id === via; }) || section.tracks[0];
+    }
+    return { id: section.id, title: section.title, when: section.when || "", before: section.before || [], steps: section.steps || [] };
+  }
+
+  function levantamiento() {
+    const via = new URLSearchParams(location.hash.split("?")[1] || "").get("via") || "docker";
+    const sections = (catalog.guides || []).slice().sort(function (a, b) { return a.order - b.order; });
+    return sections.map(function (section) {
+      const tracks = section.tracks || [];
+      const track = stepTrack(section, via);
+      return h("section", { class: "mb-8", "aria-labelledby": "guia-" + section.id },
+        h("p", { class: "mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted" }, section.id),
+        h("h2", { id: "guia-" + section.id, class: "mb-1 text-xl font-semibold tracking-tight" }, section.title),
+        h("p", { class: "mb-4 mt-0 max-w-3xl text-sm leading-6 text-muted" }, section.summary),
+        tracks.length
+          ? h("div", { class: filtersClass, role: "navigation", "aria-label": "Vía de " + section.title }, tracks.map(function (item) {
+            const on = item.id === track.id;
+            return h("a", { href: "#/levantamiento?via=" + item.id, class: on ? navOn : chipClass, "aria-current": on ? "true" : null }, item.title);
+          }))
+          : null,
+        track.when ? h("p", { class: "mb-3 mt-0 text-sm" }, track.when) : null,
+        (track.before || []).length
+          ? h("ul", { class: "mb-4 list-disc space-y-1 pl-5 text-sm text-muted" }, track.before.map(function (item) { return h("li", {}, item); }))
+          : null,
+        h("ol", { class: "mb-4 flex list-none flex-wrap gap-2 p-0", "aria-label": "Orden de " + track.title }, track.steps.map(function (step, index) {
+          return h("li", { class: "inline-flex items-center gap-2 text-sm" },
+            h("span", { class: "grid size-6 place-items-center rounded-full bg-pine text-xs font-medium text-white dark:text-paper" }, String(step.n)),
+            step.title,
+            index < track.steps.length - 1 ? h("span", { class: "text-muted", "aria-hidden": "true" }, "→") : null
+          );
+        })),
+        h("ol", { class: "m-0 grid list-none gap-3 p-0" }, track.steps.map(function (step) {
+          return h("li", { class: cardClass + " grid grid-cols-[2.5rem_1fr] items-start gap-3" },
+            h("span", { class: "grid size-10 place-items-center rounded-full bg-pine text-sm font-medium text-white dark:text-paper", "aria-hidden": "true" }, String(step.n)),
+            h("div", {},
+              h("h3", { class: "m-0 text-base font-medium" }, step.title),
+              h("p", { class: "mb-0 mt-1 text-sm leading-6" }, step.action),
+              step.command ? h("pre", { class: "mt-3 overflow-x-auto rounded-lg bg-paper px-3 py-2 text-sm" }, h("code", {}, step.command)) : null,
+              h("p", { class: "mb-0 mt-2 text-sm leading-6 text-muted" }, step.done)
+            )
+          );
+        }))
+      );
+    });
+  }
+
   const views = {
     "": dashboard,
+    levantamiento: levantamiento,
     arquitectura: architecture,
     flujos: flows,
     casos: cases,
@@ -806,7 +1094,7 @@
     const name = (location.hash.replace("#/", "").split(/[/?]/)[0]) || "";
     const view = views[name] || dashboard;
     const groups = [
-      ["Lectura", ["", "arquitectura", "flujos", "casos"]],
+      ["Lectura", ["", "levantamiento", "arquitectura", "flujos", "casos"]],
       ["Controles", ["pilares", "madurez", "pruebas", "asvs", "amenazas", "rendimiento", "gates"]],
       ["Superficie", ["apis", "auditoria", "criptografia", "suministro"]],
       ["Gobierno", ["decisiones", "trazabilidad", "evidencias", "historial", "fuentes", "agentes"]]

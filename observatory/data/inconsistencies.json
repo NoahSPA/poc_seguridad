@@ -1,19 +1,5 @@
 [
   {
-    "id": "INC-MATRIX",
-    "title": "La matriz ASVS quedó detrás de cortes posteriores",
-    "detail": "T05 sigue en progreso y T06 todavía menciona pendiente la simulación, aunque UC-04 y las delegaciones tienen informes posteriores.",
-    "provenance": "declarado",
-    "source": "docs/security/ASVS-MATRIX.md"
-  },
-  {
-    "id": "INC-A08",
-    "title": "El modelo de amenazas no menciona G7",
-    "detail": "A08 dice que no hay datos de rendimiento. evidence/g7 sí publica resultados de 1 y 10 sesiones.",
-    "provenance": "extraido",
-    "source": "docs/architecture/THREAT-MODEL.md"
-  },
-  {
     "id": "INC-G3",
     "title": "G3 quedó verificado en la PoC",
     "detail": "El párrafo del plan ahora declara UC-01 a UC-07 verificados para los criterios de la PoC. El cálculo del gate usa el catálogo, no ese párrafo.",
@@ -23,7 +9,7 @@
   {
     "id": "INC-XML",
     "title": "43 pruebas no salen de un XML",
-    "detail": "Los informes narran 43 pruebas. El XML importado de esta ejecución cuenta 55 casos, 54 aprobados, 0 fallos, 0 errores y 1 omitidos. La cifra narrativa se conserva.",
+    "detail": "Los informes narran 43 pruebas. El XML importado de esta ejecución cuenta 74 casos, 73 aprobados, 0 fallos, 0 errores y 1 omitidos. La cifra narrativa se conserva.",
     "provenance": "extraido",
     "source": "backend/target/surefire-reports"
   },

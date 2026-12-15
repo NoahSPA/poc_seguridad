@@ -1,28 +1,26 @@
 # PoC UNIJUD
 
-Arranque local de la consulta de causas públicas por RIT. Angular 22.3 y Spring Boot 4.0.10 se empaquetan en un solo JAR y se sirven desde el mismo origen HTTPS.
+PoC de seguridad judicial con Angular, Spring Boot, Oracle aislado y un observatorio de evidencias. Consulta la [Guía Rápida](docs/operations/GUIA-RAPIDA.md) para preparar el entorno y operar los servicios.
 
-## Arranque con Docker Desktop
-
-Desde la raíz, ejecuta `.\docker\scripts\start.ps1` en PowerShell. Compose habilita los fixtures públicos, reservados y de auditoría con HTTPS local. [Guía de Docker](docker/README.md)
-
-## Arranque en Windows x64
-
-Desde la raíz, en PowerShell 7.4 o superior, ejecuta:
+Desde la raíz en PowerShell 7.4+:
 
 ```powershell
-.\scripts\start.ps1
+.\start.ps1
+.\start.ps1 -Mode Docker   # Requiere ORACLE_19C_IMAGE autorizada
+.\start.ps1 -Mode Local    # Requiere Oracle aislado ya aprovisionado
 ```
 
-El primer arranque descarga Node.js `24.24.0`, Temurin `21.0.13.1+2` y Maven `3.10.3` en `.tools/`, verifica las sumas de los archivos e instala dependencias desde npm y Maven Central. Luego compila Angular con `npm ci`, ejecuta las pruebas de Spring Boot y empaqueta el resultado. El directorio `.tools/` conserva las herramientas y cachés para las siguientes ejecuciones.
+| Componente | Arranque independiente desde la raíz | Documentación |
+|---|---|---|
+| Backend | `.\backend\start.ps1 -Mode Local` | [Backend](backend/README.md) |
+| Frontend | `.\frontend\start.ps1 -Mode Local` | [Frontend](frontend/README.md) |
+| Observatorio | `.\observatory\start.ps1 -Mode Local` | [Observatorio](observatory/README.md) |
 
-El script pide una clave sintética de 15 a 128 caracteres con entrada oculta. Cuando Spring Boot indique que inició, abre [la consulta local](https://127.0.0.1:8443/), ingresa como `consulta-demo` con esa clave y busca `C-100-2026` u `O-200-2026`. El servidor escucha en `127.0.0.1`. El script genera un certificado autofirmado por ejecución y muestra la ruta del PEM. Si el navegador solicita una excepción, comprueba que el certificado coincide con ese PEM y limita la excepción a la dirección local. Usa **Cerrar sesión** para invalidar la sesión y `Ctrl+C` en PowerShell para detener el servidor.
-
-Para compilar y probar sin dejar un servidor en ejecución, usa `.\scripts\start.ps1 -BuildOnly`.
+Los tres aceptan `-Mode Docker`. Usa `status.ps1`, `stop.ps1` y `restart.ps1` con el mismo modo y, opcionalmente, `-Component`. Desde la raíz, `.\scripts\start.ps1 -BuildOnly` conserva el build y la verificación del JAR. El [informe RUN](evidence/run/VALIDACION.md) registra las comprobaciones de operabilidad.
 
 ## Consulta inicial
 
-La migración de Flyway carga dos causas públicas sintéticas en H2 en memoria. Reiniciar la aplicación vuelve a cargar las mismas causas. Los metadatos iniciales son RIT, tipo de procedimiento, tribunal sintético y estado.
+Flyway, al arrancar contra Oracle, carga dos causas públicas sintéticas. Esas filas permanecen en el volumen. Los metadatos iniciales son RIT, tipo de procedimiento, tribunal sintético y estado.
 
 | Solicitud | Resultado |
 | --- | --- |

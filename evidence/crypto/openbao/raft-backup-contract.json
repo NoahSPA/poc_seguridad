@@ -1,0 +1,79 @@
+{
+  "recordedUtc": "2026-12-15T00:45:26.5974948Z",
+  "revision": "43c74b8dfd9f0c81fc44c44616fecc92356517bc",
+  "command": "./infra/crypto-poc/tests/test-raft-backup-contract.ps1",
+  "exitCode": 0,
+  "environment": {
+    "network": "red interna efímera sin puertos publicados",
+    "image": "quay.io/openbao/openbao@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9",
+    "docker": "Docker version 29.7.2, build a7dcaa6",
+    "storage": "Raft nuevo en tmpfs",
+    "seal": "static efímero exclusivo del ensayo, recovery_shares=0, sin fragmentos generados",
+    "powershell": "7.7.0",
+    "host": "Windows, Docker Desktop Linux",
+    "tls": "CA de prueba, SAN openbao"
+  },
+  "aclMechanism": "Consulta efectiva sys/capabilities-accessor con las ACL del repositorio cargadas. Tokens sintéticos con default excluida.",
+  "results": [
+    "ACL-APP-EFFECTIVE-PASS",
+    "ACL-REWRAP-EFFECTIVE-PASS",
+    "ACL-ROTATE-EFFECTIVE-PASS",
+    "ACL-RESTORE-EFFECTIVE-PASS",
+    "ACL-BACKUP-EFFECTIVE-PASS",
+    "RAFT-DOCKER-REAL-PASS"
+  ],
+  "snapshot": {
+    "revocation": "CLI_SUCCESS",
+    "restore": "PENDING",
+    "sha256": "ad4e53ccf4c829b27221b62cd21389368acffeeefad3758a646073cf00001bbc",
+    "oracle": "UNLINKED",
+    "activation": "PENDING",
+    "state": "PRELIMINARY",
+    "copies": 1,
+    "bytes": 32281
+  },
+  "limits": [
+    "El archivo sintético fue eliminado por el desmontaje del ensayo. No constituye un respaldo de la PoC.",
+    "La revocación devolvió éxito por CLI. No se ensayó un segundo acceso tras revocar.",
+    "CAPABILITY checks no ejecutan rotación, restauración, exportación ni administración.",
+    "Sin operación contra la instancia original, sin custodia Shamir, sin Oracle y sin recuperación."
+  ],
+  "files": [
+    {
+      "path": "infra/crypto-poc/scripts/save-snapshot.ps1",
+      "sha256": "840071305bf15c93afa2a6ed92b1b55d88c1abac6e76485be9b9efefe1012bb9"
+    },
+    {
+      "path": "infra/crypto-poc/tests/test-raft-backup-contract.ps1",
+      "sha256": "bf8fdcb318b570a4bc4976b2f8a80dccc4b3aa6542b4ebda9ba8c62a69a74f87"
+    },
+    {
+      "path": "infra/crypto-poc/tests/raft-backup-contract.sh",
+      "sha256": "ccc3e98e3b4cabb7046ff489602de3239b0e7d42a004ebd136bcccfda3e1d7d9"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app.hcl",
+      "sha256": "8f2f4a06831f3eada58f78517abaea1e33af79a04df4e7a1002a45484a4164a3"
+    },
+    {
+      "path": "infra/crypto-poc/policies/backup.hcl",
+      "sha256": "3d7f47d6ed645e38adfff06bba15560dfc7e15d258233ada6174b2423055f439"
+    },
+    {
+      "path": "infra/crypto-poc/policies/backup-cleanup.hcl",
+      "sha256": "52e49af2915a6e10251a77a4d40f51f19ff2247c99bb0ccad6e02ee67ae15ee8"
+    },
+    {
+      "path": "infra/crypto-poc/policies/rewrap.hcl",
+      "sha256": "309491a08bd67f109ad4f070b8f0454333778af5f7767021bd02251bb06aa6e4"
+    },
+    {
+      "path": "infra/crypto-poc/policies/rotate.hcl",
+      "sha256": "d71a493f76a234502f160c381edc9e3e9381f2d431c7580cff8d0a6a9db0a418"
+    },
+    {
+      "path": "infra/crypto-poc/policies/restore.hcl",
+      "sha256": "e4819b239853b2edb449c2d5b2334bf92376cb1e924eaf5cbb357f98d0298d8a"
+    }
+  ]
+}

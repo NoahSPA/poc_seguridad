@@ -1,0 +1,2 @@
+# Docker and Oracle execute these scripts with Linux shells.
+*.sh text eol=lf

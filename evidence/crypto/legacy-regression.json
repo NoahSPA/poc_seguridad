@@ -1,0 +1,11 @@
+{
+  "errors": "0",
+  "skipped": "0",
+  "seconds": "1.788",
+  "tests": "6",
+  "command": "mvn -o -B -ntp -f backend/pom.xml -Dtest=EnvelopeCryptoTest test",
+  "exit": 0,
+  "scope": "Regresión del proveedor AES-KW anterior",
+  "failures": "0",
+  "utc": "2026-12-14T01:33:49.3236726Z"
+}

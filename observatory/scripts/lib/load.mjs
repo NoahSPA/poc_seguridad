@@ -25,21 +25,36 @@ const FILES = {
   maturity: "maturity.json",
   risks: "risks.json",
   vulnerabilities: "vulnerabilities.json",
+  supplyScope: "supply-scope.json",
   suites: "suites.json",
   toolGaps: "tool-gaps.json",
   resilience: "resilience.json",
   crypto: "crypto.json",
   presentation: "presentation.json",
+  guides: "guides.json",
   agents: "agents.json",
   inconsistencies: "inconsistencies.json",
   sources: "sources.json"
 };
+
+function readEvidence(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
 
 export function loadCatalog(dir) {
   const catalog = {};
   for (const [key, name] of Object.entries(FILES)) {
     catalog[key] = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
   }
+  const evidenceRoot = process.env.OBSERVATORY_EVIDENCE_DIR || path.resolve(dir, "../../evidence");
+  catalog.supplyScope.result = readEvidence(path.join(evidenceRoot, path.relative("evidence", catalog.supplyScope.report)));
+  catalog.crypto.execution = readEvidence(path.join(evidenceRoot, "crypto", "evidence-index.json"));
+  catalog.crypto.metrics = readEvidence(path.join(evidenceRoot, "crypto", "transit-metrics.json"));
   return catalog;
 }
 

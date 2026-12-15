@@ -1,0 +1,11 @@
+{
+  "report": "evidence/g5/alcance-2026-12-11/gate.json",
+  "domains": [
+    {"id": "aplicacion", "name": "Seguridad funcional de la aplicación", "evidence": "UC-01 a UC-07, autorización por solicitud, protección de contenido y auditoría.", "href": "#/casos"},
+    {"id": "arquitectura", "name": "Seguridad arquitectónica", "evidence": "Defensa en profundidad, Zero Trust, aislamiento, resiliencia y evaluación de madurez.", "href": "#/arquitectura"},
+    {"id": "infraestructura", "name": "Seguridad de infraestructura", "evidence": "Oracle, redes, contenedores, privilegios, secretos y Trivy de la imagen.", "href": "#/ficha/G1"},
+    {"id": "dependencias-runtime", "name": "Dependencias de runtime", "evidence": "SBOM del JAR y frontend, OSV y vínculo con la imagen desplegable.", "href": "#/ficha/T11"},
+    {"id": "cadena-construccion", "name": "Cadena de construcción", "evidence": "Maven y plugins activos, pruebas, lockfiles, SAST, secretos e integridad de artefactos.", "href": "#/ficha/G5"},
+    {"id": "herramientas-auxiliares", "name": "Herramientas auxiliares de desarrollo y documentación", "evidence": "Maven Site y sus avisos se registran junto con la prueba de aislamiento.", "href": "#/ficha/ADR-012"}
+  ]
+}

@@ -13,7 +13,7 @@ Si existen documentos previos del repositorio, reconciliarlos sin sobrescribir i
 1. Inspeccionar repositorio, instrucciones locales, versiones, arquetipos, herramientas, estado Git y restricciones antes de editar.
 2. Mantener el plan vivo con progreso, decisiones, descubrimientos, bloqueos y resultados verificables. No confundir propuestas con decisiones aprobadas.
 3. Implementar cortes verticales pequeños. Para cada control: diseño, código, pruebas positivas/negativas, ejecución real, evidencia y documentación.
-4. Usar componentes estándar y dependencias justificadas. No implementar primitivas criptográficas ni mecanismos de sesión propios.
+4. Usar componentes estándar y dependencias justificadas. No implementar primitivas criptográficas ni mecanismos de sesión propios. La PoC compila con Java 25 y ordena el monolito en `features` y `shareds`. El arquetipo institucional es referencia de carpetas: no adoptar `unijud-lib-common`, Spring Boot 4.1, módulos Maven `client`/`application`, RabbitMQ, ShedLock, Native Federation ni paquetes `@unijud/*`. [ADR-015](docs/architecture/ADR-015-cortes-verticales.md).
 5. Trabajar exclusivamente con datos sintéticos, infraestructura aislada y recursos autorizados. No acceder a producción, legacy ni credenciales reales. No ejecutar operaciones destructivas fuera del sandbox de PoC.
 6. No debilitar controles ni omitir pruebas para obtener resultados verdes. No inventar reportes, métricas, cumplimiento normativo ni resultados.
 7. Mantener cambios acotados; no revertir cambios ajenos ni crear commits/push sin autorización explícita.

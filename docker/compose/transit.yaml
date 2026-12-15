@@ -1,0 +1,18 @@
+# Overlay optativo. El backend se conecta a la PDB sintética ya aprovisionada.
+services:
+  app:
+    networks: [crypto]
+    environment:
+      SPRING_CONFIG_IMPORT: file:/run/unijud-transit/config/application-transit.properties
+      SPRING_DATASOURCE_URL: ${UNIJUD_TRANSIT_ORACLE_URL:?Define UNIJUD_TRANSIT_ORACLE_URL}
+      POC_AUDIT_JDBC_URL: ${UNIJUD_TRANSIT_ORACLE_URL:?Define UNIJUD_TRANSIT_ORACLE_URL}
+      POC_CRYPTO_SEED_FIXTURES: "false"
+    volumes:
+      - ${UNIJUD_TRANSIT_CONFIG_DIR:?Define UNIJUD_TRANSIT_CONFIG_DIR}:/run/unijud-transit/config:ro
+      - ${UNIJUD_TRANSIT_APPROVAL_DIR:?Define UNIJUD_TRANSIT_APPROVAL_DIR}:/run/unijud-transit/approval:ro
+      - ${UNIJUD_TRANSIT_CA_FILE:?Define UNIJUD_TRANSIT_CA_FILE}:/run/unijud-transit/ca.pem:ro
+      - ${UNIJUD_TRANSIT_SINK_DIR:?Define UNIJUD_TRANSIT_SINK_DIR}:/run/unijud-transit/sink:ro
+networks:
+  crypto:
+    external: true
+    name: ${UNIJUD_TRANSIT_NETWORK:-unijud-crypto-poc_crypto}

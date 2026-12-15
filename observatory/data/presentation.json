@@ -10,7 +10,7 @@
   {"id": "S09", "title": "Evidencia", "minutes": "2", "panels": ["evidence"], "notes": "Las cifras de pruebas son narrativas. No hay XML de Surefire en el árbol."},
   {"id": "S10", "title": "Rendimiento", "minutes": "2", "panels": ["performance"], "notes": "G7 cubre 1 y 10 sesiones con controles activos. 25 y 50 no se midieron."},
   {"id": "S11", "title": "Madurez", "minutes": "2", "panels": ["maturity"], "notes": "El mínimo crítico manda. No hay promedio."},
-  {"id": "S12", "title": "Riesgos", "minutes": "1", "panels": ["risks"], "notes": "Mostrar huecos de ASVS, suministro y commit."},
+  {"id": "S12", "title": "Riesgos", "minutes": "1", "panels": ["risks"], "notes": "Mostrar que los identificadores exactos de G4 están evaluados y que siguen abiertos los capítulos ASVS, el suministro y el commit."},
   {"id": "S13", "title": "Proyección", "minutes": "1", "panels": ["next"], "notes": "IdP, KMS y competencias quedan fuera de esta PoC."},
   {"id": "S14", "title": "Cierre", "minutes": "1", "panels": ["verdict"], "notes": "El observatorio no pide aceptar la PoC. Esa decisión es del equipo."}
 ]

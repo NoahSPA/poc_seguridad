@@ -54,9 +54,13 @@ Los indicadores del tablero salen de `scripts/lib/evaluate.mjs`. No hay una segu
 - El catálogo identifica el commit publicado y escaneado. Los resultados previos conservan sus hashes y fechas de ejecución.
 - Las horas del catálogo y del portal están en UTC-3 fijo (`-03:00`).
 - El estado de cada SEC sigue saliendo de los documentos. `node scripts/import-surefire.mjs` añade la columna XML y solo la ata si el método empieza por ese identificador. No copia volcados ni propiedades.
-- ASVS 5.0.0 está citado. El texto oficial de cada requisito no fue copiado y ninguno está cerrado.
+- Se evaluaron 21 identificadores exactos de ASVS 5.0.0 en la PoC, incluidos cuatro de cookies. Las referencias por capítulo siguen pendientes de desglosar.
 - Se incorporaron SBOM y reportes SAST, SCA y de secretos. DAST sigue pendiente. Los avisos altos del toolchain mantienen fallido el gate integral G5.
 - El modo presentación se imprime con el diálogo del navegador. No hay un generador PDF aparte.
+
+## Levantamiento
+
+La sección Levantamiento pinta `data/guides.json`. La narración está en `docs/operations/GUIA-RAPIDA.md`: Docker, frontend, backend, tablas y observatorio. `$unijud-guia-rapida` actualiza las dos piezas cuando cambia el arranque.
 
 ## Mantenerlo
 
@@ -67,3 +71,10 @@ Los indicadores del tablero salen de `scripts/lib/evaluate.mjs`. No hay una segu
 5. No marques un caso obligatorio como `NO APLICABLE`.
 
 El contrato común está en `schemas/entity.schema.json`. El validador no lo descarga.
+
+
+## Arranque administrado
+
+Desde la raíz, ejecuta `.\observatory\start.ps1 -Mode Local` o `.\observatory\start.ps1 -Mode Docker`. En Local, el lanzador usa Node 24.24.0 con npm e instala desde el lockfile. Abre `http://127.0.0.1:4173/`. Cambia el puerto publicado con `OBSERVATORY_PORT`. Detén desde la raíz con `.\stop.ps1 -Mode Local -Component Observatory` o cambia el modo a Docker. Logs en la consola local y `.poc/runtime/`, o desde la raíz con `docker --context desktop-linux compose -f docker/compose/ui.yaml logs observatory`.
+
+Los builds locales buscan el reporte G5 en la ruta definida por `data/supply-scope.json` y el índice criptográfico en `evidence/crypto/evidence-index.json`. Para cambiar la raíz de esos índices, configura `OBSERVATORY_EVIDENCE_DIR` con una ruta absoluta antes del build. La imagen compila el catálogo curado. Los índices externos ausentes se muestran como ausencia de evidencia. [Guía Rápida](../docs/operations/GUIA-RAPIDA.md#8-observatorio-independiente)

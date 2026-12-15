@@ -25,6 +25,100 @@ const LEVELS = [
   { level: 5, name: "Operable" }
 ];
 
+const THREAT_IMPACT = {
+  "Causa reservada": { value: 5, reason: "Dato reservado." },
+  "Contenido reservado": { value: 5, reason: "Dato reservado." },
+  Grant: { value: 5, reason: "Permiso sobre un dato reservado." },
+  "Sesión": { value: 4, reason: "Identidad de la sesión." },
+  "Bitácora": { value: 4, reason: "Evidencia de acceso." },
+  "Fixture y bitácora": { value: 4, reason: "Fixture protegido o evidencia." },
+  "DTO y logs": { value: 4, reason: "Dato sensible en una salida." },
+  Build: { value: 4, reason: "Artefacto que se ejecuta." },
+  "Solicitud": { value: 3, reason: "Operación que el servidor puede rechazar." },
+  "Disponibilidad del control": { value: 3, reason: "Indisponibilidad con fallo cerrado." }
+};
+
+const IMPACT_LEVEL = {
+  5: "Dato reservado o permiso sobre ese dato.",
+  4: "Identidad, evidencia, salida sensible o artefacto.",
+  3: "Operación rechazable o indisponibilidad con fallo cerrado."
+};
+
+const THREAT_BANDS = [
+  { name: "bajo", max: 4 },
+  { name: "medio", max: 9 },
+  { name: "alto", max: 15 },
+  { name: "crítico", max: 25 }
+];
+
+function controlsForThreat(threat, controls) {
+  const ids = new Set(threat.controlIds || []);
+  for (const control of controls.values()) {
+    if ((control.threatIds || []).includes(threat.id)) ids.add(control.id);
+  }
+  return [...ids].map((id) => controls.get(id));
+}
+
+function threatProbability(threat, controls, tests) {
+  if (threat.confirmedVulnerability) return { value: 5, reason: "La ficha marca una vulnerabilidad confirmada." };
+  const linkedControls = controlsForThreat(threat, controls);
+  if (linkedControls.some((item) => !item)) return { value: 4, reason: "Falta un control citado en el catálogo." };
+  const linkedTests = [];
+  for (const control of linkedControls) {
+    for (const id of control.testIds || []) linkedTests.push(tests.get(id) || { id, estado: "AUSENTE" });
+  }
+  const failed = linkedTests.find((item) => item.estado === "FALLIDO");
+  if (failed) return { value: 5, reason: `${failed.id} está fallida.` };
+  const open = linkedTests.find((item) => item.estado === "NO_EJECUTADO" || item.estado === "PARCIAL" || item.estado === "AUSENTE");
+  if (open) return { value: 4, reason: `${open.id} no está verificada.` };
+  const untested = linkedControls.find((item) => !(item.testIds || []).length);
+  if (untested) return { value: 4, reason: `${untested.id} no tiene pruebas.` };
+  const pending = linkedControls.find((item) => item.estado !== "VERIFICADO");
+  if (pending) return { value: 3, reason: `${pending.id} sigue ${pending.estado} y sus pruebas están verificadas.` };
+  if (threat.estado === "mitigada en el corte") return { value: 1, reason: "Controles y pruebas verificados, y el corte marca la amenaza mitigada." };
+  return { value: 2, reason: "Controles y pruebas verificados. Queda el residual declarado." };
+}
+
+export function scoreThreats(catalog) {
+  const controls = byId(catalog.controls, "control");
+  const tests = byId(catalog.tests, "prueba");
+  const items = catalog.threats.map((threat) => {
+    const impact = THREAT_IMPACT[threat.asset];
+    if (!impact) throw new Error(`Activo sin impacto en la regla: ${threat.id} ${threat.asset}`);
+    const probability = threatProbability(threat, controls, tests);
+    const product = probability.value * impact.value;
+    const band = THREAT_BANDS.find((item) => product <= item.max);
+    if (!band) throw new Error(`Producto fuera de banda: ${threat.id} ${product}`);
+    return {
+      id: threat.id,
+      probability: probability.value,
+      probabilityReason: probability.reason,
+      impact: impact.value,
+      impactReason: impact.reason,
+      product,
+      band: band.name
+    };
+  });
+  return {
+    provenance: "regla",
+    note: "Colocación del catálogo. Usa los controles citados por la amenaza y los que la citan. No es frecuencia observada ni daño institucional.",
+    probability: [
+      { value: 5, text: "Vulnerabilidad confirmada o prueba fallida." },
+      { value: 4, text: "Prueba no verificada, prueba ausente o control sin pruebas." },
+      { value: 3, text: "Pruebas verificadas y algún control todavía abierto." },
+      { value: 2, text: "Controles y pruebas verificados, con residual declarado." },
+      { value: 1, text: "Controles y pruebas verificados, y la amenaza está mitigada en el corte." }
+    ],
+    impact: [5, 4, 3].map((value) => ({
+      value,
+      assets: Object.entries(THREAT_IMPACT).filter((entry) => entry[1].value === value).map((entry) => entry[0]),
+      text: IMPACT_LEVEL[value]
+    })),
+    bands: THREAT_BANDS.map((item) => ({ name: item.name, max: item.max })),
+    items
+  };
+}
+
 function byId(items, label) {
   const map = new Map();
   for (const item of items || []) {
@@ -130,6 +224,17 @@ export function evaluateRule(rule, catalog, indexes) {
       }
       return criterionResult("PASS", fact.detail || rule.fact);
     }
+    case "supplyChainGate": {
+      const report = catalog.supplyScope?.result;
+      if (!report || !["APROBADO", "FALLIDO"].includes(report.status)) {
+        return criterionResult("MISSING", "Falta el resultado del evaluador de G5.");
+      }
+      if (report.status === "FALLIDO") return criterionResult("FAIL", report.errors.join(" "));
+      if (!report.scopeEvidenceValid || report.blocking.length || report.pending.length || report.errors.length) {
+        return criterionResult("FAIL", "El resultado del evaluador no concuerda con su evidencia o clasificación.");
+      }
+      return criterionResult("PASS", `Aislamiento evaluado. ${report.auxiliary.length} hallazgos auxiliares y ${report.residual.length} residuales.`);
+    }
     case "componentsImplemented": {
       const bad = [];
       for (const id of rule.ids) {
@@ -232,7 +337,8 @@ export function evaluate(catalog, options = {}) {
     measurements: byId(catalog.measurements, "medición"),
     flows: byId(catalog.flows, "flujo"),
     facts: byId(catalog.facts, "hecho"),
-    bases: byId(catalog.bases, "base")
+    bases: byId(catalog.bases, "base"),
+    guides: byId(catalog.guides || [], "guía")
   };
 
   const issues = [];
@@ -312,7 +418,7 @@ export function evaluate(catalog, options = {}) {
   const critical = maturity.filter((item) => item.critical);
   const criticalMin = critical.reduce((min, item) => Math.min(min, item.level), 5);
 
-  const testTally = { VERIFICADO: 0, FALLIDO: 0, OMITIDO: 0, NO_EJECUTADO: 0, PARCIAL: 0 };
+  const testTally = { VERIFICADO: 0, FALLIDO: 0, OMITIDO: 0, NO_EJECUTADO: 0, PARCIAL: 0, IMPLEMENTADO: 0 };
   for (const test of catalog.tests) {
     if (!(test.estado in testTally)) throw new Error(`Resultado de prueba no contemplado: ${test.id}`);
     testTally[test.estado] += 1;
@@ -340,7 +446,7 @@ export function evaluate(catalog, options = {}) {
   const indicators = [
     { id: "generated", label: "Generación", value: options.generatedAt, denominator: null, definition: "Fecha UTC-3 de esta regeneración. No es la fecha de las pruebas.", href: "#/fuentes" },
     { id: "revision", label: "Revisión evaluada", value: catalog.project.revision.label, denominator: null, definition: catalog.project.revision.detail, href: "#/fuentes" },
-    { id: "verdict", label: "Veredicto de gates", value: null, denominator: `${gateResults.length} gates`, definition: "Un gate no aprobado impide la aptitud. No hay promedio.", href: "#/gates" },
+    { id: "verdict", label: "Veredicto de gates", value: null, denominator: `${gateResults.length} gates`, definition: "Apto para prueba cuando G1 a G7 están aprobados y el manual existe. La aceptación humana queda fuera. Apto de cierre exige los ocho gates.", href: "#/gates" },
     { id: "uc-verified", label: "Casos verificados con fuente utilizable", value: useCases.filter((item) => item.estado === "VERIFICADO" && USABLE.has(item.provenance)).length, denominator: useCases.length, definition: "Estado VERIFICADO declarado o extraído. Un estado inferido no entra en este numerador.", href: "#/casos" },
     { id: "uc-inferred", label: "Casos verificados solo por inferencia", value: useCases.filter((item) => item.estado === "VERIFICADO" && item.provenance === "inferido").length, denominator: useCases.length, definition: "La inferencia no cierra el gate funcional.", href: "#/casos" },
     { id: "uc-progress", label: "Casos en progreso", value: useCaseTally["EN PROGRESO"], denominator: useCases.length, definition: "Casos cuyo estado declarado es EN PROGRESO.", href: "#/casos" },
@@ -353,7 +459,7 @@ export function evaluate(catalog, options = {}) {
     { id: "tests-not-run", label: "Pruebas no ejecutadas", value: testTally.NO_EJECUTADO, denominator: catalog.tests.length, definition: "Ítems SEC sin ejecución evidenciada.", href: "#/pruebas" },
     { id: "tests-partial", label: "Pruebas parciales", value: testTally.PARCIAL, denominator: catalog.tests.length, definition: "Ejecución narrada incompleta. No cuenta como verificación.", href: "#/pruebas" },
     { id: "asvs-exact", label: "ASVS exactos evaluados", value: requirementTally.cumple + requirementTally.parcial + requirementTally["no-cumple"], denominator: exactRequirements.length, definition: "Requisitos con identificador exacto cuyo resultado no es no-evaluado ni no-aplicable.", href: "#/asvs" },
-    { id: "asvs-met", label: "ASVS con cumplimiento evidenciado", value: requirementTally.cumple, denominator: exactRequirements.length, definition: "Solo resultado cumple. Esta instantánea no transcribe el texto oficial ni cierra el requisito.", href: "#/asvs" },
+    { id: "asvs-met", label: "ASVS con cumplimiento evidenciado", value: requirementTally.cumple, denominator: exactRequirements.length, definition: "Solo resultado cumple. El resumen del catálogo es una paráfrasis; el enunciado normativo queda en la fuente oficial.", href: "#/asvs" },
     { id: "vulns", label: "Vulnerabilidades confirmadas", value: "SIN EVIDENCIA", denominator: null, definition: "No hay reporte SCA, SAST ni DAST importado. La ausencia no equivale a cero hallazgos.", href: "#/suministro" },
     { id: "risks", label: "Riesgos residuales", value: catalog.risks.length, denominator: catalog.risks.length, definition: "Riesgos declarados en el catálogo, no una medición de riesgo institucional.", href: "#/amenazas" },
     { id: "maturity-min", label: "Mínimo en dimensiones críticas", value: criticalMin, denominator: 5, definition: "Mínimo entre dimensiones marcadas críticas. No es un promedio.", href: "#/madurez" },
@@ -362,13 +468,33 @@ export function evaluate(catalog, options = {}) {
     { id: "gates-open", label: "Gates no evaluados", value: gateResults.filter((item) => item.calculatedStatus === "NO EVALUADO").length, denominator: gateResults.length, definition: "Falta evidencia para al menos un criterio obligatorio.", href: "#/gates" }
   ];
 
-  const approved = gateResults.filter((item) => item.calculatedStatus === "APROBADO").length;
-  const verdict = {
-    value: approved === gateResults.length && gateResults.length === 8 ? "APTO" : "NO APTO",
-    reason: "El veredicto es apto solo si los ocho gates calculados están aprobados. No se promedian.",
-    criticalMinimum: criticalMin,
-    provenance: "inferido"
-  };
+  const technicalIds = ["G1", "G2", "G3", "G4", "G5", "G6", "G7"];
+  const technical = technicalIds.map((id) => gateResults.find((gate) => gate.id === id));
+  const operation = gateResults.find((gate) => gate.id === "G8");
+  const manual = operation?.criteria.find((item) => item.id === "G8-MANUAL");
+  const human = operation?.criteria.find((item) => item.id === "G8-HUMAN");
+  const technicalReady = technical.length === 7 && technical.every((gate) => gate?.calculatedStatus === "APROBADO");
+  const closed = gateResults.length === 8 && gateResults.every((gate) => gate.calculatedStatus === "APROBADO") && human?.result === "PASS";
+  const verdict = closed
+    ? {
+      value: "APTO",
+      reason: "Los ocho gates están aprobados, incluida la aceptación humana.",
+      criticalMinimum: criticalMin,
+      provenance: "inferido"
+    }
+    : technicalReady && manual?.result === "PASS"
+      ? {
+        value: "APTO PARA PRUEBA",
+        reason: "G1 a G7 están aprobados y el manual alcanza para que otra persona arranque y pruebe. La aceptación humana queda fuera de este veredicto.",
+        criticalMinimum: criticalMin,
+        provenance: "inferido"
+      }
+      : {
+        value: "NO APTO",
+        reason: "El cierre exige los ocho gates. Este corte no los tiene todos aprobados.",
+        criticalMinimum: criticalMin,
+        provenance: "inferido"
+      };
   indicators.find((item) => item.id === "verdict").value = verdict.value;
 
   const graph = {};
@@ -430,6 +556,7 @@ export function evaluate(catalog, options = {}) {
     graph,
     discoveries: options.discoveries || [],
     history: options.history || [],
+    threatMatrix: scoreThreats(catalog),
     catalog
   };
 }

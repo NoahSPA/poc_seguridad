@@ -1,13 +1,23 @@
 # UNIJUD en Docker Desktop
 
-Requiere Docker Desktop con el motor Linux activo en el contexto local `desktop-linux`, Docker Compose, PowerShell 7.4 o superior y una imagen Oracle 19c autorizada. Desde la raíz del proyecto:
+El arranque del backend levanta tres contenedores con nombre fijo. Desde la raíz, .\start.ps1 -Mode Docker inicia también Angular y el observatorio. La pantalla y la API van juntas en `unijud-app`: la cookie y el TLS usan el mismo origen. Oracle y la preparación de la bitácora van aparte.
+
+| Orden | Contenedor | Qué hace | Cuándo termina |
+| --- | --- | --- | --- |
+| 1 | `unijud-oracle` | Base Oracle 19c, servicio `UNIJUDPDB`, puerto `127.0.0.1:1521` | Sigue encendido. La primera creación tarda varios minutos. |
+| 2 | `unijud-audit-init` | Crea el esquema `AUDIT_OWNER` y las cuentas de la bitácora | Termina con código 0. |
+| 3 | `unijud-app` | Pantalla y API en [https://127.0.0.1:8443/](https://127.0.0.1:8443/) | Sigue encendido. |
+
+Requiere Docker Desktop con el motor Linux activo en el contexto `desktop-linux`, Docker Compose, PowerShell 7.4 o superior y una imagen Oracle 19c autorizada. Desde la raíz del proyecto:
 
 ```powershell
 $env:ORACLE_19C_IMAGE = 'container-registry.oracle.com/database/enterprise:19.3.0.0'
 .\docker\scripts\start.ps1
 ```
 
-El primer arranque genera claves sintéticas en `.poc/docker-secrets/{bd,sistema,crypto}/`, compila Angular, ejecuta pruebas Maven y levanta Oracle más la PoC. Abre [la consulta local](https://127.0.0.1:8443/). Para otro puerto local, define `$env:UNIJUD_PORT` antes de arrancar.
+El script dice el orden, genera las claves sintéticas que falten en `.poc/docker-secrets/{bd,sistema,crypto}/`, compila, prueba y espera a que `unijud-app` quede sano. Al final muestra el usuario `consulta-demo`, la ruta de su clave y el comando para obtener el TOTP en una sesión privada. Para otro puerto local, define `$env:UNIJUD_PORT` antes de arrancar.
+
+Oracle de depuración publica 1521. Si ambos entornos deben coexistir, configura UNIJUD_ORACLE_PORT con un puerto libre antes de arrancar el proyecto principal.
 
 | Cuenta | Archivo en `.poc/docker-secrets/sistema/` | Uso |
 | --- | --- | --- |
@@ -18,10 +28,18 @@ El primer arranque genera claves sintéticas en `.poc/docker-secrets/{bd,sistema
 | `admin-demo` | `POC_ADMIN_PASSWORD` | Otorgamiento de permisos excepcionales de simulación. |
 | `soporte-demo` | `POC_SOPORTE_PASSWORD` | Simulación y acceso excepcional acotado por permiso. |
 
+El login también exige el código TOTP de esa cuenta. El secreto Base32 está en el archivo homónimo terminado en `_TOTP_SECRET`, en la misma carpeta. Para el código vigente de `consulta-demo`:
+
+```powershell
+.\scripts\totp-code.ps1 -SecretFile .poc/docker-secrets/sistema/POC_LOGIN_TOTP_SECRET
+```
+
+Regístralo en Microsoft Authenticator como otra cuenta: SHA1, periodo de 30 segundos y 6 dígitos. El script solo imprime el código.
+
 ### Secretos: carpetas separadas
 
 - **`bd/`** — solo Oracle (`ORACLE_*`, `POC_AUDIT_DB_*`).
-- **`sistema/`** — solo login HTTP de la PoC.
+- **`sistema/`** — login HTTP de la PoC: claves y secretos TOTP.
 - **`crypto/`** — `POC_KEK_V1` (no es contraseña de BD ni de UI).
 
 Detalle: [secrets-inventory.md](docs/secrets-inventory.md). Estado local: `.\docker\scripts\list-secrets.ps1`.
@@ -55,11 +73,11 @@ Los archivos contienen claves sintéticas en texto plano y están excluidos de G
 
 ## Servicios y persistencia
 
-| Servicio | Función |
-| --- | --- |
-| `oracle` | Oracle 19c (`UNIJUDPDB`) con usuarios PoC creados desde `docker/oracle/setup`. La primera creación puede tardar varios minutos. |
-| `audit-init` | Prepara el esquema de bitácora y delegaciones en Oracle (`AUDIT_OWNER`). Termina con código `0`. |
-| `app` | Flyway sobre `UNIJUD_APP`, valida la bitácora al iniciar y publica HTTPS solo en `127.0.0.1`. |
+| Servicio Compose | Contenedor | Función |
+| --- | --- | --- |
+| `oracle` | `unijud-oracle` | Oracle 19c (`UNIJUDPDB`) con usuarios PoC creados desde `docker/oracle/setup`. La primera creación puede tardar varios minutos. |
+| `audit-init` | `unijud-audit-init` | Prepara el esquema de bitácora y delegaciones en Oracle (`AUDIT_OWNER`). Termina con código `0`. |
+| `app` | `unijud-app` | Flyway sobre `UNIJUD_APP`, valida la bitácora al iniciar y publica HTTPS solo en `127.0.0.1`. |
 
 El volumen `unijud-poc_oracle_data` conserva el catálogo judicial, documentos cifrados, bitácora y delegaciones. Conserva también `.poc/docker-secrets/` (incluidos `ORACLE_PASSWORD`, `ORACLE_JUDICIAL_PASSWORD` y `POC_KEK_V1`) para reabrir ese volumen con las mismas credenciales. Las sesiones y el certificado TLS se regeneran al arrancar `app`; la KEK activa se toma del secreto `POC_KEK_V1`.
 
@@ -70,15 +88,14 @@ Para probar la descarga protegida, define la clave pública Ed25519 en formato D
 El certificado autofirmado dura un día. Si el navegador solicita una excepción, compáralo con el PEM exportado del propio contenedor. Puedes comprobar la conexión sin ajustar la confianza del sistema:
 
 ```powershell
-$compose = @('--context', 'desktop-linux', 'compose', '--project-name', 'unijud-poc', '-f', 'docker/compose/compose.yaml')
-docker @compose ps --all
+.\status.ps1 -Mode Docker
 New-Item -ItemType Directory -Path .poc/tls -Force | Out-Null
-docker @compose exec -T app cat /tmp/unijud-tls/localhost.pem |
+docker --context desktop-linux exec unijud-app cat /tmp/unijud-tls/localhost.pem |
     Set-Content -Encoding ascii .poc/tls/docker-localhost.pem
 curl.exe --cacert .poc/tls/docker-localhost.pem https://127.0.0.1:8443/
 ```
 
-Para renovar el certificado, ejecuta `docker @compose restart app` y vuelve a exportar el PEM. Para consultar los logs, ejecuta `docker @compose logs app audit-init`. Para detener los servicios conservando la bitácora, ejecuta `docker @compose down`.
+Para renovar el certificado, ejecuta `.\restart.ps1 -Mode Docker -Component Backend -SkipBuild` y vuelve a exportar el PEM. Para consultar los logs, ejecuta `docker logs unijud-app` o `docker logs unijud-audit-init`. Para detener los servicios conservando la bitácora, ejecuta `.\stop.ps1 -Mode Docker`.
 
 ## Oracle 19c solo (depuración)
 

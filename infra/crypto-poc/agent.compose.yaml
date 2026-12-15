@@ -1,0 +1,24 @@
+name: unijud-crypto-identity
+services:
+  agent:
+    image: quay.io/openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
+    user: "10002:10001"
+    entrypoint: ["/usr/bin/bao"]
+    command: ["agent", "-config=/config/app-agent.hcl"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    tmpfs: ["/tmp:mode=1777,size=8m"]
+    volumes:
+      - ./config/app-agent.hcl:/config/app-agent.hcl:ro
+      - ${UNIJUD_TRANSIT_CA_FILE:?Define UNIJUD_TRANSIT_CA_FILE}:/tls/ca.pem:ro
+      - ${UNIJUD_TRANSIT_ROLE_ID_FILE:?Define UNIJUD_TRANSIT_ROLE_ID_FILE}:/run/unijud-openbao/role-id:ro
+      - ${UNIJUD_TRANSIT_INBOX_DIR:?Define UNIJUD_TRANSIT_INBOX_DIR}:/run/unijud-openbao/inbox
+      - ${UNIJUD_TRANSIT_SINK_DIR:?Define UNIJUD_TRANSIT_SINK_DIR}:/run/unijud-openbao/sink
+    networks: [crypto]
+networks:
+  crypto:
+    external: true
+    name: ${UNIJUD_TRANSIT_NETWORK:-unijud-crypto-poc_crypto}

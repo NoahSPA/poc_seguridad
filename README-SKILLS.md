@@ -24,6 +24,7 @@ Estudia las bases y el plan. Inspecciona el repositorio en modo diagnóstico, si
 - `$unijud-devsecops` — Asegura build, dependencias, configuración, secretos, SBOM y automatización de calidad de UNIJUD.
 - `$unijud-performance` — Mide latencia, coste de controles, concurrencia moderada y resiliencia de UNIJUD PoC sin desactivar seguridad.
 - `$unijud-evidence` — Consolida evidencias, matriz ASVS, madurez, manual operativo, registro de IA e informe ejecutivo y demo de UNIJUD.
+- `$unijud-guia-rapida` — Actualiza la guía rápida y el catálogo del observatorio cuando cambia Docker, el front, el back, las tablas o la carga de datos sintéticos.
 
 ## Límites
 Los skills son procedimientos y no crean subagentes, permisos ni automatizaciones por sí solos. No se ha ejecutado Codex ni verificado la implementación de UNIJUD. Los documentos de contexto son propuestas del handoff anterior; revisar contra las bases originales. Todos los controles deben verificarse en el entorno autorizado. La revisión humana sigue siendo obligatoria.

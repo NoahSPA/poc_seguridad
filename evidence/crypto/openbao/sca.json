@@ -1,0 +1,422 @@
+{
+  "findings": [
+    {
+      "fixed": "1.37.0-r32",
+      "id": "CVE-2026-140044",
+      "severity": "HIGH",
+      "package": "busybox",
+      "version": "1.37.0-r31",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "1.37.0-r32",
+      "id": "CVE-2026-140044",
+      "severity": "HIGH",
+      "package": "busybox-binsh",
+      "version": "1.37.0-r31",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-107494",
+      "severity": "HIGH",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r2",
+      "id": "CVE-2026-124709",
+      "severity": "HIGH",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-107496",
+      "severity": "MEDIUM",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-121482",
+      "severity": "MEDIUM",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-84786",
+      "severity": "MEDIUM",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-95691",
+      "severity": "MEDIUM",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-95692",
+      "severity": "MEDIUM",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r2",
+      "id": "CVE-2026-107493",
+      "severity": "LOW",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "severity": "LOW",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-84785",
+      "severity": "LOW",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-88822",
+      "severity": "LOW",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-88823",
+      "severity": "LOW",
+      "package": "libcrypto3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-107494",
+      "severity": "HIGH",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r2",
+      "id": "CVE-2026-124709",
+      "severity": "HIGH",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-107496",
+      "severity": "MEDIUM",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-121482",
+      "severity": "MEDIUM",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-84786",
+      "severity": "MEDIUM",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-95691",
+      "severity": "MEDIUM",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-95692",
+      "severity": "MEDIUM",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r2",
+      "id": "CVE-2026-107493",
+      "severity": "LOW",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "severity": "LOW",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-84785",
+      "severity": "LOW",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-88822",
+      "severity": "LOW",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "3.5.9-r1",
+      "id": "CVE-2026-88823",
+      "severity": "LOW",
+      "package": "libssl3",
+      "version": "3.5.9-r0",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "1.37.0-r32",
+      "id": "CVE-2026-140044",
+      "severity": "HIGH",
+      "package": "ssl_client",
+      "version": "1.37.0-r31",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": "1.4-r0",
+      "id": "CVE-2026-4738",
+      "severity": "MEDIUM",
+      "package": "zlib",
+      "version": "1.3.2-r1",
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine"
+    },
+    {
+      "fixed": null,
+      "id": "CVE-2026-116587",
+      "severity": "HIGH",
+      "package": "github.com/go-jose/go-jose/v3",
+      "version": "v3.0.5",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": null,
+      "id": "CVE-2026-116585",
+      "severity": "MEDIUM",
+      "package": "github.com/go-jose/go-jose/v3",
+      "version": "v3.0.5",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": null,
+      "id": "CVE-2026-116586",
+      "severity": "MEDIUM",
+      "package": "github.com/go-jose/go-jose/v3",
+      "version": "v3.0.5",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "4.1.6",
+      "id": "CVE-2026-116587",
+      "severity": "HIGH",
+      "package": "github.com/go-jose/go-jose/v4",
+      "version": "v4.1.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "4.1.5",
+      "id": "CVE-2026-116585",
+      "severity": "MEDIUM",
+      "package": "github.com/go-jose/go-jose/v4",
+      "version": "v4.1.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "4.1.5",
+      "id": "CVE-2026-116586",
+      "severity": "MEDIUM",
+      "package": "github.com/go-jose/go-jose/v4",
+      "version": "v4.1.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.47.0",
+      "id": "CVE-2026-128085",
+      "severity": "MEDIUM",
+      "package": "go.opentelemetry.io/otel/sdk",
+      "version": "v1.45.0",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.47.0",
+      "id": "CVE-2026-128085",
+      "severity": "MEDIUM",
+      "package": "go.opentelemetry.io/otel/trace",
+      "version": "v1.45.0",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "0.64.0",
+      "id": "CVE-2026-97044",
+      "severity": "UNKNOWN",
+      "package": "golang.org/x/net",
+      "version": "v0.62.0",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "0.64.0",
+      "id": "CVE-2026-97047",
+      "severity": "UNKNOWN",
+      "package": "golang.org/x/net",
+      "version": "v0.62.0",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97044",
+      "severity": "UNKNOWN",
+      "package": "stdlib",
+      "version": "v1.27.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97047",
+      "severity": "UNKNOWN",
+      "package": "stdlib",
+      "version": "v1.27.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97048",
+      "severity": "UNKNOWN",
+      "package": "stdlib",
+      "version": "v1.27.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97049",
+      "severity": "UNKNOWN",
+      "package": "stdlib",
+      "version": "v1.27.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.27.5",
+      "id": "CVE-2026-97050",
+      "severity": "UNKNOWN",
+      "package": "stdlib",
+      "version": "v1.27.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    },
+    {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97053",
+      "severity": "UNKNOWN",
+      "package": "stdlib",
+      "version": "v1.27.4",
+      "target": "usr/bin/bao",
+      "type": "gobinary"
+    }
+  ],
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-15T07:10:27.921487385Z",
+    "UpdatedAt": "2026-12-14T07:10:27.921487845Z",
+    "DownloadedAt": "2026-12-14T11:56:40.920622432Z"
+  },
+  "targets": [
+    {
+      "target": "/input.tar (alpine 3.24.4)",
+      "type": "alpine",
+      "class": "os-pkgs"
+    },
+    {
+      "target": "usr/bin/bao",
+      "type": "gobinary",
+      "class": "lang-pkgs"
+    }
+  ],
+  "scanner": "aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+  "utc": "2026-12-14T11:58:13.3489764Z",
+  "components": 322,
+  "image": "quay.io/openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9"
+}

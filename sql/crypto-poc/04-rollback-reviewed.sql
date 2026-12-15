@@ -1,0 +1,7 @@
+-- Reversión manual reservada al DBA de laboratorio.
+-- 1. Desactivar el perfil Transit, inmovilizar escritores y mantenimiento.
+-- 2. Inventariar versiones y probar restauración del respaldo con sus KEK.
+-- 3. Registrar aprobación de retiro y verificar esquema y PDB.
+-- 4. Revocar grants de 02-grants.sql y retirar las tablas nuevas en orden
+--    CRYPTO_DOCUMENTO, CRYPTO_CASO bajo la política de retención acordada.
+-- Oracle confirma DDL implícitamente. Este archivo no ejecuta borrados.

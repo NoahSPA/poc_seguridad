@@ -3,14 +3,136 @@
   "provenance": "declarado",
   "source": "docs/architecture/ADR-004-cifrado-envelope.md",
   "steps": [
-    {"id": "dek", "title": "DEK", "text": "Clave de datos por objeto y versión. No se guarda en claro."},
-    {"id": "kek", "title": "KEK", "text": "Clave que envuelve la DEK. Sale del proveedor y no reside en H2."},
-    {"id": "gcm", "title": "AES-256-GCM", "text": "Cifrado autenticado. Un tag alterado no libera contenido."},
-    {"id": "store", "title": "Sobre", "text": "La base guarda ciphertext, DEK envuelta, nonce, tag y versiones."},
-    {"id": "authz", "title": "Antes de abrir", "text": "La autorización precede al descifrado."},
-    {"id": "rotate", "title": "Rotación", "text": "La PoC reenvolvió y reabrió con una KEK nueva. Eso no es un KMS."}
+    {
+      "id": "dek",
+      "title": "DEK",
+      "text": "Clave de datos por objeto y versión. No se guarda en claro."
+    },
+    {
+      "id": "kek",
+      "title": "KEK",
+      "text": "Clave no exportable en OpenBao Transit. Oracle conserva su alias, versión y la envoltura de la DEK."
+    },
+    {
+      "id": "gcm",
+      "title": "AES-256-GCM",
+      "text": "Cifrado autenticado. Un tag alterado no libera contenido."
+    },
+    {
+      "id": "store",
+      "title": "Sobre",
+      "text": "La base guarda ciphertext, DEK envuelta, nonce, tag y versiones."
+    },
+    {
+      "id": "authz",
+      "title": "Antes de abrir",
+      "text": "La autorización precede al descifrado."
+    },
+    {
+      "id": "rotate",
+      "title": "Rotación",
+      "text": "Cerrar el pin en Oracle antes de rotar. Rewrap cambia solo la envoltura, su versión y revisión."
+    }
   ],
-  "covers": ["Lectura de la base sin claves", "Manipulación del ciphertext", "Ausencia de KEK"],
-  "outOfScope": ["Compromiso del proceso que ya tiene la KEK", "Operador del host", "Custodia institucional"],
-  "tests": ["SEC-017", "SEC-018", "SEC-019", "SEC-033"]
+  "covers": [
+    "Lectura de la base sin claves",
+    "Manipulación del ciphertext",
+    "Ausencia de KEK"
+  ],
+  "outOfScope": [
+    "Compromiso completo del proceso Java",
+    "Operador privilegiado del host o de Oracle"
+  ],
+  "tests": [
+    "SEC-017",
+    "SEC-018",
+    "SEC-019",
+    "SEC-033"
+  ],
+  "hardening": [
+    {
+      "name": "Gestión de claves",
+      "level": 3,
+      "date": "14/12/2026",
+      "evidence": "CR-B01 · OpenBao 2.7.3 real aislado, versión explícita y rewrap TLS.",
+      "pending": "Verificar claves históricas en restauración."
+    },
+    {
+      "name": "Custodia",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "Consulta TLS de estado · Shamir 3 de 5.",
+      "pending": "Verificar copias independientes y desellado restaurado."
+    },
+    {
+      "name": "Identidad",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "CR-B02 · renovación y reautenticación del Agent con AppRole en laboratorio TLS.",
+      "pending": "Completar el reemplazo con emisor institucional y Spring Boot en el mismo despliegue."
+    },
+    {
+      "name": "Autorización",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "CR-B01 y CR-O01 · políticas acotadas y vista Oracle.",
+      "pending": "Completar toda la matriz ACL y el vertical con autorización antes de unwrap."
+    },
+    {
+      "name": "Criptografía",
+      "level": 3,
+      "date": "14/12/2026",
+      "evidence": "CR-J01 y CR-B01 · JCA y contrato real OpenBao.",
+      "pending": "Validar lectura histórica después de restaurar."
+    },
+    {
+      "name": "Protección de datos",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "CR-O01 y CR-J02/03 · Oracle cerrado, firma y pin.",
+      "pending": "Ejecutar el trayecto completo en Oracle y verificar el BLOB."
+    },
+    {
+      "name": "Resiliencia",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "CR-O02 · espera y rollback con dos sesiones Oracle.",
+      "pending": "CR-E01 con dos instancias y fallos reales."
+    },
+    {
+      "name": "Observabilidad",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "CR-J04 · eventos JFR sanitizados y matriz de evidencia.",
+      "pending": "Mediciones en operación y vigencia de identidad y backups."
+    },
+    {
+      "name": "Recuperación",
+      "level": 1,
+      "date": "15/12/2026",
+      "evidence": "CR-DR01 PARTIAL · Raft/KEK v1 y RMAN anterior recuperados. 27 hashes cotejados.",
+      "pending": "Recuperar corpus Transit, verificar independencia y completar RPO/RTO. Oracle DR requiere rearranque validado."
+    },
+    {
+      "name": "Automatización",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "Scripts de respaldo, prueba de contrato y escenarios Oracle.",
+      "pending": "Redundancia física y prueba de fallos operativos."
+    },
+    {
+      "name": "Trazabilidad",
+      "level": 3,
+      "date": "14/12/2026",
+      "evidence": "MATRIZ-PRUEBAS.md y HARDENING-2026-12-14.md.",
+      "pending": "Vincular recuperación y acta firmada."
+    },
+    {
+      "name": "Mantenibilidad",
+      "level": 2,
+      "date": "14/12/2026",
+      "evidence": "ADR-016, contratos y runbook.",
+      "pending": "Ensayo de operación con otro integrante."
+    }
+  ]
 }

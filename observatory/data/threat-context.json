@@ -1,7 +1,7 @@
 {
   "id": "TM-01",
-  "methodology": "STRIDE cualitativo tomado de THREAT-MODEL.md. No hay escala numérica aprobada.",
-  "matrix": "La matriz 5×5 se muestra sin celdas ocupadas. Inventar probabilidad o impacto violaría la regla de no fabricar datos.",
+  "methodology": "STRIDE cualitativo tomado de THREAT-MODEL.md. La cuadrícula aplica una regla del catálogo, no una frecuencia observada.",
+  "matrix": "Impacto según el activo. Probabilidad según los controles ligados en cualquiera de los dos sentidos y según sus pruebas. El producto no es daño institucional ni una medición de ataques.",
   "assets": ["Credenciales y sesiones", "Metadatos y contenido reservado", "Grants", "KEK y DEK", "Eventos forenses", "Artefactos de build"],
   "actors": ["Consulta", "Lectores de tribunales distintos", "Administrador de permisos", "Soporte", "Auditor", "Mantenedor de base", "Operador del host"],
   "boundaries": ["F1 cliente a servidor", "F2 sesión", "F3 dominio y base", "F4 claves", "F5 bitácora", "F6 logs operacionales"],

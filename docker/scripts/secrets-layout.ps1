@@ -27,6 +27,12 @@ function Initialize-UnijudSecretLayout {
         'POC_AUDITOR_PASSWORD'
         'POC_ADMIN_PASSWORD'
         'POC_SOPORTE_PASSWORD'
+        'POC_LOGIN_TOTP_SECRET'
+        'POC_RESERVED_CIVIL_TOTP_SECRET'
+        'POC_RESERVED_LABOR_TOTP_SECRET'
+        'POC_AUDITOR_TOTP_SECRET'
+        'POC_ADMIN_TOTP_SECRET'
+        'POC_SOPORTE_TOTP_SECRET'
     )
     $cryptoNames = @('POC_KEK_V1')
 

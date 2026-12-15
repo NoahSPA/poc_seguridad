@@ -1,0 +1,68 @@
+[
+  {
+    "id": "DOCKER", "order": 1, "title": "Docker",
+    "summary": "Arranque completo con Compose y servicios seleccionables.",
+    "provenance": "declarado", "source": "docs/operations/GUIA-RAPIDA.md",
+    "before": ["PowerShell 7.4+, Docker Desktop con motor Linux y Compose.", "Imagen Oracle 19c autorizada cuando se seleccione Backend o All."],
+    "steps": [
+      {"n":1,"title":"Configurar Oracle","action":"Desde la raíz, define ORACLE_19C_IMAGE con la imagen autorizada.","done":"La imagen está disponible o el registro puede entregarla."},
+      {"n":2,"title":"Arrancar la plataforma","action":"Ejecuta desde la raíz.","command":".\\start.ps1 -Mode Docker","done":"Oracle sano, auditoría con código 0, backend, Angular y observatorio accesibles."},
+      {"n":3,"title":"Detener","action":"Ejecuta desde la raíz.","command":".\\stop.ps1 -Mode Docker","done":"Los contenedores paran y el volumen permanece."}
+    ]
+  },
+  {
+    "id":"FRONT","order":2,"title":"Frontend",
+    "summary":"Angular de desarrollo con proxy HTTPS hacia el backend de la PoC.",
+    "provenance":"declarado","source":"docs/operations/GUIA-RAPIDA.md",
+    "steps":[
+      {"n":1,"title":"Iniciar Angular","action":"Desde la raíz. Usa -Mode Docker para ejecutarlo en un contenedor.","command":".\\frontend\\start.ps1 -Mode Local","done":"La pantalla carga en https://127.0.0.1:4200/."},
+      {"n":2,"title":"Acceder a la API","action":"Inicia el backend aparte para los casos de uso. El proxy se configura con UNIJUD_BACKEND_URL.","done":"Las solicitudes /api alcanzan el backend configurado."},
+      {"n":3,"title":"Detener Angular","action":"Desde la raíz, selecciona el mismo modo usado para arrancar.","command":".\\stop.ps1 -Mode Local -Component Frontend","done":"Angular se detiene."}
+    ]
+  },
+  {
+    "id":"BACK","order":3,"title":"Backend",
+    "summary":"Spring Boot con TLS, perfil oracle y auditoría durable.",
+    "provenance":"declarado","source":"docs/operations/GUIA-RAPIDA.md",
+    "before":["En Local, Oracle 19c aislado aprovisionado y credenciales sintéticas para catálogo y auditoría."],
+    "steps":[
+      {"n":1,"title":"Iniciar backend","action":"Desde la raíz. Usa -Mode Docker para incluir Oracle y el inicializador de auditoría.","command":".\\backend\\start.ps1 -Mode Local","done":"El proceso verifica la auditoría y HTTPS responde en 8443."},
+      {"n":2,"title":"Compilar y probar","action":"Desde la raíz, compila Angular en una carpeta temporal sin interrumpir su servidor de desarrollo.","command":".\\scripts\\start.ps1 -BuildOnly","done":"Maven clean verify entrega el JAR con Angular en backend/target/."},
+      {"n":3,"title":"Detener backend","action":"Desde la raíz, selecciona el modo de arranque.","command":".\\stop.ps1 -Mode Local -Component Backend","done":"El backend se detiene y Oracle conserva sus datos."}
+    ]
+  },
+  {
+    "id":"DATOS","order":4,"title":"Tablas y datos",
+    "summary":"Oracle, esquema de bitácora, Flyway y sobres sintéticos.",
+    "provenance":"declarado","source":"docs/operations/GUIA-RAPIDA.md",
+    "steps":[
+      {"n":1,"title":"Preparar Oracle","action":"El script de setup configura usuarios y permisos para la PDB aislada.","done":"Los usuarios de catálogo y auditoría existen."},
+      {"n":2,"title":"Preparar auditoría","action":"audit-init ejecuta --provision-audit en Docker. Para Local consulta la sección 4.","done":"AUDIT_OWNER dispone de las tablas y permisos requeridos."},
+      {"n":3,"title":"Cargar catálogo","action":"Arranca el backend con perfil oracle.","done":"Flyway aplica las migraciones pendientes. La carga de sobres requiere KEK persistente."}
+    ]
+  },
+  {
+    "id":"OBSERVATORY","order":5,"title":"Observatorio",
+    "summary":"Portal estático de arquitectura, evidencias y brechas.",
+    "provenance":"declarado","source":"docs/operations/GUIA-RAPIDA.md",
+    "steps":[
+      {"n":1,"title":"Iniciar el portal","action":"Desde la raíz. Usa -Mode Docker para servir la instantánea compilada del catálogo.","command":".\\observatory\\start.ps1 -Mode Local","done":"El portal responde en http://127.0.0.1:4173/."},
+      {"n":2,"title":"Actualizar la instantánea","action":"Desde observatory/. OBSERVATORY_EVIDENCE_DIR permite seleccionar los índices locales.","command":"npm run update","done":"Se regenera el portal con los datos disponibles."},
+      {"n":3,"title":"Detener el portal","action":"Desde la raíz, usa el mismo modo que al arrancar.","command":".\\stop.ps1 -Mode Local -Component Observatory","done":"El portal se detiene."}
+    ]
+  },
+  {
+    "id":"CRYPTO","order":6,"title":"Criptografía con OpenBao",
+    "summary":"Gestor Transit aislado, custodia de claves y conexión del vertical Oracle.",
+    "provenance":"declarado","source":"docs/operations/GUIA-RAPIDA.md",
+    "before":["Docker Desktop con motor Linux y Oracle aislado para el vertical.","La aprobación requiere verificación del respaldo Oracle, copias independientes, custodios y restauración."],
+    "steps":[
+      {"n":1,"title":"Preparar TLS","action":"Ejecuta el script desde la raíz. Si la identidad ya existe, comprueba CA, certificado, clave y nombre openbao y la reutiliza. Restringe la clave privada al operador.","command":".\\infra\\crypto-poc\\scripts\\new-tls.ps1","done":"La identidad TLS fue creada o validada para reutilización."},
+      {"n":2,"title":"Arrancar OpenBao","action":"Desde la raíz, levanta el Compose separado del orquestador general.","command":"docker --context desktop-linux compose -f infra/crypto-poc/compose.yaml up -d --wait","done":"El healthcheck responde. El servicio permanece en una red interna sin puerto publicado."},
+      {"n":3,"title":"Consultar estado","action":"Revisa Initialized y Sealed. Una instancia sellada puede devolver salida 2.","command":"docker --context desktop-linux compose -f infra/crypto-poc/compose.yaml exec -T openbao bao status","done":"Se conoce si el gestor está inicializado y desellado."},
+      {"n":4,"title":"Verificar recuperación","action":"Sigue docs/security/crypto/RUNBOOK-RECUPERACION.md. Comprueba dos copias independientes, respaldo Oracle y SCN, y recupera canarios en un destino nuevo.","done":"La autoridad recibe evidencia suficiente para decidir la aprobación."},
+      {"n":5,"title":"Conectar Oracle y backend","action":"Aplica el DDL con pin cerrado. Configura unijud.transit.enabled, CA, token temporal del Agent y bundle v2. Usa los overlays de docs/crypto/oracle-transit.md en Docker. Local necesita una ruta autorizada y DNS incluido en el certificado.","done":"TLS y el origen corresponden al despliegue. Solo la aprobación vigente y el pin Oracle permiten confirmar escrituras."},
+      {"n":6,"title":"Detener OpenBao","action":"Desde la raíz, solo en laboratorio desechable o con autorización para la instancia original. Conserva los volúmenes de Raft y auditoría.","command":"docker --context desktop-linux compose -f infra/crypto-poc/compose.yaml stop","done":"El contenedor se detiene y la información persistente se conserva."}
+    ]
+  }
+]

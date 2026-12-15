@@ -1,0 +1,25 @@
+{
+  "command": "docker compose exec -T openbao bao status -format=json",
+  "revision": "43c74b8dfd9f0c81fc44c44616fecc92356517bc",
+  "image": "quay.io/openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9",
+  "publishedPorts": 0,
+  "storage": "raft",
+  "utc": "2026-12-14T20:55:25.9806064Z",
+  "limitation": "Consulta sin inicialización, desellado, operaciones Transit ni restauración.",
+  "user": "100:1000",
+  "health": "healthy",
+  "sealed": false,
+  "version": "2.7.3",
+  "initialized": true,
+  "exitCode": 0,
+  "tls": {
+    "wrongName": {
+      "rejected": true,
+      "exitCode": 1
+    },
+    "unknownCa": {
+      "rejected": true,
+      "exitCode": 1
+    }
+  }
+}

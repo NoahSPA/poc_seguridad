@@ -1,0 +1,314 @@
+{
+  "decision": "NO-GO",
+  "revision": "43c74b8dfd9f0c81fc44c44616fecc92356517bc",
+  "hardening": {
+    "utc": "2026-12-15T00:45:26.597Z",
+    "activation": "NO-GO · pin cerrado en laboratorio Oracle",
+    "identity": "Renovación y reautenticación verificadas en laboratorio; identidad operativa por comprobar",
+    "lastVerifiedBackup": "Candidato fc7cc726c0e446828cc6c247edc0a553 y FULL_20261214_222815 cotejados; dos copias locales sin independencia acreditada",
+    "lastSuccessfulRestore": "PARTIAL · Raft y KEK v1, RMAN anterior recuperados; corpus Transit pendiente",
+    "rewrap": "Java y Transit verificados en laboratorio; ensayo integrado Oracle pendiente"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "name": "Inventariar repos, entorno y flujo de reserva",
+      "status": "PASSED",
+      "detail": "Inventario del backend, Oracle, autorización y almacén anterior en ADR-013."
+    },
+    {
+      "id": "T02",
+      "name": "Definir contrato criptográfico y amenazas",
+      "status": "PASSED",
+      "detail": "Contrato Transit v1 y amenazas documentados en ADR-013 y pruebas del sobre."
+    },
+    {
+      "id": "T03",
+      "name": "Desplegar OpenBao en entorno aislado",
+      "status": "PASSED",
+      "detail": "OpenBao 2.7.3 por digest, Raft y TLS. El fichero Raft sobrevivió a la recreación previa a la ceremonia. openbao/preflight.json"
+    },
+    {
+      "id": "T04",
+      "name": "Inicializar custodia y roles",
+      "status": "IN_PROGRESS",
+      "detail": "Operador registra Shamir 3 de 5, políticas nominales y AppRole acotado. Falta comprobar contenido de ACL, auditoría y separación de roles."
+    },
+    {
+      "id": "T05",
+      "name": "Crear KEK y mecanismo de activación",
+      "status": "BLOCKED",
+      "detail": "Operador registra Transit con KEK v1 no exportable y sin rotación automática. Faltan dos respaldos, restauración de canario y manifiesto firmado."
+    },
+    {
+      "id": "T06",
+      "name": "Crear DDL y repositorio Oracle",
+      "status": "IN_PROGRESS",
+      "detail": "DDL aditivo con grants separados en la PDB aislada CRYPTOPDB."
+    },
+    {
+      "id": "T07",
+      "name": "Implementar adaptador OpenBao",
+      "status": "IN_PROGRESS",
+      "detail": "Adaptador HTTPS implementado. Las operaciones de Transit con KEK activa dependen de la ceremonia."
+    },
+    {
+      "id": "T08",
+      "name": "Implementar módulo JCA/Envelope",
+      "status": "PASSED",
+      "detail": "JCA AES-256-GCM y contrato de sobre cubiertos por TransitEnvelopeTest, E01–E04."
+    },
+    {
+      "id": "T09",
+      "name": "Integrar flujo de reserva y persistencia",
+      "status": "BLOCKED",
+      "detail": "El flujo optativo necesita una versión recuperable para completar escritura y lectura reales."
+    },
+    {
+      "id": "T10",
+      "name": "Automatizar respaldos y manifiestos",
+      "status": "BLOCKED",
+      "detail": "Las ubicaciones independientes y la custodia de respaldos están pendientes."
+    },
+    {
+      "id": "T11",
+      "name": "Implementar rotación y rewrap seguro",
+      "status": "BLOCKED",
+      "detail": "Para rotar y probar rewrap sobre históricos se necesitan KEK v1 y v2 con respaldo aprobado."
+    },
+    {
+      "id": "T12",
+      "name": "Ensayar recuperación en entorno limpio",
+      "status": "BLOCKED",
+      "detail": "No hay snapshots con claves ni un conjunto de recuperación conjunto aprobado."
+    },
+    {
+      "id": "T13",
+      "name": "Pruebas negativas y análisis de seguridad",
+      "status": "IN_PROGRESS",
+      "detail": "Pruebas locales de integridad y TLS. El ejercicio de permisos postceremonia queda pendiente."
+    },
+    {
+      "id": "T14",
+      "name": "Medir latencia y disponibilidad",
+      "status": "BLOCKED",
+      "detail": "Latencias del flujo completo y tiempos de recuperación requieren el vertical operativo."
+    },
+    {
+      "id": "T15",
+      "name": "Informe, demo y cierre de gates",
+      "status": "IN_PROGRESS",
+      "detail": "Informe local y decisión NO-GO. Los gates de aceptación permanecen abiertos."
+    }
+  ],
+  "utc": "2026-12-14T21:00:07.4007206Z",
+  "tests": [
+    {
+      "id": "E01",
+      "name": "AES-GCM round trip, vectores conocidos",
+      "status": "PASSED",
+      "detail": "TransitEnvelopeTest ejecutado con JCA y proveedor de claves de prueba."
+    },
+    {
+      "id": "E02",
+      "name": "Misma entrada cifrada dos veces",
+      "status": "PASSED",
+      "detail": "TransitEnvelopeTest ejecutado con JCA y proveedor de claves de prueba."
+    },
+    {
+      "id": "E03",
+      "name": "Alterar ciphertext/tag/nonce/AAD",
+      "status": "PASSED",
+      "detail": "TransitEnvelopeTest ejecutado con JCA y proveedor de claves de prueba."
+    },
+    {
+      "id": "E04",
+      "name": "Formato desconocido/tamaño inválido",
+      "status": "PASSED",
+      "detail": "TransitEnvelopeTest ejecutado con JCA y proveedor de claves de prueba."
+    },
+    {
+      "id": "E05",
+      "name": "Transit real: generar y desenvolver DEK",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E06",
+      "name": "ACL de app contra rotar/borrar/exportar",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E07",
+      "name": "Identidad rewrap intenta decrypt",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E08",
+      "name": "Oracle: commit y rollback ante fallo",
+      "status": "IN_PROGRESS",
+      "detail": "Validación Oracle en PDB aislada. La operación completa requiere una KEK aprobada."
+    },
+    {
+      "id": "E09",
+      "name": "DBA de laboratorio sin credenciales KMS consulta BLOB",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E10",
+      "name": "Lectura autorizada",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E11",
+      "name": "Sin permiso / otra causa / otra competencia",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E12",
+      "name": "Revocar permiso y realizar nueva lectura",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E13",
+      "name": "Intercambiar ciphertext/DEK entre documentos",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E14",
+      "name": "KMS sellado, offline o timeout",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E15",
+      "name": "Versión nueva sin respaldo aprobado",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E16",
+      "name": "Rotación concurrente con escrituras",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E17",
+      "name": "Rotar y rewrap con interrupción/reintento",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E18",
+      "name": "Restaurar snapshot v1 cuando Oracle requiere v2",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E19",
+      "name": "Recuperar OpenBao en volumen limpio",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E20",
+      "name": "Recuperar Oracle y OpenBao en infraestructura nueva",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E21",
+      "name": "Shamir 3 de 5 / umbral insuficiente",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E22",
+      "name": "Buscar contenido fixture y tokens en logs/traces",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E23",
+      "name": "TLS con CA no confiable/nombre inválido",
+      "status": "PASSED",
+      "detail": "OpenBao real rechazó CA y nombre incorrectos. openbao/preflight.json"
+    },
+    {
+      "id": "E24",
+      "name": "Restauración de políticas y credenciales antiguas",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E25",
+      "name": "Baseline vs cifrado, lectura/escritura",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E26",
+      "name": "Manipulación de manifiesto de activación",
+      "status": "BLOCKED",
+      "detail": "Comprobación local de firma Ed25519, alteración y caducidad. Falta validar la denegación en el vertical integrado."
+    },
+    {
+      "id": "E27",
+      "name": "Fallo de transacción o reintento de petición",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    },
+    {
+      "id": "E28",
+      "name": "Copia corrupta y uso de copia secundaria",
+      "status": "BLOCKED",
+      "detail": "Requiere el vertical real con KEK aprobada y custodia disponible."
+    }
+  ],
+  "gates": [
+    {
+      "id": "CRYPTO-G1",
+      "status": "BLOCKED",
+      "detail": "E01–E04 aprobados. E05 requiere Transit inicializado.",
+      "name": "Criptografía"
+    },
+    {
+      "id": "CRYPTO-G2",
+      "status": "BLOCKED",
+      "detail": "E23 verificado antes de la ceremonia. E06–E14 requieren completar el vertical.",
+      "name": "Autorización y aislamiento"
+    },
+    {
+      "id": "CRYPTO-G3",
+      "status": "BLOCKED",
+      "detail": "Faltan E15–E18 y la verificación integrada de E26–E27.",
+      "name": "Recuperabilidad de claves"
+    },
+    {
+      "id": "CRYPTO-G4",
+      "status": "BLOCKED",
+      "detail": "Faltan E19–E21, E24 y E28 con restauración conjunta RMAN y Raft.",
+      "name": "Continuidad"
+    },
+    {
+      "id": "CRYPTO-G5",
+      "status": "BLOCKED",
+      "detail": "Pendientes E22 y E25 con actividad real de la KEK.",
+      "name": "Operabilidad"
+    }
+  ],
+  "observations": [
+    "OpenBao inicializado y desellado en la consulta del 14/12/2026. Falta evidencia de una versión de KEK aprobada y recuperable.",
+    "El RPO Oracle, el RTO y las latencias p50/p95/p99 del vertical están sin medir.",
+    "Faltan custodios y dos destinos de respaldo independientes. El ensayo requiere restaurar en un destino nuevo y reconciliar las autorizaciones antes de abrir tráfico.",
+    "El DBA con acceso a la política y el operador con control del backend permanecen dentro de la frontera de confianza.",
+    "Conciliación operacional 15/12/2026: 11 hashes principales y 16 piezas RMAN coincidentes. Oracle DR requiere rearranque y cierre consistente tras ORA-00600 y ABORT. Ver docs/security/crypto/CONCILIACION-OPERACIONAL-2026-12-15.md"
+  ]
+}

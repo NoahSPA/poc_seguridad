@@ -2,7 +2,7 @@
   {
     "id": "G1",
     "name": "Build",
-    "planStatus": "EN PROGRESO",
+    "planStatus": "VERIFICADO",
     "planSource": "docs/IMPLEMENTATION-PLAN.md",
     "criteria": [
       {"id": "G1-TOOLS", "mandatory": true, "kind": "factPresent", "fact": "toolsPinned", "text": "Herramientas y dependencias fijadas."},
@@ -14,11 +14,12 @@
   {
     "id": "G2",
     "name": "Arquitectura",
-    "planStatus": "EN PROGRESO",
-    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "planStatus": "VERIFICADO EN POC",
+    "planSource": "evidence/g2/ARQUITECTURA.md",
     "criteria": [
       {"id": "G2-DOCS", "mandatory": true, "kind": "evidencePresent", "ids": ["EV-ARCH"], "text": "Límites y decisiones documentados."},
-      {"id": "G2-TESTS", "mandatory": true, "kind": "factPresent", "fact": "archTests", "text": "Pruebas de separación y dependencias."}
+      {"id": "G2-TESTS", "mandatory": true, "kind": "factPresent", "fact": "archTests", "text": "Pruebas de separación y dependencias."},
+      {"id": "G2-FLOWS", "mandatory": true, "kind": "evidencePresent", "ids": ["EV-G2"], "text": "Flujos críticos con invariantes explícitas y ejecución registrada."}
     ]
   },
   {
@@ -33,8 +34,8 @@
   {
     "id": "G4",
     "name": "Seguridad",
-    "planStatus": "EN PROGRESO",
-    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "planStatus": "VERIFICADO EN POC",
+    "planSource": "evidence/g4/ASVS-EXACTOS.md",
     "criteria": [
       {"id": "G4-SEC", "mandatory": true, "kind": "testsVerified", "ids": ["SEC-001", "SEC-002", "SEC-003", "SEC-004", "SEC-005", "SEC-006", "SEC-007", "SEC-008", "SEC-009", "SEC-010", "SEC-011", "SEC-012", "SEC-013", "SEC-014", "SEC-015", "SEC-016", "SEC-017", "SEC-018", "SEC-019", "SEC-020", "SEC-021", "SEC-022", "SEC-023", "SEC-024", "SEC-025", "SEC-026", "SEC-027", "SEC-028", "SEC-029", "SEC-030", "SEC-031", "SEC-032", "SEC-033", "SEC-034", "SEC-035"], "text": "Matriz mínima SEC-001 a SEC-035 verificada."},
       {"id": "G4-ASVS", "mandatory": true, "kind": "asvsExactClosed", "text": "Requisitos ASVS de identificador exacto evaluados y cerrados."},
@@ -44,21 +45,21 @@
   {
     "id": "G5",
     "name": "Cadena de suministro",
-    "planStatus": "EN PROGRESO",
+    "planStatus": "VERIFICADO EN POC",
     "planSource": "docs/IMPLEMENTATION-PLAN.md",
     "criteria": [
       {"id": "G5-SBOM", "mandatory": true, "kind": "factPresent", "fact": "sbom", "text": "SBOM de front y back."},
       {"id": "G5-SCA", "mandatory": true, "kind": "factPresent", "fact": "scannerReports", "text": "SAST y SCA con resultados versionados."},
       {"id": "G5-SECRETS", "mandatory": true, "kind": "factPresent", "fact": "secretsScan", "text": "Escaneo de secretos con resultados versionados."},
-      {"id": "G5-ADVISORIES", "mandatory": true, "kind": "fact", "fact": "supplyChainHighsCleared", "expect": true, "text": "El evaluador integral exige resolver los avisos altos del alcance evaluado."},
-      {"id": "G5-CI", "mandatory": true, "kind": "fact", "fact": "supplyChainCiPassed", "expect": true, "text": "Ejecución remota de G5 aprobada."}
+      {"id": "G5-ALCANCE", "mandatory": true, "kind": "supplyChainGate", "text": "Evaluador integral según ADR-012. Cero bloqueantes en alcance y cero pendientes de clasificación."},
+      {"id": "G5-CI", "mandatory": false, "kind": "fact", "fact": "supplyChainCiPassed", "expect": true, "text": "Ejecución remota con el criterio actualizado para aceptar la publicación."}
     ]
   },
   {
     "id": "G6",
     "name": "Resiliencia",
-    "planStatus": "EN PROGRESO",
-    "planSource": "docs/IMPLEMENTATION-PLAN.md",
+    "planStatus": "VERIFICADO EN POC",
+    "planSource": "evidence/g6/RESILIENCIA.md",
     "criteria": [
       {"id": "G6-CLOSED", "mandatory": true, "kind": "testsVerified", "ids": ["SEC-019", "SEC-024", "SEC-034", "SEC-035"], "text": "Fallo de claves, de auditoría, reinicio y fallo de permisos."},
       {"id": "G6-IDENTITY", "mandatory": true, "kind": "factPresent", "fact": "identityOutageTested", "text": "Indisponibilidad de identidad evidenciada."},

@@ -1063,25 +1063,72 @@
     "id": "GAP-LOG-SECRETS",
     "name": "Ausencia de secretos en logs operacionales",
     "esperado": "Logs sin credenciales ni contenido reservado",
-    "estado": "NO_EJECUTADO",
-    "tipo": "sin_reporte",
-    "clasificacion": "Brecha registrada por el observatorio. No es un ítem de la matriz mínima.",
-    "evidenceIds": [],
+    "estado": "VERIFICADO",
+    "tipo": "integracion",
+    "clasificacion": "Captura de SEC-024 y revisión de marcadores en Oracle y los lanzadores. El XML del caso se vincula en SEC-024.",
+    "evidenceIds": ["EV-GAP-LOG-SECRETS"],
     "controlIds": [
       "T10"
     ],
     "useCaseIds": [
+      "UC-01",
       "UC-07"
     ],
     "pillarIds": [
       "F"
     ],
-    "provenance": "declarado",
-    "source": "docs/security/ASVS-MATRIX.md",
+    "provenance": "extraido",
+    "source": "evidence/g4/GAP-LOG-SECRETS.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
       "provenance": "extraido",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-036",
+    "name": "Alta de causa pública",
+    "esperado": "201 con tribunal de servidor, 403, 400, 409 y 503 sin fila",
+    "estado": "IMPLEMENTADO",
+    "tipo": "integracion",
+    "clasificacion": "H2 con componentes reales. Sin navegador en 8443.",
+    "evidenceIds": ["EV-UC08"],
+    "controlIds": ["T04"],
+    "useCaseIds": ["UC-08"],
+    "pillarIds": ["D", "H", "G"],
+    "provenance": "declarado",
+    "source": "evidence/uc-08/SEC-036-037.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#publicCaseCreationStoresServerCourtAndAuditsTheInsert",
+        "cl.unijud.poc.PublicCaseIntegrationTest#caseCreationRejectsAnonymousInvalidAndCrossRoleRequests",
+        "cl.unijud.poc.PublicCaseIntegrationTest#caseCreationFailsClosedWhenAuditIsUnavailable"
+      ],
+      "provenance": "declarado",
+      "source": "backend/target/surefire-reports"
+    }
+  },
+  {
+    "id": "SEC-037",
+    "name": "Alta de causa reservada",
+    "esperado": "201 RESERVADA del tribunal del lector y 404 en la consulta pública",
+    "estado": "IMPLEMENTADO",
+    "tipo": "integracion",
+    "clasificacion": "H2 con componentes reales. No crea documento cifrado.",
+    "evidenceIds": ["EV-UC08"],
+    "controlIds": ["T05"],
+    "useCaseIds": ["UC-09"],
+    "pillarIds": ["B", "H", "G"],
+    "provenance": "declarado",
+    "source": "evidence/uc-08/SEC-036-037.md",
+    "xml": {
+      "estado": "APROBADO",
+      "metodos": [
+        "cl.unijud.poc.audit.AuditIntegrationTest#reservedCaseCreationStaysHiddenFromPublicLookup"
+      ],
+      "provenance": "declarado",
       "source": "backend/target/surefire-reports"
     }
   }

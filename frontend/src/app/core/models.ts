@@ -1,0 +1,96 @@
+export interface PublicCase {
+  rit: string;
+  tipoProcedimiento: string;
+  tribunal: string;
+  estado: string;
+}
+
+export interface ReservedCaseCreated {
+  rit: string;
+  clasificacion: string;
+}
+
+export interface PublicCaseBody {
+  rit: string;
+  estado: string;
+}
+
+export interface ReservedCaseBody {
+  rit: string;
+}
+
+export interface CsrfToken {
+  headerName: string;
+  token: string;
+}
+
+export interface Challenge {
+  mensaje: string;
+  expira: string;
+}
+
+export interface Receipt {
+  id: string;
+  rit: string;
+  beneficiario: string;
+  inicio: string;
+  expira: string;
+}
+
+export interface SimulationFixture {
+  modo: string;
+  ejemplo: string;
+}
+
+export interface AuditEvent {
+  id: string;
+  ocurridoEn: string;
+  usuario: string;
+  accion: string;
+  recurso: string | null;
+  resultado: string;
+  ip: string | null;
+  dispositivoRef: string | null;
+  delegacionId: string | null;
+}
+
+export interface AccountPermission {
+  nombre: string;
+  alcance: string;
+  estado: string;
+}
+
+export interface AccountProfile {
+  usuario: string;
+  rol: string;
+  tribunal: string | null;
+  proposito: string;
+  permisos: AccountPermission[];
+}
+
+export interface GrantBody {
+  rit: string;
+  beneficiario: string;
+  duracionMinutos: number;
+  motivo: string;
+  ticket?: string;
+}
+
+export interface Attempt {
+  id: number;
+  label: string;
+  status: number;
+  text: string;
+  at: string;
+}
+
+export interface TaskView {
+  id: string;
+  path: string;
+  label: string;
+  title: string;
+  hint: string;
+  explanation: string;
+  useCase: string;
+  pillars: readonly string[];
+}

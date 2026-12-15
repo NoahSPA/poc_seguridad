@@ -26,6 +26,7 @@ Lee las instrucciones AGENTS.md aplicables y, desde la raíz, SECURITY.md, docs/
 - Cadena de suministro: unijud-devsecops.
 - Medición: unijud-performance.
 - Entrega: unijud-evidence.
+- Guía de levantamiento y observatorio de arranque: unijud-guia-rapida. Si el cambio toca comandos, puertos, cuentas, TOTP o el orden de contenedores, actualiza la guía y `observatory/data/guides.json` en el mismo corte.
 
 ## Salida
 Plan ajustado al repositorio, próximos pasos ejecutables y estado real de gates. Usa PENDIENTE, EN PROGRESO, IMPLEMENTADO, VERIFICADO, BLOQUEADO o NO APLICABLE.

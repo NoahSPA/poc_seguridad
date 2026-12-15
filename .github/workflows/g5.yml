@@ -45,16 +45,18 @@ jobs:
                  --mount "type=bind,source=$PWD,target=/workspace"
                  --workdir /workspace --entrypoint mvn "$builder"
                  -B -ntp -Dmaven.repo.local=/workspace/.poc/maven -f backend/pom.xml)
-          "${maven[@]}" clean verify
-          "${maven[@]}" org.apache.maven.plugins:maven-dependency-plugin:3.9.0:resolve-plugins \
-            -DexcludeTransitive=false -DoutputFile=/workspace/.poc/g5/maven-resolution.txt
+          "${maven[@]}" -X clean verify > .poc/g5-verify.log 2>&1 || { echo 'Maven verify failed'; exit 1; }
+          "${maven[@]}" -X org.apache.maven.plugins:maven-dependency-plugin:3.9.0:resolve-plugins \
+            -DexcludeTransitive=false -DoutputFile=/workspace/.poc/g5/maven-resolution.txt \
+            > .poc/g5-resolution.log 2>&1 || { echo 'Maven plugin inventory failed'; exit 1; }
       - name: Acquire pinned scanners and build final image
         shell: bash
         run: |
           docker pull "$GITLEAKS_IMAGE"
           docker pull "$SEMGREP_IMAGE"
           docker pull "$TRIVY_IMAGE"
-          docker build -t unijud-poc:g5-ci -f docker/image/Dockerfile .
+          docker buildx build --load --no-cache-filter backend --progress=plain --build-arg G5_MAVEN_TRACE=1 -t unijud-poc:g5-ci -f docker/image/Dockerfile . \
+            > .poc/g5-docker.log 2>&1 || { echo 'Docker build failed'; exit 1; }
           image_container=$(docker create unijud-poc:g5-ci)
           trap 'docker rm "$image_container" >/dev/null' EXIT
           docker cp "$image_container:/app/app.jar" .poc/g5-final.jar
@@ -73,7 +75,9 @@ jobs:
           ./scripts/verify-image.ps1 -Image unijud-poc:g5-ci -TrivyImage $env:TRIVY_IMAGE -Results .poc/g5/image
       - name: Enforce gate
         shell: pwsh
-        run: ./scripts/assert-g5.ps1 -Reports .poc/g5
+        run: |
+          ./scripts/verify-g5-scope.ps1 -Reports .poc/g5 -Image unijud-poc:g5-ci -VerifyLog .poc/g5-verify.log -ResolutionLog .poc/g5-resolution.log -ImageBuildLog .poc/g5-docker.log
+          ./scripts/assert-g5.ps1 -Reports .poc/g5
       - name: Preserve sanitized evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

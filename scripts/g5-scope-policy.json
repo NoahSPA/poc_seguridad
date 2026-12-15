@@ -1,0 +1,11 @@
+{
+  "decision": "ADR-012",
+  "auxiliaryPlugin": "org.apache.maven.plugins:maven-site-plugin:jar:3.22.0",
+  "auxiliaryGroup": "org.eclipse.jetty",
+  "auxiliaryVersion": "9.4.58.v20250814",
+  "reviewedFiles": {
+    ".github/workflows/g5.yml": "45e64ef664c96a21cc97d36b7875f223793dde70ff6208b84dad2cfa3e3cf1cb",
+    "docker/image/Dockerfile": "4a92b3c583b46767816ab20180048b05aa8bb348bbe6ce9b7133777add4b5bc3",
+    "docker/image/entrypoint.sh": "d3c81a159f36a6a68f0a2a760eb841f9b915d93d678c21a81a13865fa9de87df"
+  }
+}

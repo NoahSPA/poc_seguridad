@@ -1,5 +1,10 @@
 name: unijud-poc
 
+# Tres contenedores del arranque completo:
+#   unijud-oracle      base Oracle 19c
+#   unijud-audit-init  prepara la bitácora y termina
+#   unijud-app         pantalla y API, mismo origen HTTPS
+
 x-runtime: &runtime
   image: unijud-poc:local
   pull_policy: never
@@ -15,6 +20,7 @@ x-oracle-jdbc: &oracle-jdbc jdbc:oracle:thin:@//oracle:1521/UNIJUDPDB
 services:
   audit-init:
     <<: *runtime
+    container_name: unijud-audit-init
     command: [--provision-audit]
     depends_on:
       oracle:
@@ -30,6 +36,7 @@ services:
 
   app:
     <<: *runtime
+    container_name: unijud-app
     build:
       context: ../..
       dockerfile: docker/image/Dockerfile
@@ -42,6 +49,7 @@ services:
       - '127.0.0.1:${UNIJUD_PORT:-8443}:8443'
     networks:
       - database
+      - default
     environment:
       SPRING_PROFILES_ACTIVE: oracle
       SPRING_DATASOURCE_URL: *oracle-jdbc
@@ -64,6 +72,12 @@ services:
       - POC_AUDITOR_PASSWORD
       - POC_ADMIN_PASSWORD
       - POC_SOPORTE_PASSWORD
+      - POC_LOGIN_TOTP_SECRET
+      - POC_RESERVED_CIVIL_TOTP_SECRET
+      - POC_RESERVED_LABOR_TOTP_SECRET
+      - POC_AUDITOR_TOTP_SECRET
+      - POC_ADMIN_TOTP_SECRET
+      - POC_SOPORTE_TOTP_SECRET
       - ORACLE_JUDICIAL_PASSWORD
       - POC_KEK_V1
       - POC_AUDIT_DB_WRITER_PASSWORD
@@ -82,8 +96,9 @@ services:
 
   oracle:
     image: ${ORACLE_19C_IMAGE:?Define ORACLE_19C_IMAGE}
-    container_name: poc-oracle19c-compose
+    container_name: unijud-oracle
     restart: unless-stopped
+    stop_grace_period: 2m
     cpus: '2.0'
     mem_limit: 4g
     shm_size: 2gb
@@ -95,7 +110,7 @@ services:
       INIT_SGA_SIZE: 1024
       INIT_PGA_SIZE: 512
     ports:
-      - '127.0.0.1:1521:1521'
+      - '127.0.0.1:${UNIJUD_ORACLE_PORT:-1521}:1521'
     volumes:
       - oracle_data:/opt/oracle/oradata
       - ../oracle/setup:/opt/oracle/scripts/setup:ro
@@ -106,8 +121,9 @@ services:
       test:
         - CMD-SHELL
         - >-
-          echo 'SELECT 1 FROM dual;' | sqlplus -s "sys/${ORACLE_PASSWORD}@localhost:1521/UNIJUDPDB as sysdba" |
-          grep -q '^1$'
+          printf 'SET HEADING OFF FEEDBACK OFF PAGESIZE 0\nSELECT 1 FROM dual;\n' |
+          sqlplus -L -s "sys/$$ORACLE_PWD@localhost:1521/UNIJUDPDB as sysdba" |
+          grep -Eq '^[[:space:]]*1[[:space:]]*$'
       interval: 30s
       timeout: 10s
       start_period: 600s
@@ -126,6 +142,18 @@ secrets:
     file: ../../.poc/docker-secrets/sistema/POC_ADMIN_PASSWORD
   POC_SOPORTE_PASSWORD:
     file: ../../.poc/docker-secrets/sistema/POC_SOPORTE_PASSWORD
+  POC_LOGIN_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_LOGIN_TOTP_SECRET
+  POC_RESERVED_CIVIL_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_RESERVED_CIVIL_TOTP_SECRET
+  POC_RESERVED_LABOR_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_RESERVED_LABOR_TOTP_SECRET
+  POC_AUDITOR_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_AUDITOR_TOTP_SECRET
+  POC_ADMIN_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_ADMIN_TOTP_SECRET
+  POC_SOPORTE_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_SOPORTE_TOTP_SECRET
   ORACLE_JUDICIAL_PASSWORD:
     file: ../../.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD
   POC_KEK_V1:

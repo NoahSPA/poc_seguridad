@@ -1,289 +1,100 @@
 <header class="masthead">
-  <div class="wrap masthead-content">
+  <div class="masthead-content" [class.masthead-wide]="activity.session() === 'signedIn'">
     <span class="brand">UNIJUD</span>
-    @if (session() === 'signedIn') {
-      <button class="sign-out" type="button" [disabled]="authPending() || pending()" (click)="signOut()">Cerrar sesión</button>
+    @if (activity.session() === 'signedIn') {
+      <button class="sign-out" type="button" [disabled]="activity.authPending() || activity.pending()" (click)="activity.signOut()">Cerrar sesión</button>
     } @else {
       <span class="environment">Entorno de prueba</span>
     }
   </div>
 </header>
 
-<main class="wrap">
-  @if (session() === 'checking') {
+<main [class.wrap]="activity.session() !== 'signedIn'" [class.workspace]="activity.session() === 'signedIn'">
+  @if (activity.session() === 'checking') {
     <p class="notice" role="status">Comprobando sesión…</p>
-  } @else if (session() === 'signedOut') {
-    <h1>Iniciar sesión</h1>
-    <p class="intro">Ingresa con una cuenta sintética para ejecutar las pruebas.</p>
-    <form class="panel login-panel" [formGroup]="credentials" (ngSubmit)="signIn()">
-      <div>
-        <label for="username">Usuario</label>
-        <input id="username" name="username" type="text" formControlName="username" autocomplete="username"
-          maxlength="64" [readOnly]="authPending()" required>
-      </div>
-      <div>
-        <label for="password">Clave</label>
-        <input id="password" name="password" type="password" formControlName="password" autocomplete="current-password"
-          maxlength="256" [readOnly]="authPending()" required>
-      </div>
-      <button type="submit" [disabled]="authPending()">{{ authPending() ? 'Ingresando…' : 'Ingresar' }}</button>
-    </form>
-    <p class="hint">Cuentas: consulta-demo, lector-civil, lector-laboral, auditor-demo, admin-demo y soporte-demo.</p>
+  } @else if (activity.session() === 'signedOut') {
+    <sesion-page />
   } @else {
-    <h1>{{ current().title }}</h1>
-    <p class="intro">{{ current().hint }}</p>
-    <nav class="tasks" aria-label="Pruebas">
-      @for (item of tasks; track item.id) {
-        <button type="button" [attr.aria-current]="task() === item.id ? 'page' : null"
-          [disabled]="pending() || authPending()" (click)="selectTask(item.id)">{{ item.label }}</button>
-      }
-    </nav>
-
-    @switch (task()) {
-      @case ('publica') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); searchPublic()">
-          <div>
-            <label for="rit">RIT de la causa</label>
-            <input id="rit" name="rit" type="text" [formControl]="rit" [readOnly]="pending()" maxlength="16"
-              autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Buscar causa pública</button>
-        </form>
-      }
-      @case ('reservada') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); checkReserved()">
-          <div>
-            <label for="rit-reservada">RIT de la causa</label>
-            <input id="rit-reservada" type="text" [formControl]="rit" [readOnly]="pending()" maxlength="16"
-              autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Consultar acceso</button>
-        </form>
-      }
-      @case ('verificacion') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); verifyDocument()">
-          <div>
-            <label for="rit-verificacion">RIT de la causa</label>
-            <input id="rit-verificacion" type="text" [formControl]="rit" [readOnly]="pending()" maxlength="16"
-              autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Verificar documento</button>
-        </form>
-      }
-      @case ('descarga') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); download()">
-          <p class="hint">{{ deviceReady() ? 'Clave lista en memoria.' : 'Sin clave cargada.' }} La clave pública debe estar aprovisionada.</p>
-          <div>
-            <label for="clave">Clave privada PKCS#8</label>
-            <input id="clave" type="password" [formControl]="keyMaterial" maxlength="4096" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="row-actions">
-            <button class="secondary" type="button" (click)="loadPastedKey()">Usar clave</button>
-            <label class="file-label" for="archivo-clave">Cargar archivo
-              <input id="archivo-clave" type="file" (change)="loadKeyFile($event)">
-            </label>
-          </div>
-          <div>
-            <label for="rit-descarga">RIT de la causa</label>
-            <input id="rit-descarga" type="text" [formControl]="rit" [readOnly]="pending()" maxlength="16"
-              autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
-          </div>
-          <div>
-            <label for="operacion">Operación</label>
-            <select id="operacion" [formControl]="operation">
-              <option value="RESERVADO">Reservada</option>
-              <option value="EXCEPCIONAL">Excepcional</option>
-            </select>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Descargar documento</button>
-        </form>
-      }
-      @case ('delegacion') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); createGrant()">
-          <div>
-            <label for="rit-delegacion">RIT de la causa</label>
-            <input id="rit-delegacion" type="text" [formControl]="rit" [readOnly]="pending()" maxlength="16"
-              autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
-          </div>
-          <div>
-            <label for="beneficiario">Beneficiario</label>
-            <input id="beneficiario" type="text" [formControl]="beneficiary" [readOnly]="pending()" maxlength="64"
-              autocomplete="off" spellcheck="false" placeholder="consulta-demo" required>
-          </div>
-          <div>
-            <label for="duracion">Duración en minutos</label>
-            <input id="duracion" type="number" [formControl]="minutes" [readOnly]="pending()" min="1" max="30" step="1" required>
-          </div>
-          <div>
-            <label for="motivo">Motivo</label>
-            <input id="motivo" type="text" [formControl]="reason" [readOnly]="pending()" maxlength="200" autocomplete="off" required>
-          </div>
-          <div>
-            <label for="ticket">Ticket</label>
-            <input id="ticket" type="text" [formControl]="ticket" [readOnly]="pending()" maxlength="64" autocomplete="off" placeholder="POC-006">
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Delegar lectura</button>
-        </form>
-      }
-      @case ('revocacion') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); revoke()">
-          <div>
-            <label for="permiso">Identificador del permiso</label>
-            <input id="permiso" type="text" [formControl]="revokeId" [readOnly]="pending()" maxlength="36"
-              autocomplete="off" spellcheck="false" required>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Revocar permiso</button>
-        </form>
-      }
-      @case ('simulacion') {
-        <form class="panel" (submit)="$event.preventDefault(); loadSimulation()">
-          <button type="submit" [disabled]="pending() || authPending()">Ver ejemplo sintético</button>
-        </form>
-      }
-      @case ('excepcional') {
-        <form class="panel form-grid" novalidate (submit)="$event.preventDefault(); createGrant()">
-          <div>
-            <label for="rit-excepcional">RIT de la causa</label>
-            <input id="rit-excepcional" type="text" [formControl]="rit" [readOnly]="pending()" maxlength="16"
-              autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
-          </div>
-          <div>
-            <label for="beneficiario-excepcional">Beneficiario</label>
-            <input id="beneficiario-excepcional" type="text" [formControl]="beneficiary" [readOnly]="pending()" maxlength="64"
-              autocomplete="off" spellcheck="false" placeholder="soporte-demo" required>
-          </div>
-          <div>
-            <label for="duracion-excepcional">Duración en minutos</label>
-            <input id="duracion-excepcional" type="number" [formControl]="minutes" [readOnly]="pending()" min="1" max="30" step="1" required>
-          </div>
-          <div>
-            <label for="motivo-excepcional">Motivo</label>
-            <input id="motivo-excepcional" type="text" [formControl]="reason" [readOnly]="pending()" maxlength="200" autocomplete="off" required>
-          </div>
-          <div>
-            <label for="ticket-excepcional">Ticket</label>
-            <input id="ticket-excepcional" type="text" [formControl]="ticket" [readOnly]="pending()" maxlength="64" autocomplete="off" required>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Conceder acceso</button>
-        </form>
-      }
-      @case ('auditoria') {
-        <form class="panel form-grid" [formGroup]="audit" novalidate (submit)="$event.preventDefault(); searchAudit()">
-          <div class="filters">
-            <div>
-              <label for="usuario">Usuario</label>
-              <input id="usuario" type="text" formControlName="usuario" maxlength="64" autocomplete="off">
-            </div>
-            <div>
-              <label for="ip">IP</label>
-              <input id="ip" type="text" formControlName="ip" maxlength="64" autocomplete="off">
-            </div>
-            <div>
-              <label for="dispositivo">Dispositivo</label>
-              <input id="dispositivo" type="text" formControlName="dispositivo" maxlength="64" autocomplete="off">
-            </div>
-            <div>
-              <label for="accion">Acción</label>
-              <select id="accion" formControlName="accion">
-                <option value="">Cualquiera</option>
-                @for (action of actions; track action[0]) {
-                  <option [value]="action[0]">{{ action[1] }}</option>
-                }
-              </select>
-            </div>
-            <div>
-              <label for="resultado">Resultado</label>
-              <select id="resultado" formControlName="resultado">
-                <option value="">Cualquiera</option>
-                @for (outcome of outcomes; track outcome[0]) {
-                  <option [value]="outcome[0]">{{ outcome[1] }}</option>
-                }
-              </select>
-            </div>
-            <div>
-              <label for="desde">Desde</label>
-              <input id="desde" type="datetime-local" formControlName="desde">
-            </div>
-            <div>
-              <label for="hasta">Hasta</label>
-              <input id="hasta" type="datetime-local" formControlName="hasta">
-            </div>
-            <div>
-              <label for="offset">Desplazamiento</label>
-              <input id="offset" type="number" formControlName="offset" min="0" max="10000" step="1">
-            </div>
-            <div>
-              <label for="limite">Límite</label>
-              <input id="limite" type="number" formControlName="limite" min="1" max="100" step="1">
-            </div>
-          </div>
-          <button type="submit" [disabled]="pending() || authPending()">Pesquisar</button>
-        </form>
-      }
-    }
-
-    <div class="results" role="status">
-      @if (pending()) {
-        <p class="notice">Ejecutando…</p>
+    <aside class="panel menu">
+      @if (activity.profile(); as account) {
+        <header class="identity">
+          <p class="who">{{ account.usuario }}</p>
+          <p class="meta">{{ account.rol }} · {{ account.tribunal ?? 'Sin tribunal' }}</p>
+        </header>
+      } @else if (activity.profileMissing()) {
+        <p class="notice" role="status">No se pudo leer el perfil de la cuenta.</p>
       } @else {
-        @if (message()) {
-          <p class="notice">{{ message() }}</p>
-        }
-        @if (result(); as cause) {
-          <section class="panel" aria-labelledby="case-heading">
-            <h2 id="case-heading">Causa {{ cause.rit }}</h2>
-            <dl>
-              <div><dt>Procedimiento</dt><dd>{{ cause.tipoProcedimiento }}</dd></div>
-              <div><dt>Tribunal</dt><dd>{{ cause.tribunal }}</dd></div>
-              <div><dt>Estado</dt><dd>{{ cause.estado }}</dd></div>
-            </dl>
-          </section>
-        }
-        @if (simulation(); as sample) {
-          <section class="panel">
-            <h2>Modo {{ sample.modo }}</h2>
-            <p>{{ sample.ejemplo }}</p>
-          </section>
-        }
-        @if ((task() === 'delegacion' || task() === 'excepcional') && receipt(); as grant) {
-          <section class="panel">
-            <h2>Permiso concedido</h2>
-            <dl>
-              <div><dt>Identificador</dt><dd>{{ grant.id }}</dd></div>
-              <div><dt>Beneficiario</dt><dd>{{ grant.beneficiario }}</dd></div>
-              <div><dt>Causa</dt><dd>{{ grant.rit }}</dd></div>
-              <div><dt>Vigente hasta</dt><dd>{{ grant.expira }}</dd></div>
-            </dl>
-          </section>
-        }
-        @if (preview()) {
-          <pre class="panel document">{{ preview() }}</pre>
-        }
-        @if (canSave()) {
-          <button class="secondary save-document" type="button" (click)="saveDocument()">Guardar archivo</button>
-        }
-        @if (events().length > 0) {
-          <section class="panel events" aria-label="Eventos">
-            @for (event of events(); track event.id) {
-              <article class="event">
-                <p><strong>{{ event.accion }}</strong> · {{ event.resultado }}</p>
-                <p class="meta">{{ event.ocurridoEn }} · {{ event.usuario }}</p>
-                @if (event.recurso) { <p class="meta">Recurso {{ event.recurso }}</p> }
-                @if (event.ip) { <p class="meta">IP {{ event.ip }}</p> }
-                @if (event.dispositivoRef) { <p class="meta">Dispositivo {{ event.dispositivoRef }}</p> }
-                @if (event.delegacionId) { <p class="meta">Permiso {{ event.delegacionId }}</p> }
-              </article>
-            }
-          </section>
-          <div class="row-actions">
-            <button class="secondary" type="button" [disabled]="pending() || audit.controls.offset.value === 0" (click)="stepAudit(-1)">Anterior</button>
-            <button class="secondary" type="button" [disabled]="pending() || !pageFull()" (click)="stepAudit(1)">Siguiente</button>
-          </div>
-        }
+        <p class="notice" role="status">Leyendo perfil…</p>
       }
-    </div>
-  }
-  @if (authMessage()) {
-    <p class="notice" role="status">{{ authMessage() }}</p>
+      <nav class="tasks" aria-label="Pruebas">
+        @for (item of tasks; track item.id; let index = $index) {
+          <button type="button" [attr.aria-current]="current().id === item.id ? 'page' : null"
+            [disabled]="activity.pending() || activity.authPending()" (click)="open(item.path)">
+            <span class="idx" aria-hidden="true">{{ index < 9 ? '0' + (index + 1) : (index + 1) }}</span>
+            {{ item.label }}
+          </button>
+        }
+      </nav>
+      @if (activity.profile(); as account) {
+        <details class="account-more">
+          <summary>Cuenta</summary>
+          <p>{{ account.proposito }}</p>
+          <ul>
+            @for (item of account.permisos; track item.nombre) {
+              <li>
+                <strong>{{ item.nombre }}</strong>
+                <span>{{ item.alcance }} · {{ item.estado }}</span>
+              </li>
+            }
+          </ul>
+        </details>
+      }
+    </aside>
+    <section class="panel stage">
+      <h1>{{ current().title }}</h1>
+      <p class="intro">{{ current().hint }}</p>
+      @if (activity.authMessage()) {
+        <p class="notice" role="status">{{ activity.authMessage() }}</p>
+      }
+      <router-outlet />
+    </section>
+    <aside class="side">
+      <section class="panel explain" aria-labelledby="explain-heading">
+        <h2 id="explain-heading">Explicación</h2>
+        <p>{{ current().explanation }}</p>
+        <dl>
+          <div>
+            <dt>Caso de uso</dt>
+            <dd>{{ current().useCase }}</dd>
+          </div>
+          <div>
+            <dt>Pilares</dt>
+            <dd>
+              <ul class="pillars">
+                @for (pillar of current().pillars; track pillar) {
+                  <li>{{ pillar }}</li>
+                }
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="panel evidence" aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">Evidencias</h2>
+        @if (activity.evidence().length === 0) {
+          <p class="hint">Cada respuesta de esta sesión aparece aquí.</p>
+        } @else {
+          <ol class="attempts">
+            @for (item of activity.evidence(); track item.id) {
+              <li class="attempt" [class.denied]="item.status >= 400 || item.status === 0">
+                <p><strong>{{ item.label }}</strong> · {{ item.status > 0 ? item.status : 'Error' }}</p>
+                <p>{{ item.text }}</p>
+                <p class="meta">{{ item.at }}</p>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+    </aside>
   }
 </main>

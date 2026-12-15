@@ -1,0 +1,35 @@
+name: unijud-crypto-poc
+services:
+  openbao:
+    image: quay.io/openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
+    user: "100:1000"
+    entrypoint: ["/usr/bin/bao"]
+    command: ["server", "-config=/config/server.hcl"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1
+    environment:
+      BAO_ADDR: https://openbao:8200
+      BAO_CACERT: /tls/ca.pem
+    volumes:
+      - raft:/openbao/file
+      - audit:/openbao/logs
+      - ./config:/config:ro
+      - ./policies:/policies:ro
+      - ../../.poc/crypto-openbao/tls:/tls:ro
+    tmpfs: [/tmp]
+    networks: [crypto]
+    healthcheck:
+      test: ["CMD-SHELL", "bao status >/dev/null; s=$$?; [ $$s -eq 0 ] || [ $$s -eq 2 ]"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+volumes:
+  raft:
+  audit:
+networks:
+  crypto:
+    internal: true

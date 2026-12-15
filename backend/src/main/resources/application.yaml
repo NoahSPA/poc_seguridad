@@ -37,3 +37,5 @@ server:
 logging:
   pattern:
     level: "%5p [solicitud:%X{requestId:-}]"
+  level:
+    org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer: ERROR

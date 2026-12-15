@@ -3,7 +3,7 @@
     "id": "TOOL-CI-G5",
     "tool": "GitHub Actions · G5",
     "estado": "FALLIDO",
-    "note": "SEC-026 pasó dentro del build Docker. El evaluador G5 rechazó dos avisos altos de Jetty y una advertencia Semgrep en aprovisionamiento Oracle.",
+    "note": "La corrida remota histórica 48789505246 falló con el criterio anterior. G5 aprobó localmente bajo ADR-012. La ejecución remota del corte nuevo sigue pendiente.",
     "provenance": "extraido",
     "source": "evidence/g5/G5-SEC026.md"
   },
@@ -11,7 +11,7 @@
     "id": "TOOL-SUREFIRE-XML",
     "tool": "Maven Surefire XML",
     "estado": "IMPORTADO",
-    "note": "55 casos en el XML: 54 aprobados, 0 fallos, 0 errores, 1 omitidos. El adaptador no copia mensajes ni propiedades.",
+    "note": "74 casos en el XML: 73 aprobados, 0 fallos, 0 errores, 1 omitidos. El adaptador no copia mensajes ni propiedades.",
     "provenance": "extraido",
     "source": "backend/target/surefire-reports"
   },
@@ -34,10 +34,10 @@
   {
     "id": "TOOL-ARCHUNIT",
     "tool": "ArchUnit",
-    "estado": "NO_EJECUTADO",
-    "note": "No aparece en las pruebas Java del árbol.",
+    "estado": "EJECUTADO",
+    "note": "ArchUnit 1.5.1 aprobó 13 reglas de separación. Es dependencia de prueba y no entra en el JAR ni en el SBOM anterior.",
     "provenance": "extraido",
-    "source": "backend/src/test/java"
+    "source": "evidence/g2/ARQUITECTURA.md"
   },
   {
     "id": "TOOL-PLAYWRIGHT",
@@ -51,17 +51,17 @@
     "id": "TOOL-SAST",
     "tool": "SAST",
     "estado": "IMPORTADO",
-    "note": "Semgrep conservó dos advertencias SQL previamente revisadas y reportó una tercera en el aprovisionamiento Oracle.",
+    "note": "Semgrep 1.188.0 conservó las dos advertencias SQL previamente revisadas. La reejecución ya no reportó AuditProvisioning.",
     "provenance": "extraido",
-    "source": "evidence/g5/G5-SEC026.md"
+    "source": "evidence/g5/G5-REEJECUCION-2026-12-11.md"
   },
   {
     "id": "TOOL-SCA",
     "tool": "SCA",
     "estado": "IMPORTADO",
-    "note": "OSV registró dos avisos altos de Jetty. Trivy registró cero altos o críticos en la imagen.",
+    "note": "OSV consultó 697 coordenadas y mantiene cuatro avisos de Jetty en Maven Site con aislamiento demostrado. Guava 33.8.0-jre quedó fuera del aviso histórico. Trivy registró cero altos o críticos y 91 residuales en la imagen.",
     "provenance": "extraido",
-    "source": "evidence/g5/G5-TOOLCHAIN.md"
+    "source": "evidence/g5/G5-ALCANCE-2026-12-11.md"
   },
   {
     "id": "TOOL-DAST",
@@ -75,9 +75,9 @@
     "id": "TOOL-SECRETS",
     "tool": "Secret scanning",
     "estado": "IMPORTADO",
-    "note": "Gitleaks verificó el historial del commit evaluado por G5, con cero hallazgos.",
+    "note": "Gitleaks detectó el control sintético. Cero hallazgos en los archivos del manifiesto, el JAR y cinco referencias Git locales.",
     "provenance": "extraido",
-    "source": "evidence/g5/history-sec026.json"
+    "source": "evidence/g5/G5-ALCANCE-2026-12-11.md"
   },
   {
     "id": "TOOL-K6",
@@ -91,8 +91,8 @@
     "id": "TOOL-SBOM",
     "tool": "CycloneDX",
     "estado": "IMPORTADO",
-    "note": "CycloneDX cuenta con SBOM de aplicaciones y del toolchain Maven.",
+    "note": "SBOM CycloneDX actualizados de aplicaciones, pruebas, plugins, distribución Maven y sistema operativo de la imagen.",
     "provenance": "extraido",
-    "source": "evidence/g5/G5-TOOLCHAIN.md"
+    "source": "evidence/g5/G5-REEJECUCION-2026-12-11.md"
   }
 ]

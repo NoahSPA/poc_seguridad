@@ -1,0 +1,78 @@
+<form class="form-grid" [formGroup]="audit" novalidate (submit)="$event.preventDefault(); search()">
+  <div class="filters">
+    <div>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" type="text" formControlName="usuario" maxlength="64" autocomplete="off">
+    </div>
+    <div>
+      <label for="ip">IP</label>
+      <input id="ip" type="text" formControlName="ip" maxlength="64" autocomplete="off">
+    </div>
+    <div>
+      <label for="dispositivo">Dispositivo</label>
+      <input id="dispositivo" type="text" formControlName="dispositivo" maxlength="64" autocomplete="off">
+    </div>
+    <div>
+      <label for="accion">Acción</label>
+      <select id="accion" formControlName="accion">
+        <option value="">Cualquiera</option>
+        @for (action of actions; track action[0]) {
+          <option [value]="action[0]">{{ action[1] }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label for="resultado">Resultado</label>
+      <select id="resultado" formControlName="resultado">
+        <option value="">Cualquiera</option>
+        @for (outcome of outcomes; track outcome[0]) {
+          <option [value]="outcome[0]">{{ outcome[1] }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label for="desde">Desde</label>
+      <input id="desde" type="datetime-local" formControlName="desde">
+    </div>
+    <div>
+      <label for="hasta">Hasta</label>
+      <input id="hasta" type="datetime-local" formControlName="hasta">
+    </div>
+    <div>
+      <label for="offset">Desplazamiento</label>
+      <input id="offset" type="number" formControlName="offset" min="0" max="10000" step="1">
+    </div>
+    <div>
+      <label for="limite">Límite</label>
+      <input id="limite" type="number" formControlName="limite" min="1" max="100" step="1">
+    </div>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Pesquisar</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else {
+    @if (activity.message()) {
+      <p class="notice">{{ activity.message() }}</p>
+    }
+    @if (events().length > 0) {
+      <section class="panel events" aria-label="Eventos">
+        @for (event of events(); track event.id) {
+          <article class="event">
+            <p><strong>{{ event.accion }}</strong> · {{ event.resultado }}</p>
+            <p class="meta">{{ event.ocurridoEn }} · {{ event.usuario }}</p>
+            @if (event.recurso) { <p class="meta">Recurso {{ event.recurso }}</p> }
+            @if (event.ip) { <p class="meta">IP {{ event.ip }}</p> }
+            @if (event.dispositivoRef) { <p class="meta">Dispositivo {{ event.dispositivoRef }}</p> }
+            @if (event.delegacionId) { <p class="meta">Permiso {{ event.delegacionId }}</p> }
+          </article>
+        }
+      </section>
+      <div class="row-actions">
+        <button class="secondary" type="button" [disabled]="activity.pending() || audit.controls.offset.value === 0" (click)="step(-1)">Anterior</button>
+        <button class="secondary" type="button" [disabled]="activity.pending() || !pageFull()" (click)="step(1)">Siguiente</button>
+      </div>
+    }
+  }
+</div>

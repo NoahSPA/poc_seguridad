@@ -32,6 +32,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
+import cl.unijud.poc.shareds.security.SyntheticTotp;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -54,6 +55,8 @@ class PublicCaseIntegrationTest {
     private static final String SESSION = "/api/v1/sesion";
     private static final String PASSWORD = UUID.randomUUID().toString();
     private static final String ADMIN_PASSWORD = UUID.randomUUID().toString();
+    private static final String AUDITOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String SUPPORT_PASSWORD = UUID.randomUUID().toString();
     private static final String CIVIL_PASSWORD = UUID.randomUUID().toString();
     private static final String LABOR_PASSWORD = UUID.randomUUID().toString();
     private static final AtomicReference<String> FIXTURE_KEK = new AtomicReference<>(fixtureKey());
@@ -67,12 +70,22 @@ class PublicCaseIntegrationTest {
     @Autowired
     JdbcClient jdbc;
 
+    private final SyntheticTotp totp = new SyntheticTotp();
+
     @DynamicPropertySource
     static void fixtureIdentity(DynamicPropertyRegistry registry) {
         registry.add("POC_LOGIN_PASSWORD", () -> PASSWORD);
         registry.add("POC_RESERVED_CIVIL_PASSWORD", () -> CIVIL_PASSWORD);
         registry.add("POC_RESERVED_LABOR_PASSWORD", () -> LABOR_PASSWORD);
         registry.add("POC_ADMIN_PASSWORD", () -> ADMIN_PASSWORD);
+        registry.add("POC_AUDITOR_PASSWORD", () -> AUDITOR_PASSWORD);
+        registry.add("POC_SOPORTE_PASSWORD", () -> SUPPORT_PASSWORD);
+        registry.add("POC_LOGIN_TOTP_SECRET", () -> SyntheticTotp.LOGIN);
+        registry.add("POC_RESERVED_CIVIL_TOTP_SECRET", () -> SyntheticTotp.CIVIL);
+        registry.add("POC_RESERVED_LABOR_TOTP_SECRET", () -> SyntheticTotp.LABOR);
+        registry.add("POC_ADMIN_TOTP_SECRET", () -> SyntheticTotp.ADMIN);
+        registry.add("POC_AUDITOR_TOTP_SECRET", () -> SyntheticTotp.AUDITOR);
+        registry.add("POC_SOPORTE_TOTP_SECRET", () -> SyntheticTotp.SUPPORT);
         registry.add("POC_ACTIVE_KEK_VERSION", () -> "V1");
         registry.add("POC_KEK_V1", FIXTURE_KEK::get);
     }
@@ -101,6 +114,97 @@ class PublicCaseIntegrationTest {
                      "tribunal":"Tribunal civil de prueba","estado":"En tramitación"}
                     """, response.body(), true);
         }
+    }
+
+    @Test
+    void profileDescribesOnlyTheServerAccount() throws Exception {
+        assertEmptyResponse(get("/api/v1/perfil", null), 401);
+        assertProfile("consulta-demo", PASSWORD, """
+                {"usuario":"consulta-demo","rol":"CONSULTA","tribunal":"CIVIL-01",
+                 "proposito":"Consulta causas públicas, registra causas públicas de su tribunal y puede recibir lectura reservada delegada.",
+                 "permisos":[
+                   {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                   {"nombre":"Alta de causa pública","alcance":"Tribunal CIVIL-01","estado":"Vigente"},
+                   {"nombre":"Lectura reservada","alcance":"Tribunal CIVIL-01, solo con delegación vigente","estado":"Condicionado"}]}
+                """);
+        assertProfile("lector-civil", CIVIL_PASSWORD, """
+                {"usuario":"lector-civil","rol":"LECTOR_RESERVADO","tribunal":"CIVIL-01",
+                 "proposito":"Lee causas reservadas de su tribunal, registra causas reservadas de ese tribunal y puede delegar esa lectura.",
+                 "permisos":[
+                   {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                   {"nombre":"Alta de causa reservada","alcance":"Tribunal CIVIL-01","estado":"Vigente"},
+                   {"nombre":"Lectura reservada","alcance":"Tribunal CIVIL-01","estado":"Vigente"},
+                   {"nombre":"Verificar documento","alcance":"Tribunal CIVIL-01","estado":"Vigente"},
+                   {"nombre":"Descargar documento","alcance":"Tribunal CIVIL-01, con prueba de posesión","estado":"Vigente"},
+                   {"nombre":"Delegar lectura","alcance":"Consulta del mismo tribunal","estado":"Vigente"},
+                   {"nombre":"Revocar delegación","alcance":"Permisos otorgados por esta cuenta","estado":"Vigente"}]}
+                """);
+        assertProfile("lector-laboral", LABOR_PASSWORD, """
+                {"usuario":"lector-laboral","rol":"LECTOR_RESERVADO","tribunal":"LABORAL-01",
+                 "proposito":"Lee causas reservadas de su tribunal, registra causas reservadas de ese tribunal y puede delegar esa lectura.",
+                 "permisos":[
+                   {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                   {"nombre":"Alta de causa reservada","alcance":"Tribunal LABORAL-01","estado":"Vigente"},
+                   {"nombre":"Lectura reservada","alcance":"Tribunal LABORAL-01","estado":"Vigente"},
+                   {"nombre":"Verificar documento","alcance":"Tribunal LABORAL-01","estado":"Vigente"},
+                   {"nombre":"Descargar documento","alcance":"Tribunal LABORAL-01, con prueba de posesión","estado":"Vigente"},
+                   {"nombre":"Delegar lectura","alcance":"Consulta del mismo tribunal","estado":"Vigente"},
+                   {"nombre":"Revocar delegación","alcance":"Permisos otorgados por esta cuenta","estado":"Vigente"}]}
+                """);
+        assertProfile("auditor-demo", AUDITOR_PASSWORD, """
+                {"usuario":"auditor-demo","rol":"AUDITOR","tribunal":null,
+                 "proposito":"Pesquisa la bitácora forense. No lee contenido reservado.",
+                 "permisos":[
+                   {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                   {"nombre":"Pesquisa de auditoría","alcance":"Bitácora forense","estado":"Vigente"}]}
+                """);
+        assertProfile("admin-demo", ADMIN_PASSWORD, """
+                {"usuario":"admin-demo","rol":"ADMIN_PERMISOS","tribunal":"CIVIL-01",
+                 "proposito":"Administra permisos excepcionales. No lee contenido reservado.",
+                 "permisos":[
+                   {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                   {"nombre":"Conceder acceso excepcional","alcance":"Soporte del tribunal CIVIL-01","estado":"Vigente"},
+                   {"nombre":"Revocar sesiones","alcance":"Cuentas de prueba","estado":"Vigente"}]}
+                """);
+        assertProfile("soporte-demo", SUPPORT_PASSWORD, """
+                {"usuario":"soporte-demo","rol":"SOPORTE","tribunal":"CIVIL-01",
+                 "proposito":"Revisa el ejemplo sintético y el adjunto excepcional con un permiso vigente.",
+                 "permisos":[
+                   {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                   {"nombre":"Simulación","alcance":"Ejemplo sintético","estado":"Vigente"},
+                   {"nombre":"Descarga excepcional","alcance":"Causa con permiso vigente y prueba de posesión","estado":"Condicionado"}]}
+                """);
+        String civil = signIn("lector-civil", CIVIL_PASSWORD);
+        var ignored = get("/api/v1/perfil?usuario=admin-demo&rol=ADMIN_PERMISOS", civil);
+        assertThat(ignored.statusCode()).isEqualTo(200);
+        assertThat(new JSONObject(ignored.body()).getString("usuario")).isEqualTo("lector-civil");
+        assertThat(ignored.headers().firstValue("Cache-Control")).hasValue("no-store");
+        try {
+            setCivilReaderRole("CONSULTA");
+            assertProfile("lector-civil", CIVIL_PASSWORD, """
+                    {"usuario":"lector-civil","rol":"CONSULTA","tribunal":"CIVIL-01",
+                     "proposito":"Consulta causas públicas, registra causas públicas de su tribunal y puede recibir lectura reservada delegada.",
+                     "permisos":[
+                       {"nombre":"Consulta pública","alcance":"Catálogo sintético","estado":"Vigente"},
+                       {"nombre":"Alta de causa pública","alcance":"Tribunal CIVIL-01","estado":"Vigente"},
+                       {"nombre":"Lectura reservada","alcance":"Tribunal CIVIL-01, solo con delegación vigente","estado":"Condicionado"}]}
+                    """);
+        } finally {
+            setCivilReaderRole("LECTOR_RESERVADO");
+        }
+    }
+
+    @Test
+    void profileFailsClosedWhenTheCatalogIsUnavailable() throws Exception {
+        String session = signIn();
+        try {
+            jdbc.sql("ALTER TABLE perfil_judicial RENAME TO perfil_judicial_no_disponible").update();
+            assertEmptyResponse(get("/api/v1/perfil", session), 503);
+            assertThat(get("/api/v1/perfil", session).headers().firstValue("Cache-Control")).hasValue("no-store");
+        } finally {
+            jdbc.sql("ALTER TABLE perfil_judicial_no_disponible RENAME TO perfil_judicial").update();
+        }
+        assertThat(get("/api/v1/perfil", session).statusCode()).isEqualTo(200);
     }
 
     @Test
@@ -207,14 +311,30 @@ class PublicCaseIntegrationTest {
         } finally {
             jdbc.sql("DELETE FROM causa_publica WHERE rit = 'C-777-2026'").update();
         }
-        Path template = Path.of("frontend", "src", "app", "app.html");
-        if (!Files.exists(template)) {
-            template = Path.of("..", "frontend", "src", "app", "app.html");
+        Path app = Path.of("frontend", "src", "app");
+        if (!Files.isDirectory(app)) {
+            app = Path.of("..", "frontend", "src", "app");
         }
-        String markup = Files.readString(template);
-        String source = Files.readString(template.resolveSibling("app.ts"));
+        StringBuilder markup = new StringBuilder();
+        StringBuilder source = new StringBuilder();
+        try (var paths = Files.walk(app)) {
+            paths.filter(Files::isRegularFile).forEach(path -> {
+                try {
+                    String text = Files.readString(path);
+                    if (path.toString().endsWith(".html")) {
+                        markup.append(text);
+                    }
+                    if (path.toString().endsWith(".ts") || path.toString().endsWith(".html")) {
+                        source.append(text);
+                    }
+                } catch (IOException failure) {
+                    throw new IllegalStateException(failure);
+                }
+            });
+        }
         assertThat(markup).contains("{{ cause.tribunal }}");
-        assertThat(markup.toLowerCase() + source.toLowerCase()).doesNotContain("innerhtml").doesNotContain("bypasssecuritytrust");
+        assertThat(markup.toString().toLowerCase() + source.toString().toLowerCase())
+                .doesNotContain("innerhtml").doesNotContain("bypasssecuritytrust");
     }
 
     @Test
@@ -416,6 +536,52 @@ class PublicCaseIntegrationTest {
     }
 
     @Test
+    void loginRequiresTotpAndRejectsAReusedCode() throws Exception {
+        Csrf token = csrf(null);
+        assertEmptyResponse(post(SESSION, form(PASSWORD), token.cookie(), token), 401);
+        String code = totp.codeFor("consulta-demo", fixtureNow);
+        var accepted = post(SESSION, form(PASSWORD) + "&otp=" + code, token.cookie(), token);
+        assertEmptyResponse(accepted, 204);
+        Csrf replay = csrf(null);
+        assertEmptyResponse(post(SESSION, form(PASSWORD) + "&otp=" + code, replay.cookie(), replay), 401);
+        assertEmptyResponse(get(SESSION, sessionCookie(accepted)), 204);
+    }
+
+    @Test
+    void caseCreationRejectsAnonymousInvalidAndCrossRoleRequests() throws Exception {
+        assertEmptyResponse(json("/api/v1/causas/publicas",
+                "{\"rit\":\"C-520-2026\",\"estado\":\"En tramitación\"}", null), 403);
+        assertEmptyResponse(json("/api/v1/causas/reservadas", "{\"rit\":\"C-521-2026\"}", null), 403);
+        String consultation = signIn();
+        String reader = signIn("lector-civil", CIVIL_PASSWORD);
+        assertEmptyResponse(json("/api/v1/causas/reservadas", "{\"rit\":\"C-521-2026\"}", consultation), 403);
+        assertEmptyResponse(json("/api/v1/causas/publicas",
+                "{\"rit\":\"C-520-2026\",\"estado\":\"En tramitación\"}", reader), 403);
+        assertEmptyResponse(json("/api/v1/causas/publicas",
+                "{\"rit\":\"C-520-2026\",\"estado\":\"En tramitación\",\"tribunal\":\"Otro\"}", consultation), 400);
+        assertEmptyResponse(json("/api/v1/causas/publicas",
+                "{\"rit\":\"no-es-rit\",\"estado\":\"En tramitación\"}", consultation), 400);
+        assertEmptyResponse(json("/api/v1/causas/publicas",
+                "{\"rit\":\"C-520-2026\",\"estado\":\"Secreto\"}", consultation), 400);
+        assertEmptyResponse(json("/api/v1/causas/reservadas",
+                "{\"rit\":\"C-521-2026\",\"clasificacion\":\"SENSIBLE\"}", reader), 400);
+        assertEmptyResponse(post("/api/v1/causas/publicas",
+                "{\"rit\":\"C-520-2026\",\"estado\":\"En tramitación\"}", consultation, null), 403);
+    }
+
+    @Test
+    void caseCreationFailsClosedWhenAuditIsUnavailable() throws Exception {
+        String session = signIn();
+        assertEmptyResponse(json("/api/v1/causas/publicas",
+                "{\"rit\":\"C-520-2026\",\"estado\":\"Terminada\"}", session), 503);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM causa_publica WHERE rit = 'C-520-2026'").query(Long.class).single()).isZero();
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM causa_rit WHERE rit = 'C-520-2026'").query(Long.class).single()).isZero();
+        String reader = signIn("lector-civil", CIVIL_PASSWORD);
+        assertEmptyResponse(json("/api/v1/causas/reservadas", "{\"rit\":\"C-521-2026\"}", reader), 503);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM causa_restringida WHERE rit = 'C-521-2026'").query(Long.class).single()).isZero();
+    }
+
+    @Test
     void loginLimitIsBoundedAndReleasesAfterTheWindow() throws Exception {
         Csrf token = csrf(null);
         for (int attempt = 0; attempt < 3; attempt++) {
@@ -434,7 +600,7 @@ class PublicCaseIntegrationTest {
 
     private String signIn(String username, String password) throws Exception {
         var token = csrf(null);
-        var login = post(SESSION, form(username, password), token.cookie(), token);
+        var login = post(SESSION, form(username, password) + "&otp=" + totp.codeFor(username, fixtureNow), token.cookie(), token);
         assertEmptyResponse(login, 204);
         return sessionCookie(login);
     }
@@ -460,7 +626,8 @@ class PublicCaseIntegrationTest {
     }
 
     private HttpResponse<String> login(Csrf csrf, String password) throws IOException, InterruptedException {
-        return post(SESSION, form(password), csrf.cookie(), csrf);
+        String otp = password.equals(PASSWORD) ? totp.codeFor("consulta-demo", fixtureNow) : "000000";
+        return post(SESSION, form(password) + "&otp=" + otp, csrf.cookie(), csrf);
     }
 
     private static String form(String password) {
@@ -470,6 +637,14 @@ class PublicCaseIntegrationTest {
     private static String form(String username, String password) {
         return "username=" + URLEncoder.encode(username, StandardCharsets.UTF_8)
                 + "&password=" + URLEncoder.encode(password, StandardCharsets.UTF_8);
+    }
+
+    private void assertProfile(String username, String password, String expected) throws Exception {
+        advance(Duration.ofMinutes(1));
+        var response = get("/api/v1/perfil", signIn(username, password));
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.headers().firstValue("Cache-Control")).hasValue("no-store");
+        assertEquals(expected, response.body(), true);
     }
 
     private void assertAuthorized(HttpResponse<String> response) throws Exception {

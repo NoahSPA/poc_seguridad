@@ -1,0 +1,15 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); revoke()">
+  <div>
+    <label for="permiso">Identificador del permiso</label>
+    <input id="permiso" type="text" [formControl]="revokeId" [readOnly]="activity.pending()" maxlength="36"
+      autocomplete="off" spellcheck="false" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Revocar permiso</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else if (activity.message()) {
+    <p class="notice">{{ activity.message() }}</p>
+  }
+</div>
