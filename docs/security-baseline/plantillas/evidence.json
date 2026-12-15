@@ -1,0 +1,20 @@
+{
+  "evidenceId": "EVD-DEMO-001",
+  "runId": "RUN-DEMO-001",
+  "testId": "E2E-09",
+  "decisions": [
+    "D25",
+    "D123"
+  ],
+  "component": "authorization-engine",
+  "scenario": "ALLOW individual y DENY colectivo",
+  "expected": "DENY",
+  "actual": null,
+  "status": "NOT_EXECUTED",
+  "durationMs": null,
+  "exitCode": null,
+  "commit": null,
+  "environmentRef": null,
+  "artifacts": [],
+  "executedAt": null
+}

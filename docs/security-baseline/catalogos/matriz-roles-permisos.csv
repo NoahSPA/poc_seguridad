@@ -1,0 +1,40 @@
+﻿dominio,codigo_propuesto,permiso_aprobado,ADMINISTRADOR_SISTEMA,ADMINISTRADOR_SEGURIDAD,ADMINISTRADOR_TRIBUNAL,JUEZ,INGRESADOR,TRAMITADOR,CONSULTOR,AUDITOR
+Causas,CAUSA_CREAR,Crear causa,0,0,0,0,1,1,0,0
+Causas,CAUSA_LISTAR,Listar causas,0,0,0,1,0,1,1,0
+Causas,CAUSA_BUSCAR,Buscar causas,0,0,0,1,0,1,1,0
+Causas,CAUSA_VISUALIZAR,Visualizar causa,0,0,0,1,0,1,1,0
+Causas,CAUSA_MODIFICAR,Modificar causa,0,0,0,1,0,1,0,0
+Causas,CAUSA_EXPORTAR,Exportar causa,1,0,0,0,0,1,0,0
+Personas,CAUSA_PERSONA_ASOCIAR,Asociar persona,0,0,0,1,1,1,0,0
+Personas,PERSONA_BUSCAR_RUT,Buscar por RUT,0,0,0,1,0,1,1,0
+Personas,PERSONA_BUSCAR_NOMBRE_PROCESAL,Buscar por nombre procesal,0,0,0,1,0,1,1,0
+Personas,PERSONA_BUSCAR_IDENTIDAD_HISTORICA,Buscar por identidad histórica,0,0,0,1,0,0,0,0
+Personas,PERSONA_VISUALIZAR,Visualizar persona,0,0,0,1,0,1,1,0
+Personas,CAUSA_PERSONA_RECTIFICAR,Rectificar antecedentes,0,0,0,1,0,1,0,0
+Personas,CAUSA_PERSONA_HISTORIAL_CONSULTAR,Consultar historial,0,0,0,1,0,1,0,0
+Documentos,DOCUMENTO_CREAR,Incorporar documento,0,0,0,1,1,1,0,0
+Documentos,DOCUMENTO_LISTAR,Listar documentos,0,0,0,1,0,1,1,0
+Documentos,DOCUMENTO_VISUALIZAR,Visualizar documento,0,0,0,1,0,1,1,0
+Documentos,DOCUMENTO_DESCARGAR,Descargar documento,0,0,0,1,0,1,0,0
+Documentos,DOCUMENTO_MODIFICAR,Modificar documento,0,0,0,1,0,1,0,0
+Documentos,DOCUMENTO_EXPORTAR,Exportar documentos,0,0,0,0,0,0,0,0
+Reserva,CAUSA_AUTORIZAR_ACCESO,Otorgar autorización,0,1,1,0,0,0,0,0
+Reserva,CAUSA_REVOCAR_ACCESO,Revocar autorización,0,1,1,0,0,0,0,0
+Reserva,CAUSA_RESERVAR,Aplicar reserva,0,1,1,0,0,0,0,0
+Reserva,CAUSA_LEVANTAR_RESERVA,Levantar reserva,0,1,1,0,0,0,0,0
+Reserva,CAUSA_REGLAS_CONSULTAR,Consultar reglas,0,1,1,1,0,0,0,1
+Reserva,CAUSA_REGLAS_SIMULAR,Simular políticas,0,1,1,0,0,0,0,0
+Políticas,POLITICA_CREAR,Crear política,0,1,0,0,0,0,0,0
+Políticas,POLITICA_MODIFICAR,Modificar borrador,0,1,0,0,0,0,0,0
+Políticas,POLITICA_APROBAR,Aprobar política,0,1,0,0,0,0,0,0
+Políticas,POLITICA_PUBLICAR,Publicar política,0,1,0,0,0,0,0,0
+Políticas,POLITICA_RETIRAR,Retirar política,0,1,0,0,0,0,0,0
+Administración,USUARIO_ADMINISTRAR,Administrar usuarios,1,0,0,0,0,0,0,0
+Administración,ROL_ADMINISTRAR,Administrar roles,0,1,0,0,0,0,0,0
+Administración,ROL_ASIGNAR,Asignar roles,1,1,0,0,0,0,0,0
+Administración,PERMISO_ASIGNAR,Asignar permisos,0,1,0,0,0,0,0,0
+Administración,GRUPO_ADMINISTRAR,Administrar grupos,0,1,1,0,0,0,0,0
+Administración,TRIBUNAL_ADMINISTRAR,Administrar tribunales,0,1,0,0,0,0,0,0
+Auditoría,AUDITORIA_CONSULTAR,Consultar auditoría,0,0,0,0,0,0,0,1
+Auditoría,AUDITORIA_EXPORTAR,Exportar evidencias,0,0,0,0,0,0,0,1
+Auditoría,AUDITORIA_VERIFICAR,Verificar integridad,0,0,0,0,0,0,0,1

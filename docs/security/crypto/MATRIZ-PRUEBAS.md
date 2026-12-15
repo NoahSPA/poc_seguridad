@@ -16,3 +16,11 @@
 | CR-DR01 | H03/H09 | Restaurar Raft y Oracle en volúmenes nuevos, verificar canarios, hashes, SCN, registros externos, RPO y RTO. | PARTIAL. Raft/KEK v1 y RMAN del proveedor anterior recuperados. Corpus Transit, independencia y RPO/RTO pendientes. |
 
 Los resultados de ejecución y sus límites figuran en [evidencia](../../../evidence/crypto/HARDENING-2026-12-14.md). Los controles SEC-017–019/033 previos conservan su evidencia original. El vertical Oracle con Transit requiere sus propios resultados.
+
+## Aprovisionamiento CRYPTOPDB · 15/12/2026
+
+CR-LAB01 PASS. Plan, Apply, Apply repetido y Verify ejecutados. Seis migraciones iniciales y cero en repetición. Autenticación y cuatro suites de permisos runtime verificadas, evento de auditoría confirmado y consultado, escritura protegida rechazada con ORA-20038. CRYPTO_OWNER conserva NONE y activación CLOSED. [Evidencia y huellas](../../../evidence/crypto/oracle/cryptopdb-provision-2026-12-15.json). Integración HTTP, fallo de AuditStorage y recuperación siguen pendientes.
+
+## Integración con identidad · 15/12/2026
+
+CR-LAB02 acredita en el ensayo aislado el contexto Spring Boot, HTTPS/TOTP/CSRF/posesión, Oracle con UNIJUD_APP, auditoría previa al rechazo de escritura y fallo cerrado al perder el pool de auditoría. El cliente Transit inyectado por Spring usa AppRole/Agent para generar y desenvolver una DEK sintética. Se comprueban renovación, vencimiento y sustitución del token en la misma JVM. La escritura de contenido y la recuperación integral conservan su gate pendiente. La versión final y sus resultados se registran en [evidencia](../../../evidence/crypto/oracle/spring-agent-oracle-2026-12-15.json).

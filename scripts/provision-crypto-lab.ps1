@@ -189,15 +189,15 @@ ALTER SYSTEM REGISTER;
         $privileges = @'
 GRANT CREATE TABLE TO JUDICIAL_OWNER;
 GRANT CREATE TABLE TO AUDIT_OWNER;
-GRANT CREATE SYNONYM TO AUDIT_WRITER;
-GRANT CREATE SYNONYM TO AUDIT_READER;
 ALTER USER JUDICIAL_OWNER QUOTA 64M ON USERS;
 ALTER USER AUDIT_OWNER QUOTA 64M ON USERS;
 '@
         Invoke-LabSql (($commands -join "`n") + "`n" + $privileges)
         $commands.Clear()
         Invoke-Runner 'migrate'
-        Invoke-Runner 'audit'
+        Invoke-LabSql 'GRANT CREATE SYNONYM TO AUDIT_WRITER, AUDIT_READER;'
+        try { Invoke-Runner 'audit' }
+        finally { Invoke-LabSql 'REVOKE CREATE SYNONYM FROM AUDIT_WRITER, AUDIT_READER;' }
         $grantScript = Get-Content -Raw -LiteralPath (Join-Path $repo 'sql/crypto-poc/10-judicial-runtime-grants.sql')
         Invoke-LabSql ("ALTER SESSION SET CURRENT_SCHEMA=JUDICIAL_OWNER;`n" + $grantScript + "`n" + @'
 ALTER SESSION SET CURRENT_SCHEMA=CRYPTO_OWNER;
@@ -229,7 +229,7 @@ BEGIN
     (grantee='CRYPTO_OWNER') OR
     (grantee IN ('UNIJUD_APP','CRYPTO_REWRAP') AND privilege NOT IN ('CREATE SESSION')) OR
     (grantee IN ('JUDICIAL_OWNER','AUDIT_OWNER') AND privilege NOT IN ('CREATE SESSION','CREATE TABLE')) OR
-    (grantee IN ('AUDIT_WRITER','AUDIT_READER') AND privilege NOT IN ('CREATE SESSION','CREATE SYNONYM'));
+    (grantee IN ('AUDIT_WRITER','AUDIT_READER') AND privilege NOT IN ('CREATE SESSION'));
   IF n<>0 THEN RAISE_APPLICATION_ERROR(-20005,'Privilegios de sistema inesperados'); END IF;
 END;
 /

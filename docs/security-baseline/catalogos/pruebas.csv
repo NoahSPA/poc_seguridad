@@ -1,0 +1,134 @@
+﻿test_id,suite,escenario,esperado,decisiones,gates_referencia,estado_plantilla,evidencia,clasificacion
+AUT-01,AUT,Causa sin reglas,Denegado,"D08,D123",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-02,AUT,Autorización individual,Permitido si cumple demás condiciones,"D22,D123",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-03,AUT,Autorización colectiva,Permitido si cumple demás condiciones,"D22,D149",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-04,AUT,ALLOW colectivo y DENY individual,Denegado,"D25,D36",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-05,AUT,ALLOW individual y DENY colectivo,Denegado,"D25,D36",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-06,AUT,ALLOW heredado y DENY específico,Denegado,"D25,D125",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-07,AUT,DENY heredable y ALLOW específico,Denegado,"D25,D125",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-08,AUT,ALLOW expirado sin otro vigente,Denegado,"D43,D132",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-09,AUT,DENY expirado y ALLOW vigente,Permitido si cumple demás condiciones,"D43,D132",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-10,AUT,Revocación individual con ALLOW colectivo vigente,Permitido si cumple demás condiciones,"D38,D132",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-11,AUT,Levantar reserva sin ALLOW,Denegado,"D38,D123",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-12,AUT,Usuario sin permiso funcional,Denegado,"D101,D123",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-13,AUT,Fallo del motor,Denegado,D135,G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-14,AUT,Contexto organizacional inválido,Denegado,D127,G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+AUT-15,AUT,Reglas contradictorias en cualquier orden,Denegado determinista,"D25,D123",G03,NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-01,BUS,Búsqueda sin permiso funcional,Denegada,"D67,D133","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-02,BUS,Búsqueda por campo no autorizado,Denegada,"D69,D133","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-03,BUS,Buscar causa restringida,Sin resultados,"D126,D133","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-04,BUS,Buscar causa con autorización global vigente,Encontrada si cumple demás condiciones,"D62,D63","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-05,BUS,Ver por enlace directo autorizado sin permiso de búsqueda,Permitido con contexto mínimo autorizado,"D67,D125","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-06,BUS,Visualizar sin permiso de descarga,Descarga denegada,"D68,D101","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-07,BUS,Exportar sin permiso de exportación,Denegado,"D68,D120","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-08,BUS,Buscar por RUT autorizado sin permiso para visualizar RUT,Resultado sin RUT,"D70,D137","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-09,BUS,Consultar conteos,Solo causas autorizadas,"D72,D133","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-10,BUS,Inspección directa Oracle,Datos sensibles cifrados,D159,"G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-11,BUS,OpenBao indisponible para operación necesaria,Operación bloqueada,"D135,D160","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+BUS-12,BUS,Revocar autorización durante sesión,Reevaluación en nuevas solicitudes,"D129,D132","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-01,PER,Cambio de nombre,Nueva versión de identidad,D143,"G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-02,PER,Consultar causa anterior al cambio,Conserva nombre original,"D84,D91","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-03,PER,Crear causa posterior al cambio,Identidad vigente verificada,"D143,D144","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-04,PER,Consultar versiones sin autorización,Denegado,"D90,D137","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-05,PER,Buscar persona asociada a causas restringidas,Solo coincidencias autorizadas,"D83,D99,D133","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-06,PER,Rectificar antecedentes en causa,Conserva historial,"D89,D93,D144","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-07,PER,Asociar versión de otra persona,Rechazado por integridad,"D141,D144","G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+PER-08,PER,Inspección de versiones históricas Oracle,Datos sensibles cifrados,D159,"G03,G04",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-01,ADM,Autorizar dentro del ámbito,Permitido con delegación/política válidas,"D111,D115","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-02,ADM,Autorizar fuera del ámbito,Denegado,"D111,D115","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-03,ADM,Autoautorizarse directamente,Requiere aprobación independiente,"D112,D114","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-04,ADM,Beneficio propio mediante grupo,Requiere aprobación independiente,"D113,D114","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-05,ADM,Aprobar solicitud propia,Denegado,D114,"G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-06,ADM,Conceder más que autoridad delegable,Denegado,D111,"G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-07,ADM,Publicar sin aprobación requerida,Denegado,D116,"G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-08,ADM,Modificar política después de aprobación,Invalida aprobación,D116,"G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-09,ADM,Ejecutar solicitud con autoridad revocada,Denegado,D118,"G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-10,ADM,Acceso excepcional expirado,Denegado,"D117,D132","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-11,ADM,Acceso excepcional contradice DENY,Denegado,"D25,D117","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-12,ADM,Exportar sin ALLOW sobre contenido,Denegado,D120,"G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-13,ADM,Intento de eliminar evidencia por administrador,Denegado,"D119,D186","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+ADM-14,ADM,Intento de descifrar sin autorización,Denegado,"D134,D179","G02,G03",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-01,MOT,Sin autorización explícita,Denegado,D123,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-02,MOT,Juez con ALLOW global,Permitido salvo DENY y demás controles,"D62,D63,D123","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-03,MOT,Causa nueva con política global,Evaluación automática,"D63,D147","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-04,MOT,DENY global y ALLOW individual,Denegado,"D25,D123","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-05,MOT,DENY por campo,Campo excluido,D137,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-06,MOT,Acceso directo documento de causa totalmente reservada,Denegado,D126,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-07,MOT,Mezclar roles de distintos ámbitos,Denegado,D127,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-08,MOT,Revocar durante sesión activa,Nuevas solicitudes reevaluadas,"D129,D132","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-09,MOT,Revocar durante generación de respuesta,Reevaluación antes de entrega,"D131,D132","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-10,MOT,Expiración de ALLOW,Denegado si no existe otro ALLOW,D132,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-11,MOT,PDP indisponible,Denegado,D135,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-12,MOT,Manipular tribunal desde frontend,No cambia ámbito efectivo,"D123,D127","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-13,MOT,Buscar campo restringido,Denegado,D133,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-14,MOT,Descifrar sin decisión válida,Denegado,D134,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-15,MOT,Exportación parcialmente reservada,Solo recursos/campos autorizados,"D120,D137","G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-16,MOT,Fallo de auditoría obligatoria,Operación no completada,D136,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-17,MOT,Ingresador crea sin lectura,Creación permitida; lectura denegada,D128,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+MOT-18,MOT,Mismo contexto y estado,Resultado determinista,D123,"G03,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-01,BD,Código de rol duplicado,Rechazado,D141,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-02,BD,Referencia usuario inexistente,Rechazada,D141,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-03,BD,Regla con dos destinatarios incompatibles,Rechazada,D149,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-04,BD,Recurso hijo de otra causa,Rechazado,D146,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-05,BD,Ciclo en jerarquía,Rechazado,D146,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-06,BD,Versión civil de otra persona,Rechazada,"D141,D144","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-07,BD,Cambio de nombre,Causas anteriores intactas,"D143,D144","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-08,BD,Modificar documento,Nueva versión,D145,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-09,BD,Dos versiones vigentes concurrentes,Rechazadas o serializadas sin inconsistencia,"D141,D154","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-10,BD,Modificar política publicada,Rechazado,"D116,D154","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-11,BD,Intervalo de vigencia inválido,Rechazado,"D141,D147","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-12,BD,Cambio de autorización confirmado,Incrementa revisión,D153,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-13,BD,Rollback de cambio de autorización,Conserva revisión anterior,D153,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-14,BD,Eliminar auditoría ordinariamente,Denegado,"D155,D156","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-15,BD,Consultar datos judiciales Oracle,Datos sensibles cifrados,"D151,D159","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-16,BD,Migración esquema existente,Sin pérdida de información,D157,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-17,BD,Reejecutar migración,Sin cambios duplicados,D157,"G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+BD-18,BD,Reconstrucción histórica de autorización,Reproduce contexto registrado,"D154,D155","G03,G04,G07",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-01,CRI,Consultar Oracle directamente,Datos sensibles cifrados,D159,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-02,CRI,Usuario autorizado consulta causa,Descifrado selectivo,"D134,D137","G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-03,CRI,Usuario sin autorización consulta causa,Sin descifrado,D134,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-04,CRI,Documento restringido parcialmente,Acceso según política del recurso,"D126,D137","G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-05,CRI,Alteración ciphertext,Fallo de integridad,D161,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-06,CRI,Sustituir ciphertext entre registros,Fallo AAD,D165,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-07,CRI,Rotación clave,Datos anteriores recuperables,D170,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-08,CRI,Rewrap,Nueva versión criptográfica válida,D171,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-09,CRI,Rotar índices ciegos,Sin pérdida de coincidencias autorizadas,D172,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-10,CRI,Buscar RUT cifrado,Solo causas autorizadas,"D167,D133","G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-11,CRI,OpenBao detenido,Operaciones dependientes bloqueadas,"D135,D160","G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-12,CRI,Credencial técnica sin permiso,Operación criptográfica denegada,D179,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-13,CRI,Eliminar clave ordinariamente,Denegado,D173,"G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-14,CRI,Inspección logs/config,Sin secretos ni datos sensibles,"D180,D187","G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+CRI-15,CRI,Documento grande cifrado,Integridad y memoria controlada,"D162,D163","G04,G06",NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-01,DR,Pérdida de instancia Oracle,Recuperación desde respaldo válido,"D175,D176",G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-02,DR,Pérdida de OpenBao,Restauración desde respaldo compatible,"D175,D176",G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-03,DR,Pérdida simultánea,Restauración integral verificable,D176,G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-04,DR,Versiones de clave incompatibles,Recuperación no habilitada,D175,G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-05,DR,Material de desbloqueo insuficiente,OpenBao permanece sellado,D174,G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-06,DR,Restaurar datos históricos,Descifrado correcto de versiones antiguas,"D170,D176",G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-07,DR,Restaurar autorización revocada,No se reactiva acceso indebido,D177,G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-08,DR,Medición RTO y RPO,Valores reales documentados y comparados con objetivos,D178,G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+DR-09,DR,Restaurar aislado sin instancias originales,Recuperación demostrable,D176,G09,NOT_EXECUTED,,Complementario; evaluar criticidad
+E2E-01,E2E,Ingresador crea causa restringida,Persistencia cifrada y sin lectura implícita,"D128,D159",G08,NOT_EXECUTED,,Requerido E2E
+E2E-02,E2E,Juez con ALLOW global consulta causas,Acceso permitido incluidas nuevas causas,"D62,D63",G08,NOT_EXECUTED,,Requerido E2E
+E2E-03,E2E,Consultor sin ALLOW busca causa,No descubre existencia,"D126,D133",G08,NOT_EXECUTED,,Requerido E2E
+E2E-04,E2E,Usuario parcialmente autorizado consulta causa,Respuesta solo campos permitidos,D137,G08,NOT_EXECUTED,,Requerido E2E
+E2E-05,E2E,Documento con restricción específica,Acceso directo denegado,"D125,D126",G08,NOT_EXECUTED,,Requerido E2E
+E2E-06,E2E,Administrador TI sin autorización judicial,Sin acceso a contenido incluida exportación,"D105,D120",G08,NOT_EXECUTED,,Requerido E2E
+E2E-07,E2E,Admin tribunal otorga acceso,Válido dentro de ámbito,"D111,D115",G08,NOT_EXECUTED,,Requerido E2E
+E2E-08,E2E,Admin intenta beneficiarse de cambio,Doble control obligatorio,"D112,D113,D114",G08,NOT_EXECUTED,,Requerido E2E
+E2E-09,E2E,ALLOW individual contradice DENY colectivo,DENY prevalece,"D25,D123",G08,NOT_EXECUTED,,Requerido E2E
+E2E-10,E2E,Autorización temporal expira,Acceso denegado sin otra autorización,D132,G08,NOT_EXECUTED,,Requerido E2E
+E2E-11,E2E,Revocación durante sesión activa,Nuevas solicitudes denegadas según política,"D129,D132",G08,NOT_EXECUTED,,Requerido E2E
+E2E-12,E2E,Persona cambia nombre legalmente,Causas anteriores conservan identidad histórica,"D84,D143,D144",G08,NOT_EXECUTED,,Requerido E2E
+E2E-13,E2E,Buscar identidad histórica,Solo causas y relaciones autorizadas,"D99,D133",G08,NOT_EXECUTED,,Requerido E2E
+E2E-14,E2E,Inspección directa Oracle,Datos sensibles cifrados,D159,G08,NOT_EXECUTED,,Requerido E2E
+E2E-15,E2E,OpenBao no disponible,Operaciones dependientes bloqueadas,"D135,D160",G08,NOT_EXECUTED,,Requerido E2E
+E2E-16,E2E,Motor de políticas no disponible,Fail Closed,D135,G08,NOT_EXECUTED,,Requerido E2E
+E2E-17,E2E,Rotación criptográfica,Información histórica recuperable,"D170,D171",G08,NOT_EXECUTED,,Requerido E2E
+E2E-18,E2E,Restaurar Oracle + OpenBao,Recuperación integral aislada,"D175,D176",G08,NOT_EXECUTED,,Requerido E2E
+E2E-19,E2E,Restaurar permisos antiguos,No se reactiva acceso indebido,D177,G08,NOT_EXECUTED,,Requerido E2E
+E2E-20,E2E,Auditoría de operación completa,Trazabilidad desde solicitud a resultado,"D183,D185,D186",G08,NOT_EXECUTED,,Requerido E2E
+E2E-21,E2E,Exportación masiva,Doble aprobación y filtro efectivo,"D114,D120",G08,NOT_EXECUTED,,Requerido E2E
+E2E-22,E2E,Búsqueda por campo restringido,No revela coincidencias no autorizadas,"D69,D133",G08,NOT_EXECUTED,,Requerido E2E
+E2E-23,E2E,Fallo persistencia auditoría,Operación protegida no completada,D136,G08,NOT_EXECUTED,,Requerido E2E
+E2E-24,E2E,Revocación durante descarga,Detener entrega restante al detectar revocación,D132,G08,NOT_EXECUTED,,Requerido E2E

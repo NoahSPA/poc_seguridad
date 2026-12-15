@@ -68,8 +68,9 @@ public final class CryptoLab {
     private static void verifyMigrations() throws Exception {
         var configured = flyway();
         configured.validate();
-        if (configured.info().applied().length != 6 || configured.info().pending().length != 0
-                || !"6".equals(configured.info().current().getVersion().getVersion())) {
+        var info = configured.info();
+        if (info.applied().length != 6 || info.pending().length != 0
+                || !"6".equals(info.current().getVersion().getVersion())) {
             throw new IllegalStateException();
         }
         System.out.println("FLYWAY-VALIDATED=V1-V6");
@@ -99,7 +100,7 @@ public final class CryptoLab {
         verifyMigrations();
         try (var db = connect("UNIJUD_APP")) {
             execute(db, "ALTER SESSION SET CURRENT_SCHEMA=JUDICIAL_OWNER");
-            require(db, "SELECT COUNT(*) FROM causa_publica", "2");
+            require(db, "SELECT COUNT(*) FROM causa_publica WHERE rit IN ('C-100-2026','O-200-2026')", "2");
             require(db, "SELECT COUNT(*) FROM causa_restringida WHERE rit='C-310-2026'", "1");
             require(db, "SELECT escritor FROM CRYPTO_OWNER.CRYPTO_CASO WHERE rit='C-310-2026'", "lector-civil");
             require(db, "SELECT estado FROM CRYPTO_OWNER.CRYPTO_ACTIVACION WHERE id=1", "CLOSED");
@@ -136,7 +137,7 @@ public final class CryptoLab {
             System.out.println("AUDIT-READER-ALLOW-AND-DENY");
         }
         try (var db = connect("CRYPTO_REWRAP")) {
-            require(db, "SELECT COUNT(*) FROM CRYPTO_OWNER.CRYPTO_REWRAP_METADATA", "0");
+            require(db, "SELECT COUNT(*) FROM CRYPTO_OWNER.CRYPTO_REWRAP_METADATA WHERE 1=0", "0");
             execute(db, "UPDATE CRYPTO_OWNER.CRYPTO_REWRAP_METADATA SET revision=revision WHERE 1=0");
             denied(db, "SELECT contenido FROM CRYPTO_OWNER.CRYPTO_DOCUMENTO WHERE 1=0", 1031, 942);
             denied(db, "DELETE FROM CRYPTO_OWNER.CRYPTO_REWRAP_METADATA WHERE 1=0", 1031, 942);

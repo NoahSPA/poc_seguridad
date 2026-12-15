@@ -1,0 +1,112 @@
+{
+  "recordedUtc": "2026-12-15T13:35:45.8310811Z",
+  "revision": "e2425a849f93319622da2125bc97b80c1c039bde",
+  "command": "./scripts/test-crypto-agents-oracle.ps1",
+  "startedUtc": "2026-12-15T13:33:35.3513516Z",
+  "finishedUtc": "2026-12-15T13:35:18.0763930Z",
+  "exitCode": 0,
+  "environment": {
+    "sink": "Volumen local respaldado por tmpfs Linux, Agent uid:gid 10002:10001, Spring uid:gid 10001:10001 con montaje RO",
+    "tls": "HTTPS Spring y OpenBao con confianza explícita en certificados efímeros y validación de nombre",
+    "sqlSession": "UNIJUD_APP;JUDICIAL_OWNER;CRYPTOPDB",
+    "java": "Temurin 25",
+    "springProfiles": "oracle,crypto-lab",
+    "network": "Oracle network none, loopback compartido, cero puertos publicados",
+    "oracle": "Oracle 19.3, CRYPTOPDB, DBID 2645338438",
+    "springBoot": "4.0.10",
+    "powershell": "7.7.0",
+    "openbao": "quay.io/openbao/openbao@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9",
+    "host": "Windows, Docker Desktop Linux"
+  },
+  "gateBefore": {
+    "state": "CLOSED",
+    "sequence": 0,
+    "protectedDocuments": 0
+  },
+  "gateAfter": {
+    "state": "CLOSED",
+    "sequence": 0,
+    "protectedDocuments": 0
+  },
+  "results": [
+    "HTTP-TLS-SESSION-PDP-POSSESSION-ORACLE-AND-CLOSED-WRITE-PASS",
+    "HTTP-AUDIT-WRITER-UNAVAILABLE-FAIL-CLOSED-PASS",
+    "SPRING-INJECTED-TRANSIT-APPROLE-DATAKEY-UNWRAP-PASS",
+    "SPRING-AGENT-RENEWAL-BEYOND-INITIAL-TTL-PASS",
+    "SPRING-EXPIRED-IDENTITY-FAIL-CLOSED-PASS",
+    "SPRING-AGENT-REAUTH-SAME-JVM-PASS",
+    "REPLACEMENT-REQUESTED",
+    "REPLACEMENT-ISSUED"
+  ],
+  "http": {
+    "writerUnavailableAuditRows": 0,
+    "mechanism": "Se cerró el HikariDataSource de auditoría dentro del proceso Spring desechable; Oracle y su identidad reader continuaron operativos.",
+    "withoutPossession": 403,
+    "anonymous": 401,
+    "responseBody": "vacío para los estados probados",
+    "authorizedMissingDocument": 404,
+    "closedWrite": 503,
+    "writerUnavailable": 503,
+    "closedWriteAudit": "Una fila WRITE_AUTHORIZED verificada con AUDIT_READER por X-Request-ID. No representa confirmación de escritura."
+  },
+  "identity": {
+    "initialTtlSeconds": 20,
+    "maximumTtlSeconds": 50,
+    "expiredResult": "IDENTITY_OR_POLICY",
+    "sameJvm": true,
+    "roundTrip": "datakey y unwrap en memoria por el bean inyectado",
+    "agentAuthentications": 2,
+    "transientAuthenticationErrors": 4,
+    "sinkErrors": 0
+  },
+  "recoveryOfTestHarness": [
+    "Se ajustó la precedencia de propiedades de arranque para el keystore TLS, el perfil Oracle y su JDBC.",
+    "Se corrigió el permiso de lectura de la CA de prueba y se usaron UIDs distintos con un grupo común del sink.",
+    "Se reprodujo el bloqueo del cliente de prueba sin Fetch Metadata y se añadieron los encabezados de mismo origen.",
+    "Una corrida previa de 25/70 segundos llegó a la expiración pero agotó la espera de 35 segundos para el reemplazo. No se estableció su causa. Otra corrida con bind Windows y 20/50 segundos completó. La corrida final usó tmpfs Linux y un margen de 55 segundos."
+  ],
+  "limitations": [
+    "TLS verificado en HTTPS. JDBC Oracle usa TCP en loopback de un namespace sin red externa.",
+    "OpenBao y el emisor CLI se crearon solo para el ensayo. Root se limitó al bootstrap local. El backend recibió únicamente el token AppRole.",
+    "Sin manifiesto válido, escritura o lectura exitosa de un documento protegido, fallo de red de OpenBao/Oracle, publicador institucional, rewrap efectivo, RMAN ni restauración.",
+    "Los eventos de auditoría del ensayo son sintéticos y permanecen como append-only. Ningún documento protegido se persistió."
+  ],
+  "files": [
+    {
+      "path": "scripts/test-crypto-agents-oracle.ps1",
+      "sha256": "fea8ebfdd3502202cb1e037073afec2f813b785c5e00fb422148a894fa22008e"
+    },
+    {
+      "path": "scripts/crypto-lab/AgentOracleProbe.java",
+      "sha256": "4a59b5702993eaf886daec37c91a3343b5caaff3afa17ebf58a78d2998ebdd6b"
+    },
+    {
+      "path": "scripts/crypto-lab/TransitProbeAccess.java",
+      "sha256": "ec9ac819ca0dcdef942aef1f6eb87947c9e677872437dc6e2175af5427304df7"
+    },
+    {
+      "path": "scripts/crypto-lab/start-transit-agent.sh",
+      "sha256": "fcde64d99438ccb13df6ea7dafda58a22b9679d1c037248f7423becd0cb50b43"
+    },
+    {
+      "path": "infra/crypto-poc/config/app-agent.hcl",
+      "sha256": "0f883b576a1c26df4d2fa16405bc5d3c92a1a8426ea6b9adf3619c86e8bcad09"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app.hcl",
+      "sha256": "8f2f4a06831f3eada58f78517abaea1e33af79a04df4e7a1002a45484a4164a3"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app-renewal.hcl",
+      "sha256": "8ad42171cfa98028c29bc65cd16ac7c1c0c0f1bc5548afc44ab26f06c620bd80"
+    },
+    {
+      "path": "infra/crypto-poc/policies/app-secret-id-issuer.hcl",
+      "sha256": "328a0d424c49b486ac778c101a751d29b95c8e2c146030c8da29098365ce3af8"
+    },
+    {
+      "path": "backend/target/unijud-poc-0.1.0-SNAPSHOT.jar",
+      "sha256": "d76728be87df355eecf557848ed52a2d9c3600f8a2aae41009d20af5ca1525f8"
+    }
+  ]
+}

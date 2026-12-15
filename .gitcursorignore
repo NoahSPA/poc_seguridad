@@ -1,0 +1,18 @@
+# Artefactos locales. Cursor no debe indexarlos ni leerlos.
+/.tools/
+/.poc/
+/backend/target/
+/frontend/.angular/
+/frontend/dist/
+/frontend/node_modules/
+/observatory/node_modules/
+/observatory/dist/
+/observatory/export/
+/observatory/history/
+/observatory/.cache/
+
+*.p12
+*.jks
+*.tar
+.env
+/001-informe-nuevo.json

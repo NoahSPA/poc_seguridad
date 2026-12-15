@@ -1,6 +1,12 @@
 # Plan maestro vivo — UNIJUD Security Reference Architecture
 
-El plan se inició el 10/12/2026 y la demo está prevista para el 18/12/2026. La arquitectura objetivo, con IdP, KMS y servicios remotos, sigue en **PROPUESTA**. Los límites del monolito ya implementado quedaron revisados en G2. [ADR-011](architecture/ADR-011-limites-de-modulos.md). La [línea base inspeccionada](discovery/PROJECT-ASSESSMENT.md) incluye un arranque local probado y una consulta sintética previa a la autenticación. El [registro persistente](PROGRESS.md) identifica la revisión de cada resultado.
+El plan se inició el 10/12/2026 y la demo está prevista para el 18/12/2026.
+
+## Línea base conceptual 1.0 — decisión del 15-12-2026
+
+El esquema Flyway V1–V6 y la bitácora mínima quedan como legado. `UNIJUD_APP` es la base central y el modelo nace vacío ahí; si esa instancia no se puede vaciar, se crea un PDB nuevo con un `UNIJUD_APP` vacío. El destino es el paquete aprobado en [security-baseline](security-baseline/README.md): ocho roles, matriz de 39 permisos, motor de políticas y el diccionario de 43 tablas. El inventario está en [INVENTORY.md](security-baseline/inventario/INVENTORY.md), las brechas en [GAP-ANALYSIS.md](security-baseline/inventario/GAP-ANALYSIS.md) y la trazabilidad D01–D202 en [TRACEABILITY.csv](security-baseline/inventario/TRACEABILITY.csv). El corte y la realineación de roles están en [ADECUACION-PLAN.md](security-baseline/inventario/ADECUACION-PLAN.md). Esta decisión no reescribe los estados históricos de las secciones siguientes. D71 y D95 siguen propuestas pendientes.
+
+La arquitectura objetivo, con IdP, KMS y servicios remotos, sigue en **PROPUESTA**. Los límites del monolito ya implementado quedaron revisados en G2. [ADR-011](architecture/ADR-011-limites-de-modulos.md). La [línea base inspeccionada](discovery/PROJECT-ASSESSMENT.md) incluye un arranque local probado y una consulta sintética previa a la autenticación. El [registro persistente](PROGRESS.md) identifica la revisión de cada resultado.
 
 ## 1. Arquitectura propuesta
 Monolito modular Spring Boot 4.0.10 y Java 25, con cortes `features` y `shareds` tomados como referencia del arquetipo. Angular 22.3 standalone y enrutado, empaquetado en el mismo JAR. REST, Oracle 19c aislado con migraciones Flyway, Docker Compose reproducible y same-origin TLS. No Redis, RabbitMQ, Kubernetes, Native Federation ni caché de autorización. Introducir solo con necesidad demostrada. Adaptadores para futuro IdP/KMS, sin implementar integración MAO/APISIX completa. [ADR-015](architecture/ADR-015-cortes-verticales.md).

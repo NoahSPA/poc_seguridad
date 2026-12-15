@@ -1,0 +1,329 @@
+{
+  "estado": "MATRIZ_APROBADA_CODIGOS_PROPUESTOS",
+  "decisiones": [
+    "D100",
+    "D101"
+  ],
+  "roles": [
+    {
+      "codigo": "ADMINISTRADOR_SISTEMA",
+      "nombre": "Administrador sistema",
+      "permisos": [
+        "CAUSA_EXPORTAR",
+        "USUARIO_ADMINISTRAR",
+        "ROL_ASIGNAR"
+      ]
+    },
+    {
+      "codigo": "ADMINISTRADOR_SEGURIDAD",
+      "nombre": "Administrador seguridad",
+      "permisos": [
+        "CAUSA_AUTORIZAR_ACCESO",
+        "CAUSA_REVOCAR_ACCESO",
+        "CAUSA_RESERVAR",
+        "CAUSA_LEVANTAR_RESERVA",
+        "CAUSA_REGLAS_CONSULTAR",
+        "CAUSA_REGLAS_SIMULAR",
+        "POLITICA_CREAR",
+        "POLITICA_MODIFICAR",
+        "POLITICA_APROBAR",
+        "POLITICA_PUBLICAR",
+        "POLITICA_RETIRAR",
+        "ROL_ADMINISTRAR",
+        "ROL_ASIGNAR",
+        "PERMISO_ASIGNAR",
+        "GRUPO_ADMINISTRAR",
+        "TRIBUNAL_ADMINISTRAR"
+      ]
+    },
+    {
+      "codigo": "ADMINISTRADOR_TRIBUNAL",
+      "nombre": "Administrador tribunal",
+      "permisos": [
+        "CAUSA_AUTORIZAR_ACCESO",
+        "CAUSA_REVOCAR_ACCESO",
+        "CAUSA_RESERVAR",
+        "CAUSA_LEVANTAR_RESERVA",
+        "CAUSA_REGLAS_CONSULTAR",
+        "CAUSA_REGLAS_SIMULAR",
+        "GRUPO_ADMINISTRAR"
+      ]
+    },
+    {
+      "codigo": "JUEZ",
+      "nombre": "Juez",
+      "permisos": [
+        "CAUSA_LISTAR",
+        "CAUSA_BUSCAR",
+        "CAUSA_VISUALIZAR",
+        "CAUSA_MODIFICAR",
+        "CAUSA_PERSONA_ASOCIAR",
+        "PERSONA_BUSCAR_RUT",
+        "PERSONA_BUSCAR_NOMBRE_PROCESAL",
+        "PERSONA_BUSCAR_IDENTIDAD_HISTORICA",
+        "PERSONA_VISUALIZAR",
+        "CAUSA_PERSONA_RECTIFICAR",
+        "CAUSA_PERSONA_HISTORIAL_CONSULTAR",
+        "DOCUMENTO_CREAR",
+        "DOCUMENTO_LISTAR",
+        "DOCUMENTO_VISUALIZAR",
+        "DOCUMENTO_DESCARGAR",
+        "DOCUMENTO_MODIFICAR",
+        "CAUSA_REGLAS_CONSULTAR"
+      ]
+    },
+    {
+      "codigo": "INGRESADOR",
+      "nombre": "Ingresador",
+      "permisos": [
+        "CAUSA_CREAR",
+        "CAUSA_PERSONA_ASOCIAR",
+        "DOCUMENTO_CREAR"
+      ]
+    },
+    {
+      "codigo": "TRAMITADOR",
+      "nombre": "Tramitador",
+      "permisos": [
+        "CAUSA_CREAR",
+        "CAUSA_LISTAR",
+        "CAUSA_BUSCAR",
+        "CAUSA_VISUALIZAR",
+        "CAUSA_MODIFICAR",
+        "CAUSA_EXPORTAR",
+        "CAUSA_PERSONA_ASOCIAR",
+        "PERSONA_BUSCAR_RUT",
+        "PERSONA_BUSCAR_NOMBRE_PROCESAL",
+        "PERSONA_VISUALIZAR",
+        "CAUSA_PERSONA_RECTIFICAR",
+        "CAUSA_PERSONA_HISTORIAL_CONSULTAR",
+        "DOCUMENTO_CREAR",
+        "DOCUMENTO_LISTAR",
+        "DOCUMENTO_VISUALIZAR",
+        "DOCUMENTO_DESCARGAR",
+        "DOCUMENTO_MODIFICAR"
+      ]
+    },
+    {
+      "codigo": "CONSULTOR",
+      "nombre": "Consultor",
+      "permisos": [
+        "CAUSA_LISTAR",
+        "CAUSA_BUSCAR",
+        "CAUSA_VISUALIZAR",
+        "PERSONA_BUSCAR_RUT",
+        "PERSONA_BUSCAR_NOMBRE_PROCESAL",
+        "PERSONA_VISUALIZAR",
+        "DOCUMENTO_LISTAR",
+        "DOCUMENTO_VISUALIZAR"
+      ]
+    },
+    {
+      "codigo": "AUDITOR",
+      "nombre": "Auditor",
+      "permisos": [
+        "CAUSA_REGLAS_CONSULTAR",
+        "AUDITORIA_CONSULTAR",
+        "AUDITORIA_EXPORTAR",
+        "AUDITORIA_VERIFICAR"
+      ]
+    }
+  ],
+  "permisos": [
+    {
+      "dominio": "Causas",
+      "codigo": "CAUSA_CREAR",
+      "nombre": "Crear causa"
+    },
+    {
+      "dominio": "Causas",
+      "codigo": "CAUSA_LISTAR",
+      "nombre": "Listar causas"
+    },
+    {
+      "dominio": "Causas",
+      "codigo": "CAUSA_BUSCAR",
+      "nombre": "Buscar causas"
+    },
+    {
+      "dominio": "Causas",
+      "codigo": "CAUSA_VISUALIZAR",
+      "nombre": "Visualizar causa"
+    },
+    {
+      "dominio": "Causas",
+      "codigo": "CAUSA_MODIFICAR",
+      "nombre": "Modificar causa"
+    },
+    {
+      "dominio": "Causas",
+      "codigo": "CAUSA_EXPORTAR",
+      "nombre": "Exportar causa"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "CAUSA_PERSONA_ASOCIAR",
+      "nombre": "Asociar persona"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "PERSONA_BUSCAR_RUT",
+      "nombre": "Buscar por RUT"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "PERSONA_BUSCAR_NOMBRE_PROCESAL",
+      "nombre": "Buscar por nombre procesal"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "PERSONA_BUSCAR_IDENTIDAD_HISTORICA",
+      "nombre": "Buscar por identidad histórica"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "PERSONA_VISUALIZAR",
+      "nombre": "Visualizar persona"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "CAUSA_PERSONA_RECTIFICAR",
+      "nombre": "Rectificar antecedentes"
+    },
+    {
+      "dominio": "Personas",
+      "codigo": "CAUSA_PERSONA_HISTORIAL_CONSULTAR",
+      "nombre": "Consultar historial"
+    },
+    {
+      "dominio": "Documentos",
+      "codigo": "DOCUMENTO_CREAR",
+      "nombre": "Incorporar documento"
+    },
+    {
+      "dominio": "Documentos",
+      "codigo": "DOCUMENTO_LISTAR",
+      "nombre": "Listar documentos"
+    },
+    {
+      "dominio": "Documentos",
+      "codigo": "DOCUMENTO_VISUALIZAR",
+      "nombre": "Visualizar documento"
+    },
+    {
+      "dominio": "Documentos",
+      "codigo": "DOCUMENTO_DESCARGAR",
+      "nombre": "Descargar documento"
+    },
+    {
+      "dominio": "Documentos",
+      "codigo": "DOCUMENTO_MODIFICAR",
+      "nombre": "Modificar documento"
+    },
+    {
+      "dominio": "Documentos",
+      "codigo": "DOCUMENTO_EXPORTAR",
+      "nombre": "Exportar documentos"
+    },
+    {
+      "dominio": "Reserva",
+      "codigo": "CAUSA_AUTORIZAR_ACCESO",
+      "nombre": "Otorgar autorización"
+    },
+    {
+      "dominio": "Reserva",
+      "codigo": "CAUSA_REVOCAR_ACCESO",
+      "nombre": "Revocar autorización"
+    },
+    {
+      "dominio": "Reserva",
+      "codigo": "CAUSA_RESERVAR",
+      "nombre": "Aplicar reserva"
+    },
+    {
+      "dominio": "Reserva",
+      "codigo": "CAUSA_LEVANTAR_RESERVA",
+      "nombre": "Levantar reserva"
+    },
+    {
+      "dominio": "Reserva",
+      "codigo": "CAUSA_REGLAS_CONSULTAR",
+      "nombre": "Consultar reglas"
+    },
+    {
+      "dominio": "Reserva",
+      "codigo": "CAUSA_REGLAS_SIMULAR",
+      "nombre": "Simular políticas"
+    },
+    {
+      "dominio": "Políticas",
+      "codigo": "POLITICA_CREAR",
+      "nombre": "Crear política"
+    },
+    {
+      "dominio": "Políticas",
+      "codigo": "POLITICA_MODIFICAR",
+      "nombre": "Modificar borrador"
+    },
+    {
+      "dominio": "Políticas",
+      "codigo": "POLITICA_APROBAR",
+      "nombre": "Aprobar política"
+    },
+    {
+      "dominio": "Políticas",
+      "codigo": "POLITICA_PUBLICAR",
+      "nombre": "Publicar política"
+    },
+    {
+      "dominio": "Políticas",
+      "codigo": "POLITICA_RETIRAR",
+      "nombre": "Retirar política"
+    },
+    {
+      "dominio": "Administración",
+      "codigo": "USUARIO_ADMINISTRAR",
+      "nombre": "Administrar usuarios"
+    },
+    {
+      "dominio": "Administración",
+      "codigo": "ROL_ADMINISTRAR",
+      "nombre": "Administrar roles"
+    },
+    {
+      "dominio": "Administración",
+      "codigo": "ROL_ASIGNAR",
+      "nombre": "Asignar roles"
+    },
+    {
+      "dominio": "Administración",
+      "codigo": "PERMISO_ASIGNAR",
+      "nombre": "Asignar permisos"
+    },
+    {
+      "dominio": "Administración",
+      "codigo": "GRUPO_ADMINISTRAR",
+      "nombre": "Administrar grupos"
+    },
+    {
+      "dominio": "Administración",
+      "codigo": "TRIBUNAL_ADMINISTRAR",
+      "nombre": "Administrar tribunales"
+    },
+    {
+      "dominio": "Auditoría",
+      "codigo": "AUDITORIA_CONSULTAR",
+      "nombre": "Consultar auditoría"
+    },
+    {
+      "dominio": "Auditoría",
+      "codigo": "AUDITORIA_EXPORTAR",
+      "nombre": "Exportar evidencias"
+    },
+    {
+      "dominio": "Auditoría",
+      "codigo": "AUDITORIA_VERIFICAR",
+      "nombre": "Verificar integridad"
+    }
+  ]
+}

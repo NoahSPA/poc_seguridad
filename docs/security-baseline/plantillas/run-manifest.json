@@ -1,0 +1,20 @@
+{
+  "runId": "RUN-DEMO-001",
+  "status": "NOT_EXECUTED",
+  "commit": null,
+  "workingTreeState": null,
+  "environment": {
+    "oracleVersion": null,
+    "openBaoVersion": null,
+    "backendVersion": null,
+    "frontendVersion": null,
+    "observatoryVersion": null,
+    "configurationHashNonSecret": null,
+    "fixtureVersion": null
+  },
+  "startedAt": null,
+  "finishedAt": null,
+  "artifacts": [],
+  "checksumsRef": null,
+  "summaryRef": null
+}

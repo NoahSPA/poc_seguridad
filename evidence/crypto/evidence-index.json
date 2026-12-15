@@ -4,7 +4,7 @@
   "hardening": {
     "utc": "2026-12-15T00:45:26.597Z",
     "activation": "NO-GO · pin cerrado en laboratorio Oracle",
-    "identity": "Renovación y reautenticación verificadas en laboratorio; identidad operativa por comprobar",
+    "identity": "CRYPTOPDB: cuatro identidades runtime verificadas con JDBC; Agent/backend integrados pendientes",
     "lastVerifiedBackup": "Candidato fc7cc726c0e446828cc6c247edc0a553 y FULL_20261214_222815 cotejados; dos copias locales sin independencia acreditada",
     "lastSuccessfulRestore": "PARTIAL · Raft y KEK v1, RMAN anterior recuperados; corpus Transit pendiente",
     "rewrap": "Java y Transit verificados en laboratorio; ensayo integrado Oracle pendiente"
@@ -309,6 +309,7 @@
     "El RPO Oracle, el RTO y las latencias p50/p95/p99 del vertical están sin medir.",
     "Faltan custodios y dos destinos de respaldo independientes. El ensayo requiere restaurar en un destino nuevo y reconciliar las autorizaciones antes de abrir tráfico.",
     "El DBA con acceso a la política y el operador con control del backend permanecen dentro de la frontera de confianza.",
-    "Conciliación operacional 15/12/2026: 11 hashes principales y 16 piezas RMAN coincidentes. Oracle DR requiere rearranque y cierre consistente tras ORA-00600 y ABORT. Ver docs/security/crypto/CONCILIACION-OPERACIONAL-2026-12-15.md"
+    "Conciliación operacional 15/12/2026: 11 hashes principales y 16 piezas RMAN coincidentes. Oracle DR requiere rearranque y cierre consistente tras ORA-00600 y ABORT. Ver docs/security/crypto/CONCILIACION-OPERACIONAL-2026-12-15.md",
+    "15/12/2026 13:17 UTC: Apply repetido y Verify aprobaron CRYPTOPDB; Flyway V1–V6, auditoría y cuatro suites de permisos. Gate CLOSED, secuencia 0. Ver oracle/cryptopdb-provision-2026-12-15.json"
   ]
 }

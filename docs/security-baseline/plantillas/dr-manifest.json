@@ -1,0 +1,28 @@
+{
+  "setId": "DR-DEMO-001",
+  "status": "NOT_EXECUTED",
+  "createdAt": null,
+  "oracle": {
+    "backupRef": null,
+    "consistencyPoint": null,
+    "hash": null
+  },
+  "openBao": {
+    "storageBackend": null,
+    "sealType": null,
+    "backupRef": null,
+    "hash": null,
+    "requiredKeyIdentities": [],
+    "availableKeyIdentities": []
+  },
+  "externalDocuments": [],
+  "securityHistoryRef": null,
+  "appCommit": null,
+  "manifestSignatureRef": null,
+  "restoreEvidenceRef": null,
+  "rpoTargetMinutes": 15,
+  "rtoTargetMinutes": 60,
+  "rpoMeasuredMinutes": null,
+  "rtoMeasuredMinutes": null,
+  "reconciledRevocations": null
+}

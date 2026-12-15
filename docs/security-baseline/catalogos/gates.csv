@@ -1,0 +1,11 @@
+﻿gate_referencia,control,criterio,decisiones,estado_plantilla,gate_existente,evidencia
+G01,Construcción reproducible,"Backend, frontend y observatorio reproducibles; versiones/configuración verificadas",D201,NOT_EVALUATED,,
+G02,Identidad y acceso,"Autenticación, RBAC y ámbitos verificados",D100-D109,NOT_EVALUATED,,
+G03,Políticas de reserva,"Default Deny, Deny Overrides, granularidad y delegación verificados",D121-D138,NOT_EVALUATED,,
+G04,Protección de datos,"Cifrado, AAD, índices y rotación verificados",D159-D173,NOT_EVALUATED,,
+G05,Vulnerabilidades,Hallazgos evaluados; riesgos inaceptables bloqueados,"D184,D202",NOT_EVALUATED,,
+G06,Secretos y configuración,"Sin secretos expuestos, mínimo privilegio y configuración verificados","D179,D180",NOT_EVALUATED,,
+G07,Auditoría,"Trazabilidad, persistencia e integridad verificadas",D185-D187,NOT_EVALUATED,,
+G08,Pruebas E2E,Escenarios principales y críticos vigentes aprobados,"D189,D190",NOT_EVALUATED,,
+G09,Recuperación DR,"Restauración integral, reconciliación y RPO/RTO verificados",D174-D178,NOT_EVALUATED,,
+G10,Evidencia y madurez,"Observatorio coherente, resultados reales y riesgos visibles",D191-D197,NOT_EVALUATED,,

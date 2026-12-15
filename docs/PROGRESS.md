@@ -12,6 +12,20 @@
 
 Para continuar, parte del [plan maestro](IMPLEMENTATION-PLAN.md), consulta los estados de la [matriz](security/ASVS-MATRIX.md) y registra el próximo cambio con comando, hash, resultados, bloqueos y siguiente acción. La aceptación final corresponde al equipo humano.
 
+## 2026-12-15 17:12 UTC
+
+Renombre de las ocho tablas Flyway V1–V6 en `UNIJUD_APP`, PDB `UNIJUDPDB`, contenedor `unijud-oracle`. Comando: `sqlplus -s -L` dentro del contenedor, servicio `localhost:1521/UNIJUDPDB`, `WHENEVER SQLERROR EXIT FAILURE`. La credencial no se imprimió. `ALTER TABLE ... RENAME TO old_*` como `UNIJUD_APP`. `CREATE SYNONYM` como `UNIJUD_APP` devolvió `ORA-01031`; los ocho sinónimos los creó `SYS` en el esquema `UNIJUD_APP`, sin otorgar `CREATE SYNONYM`. No hubo `DROP` ni `TRUNCATE`. El modelo 1.0, `flyway_schema_history`, `AUDIT_OWNER` y OpenBao no se tocaron. Script: [04-renombrar-legado.sql](security-baseline/ddl/04-renombrar-legado.sql).
+
+Diccionario: `OLD_CAUSA_PUBLICA`, `OLD_CAUSA_RESTRINGIDA`, `OLD_CAUSA_RIT`, `OLD_PERFIL_JUDICIAL`, `OLD_PERFIL_AUDITOR`, `OLD_PERFIL_SIMULACION`, `OLD_DISPOSITIVO_AUDITORIA_SINTETICO` y `OLD_DOCUMENTO_RESERVADO`. Cero de esos nombres queda como tabla. Cada sinónimo resuelve a su tabla `OLD_`. `SELECT` por el nombre anterior y por `OLD_` devuelve el mismo conteo (`causa_publica` 4). Siguen 43 tablas del modelo y `flyway_schema_history`. Cero objetos `INVALID` en `UNIJUD_APP`. Ningún gate queda VERIFICADO.
+
+## 2026-12-15 16:19 UTC
+
+Reanudación aditiva del DDL del modelo 1.0 en el PDB `UNIJUDPDB` del contenedor `unijud-oracle`. Comando: `sqlplus -s -L` dentro del contenedor, servicio `localhost:1521/UNIJUDPDB`, usuario `UNIJUD_APP`, `WHENEVER SQLERROR EXIT FAILURE`. La credencial no se imprimió. El puerto publicado en el host es `127.0.0.1:11521`. No se reejecutó `01-unijud-app.sql` completo. El tramo enviado empieza en `CREATE TABLE causa_persona` y termina en `operacion_criptografica`. `CREATE TABLE respaldo_recuperacion` no se envió: el diccionario ya tenía esa tabla, con las mismas columnas y el check `CK_RR_ESTADO`. No hubo `DROP` ni `TRUNCATE`. `02-audit-owner.sql` no se repitió.
+
+Resultado del cliente: salida 0 en el tramo de `01` y salida 0 en `03-seed-catalogo.sql` (`WHENEVER SQLERROR EXIT FAILURE ROLLBACK` y `COMMIT`). Ningún ORA en esta reanudación. HEAD `e2425a8` con cambios locales sin commit. Ningún gate queda VERIFICADO.
+
+Diccionario, no el log del cliente: 43 tablas del modelo en `UNIJUD_APP`, incluida `SECURITY_REVISION`. `CAUSA_PUBLICA` y `PERFIL_JUDICIAL` siguen. En `AUDIT_OWNER`, `AUDITORIA_SEGURIDAD` y `AUDITORIA_DECISION_REGLA` están `VALID`; `TRG_AUD_APPEND_ONLY` y `TRG_ADR_APPEND_ONLY` están `VALID` y `ENABLED`; `AUDIT_WRITER` tiene `INSERT` y `AUDIT_READER` tiene `SELECT` sobre ambas. Conteos en `UNIJUD_APP`: 8 `ROL`, 39 `PERMISO`, 75 `ROL_PERMISO`, 1 permiso `DOCUMENTO_EXPORTAR` con 0 filas en `ROL_PERMISO`, 1 fila en `SECURITY_REVISION` (`GENESIS`, generación 1, revisión 0). Cero objetos `INVALID` en `UNIJUD_APP`. `CRYPTOPDB` y OpenBao no se tocaron. El DDL sigue fuera del classpath de Flyway.
+
 ## 2026-12-14 16:00 UTC
 
 **IMPLEMENTADO** Java 25 y los cortes `features`/`shareds` dentro del monolito. [ADR-015](architecture/ADR-015-cortes-verticales.md) cierra DA-03 para la PoC. `mvn -B -ntp -f backend/pom.xml test` con Temurin 25.0.5.1 terminó a las 16:00:52 UTC: 88 pruebas, 0 fallos, 0 errores y 1 omitida (`measuresPublicAndDelegatedContentOverHttps` sin `UNIJUD_B08_RESULTS`). `npm run build` terminó a las 15:58:12 UTC. No se abrió el navegador: no había servidor en `127.0.0.1:8443`. La imagen no se reconstruyó y G5 anterior no cubre este JDK. Falta revisión independiente. El plan maestro registra el corte como B10. Siguiente acción: recorrido en `8443`, imagen y G5, y después el ensayo de B09. [Evidencia](../evidence/discovery/ARQUETIPOS-2026-12-14.md) · [Plan](IMPLEMENTATION-PLAN.md)
@@ -223,3 +237,29 @@ Revisión del respaldo OpenBao. El servicio original responde inicializado y des
 ## 2026-12-15 · Conciliación operacional
 
 Once artefactos principales y dieciséis piezas RMAN coinciden con sus SHA-256 declarados. CR-DR01 queda PARTIAL por recuperación de infraestructura y KEK v1. El corpus Transit, la independencia y la activación operativa siguen pendientes. El Observatorio pasó cinco pruebas, validación y build con NO APTO. Los originales de evidencia se conservaron. El aprovisionamiento reproducible de CRYPTOPDB está EN PROGRESO con autorización del usuario.
+
+## 2026-12-15 13:17 UTC · Aprovisionamiento CRYPTOPDB
+
+Apply, Apply repetido y Verify terminaron con salida 0. Flyway validó V1–V6 y la reaplicación ejecutó cero migraciones. Auditoría y cuatro suites de permisos reales verificadas. El gate permanece CLOSED, secuencia 0, CRYPTO_OWNER NONE y cero documentos Transit. La integración HTTP con Agent/OpenBao sigue pendiente. Evidencia en evidence/crypto/oracle/cryptopdb-provision-2026-12-15.json.
+
+## 2026-12-15 15:40 UTC · Inventario de la línea base 1.0
+
+**IMPLEMENTADO** el inventario documental, sin DDL y sin reejecutar la suite. El paquete conceptual quedó en `docs/security-baseline/` con las huellas de `SHA256SUMS.txt` comprobadas. El esquema Flyway V1–V6 queda legado. El destino es el modelo de ocho roles, 39 permisos y 43 tablas. La realineación de roles queda registrada: Consultor no crea, no hay rol Soporte y UC-04 se reescribe como acceso excepcional. Trazabilidad D01–D202: 188 implementaciones pendientes, 12 implementadas en componentes que se conservan, 4 verificaciones vigentes de alcance acotado, 7 verificaciones bloqueadas y 2 no aplicables (D71, D95). Commit de referencia `e2425a849f93319622da2125bc97b80c1c039bde`, con árbol de trabajo ya sucio. No se consultó Oracle ni OpenBao en vivo. [Inventario](security-baseline/inventario/INVENTORY.md) · [Brechas](security-baseline/inventario/GAP-ANALYSIS.md) · [Corte](security-baseline/inventario/ADECUACION-PLAN.md)
+
+## 2026-12-15 15:45 UTC · `UNIJUD_APP` como base central
+
+**DECIDIDO** y reflejado en el inventario. `UNIJUD_APP` es la base central. El modelo 1.0 nace vacío ahí. Si esa instancia no se puede borrar, se crea un PDB nuevo desde cero con un `UNIJUD_APP` vacío. `AUDIT_OWNER` sigue separado. No se ejecutó respaldo, DROP ni DDL. OpenBao no se modificó. La pregunta de claves lógicas sigue abierta. [Preguntas](security-baseline/inventario/QUESTIONS.md)
+
+## 2026-12-15 16:00 UTC · DDL del modelo 1.0 redactado
+
+**PENDIENTE** de ejecución. Quedó el DDL Oracle 19c en `docs/security-baseline/ddl/`, fuera de Flyway: 43 tablas en `UNIJUD_APP` (incluye las dos candidatas de cripto y recuperación) y 2 de bitácora en `AUDIT_OWNER`. La semilla carga 8 roles, 39 permisos y 75 asignaciones de la matriz. `DOCUMENTO_EXPORTAR` no se asigna a ningún rol. No hay `DROP` ejecutable, no se aplicó en Oracle y no se crearon claves en OpenBao. [DDL](security-baseline/ddl/README.md)
+
+## 2026-12-15 16:06 UTC · DDL modelo 1.0 en UNIJUDPDB
+
+**PARCIAL**. `sqlplus -s` dentro de `unijud-oracle`, servicio `UNIJUDPDB` (listener del host `127.0.0.1:11521`; el puerto `1521` del host no respondía). `CURRENT_SCHEMA=UNIJUD_APP` para `01` y `03`, `CURRENT_SCHEMA=AUDIT_OWNER` para `02`. `WHENEVER SQLERROR EXIT FAILURE ROLLBACK`. Sin DROP y sin OpenBao. Objetos creados a las 16:06:20 UTC.
+
+- `01-unijud-app.sql` **fallido**. `ORA-01408` en `CREATE INDEX ix_persona_version_num` sobre `PERSONA_VERSION` (la unique `UK_PERSONA_VERSION_NUM` ya indexa esas columnas). Quedaron 22 tablas nuevas del modelo. No se crearon `CAUSA_PERSONA` ni lo posterior, incluida `SECURITY_REVISION`. `RESPALDO_RECUPERACION` ya existía desde 15:56:37 UTC y no se tocó. Presentes del modelo: 23 de 43.
+- `02-audit-owner.sql` **aplicado**. `AUDITORIA_SEGURIDAD` y `AUDITORIA_DECISION_REGLA`, triggers `TRG_AUD_APPEND_ONLY` y `TRG_ADR_APPEND_ONLY` en VALID. `INSERT` a `AUDIT_WRITER` y `SELECT` a `AUDIT_READER`. Siguen `EVENTO_AUDITORIA`, `DELEGACION_CAUSA` y `REVOCACION_DELEGACION`.
+- `03-seed-catalogo.sql` **fallido**. `ORA-00942` en `INSERT INTO security_revision`. El `ROLLBACK` dejó la semilla en 0. Roles 0, permisos 0, `ROL_PERMISO` 0, filas de `DOCUMENTO_EXPORTAR` 0, `SECURITY_REVISION` ausente.
+
+Siguen `USUARIO`, `ROL`, `PERMISO`, `ROL_PERMISO`, `CAUSA_PUBLICA` y `PERFIL_JUDICIAL`. No es cierre de gate.
