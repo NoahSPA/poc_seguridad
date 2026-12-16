@@ -1,0 +1,7 @@
+[
+  {"id": "EV-AUD-01", "utc": "2026-12-15T19:01:28Z", "commit": "aafc1992050e60911607a695676080c8ab09912a", "ruta": "docs/auditoria-seguridad/evidence/baseline-initial.json", "resultado": "Manifiesto de hashes de la línea base"},
+  {"id": "EV-AUD-02", "utc": "2026-12-15", "commit": "aafc1992050e60911607a695676080c8ab09912a", "ruta": "docs/auditoria-seguridad/working/crypto-probe/result.txt", "resultado": "SAME_CASE_OTHER_DOCUMENT_OR_VERSION ACCEPTED"},
+  {"id": "EV-AUD-03", "utc": "2026-12-15", "commit": "aafc1992050e60911607a695676080c8ab09912a", "ruta": "docs/auditoria-seguridad/evidence/observatory-probe.json", "resultado": "Madurez elevable con medición nula en memoria"},
+  {"id": "EV-AUD-04", "utc": "2026-12-15", "commit": "aafc1992050e60911607a695676080c8ab09912a", "ruta": "docs/auditoria-seguridad/evidence/git-status-initial.txt", "resultado": "Árbol sucio respecto de HEAD"},
+  {"id": "EV-AUD-05", "utc": "2026-12-15", "commit": "histórico 43c74b8", "ruta": "observatory/data/project.json", "resultado": "bindsCurrentTree true sobre un corte anterior"}
+]

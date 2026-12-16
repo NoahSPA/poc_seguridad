@@ -48,7 +48,7 @@ Se reutilizan el cliente Transit, la AAD documental de ese vertical, el rewrap, 
 
 ## Evidencia, gates y observatorio (D183–D202)
 
-Los gates históricos G1–G8 conservan su identificador y su estado documental. G3 del observatorio sigue calculado como fallido mientras UC-08 y UC-09 estén en **IMPLEMENTADO** y el validador exija **VERIFICADO**. G8 histórico sigue sin aceptación humana. Ese hecho no se reescribe.
+Los gates históricos G1–G8 conservan su identificador y su estado documental. G3 del observatorio evalúa UC-01 a UC-07 y queda calculado aprobado porque ModeloCasosTest pasó en Oracle UNIJUDPDB. UC-08 a UC-16 no cierran ese gate. G8 histórico sigue sin aceptación humana. Ese hecho no se reescribe.
 
 Mapa de referencia, no de equivalencia:
 

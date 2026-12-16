@@ -1,27 +1,10 @@
-<form class="form-grid" novalidate (submit)="$event.preventDefault(); create()">
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); load()">
   <div>
-    <label for="rit-excepcional">RIT de la causa</label>
-    <input id="rit-excepcional" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
-      autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
+    <label for="rit-reglas">RIT de la causa</label>
+    <input id="rit-reglas" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
   </div>
-  <div>
-    <label for="beneficiario-excepcional">Beneficiario</label>
-    <input id="beneficiario-excepcional" type="text" [formControl]="beneficiary" [readOnly]="activity.pending()" maxlength="64"
-      autocomplete="off" spellcheck="false" placeholder="soporte-demo" required>
-  </div>
-  <div>
-    <label for="duracion-excepcional">Duración en minutos</label>
-    <input id="duracion-excepcional" type="number" [formControl]="minutes" [readOnly]="activity.pending()" min="1" max="30" step="1" required>
-  </div>
-  <div>
-    <label for="motivo-excepcional">Motivo</label>
-    <input id="motivo-excepcional" type="text" [formControl]="reason" [readOnly]="activity.pending()" maxlength="200" autocomplete="off" required>
-  </div>
-  <div>
-    <label for="ticket-excepcional">Ticket</label>
-    <input id="ticket-excepcional" type="text" [formControl]="ticket" [readOnly]="activity.pending()" maxlength="64" autocomplete="off" required>
-  </div>
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Conceder acceso</button>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Consultar reglas</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {
@@ -30,16 +13,12 @@
     @if (activity.message()) {
       <p class="notice">{{ activity.message() }}</p>
     }
-    @if (receipt(); as grant) {
-      <section class="panel">
-        <h2>Permiso concedido</h2>
-        <dl>
-          <div><dt>Identificador</dt><dd>{{ grant.id }}</dd></div>
-          <div><dt>Beneficiario</dt><dd>{{ grant.beneficiario }}</dd></div>
-          <div><dt>Causa</dt><dd>{{ grant.rit }}</dd></div>
-          <div><dt>Vigente hasta</dt><dd>{{ grant.expira }}</dd></div>
-        </dl>
-      </section>
+    @if (reglas().length > 0) {
+      <ul>
+        @for (item of reglas(); track $index) {
+          <li>{{ item.efecto }} · {{ item.beneficiario }}</li>
+        }
+      </ul>
     }
   }
 </div>

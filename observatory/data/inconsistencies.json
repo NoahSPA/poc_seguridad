@@ -2,7 +2,7 @@
   {
     "id": "INC-G3",
     "title": "G3 quedó verificado en la PoC",
-    "detail": "El párrafo del plan ahora declara UC-01 a UC-07 verificados para los criterios de la PoC. El cálculo del gate usa el catálogo, no ese párrafo.",
+    "detail": "El cálculo de G3 aprueba UC-01 a UC-07 tras ModeloCasosTest en Oracle UNIJUDPDB el 2026-12-15 18:31 UTC. UC-08 a UC-16 no cierran el gate. G8 sigue sin aceptación humana.",
     "provenance": "extraido",
     "source": "docs/IMPLEMENTATION-PLAN.md"
   },

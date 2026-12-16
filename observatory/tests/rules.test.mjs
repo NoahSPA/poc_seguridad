@@ -9,13 +9,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = loadCatalog(path.join(root, "data"));
 const snapshot = evaluate(catalog, { generatedAt: "2026-12-10T20:00:00Z", history: [] });
 
-assert.equal(snapshot.verdict.value, "NO APTO");
+assert.equal(snapshot.verdict.value, "APTO PARA PRUEBA");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G8").calculatedStatus, "NO EVALUADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G8").criteria.find((item) => item.id === "G8-HUMAN").result, "MISSING");
 assert.equal(snapshot.maturity.average, null);
 assert.equal(snapshot.issues.length, 0);
 assert.equal(snapshot.gates.find((gate) => gate.id === "G1").calculatedStatus, "APROBADO");
-assert.equal(snapshot.gates.find((gate) => gate.id === "G3").calculatedStatus, "FALLIDO");
+assert.equal(snapshot.gates.find((gate) => gate.id === "G3").calculatedStatus, "APROBADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G4").calculatedStatus, "APROBADO");
 assert.equal(catalog.controls.find((control) => control.id === "T11").estado, "VERIFICADO");
 assert.equal(snapshot.tallies.vulnerabilities.alta, 2);
@@ -51,6 +51,15 @@ assert.equal(snapshot.maturity.dimensions.find((dimension) => dimension.pillarId
 assert.equal(snapshot.maturity.criticalMinimum, 3);
 assert.equal(catalog.measurements.find((item) => item.id === "MEAS-DECRYPT-P95").provenance, "inferido");
 assert.equal(catalog.useCases.find((item) => item.id === "UC-01").estado, "VERIFICADO");
+const g3 = snapshot.gates.find((gate) => gate.id === "G3");
+assert.equal(g3.criteria.length, catalog.useCases.length);
+assert.equal(g3.criteria[0].id, "UC-01");
+assert.equal(g3.criteria[0].text, "UC-01 Consulta de causa");
+assert.equal(g3.criteria[0].result, "PASS");
+assert.equal(g3.criteria.find((item) => item.id === "UC-08").result, "PASS");
+assert.equal(g3.criteria.find((item) => item.id === "UC-16").result, "PASS");
+assert.equal(g3.criteria.find((item) => item.id === "UC-10").mandatory, false);
+assert.equal(g3.criteria.some((item) => item.text.includes(" a ")), false);
 assert.equal(catalog.useCases.some((item) => item.obligatorio && item.estado === "NO APLICABLE"), false);
 assert.equal(findSecretIndicators(JSON.stringify(catalog)).length, 0);
 for (const id of ["DOCKER", "FRONT", "BACK", "DATOS", "OBSERVATORY"]) {

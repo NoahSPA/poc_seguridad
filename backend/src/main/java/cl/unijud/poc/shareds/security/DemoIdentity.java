@@ -14,16 +14,20 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 
 final class DemoIdentity {
-    private record Account(String username, String passwordProperty, String totpProperty, boolean required) {
+    private record Account(String username, String passwordProperty, String totpProperty) {
     }
 
     private static final List<Account> ACCOUNTS = List.of(
-            new Account("consulta-demo", "POC_LOGIN_PASSWORD", "POC_LOGIN_TOTP_SECRET", true),
-            new Account("lector-civil", "POC_RESERVED_CIVIL_PASSWORD", "POC_RESERVED_CIVIL_TOTP_SECRET", false),
-            new Account("lector-laboral", "POC_RESERVED_LABOR_PASSWORD", "POC_RESERVED_LABOR_TOTP_SECRET", false),
-            new Account("auditor-demo", "POC_AUDITOR_PASSWORD", "POC_AUDITOR_TOTP_SECRET", false),
-            new Account("admin-demo", "POC_ADMIN_PASSWORD", "POC_ADMIN_TOTP_SECRET", false),
-            new Account("soporte-demo", "POC_SOPORTE_PASSWORD", "POC_SOPORTE_TOTP_SECRET", false));
+            new Account("consulta-demo", "POC_LOGIN_PASSWORD", "POC_LOGIN_TOTP_SECRET"),
+            new Account("lector-civil", "POC_RESERVED_CIVIL_PASSWORD", "POC_RESERVED_CIVIL_TOTP_SECRET"),
+            new Account("lector-laboral", "POC_RESERVED_LABOR_PASSWORD", "POC_RESERVED_LABOR_TOTP_SECRET"),
+            new Account("auditor-demo", "POC_AUDITOR_PASSWORD", "POC_AUDITOR_TOTP_SECRET"),
+            new Account("admin-demo", "POC_ADMIN_PASSWORD", "POC_ADMIN_TOTP_SECRET"),
+            new Account("soporte-demo", "POC_SOPORTE_PASSWORD", "POC_SOPORTE_TOTP_SECRET"),
+            new Account("seguridad-demo", "POC_SEGURIDAD_PASSWORD", "POC_SEGURIDAD_TOTP_SECRET"),
+            new Account("tribunal-demo", "POC_TRIBUNAL_PASSWORD", "POC_TRIBUNAL_TOTP_SECRET"),
+            new Account("ingresador-demo", "POC_INGRESADOR_PASSWORD", "POC_INGRESADOR_TOTP_SECRET"),
+            new Account("tramitador-demo", "POC_TRAMITADOR_PASSWORD", "POC_TRAMITADOR_TOTP_SECRET"));
 
     private final UserDetailsService users;
     private final LoginTotp totp;
@@ -41,18 +45,18 @@ final class DemoIdentity {
         return totp;
     }
 
+    /**
+     * Propósito: exigir clave y TOTP distintos en cada cuenta de prueba antes de abrir el ingreso.
+     * Detalle: recorre las diez cuentas, rechaza una clave ausente o repetida y registra el secreto Base32 de esa misma cuenta.
+     * Observación: no hay cuenta opcional; si falta un secreto el proceso no arranca y el login no queda a medias.
+     */
     static DemoIdentity load(Environment environment, PasswordEncoder passwordEncoder) {
         var users = new InMemoryUserDetailsManager();
         var passwords = new HashSet<String>();
         var secrets = new HashMap<String, byte[]>();
         var seenSecrets = new HashSet<SecretKey>();
         for (Account account : ACCOUNTS) {
-            String password = account.required()
-                    ? environment.getProperty(account.passwordProperty(), "")
-                    : environment.getProperty(account.passwordProperty());
-            if (password == null) {
-                continue;
-            }
+            String password = environment.getProperty(account.passwordProperty(), "");
             addUser(users, passwords, password, account.username(), account.passwordProperty(), passwordEncoder);
             String encoded = environment.getProperty(account.totpProperty());
             byte[] secret = Totp.decodeBase32(encoded);
@@ -65,7 +69,10 @@ final class DemoIdentity {
             }
             secrets.put(account.username(), secret);
         }
-        return new DemoIdentity(users, new LoginTotp(secrets));
+        return new DemoIdentity(users, new LoginTotp(name -> {
+            byte[] secret = secrets.get(name);
+            return secret == null ? null : secret.clone();
+        }));
     }
 
     private static void addUser(InMemoryUserDetailsManager users, Set<String> passwords, String password,

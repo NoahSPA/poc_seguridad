@@ -15,7 +15,7 @@ services:
       UNIJUD_PROXY_COMPOSE: '1'
       UNIJUD_BACKEND_URL: ${UNIJUD_BACKEND_URL:-https://app:8443}
     ports:
-      - '127.0.0.1:${UNIJUD_FRONTEND_PORT:-4200}:4200'
+      - '0.0.0.0:${UNIJUD_FRONTEND_PORT:-4200}:4200'
     healthcheck:
       test: [CMD, node, -e, "require('node:https').get('https://127.0.0.1:4200/',{rejectUnauthorized:false},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
       interval: 5s
@@ -35,7 +35,7 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     ports:
-      - '127.0.0.1:${OBSERVATORY_PORT:-4173}:4173'
+      - '0.0.0.0:${OBSERVATORY_PORT:-4173}:4173'
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:4173/data.js').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 5s

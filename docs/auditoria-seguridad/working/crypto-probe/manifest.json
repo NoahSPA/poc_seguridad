@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-15T19:01:33.8506173Z",
+  "commit": "aafc1992050e60911607a695676080c8ab09912a",
+  "dirty": true,
+  "scope": "Fuente actual compilada aislada, sin Oracle ni HTTP",
+  "result": "EXIT 0; contexto igual aceptado; otra causa y bit flip rechazados",
+  "files": {
+    "backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvelopeCrypto.java": "5b3b1c4e1c79e2bbe8e8140a226ef49021512e1c69d77565d39bf051cb107d12",
+    "backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservadoOperativo.java": "978bdf9d0b260e1ee87f3035507f8280c0b30656c53b3a48df3941602fb51a26",
+    "backend/src/main/java/cl/unijud/poc/features/modelo/ModeloServicio.java": "d3af25c70c4db8b7ccd715078055fa4870673a5d3663f0257389844ef30c54b0",
+    "backend/src/main/java/cl/unijud/poc/features/modelo/ModeloRepositorio.java": "eb51adfb0c8985a0d5bea78569cf8085cbda70e85bcb719922e445c4e6743434"
+  }
+}

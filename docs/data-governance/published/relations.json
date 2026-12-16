@@ -1,0 +1,1102 @@
+[
+  {
+    "name": "fk_ambito_competencia",
+    "kind": "fisica",
+    "from": "ambito",
+    "columns": [
+      "id_competencia"
+    ],
+    "to": "competencia",
+    "toColumns": [
+      "id_competencia"
+    ]
+  },
+  {
+    "name": "fk_ambito_tribunal",
+    "kind": "fisica",
+    "from": "ambito",
+    "columns": [
+      "id_tribunal"
+    ],
+    "to": "tribunal",
+    "toColumns": [
+      "id_tribunal"
+    ]
+  },
+  {
+    "name": "fk_ad_ambito",
+    "kind": "fisica",
+    "from": "autoridad_delegacion",
+    "columns": [
+      "id_ambito"
+    ],
+    "to": "ambito",
+    "toColumns": [
+      "id_ambito"
+    ]
+  },
+  {
+    "name": "fk_ad_responsable",
+    "kind": "fisica",
+    "from": "autoridad_delegacion",
+    "columns": [
+      "responsable"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ad_usuario_rol",
+    "kind": "fisica",
+    "from": "autoridad_delegacion",
+    "columns": [
+      "id_usuario_rol"
+    ],
+    "to": "usuario_rol",
+    "toColumns": [
+      "id_usuario_rol"
+    ]
+  },
+  {
+    "name": "fk_causa_creador",
+    "kind": "fisica",
+    "from": "causa",
+    "columns": [
+      "id_creador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_cp_causa",
+    "kind": "fisica",
+    "from": "causa_persona",
+    "columns": [
+      "id_causa"
+    ],
+    "to": "causa",
+    "toColumns": [
+      "id_causa"
+    ]
+  },
+  {
+    "name": "fk_cp_persona",
+    "kind": "fisica",
+    "from": "causa_persona",
+    "columns": [
+      "id_persona"
+    ],
+    "to": "persona",
+    "toColumns": [
+      "id_persona"
+    ]
+  },
+  {
+    "name": "fk_cpv_actor",
+    "kind": "fisica",
+    "from": "causa_persona_version",
+    "columns": [
+      "actor"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_cpv_civil",
+    "kind": "fisica",
+    "from": "causa_persona_version",
+    "columns": [
+      "id_persona",
+      "id_persona_version"
+    ],
+    "to": "persona_version",
+    "toColumns": [
+      "id_persona",
+      "id_persona_version"
+    ]
+  },
+  {
+    "name": "fk_cpv_clave",
+    "kind": "fisica",
+    "from": "causa_persona_version",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_cpv_participacion",
+    "kind": "fisica",
+    "from": "causa_persona_version",
+    "columns": [
+      "id_causa_persona",
+      "id_persona"
+    ],
+    "to": "causa_persona",
+    "toColumns": [
+      "id_causa_persona",
+      "id_persona"
+    ]
+  },
+  {
+    "name": "fk_cpv_tipo",
+    "kind": "fisica",
+    "from": "causa_persona_version",
+    "columns": [
+      "id_tipo_participacion"
+    ],
+    "to": "tipo_participacion",
+    "toColumns": [
+      "id_tipo_participacion"
+    ]
+  },
+  {
+    "name": "fk_cv_actor",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "actor"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_cv_causa",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_causa"
+    ],
+    "to": "causa",
+    "toColumns": [
+      "id_causa"
+    ]
+  },
+  {
+    "name": "fk_cv_clasificacion",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_clasificacion"
+    ],
+    "to": "clasificacion_seguridad",
+    "toColumns": [
+      "id_clasificacion"
+    ]
+  },
+  {
+    "name": "fk_cv_clave",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_cv_competencia",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_competencia"
+    ],
+    "to": "competencia",
+    "toColumns": [
+      "id_competencia"
+    ]
+  },
+  {
+    "name": "fk_cv_estado",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_estado_causa"
+    ],
+    "to": "estado_causa",
+    "toColumns": [
+      "id_estado_causa"
+    ]
+  },
+  {
+    "name": "fk_cv_tipo",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_tipo_causa"
+    ],
+    "to": "tipo_causa",
+    "toColumns": [
+      "id_tipo_causa"
+    ]
+  },
+  {
+    "name": "fk_cv_tribunal",
+    "kind": "fisica",
+    "from": "causa_version",
+    "columns": [
+      "id_tribunal"
+    ],
+    "to": "tribunal",
+    "toColumns": [
+      "id_tribunal"
+    ]
+  },
+  {
+    "name": "fk_dp_autoridad",
+    "kind": "fisica",
+    "from": "delegacion_permiso",
+    "columns": [
+      "id_autoridad"
+    ],
+    "to": "autoridad_delegacion",
+    "toColumns": [
+      "id_autoridad"
+    ]
+  },
+  {
+    "name": "fk_dp_permiso",
+    "kind": "fisica",
+    "from": "delegacion_permiso",
+    "columns": [
+      "id_permiso"
+    ],
+    "to": "permiso",
+    "toColumns": [
+      "id_permiso"
+    ]
+  },
+  {
+    "name": "fk_doc_causa",
+    "kind": "fisica",
+    "from": "documento",
+    "columns": [
+      "id_causa"
+    ],
+    "to": "causa",
+    "toColumns": [
+      "id_causa"
+    ]
+  },
+  {
+    "name": "fk_doc_creador",
+    "kind": "fisica",
+    "from": "documento",
+    "columns": [
+      "id_creador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_dv_actor",
+    "kind": "fisica",
+    "from": "documento_version",
+    "columns": [
+      "actor"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_dv_clasificacion",
+    "kind": "fisica",
+    "from": "documento_version",
+    "columns": [
+      "id_clasificacion"
+    ],
+    "to": "clasificacion_seguridad",
+    "toColumns": [
+      "id_clasificacion"
+    ]
+  },
+  {
+    "name": "fk_dv_clave",
+    "kind": "fisica",
+    "from": "documento_version",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_dv_documento",
+    "kind": "fisica",
+    "from": "documento_version",
+    "columns": [
+      "id_causa",
+      "id_documento"
+    ],
+    "to": "documento",
+    "toColumns": [
+      "id_causa",
+      "id_documento"
+    ]
+  },
+  {
+    "name": "fk_grupo_ambito",
+    "kind": "fisica",
+    "from": "grupo",
+    "columns": [
+      "id_ambito"
+    ],
+    "to": "ambito",
+    "toColumns": [
+      "id_ambito"
+    ]
+  },
+  {
+    "name": "fk_gu_asignador",
+    "kind": "fisica",
+    "from": "grupo_usuario",
+    "columns": [
+      "asignador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_gu_grupo",
+    "kind": "fisica",
+    "from": "grupo_usuario",
+    "columns": [
+      "id_grupo"
+    ],
+    "to": "grupo",
+    "toColumns": [
+      "id_grupo"
+    ]
+  },
+  {
+    "name": "fk_gu_usuario",
+    "kind": "fisica",
+    "from": "grupo_usuario",
+    "columns": [
+      "id_usuario"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_hs_actor",
+    "kind": "fisica",
+    "from": "historial_seguridad",
+    "columns": [
+      "actor"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ic_civil",
+    "kind": "fisica",
+    "from": "indice_ciego",
+    "columns": [
+      "id_persona",
+      "id_persona_version"
+    ],
+    "to": "persona_version",
+    "toColumns": [
+      "id_persona",
+      "id_persona_version"
+    ]
+  },
+  {
+    "name": "fk_ic_clave",
+    "kind": "fisica",
+    "from": "indice_ciego",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_ic_recurso",
+    "kind": "fisica",
+    "from": "indice_ciego",
+    "columns": [
+      "id_causa",
+      "id_recurso"
+    ],
+    "to": "recurso_protegido",
+    "toColumns": [
+      "id_causa",
+      "id_recurso"
+    ]
+  },
+  {
+    "name": "fk_pv_actor",
+    "kind": "fisica",
+    "from": "persona_version",
+    "columns": [
+      "actor"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_pv_clave",
+    "kind": "fisica",
+    "from": "persona_version",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_pv_persona",
+    "kind": "fisica",
+    "from": "persona_version",
+    "columns": [
+      "id_persona"
+    ],
+    "to": "persona",
+    "toColumns": [
+      "id_persona"
+    ]
+  },
+  {
+    "name": "fk_pa_causa",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_causa"
+    ],
+    "to": "causa",
+    "toColumns": [
+      "id_causa"
+    ]
+  },
+  {
+    "name": "fk_pa_clasificacion",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_clasificacion"
+    ],
+    "to": "clasificacion_seguridad",
+    "toColumns": [
+      "id_clasificacion"
+    ]
+  },
+  {
+    "name": "fk_pa_competencia",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_competencia"
+    ],
+    "to": "competencia",
+    "toColumns": [
+      "id_competencia"
+    ]
+  },
+  {
+    "name": "fk_pa_recurso",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_causa",
+      "id_recurso"
+    ],
+    "to": "recurso_protegido",
+    "toColumns": [
+      "id_causa",
+      "id_recurso"
+    ]
+  },
+  {
+    "name": "fk_pa_tipo_causa",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_tipo_causa"
+    ],
+    "to": "tipo_causa",
+    "toColumns": [
+      "id_tipo_causa"
+    ]
+  },
+  {
+    "name": "fk_pa_tipo_recurso",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "codigo_tipo_recurso"
+    ],
+    "to": "tipo_recurso",
+    "toColumns": [
+      "codigo"
+    ]
+  },
+  {
+    "name": "fk_pa_tribunal",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_tribunal"
+    ],
+    "to": "tribunal",
+    "toColumns": [
+      "id_tribunal"
+    ]
+  },
+  {
+    "name": "fk_pa_version",
+    "kind": "fisica",
+    "from": "politica_alcance",
+    "columns": [
+      "id_politica_version"
+    ],
+    "to": "politica_reserva_version",
+    "toColumns": [
+      "id_politica_version"
+    ]
+  },
+  {
+    "name": "fk_pap_ambito",
+    "kind": "fisica",
+    "from": "politica_aprobacion",
+    "columns": [
+      "id_ambito"
+    ],
+    "to": "ambito",
+    "toColumns": [
+      "id_ambito"
+    ]
+  },
+  {
+    "name": "fk_prv_autor",
+    "kind": "fisica",
+    "from": "politica_reserva_version",
+    "columns": [
+      "id_autor"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_prv_politica",
+    "kind": "fisica",
+    "from": "politica_reserva_version",
+    "columns": [
+      "id_politica"
+    ],
+    "to": "politica_reserva",
+    "toColumns": [
+      "id_politica"
+    ]
+  },
+  {
+    "name": "fk_recurso_causa",
+    "kind": "fisica",
+    "from": "recurso_protegido",
+    "columns": [
+      "id_causa"
+    ],
+    "to": "causa",
+    "toColumns": [
+      "id_causa"
+    ]
+  },
+  {
+    "name": "fk_recurso_clasificacion",
+    "kind": "fisica",
+    "from": "recurso_protegido",
+    "columns": [
+      "id_clasificacion"
+    ],
+    "to": "clasificacion_seguridad",
+    "toColumns": [
+      "id_clasificacion"
+    ]
+  },
+  {
+    "name": "fk_recurso_documento",
+    "kind": "fisica",
+    "from": "recurso_protegido",
+    "columns": [
+      "id_causa",
+      "id_documento"
+    ],
+    "to": "documento",
+    "toColumns": [
+      "id_causa",
+      "id_documento"
+    ]
+  },
+  {
+    "name": "fk_recurso_padre",
+    "kind": "fisica",
+    "from": "recurso_protegido",
+    "columns": [
+      "id_causa",
+      "id_recurso_padre"
+    ],
+    "to": "recurso_protegido",
+    "toColumns": [
+      "id_causa",
+      "id_recurso"
+    ]
+  },
+  {
+    "name": "fk_recurso_participacion",
+    "kind": "fisica",
+    "from": "recurso_protegido",
+    "columns": [
+      "id_causa",
+      "id_causa_persona"
+    ],
+    "to": "causa_persona",
+    "toColumns": [
+      "id_causa",
+      "id_causa_persona"
+    ]
+  },
+  {
+    "name": "fk_recurso_tipo",
+    "kind": "fisica",
+    "from": "recurso_protegido",
+    "columns": [
+      "codigo_tipo"
+    ],
+    "to": "tipo_recurso",
+    "toColumns": [
+      "codigo"
+    ]
+  },
+  {
+    "name": "fk_ra_ambito",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_ambito"
+    ],
+    "to": "ambito",
+    "toColumns": [
+      "id_ambito"
+    ]
+  },
+  {
+    "name": "fk_ra_anterior",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_regla_anterior"
+    ],
+    "to": "regla_acceso",
+    "toColumns": [
+      "id_regla"
+    ]
+  },
+  {
+    "name": "fk_ra_clave",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_ra_grupo",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_grupo"
+    ],
+    "to": "grupo",
+    "toColumns": [
+      "id_grupo"
+    ]
+  },
+  {
+    "name": "fk_ra_otorgante",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "otorgante"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ra_politica",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_politica_version"
+    ],
+    "to": "politica_reserva_version",
+    "toColumns": [
+      "id_politica_version"
+    ]
+  },
+  {
+    "name": "fk_ra_recurso",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_causa",
+      "id_recurso"
+    ],
+    "to": "recurso_protegido",
+    "toColumns": [
+      "id_causa",
+      "id_recurso"
+    ]
+  },
+  {
+    "name": "fk_ra_revocante",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "revocante"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ra_rol",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_rol"
+    ],
+    "to": "rol",
+    "toColumns": [
+      "id_rol"
+    ]
+  },
+  {
+    "name": "fk_ra_tribunal",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_tribunal"
+    ],
+    "to": "tribunal",
+    "toColumns": [
+      "id_tribunal"
+    ]
+  },
+  {
+    "name": "fk_ra_usuario",
+    "kind": "fisica",
+    "from": "regla_acceso",
+    "columns": [
+      "id_usuario"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_rac_regla",
+    "kind": "fisica",
+    "from": "regla_acceso_condicion",
+    "columns": [
+      "id_regla"
+    ],
+    "to": "regla_acceso",
+    "toColumns": [
+      "id_regla"
+    ]
+  },
+  {
+    "name": "fk_rap_permiso",
+    "kind": "fisica",
+    "from": "regla_acceso_permiso",
+    "columns": [
+      "id_permiso"
+    ],
+    "to": "permiso",
+    "toColumns": [
+      "id_permiso"
+    ]
+  },
+  {
+    "name": "fk_rap_regla",
+    "kind": "fisica",
+    "from": "regla_acceso_permiso",
+    "columns": [
+      "id_regla"
+    ],
+    "to": "regla_acceso",
+    "toColumns": [
+      "id_regla"
+    ]
+  },
+  {
+    "name": "fk_rp_asignador",
+    "kind": "fisica",
+    "from": "rol_permiso",
+    "columns": [
+      "asignador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_rp_permiso",
+    "kind": "fisica",
+    "from": "rol_permiso",
+    "columns": [
+      "id_permiso"
+    ],
+    "to": "permiso",
+    "toColumns": [
+      "id_permiso"
+    ]
+  },
+  {
+    "name": "fk_rp_rol",
+    "kind": "fisica",
+    "from": "rol_permiso",
+    "columns": [
+      "id_rol"
+    ],
+    "to": "rol",
+    "toColumns": [
+      "id_rol"
+    ]
+  },
+  {
+    "name": "fk_sa_aprobador",
+    "kind": "fisica",
+    "from": "solicitud_aprobacion",
+    "columns": [
+      "id_aprobador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_sa_solicitud",
+    "kind": "fisica",
+    "from": "solicitud_aprobacion",
+    "columns": [
+      "id_solicitud"
+    ],
+    "to": "solicitud_seguridad",
+    "toColumns": [
+      "id_solicitud"
+    ]
+  },
+  {
+    "name": "fk_ss_clave",
+    "kind": "fisica",
+    "from": "solicitud_seguridad",
+    "columns": [
+      "id_clave"
+    ],
+    "to": "clave_referencia",
+    "toColumns": [
+      "id_clave"
+    ]
+  },
+  {
+    "name": "fk_ss_solicitante",
+    "kind": "fisica",
+    "from": "solicitud_seguridad",
+    "columns": [
+      "id_solicitante"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_tipo_causa_competencia",
+    "kind": "fisica",
+    "from": "tipo_causa",
+    "columns": [
+      "id_competencia"
+    ],
+    "to": "competencia",
+    "toColumns": [
+      "id_competencia"
+    ]
+  },
+  {
+    "name": "fk_tipo_recurso_padre",
+    "kind": "fisica",
+    "from": "tipo_recurso",
+    "columns": [
+      "codigo_padre"
+    ],
+    "to": "tipo_recurso",
+    "toColumns": [
+      "codigo"
+    ]
+  },
+  {
+    "name": "fk_tc_asignador",
+    "kind": "fisica",
+    "from": "tribunal_competencia",
+    "columns": [
+      "asignador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_tc_competencia",
+    "kind": "fisica",
+    "from": "tribunal_competencia",
+    "columns": [
+      "id_competencia"
+    ],
+    "to": "competencia",
+    "toColumns": [
+      "id_competencia"
+    ]
+  },
+  {
+    "name": "fk_tc_tribunal",
+    "kind": "fisica",
+    "from": "tribunal_competencia",
+    "columns": [
+      "id_tribunal"
+    ],
+    "to": "tribunal",
+    "toColumns": [
+      "id_tribunal"
+    ]
+  },
+  {
+    "name": "fk_ur_ambito",
+    "kind": "fisica",
+    "from": "usuario_rol",
+    "columns": [
+      "id_ambito"
+    ],
+    "to": "ambito",
+    "toColumns": [
+      "id_ambito"
+    ]
+  },
+  {
+    "name": "fk_ur_asignador",
+    "kind": "fisica",
+    "from": "usuario_rol",
+    "columns": [
+      "asignador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ur_rol",
+    "kind": "fisica",
+    "from": "usuario_rol",
+    "columns": [
+      "id_rol"
+    ],
+    "to": "rol",
+    "toColumns": [
+      "id_rol"
+    ]
+  },
+  {
+    "name": "fk_ur_usuario",
+    "kind": "fisica",
+    "from": "usuario_rol",
+    "columns": [
+      "id_usuario"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ut_asignador",
+    "kind": "fisica",
+    "from": "usuario_tribunal",
+    "columns": [
+      "asignador"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  },
+  {
+    "name": "fk_ut_tribunal",
+    "kind": "fisica",
+    "from": "usuario_tribunal",
+    "columns": [
+      "id_tribunal"
+    ],
+    "to": "tribunal",
+    "toColumns": [
+      "id_tribunal"
+    ]
+  },
+  {
+    "name": "fk_ut_usuario",
+    "kind": "fisica",
+    "from": "usuario_tribunal",
+    "columns": [
+      "id_usuario"
+    ],
+    "to": "usuario",
+    "toColumns": [
+      "id_usuario"
+    ]
+  }
+]

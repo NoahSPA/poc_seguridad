@@ -27,6 +27,7 @@ Lee las instrucciones AGENTS.md aplicables y, desde la raíz, SECURITY.md, docs/
 - Medición: unijud-performance.
 - Entrega: unijud-evidence.
 - Guía de levantamiento y observatorio de arranque: unijud-guia-rapida. Si el cambio toca comandos, puertos, cuentas, TOTP o el orden de contenedores, actualiza la guía y `observatory/data/guides.json` en el mismo corte.
+- Modelo de datos, migraciones, restricciones y artefactos derivados: database-model-governance.
 - Comentario de métodos: unijud-comentarios-metodo. Al crear o modificar un método, documenta propósito, detalle y observación en el mismo corte.
 
 ## Salida

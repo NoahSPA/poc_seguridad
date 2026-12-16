@@ -38,6 +38,15 @@ class TlsProtocolTest {
     private static final Path STORE;
     private static final String STORE_PASSWORD = UUID.randomUUID().toString();
     private static final String LOGIN_PASSWORD = UUID.randomUUID().toString();
+    private static final String CIVIL_PASSWORD = UUID.randomUUID().toString();
+    private static final String LABOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String AUDITOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String ADMIN_PASSWORD = UUID.randomUUID().toString();
+    private static final String SUPPORT_PASSWORD = UUID.randomUUID().toString();
+    private static final String SEGURIDAD_PASSWORD = UUID.randomUUID().toString();
+    private static final String TRIBUNAL_PASSWORD = UUID.randomUUID().toString();
+    private static final String INGRESADOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String TRAMITADOR_PASSWORD = UUID.randomUUID().toString();
 
     static {
         try {
@@ -71,7 +80,25 @@ class TlsProtocolTest {
         registry.add("server.ssl.key-store", () -> STORE.toUri().toString());
         registry.add("server.ssl.key-store-password", () -> STORE_PASSWORD);
         registry.add("POC_LOGIN_PASSWORD", () -> LOGIN_PASSWORD);
+        registry.add("POC_RESERVED_CIVIL_PASSWORD", () -> CIVIL_PASSWORD);
+        registry.add("POC_RESERVED_LABOR_PASSWORD", () -> LABOR_PASSWORD);
+        registry.add("POC_AUDITOR_PASSWORD", () -> AUDITOR_PASSWORD);
+        registry.add("POC_ADMIN_PASSWORD", () -> ADMIN_PASSWORD);
+        registry.add("POC_SOPORTE_PASSWORD", () -> SUPPORT_PASSWORD);
+        registry.add("POC_SEGURIDAD_PASSWORD", () -> SEGURIDAD_PASSWORD);
+        registry.add("POC_TRIBUNAL_PASSWORD", () -> TRIBUNAL_PASSWORD);
+        registry.add("POC_INGRESADOR_PASSWORD", () -> INGRESADOR_PASSWORD);
+        registry.add("POC_TRAMITADOR_PASSWORD", () -> TRAMITADOR_PASSWORD);
         registry.add("POC_LOGIN_TOTP_SECRET", () -> SyntheticTotp.LOGIN);
+        registry.add("POC_RESERVED_CIVIL_TOTP_SECRET", () -> SyntheticTotp.CIVIL);
+        registry.add("POC_RESERVED_LABOR_TOTP_SECRET", () -> SyntheticTotp.LABOR);
+        registry.add("POC_AUDITOR_TOTP_SECRET", () -> SyntheticTotp.AUDITOR);
+        registry.add("POC_ADMIN_TOTP_SECRET", () -> SyntheticTotp.ADMIN);
+        registry.add("POC_SOPORTE_TOTP_SECRET", () -> SyntheticTotp.SUPPORT);
+        registry.add("POC_SEGURIDAD_TOTP_SECRET", () -> SyntheticTotp.SEGURIDAD);
+        registry.add("POC_TRIBUNAL_TOTP_SECRET", () -> SyntheticTotp.TRIBUNAL);
+        registry.add("POC_INGRESADOR_TOTP_SECRET", () -> SyntheticTotp.INGRESADOR);
+        registry.add("POC_TRAMITADOR_TOTP_SECRET", () -> SyntheticTotp.TRAMITADOR);
     }
 
     @Test

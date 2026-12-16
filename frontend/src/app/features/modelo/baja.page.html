@@ -1,0 +1,14 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); save()">
+  <div>
+    <label for="usuario-baja">Cuenta</label>
+    <input id="usuario-baja" type="text" [formControl]="usuario" [readOnly]="activity.pending()" maxlength="64" autocomplete="off" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Dar de baja</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else if (activity.message()) {
+    <p class="notice">{{ activity.message() }}</p>
+  }
+</div>

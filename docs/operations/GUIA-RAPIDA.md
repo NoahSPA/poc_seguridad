@@ -70,9 +70,11 @@ flowchart LR
 | Logs y parada | Consola Backend y transcripción en `.poc/runtime/` para Local. Desde la raíz, `docker --context desktop-linux logs unijud-app` en Docker. Detén desde la raíz con `.\stop.ps1 -Mode Local -Component Backend` o sustituye por `Docker` |
 | Diagnóstico | Comprueba listener, credenciales y esquema de auditoría. Si el navegador pide validar el certificado, compara con el PEM local que imprime el backend |
 
-La suite de Maven activa su perfil de pruebas `h2` cuando corresponde. Los dos lanzadores del backend operan con `oracle`.
+El backend opera únicamente con el perfil `oracle`. Las pruebas que dependían de H2 quedan pendientes de migración a Oracle aislado y no deben interpretarse como ejecutables hasta completar ese corte.
 
 La cuenta inicial es `consulta-demo`. Usa la clave sintética que indica el lanzador o que inyectaste. Para obtener un TOTP en privado, desde la raíz ejecuta `.\scripts\totp-code.ps1 -SecretFile .poc/docker-secrets/sistema/POC_LOGIN_TOTP_SECRET`. Si usas una semilla por entorno, consulta el proveedor de esa semilla.
+
+Las diez cuentas de ingreso exigen clave y semilla TOTP. Si falta el par de cualquiera, el proceso no arranca. La tabla de la sección Cuentas de prueba lista usuario, rol, tribunal, clave y semilla.
 
 ## 7. Frontend independiente
 
@@ -87,7 +89,7 @@ flowchart LR
 | Docker | Desde la raíz, `.\frontend\start.ps1 -Mode Docker`. El contenedor ejecuta el servidor Angular de desarrollo |
 | API | `frontend/proxy.conf.mjs` reenvía `/api` al backend de la PoC. Configura `UNIJUD_BACKEND_URL` en la consola de arranque si necesitas otro origen HTTPS. Por defecto usa el backend en loopback Local o el servicio `app` por DNS Docker |
 | Build y pruebas | Desde `frontend/`, `npm ci` y `npm run build` generan `dist/unijud/browser`. Este paquete no define `npm test`. Desde la raíz, `.\scripts\start.ps1 -BuildOnly` ejecuta la verificación del repositorio que incluye Angular |
-| Acceso | [https://127.0.0.1:4200/](https://127.0.0.1:4200/). La pantalla puede cargar sin el backend. La sesión y los casos de uso requieren su API disponible |
+| Acceso | [https://127.0.0.1:4200/](https://127.0.0.1:4200/). En Docker el puerto 4200 queda en las interfaces del host. Otro equipo usa `https://<ip-del-host>:4200/`. El certificado es el de desarrollo y el navegador remoto muestra un aviso. `/api` sigue saliendo por el proxy del contenedor. La API directa permanece en loopback |
 | Logs y parada | Consola Frontend y transcripción local. Desde la raíz, `docker --context desktop-linux compose -f docker/compose/ui.yaml logs frontend` o `.\stop.ps1 -Mode Local -Component Frontend`. Para parar el contenedor usa `-Mode Docker` |
 | Diagnóstico | Ante error de proxy, verifica el origen con `status.ps1` desde la raíz. `UNIJUD_BACKEND_URL` dentro de Docker debe ser alcanzable desde el contenedor |
 
@@ -106,7 +108,7 @@ flowchart LR
 | Docker | Desde la raíz, `.\observatory\start.ps1 -Mode Docker`. La imagen publica una instantánea del catálogo incluido en el contexto |
 | Build, pruebas y actualización | Desde `observatory/`, con Node 20+ y npm, `npm ci`, `npm run validate`, `npm test`, `npm run build`. Luego `npm run update` inventaría rutas del checkout y archiva la instantánea. `npm run serve` inicia directamente en primer plano |
 | Datos | `observatory/data/` contiene el catálogo y referencias históricas. `OBSERVATORY_EVIDENCE_DIR` permite cambiar la carpeta raíz de índices en builds locales. Véase [Observatorio](../../observatory/README.md) |
-| Disponibilidad | [http://127.0.0.1:4173/](http://127.0.0.1:4173/). API y Angular funcional son independientes. El portal muestra ausencia de índices externos y conserva la procedencia de las afirmaciones históricas |
+| Disponibilidad | [http://127.0.0.1:4173/](http://127.0.0.1:4173/) y, en Docker, el puerto 4173 en las interfaces del host para otro equipo de la red. El portal muestra ausencia de índices externos y conserva la procedencia de las afirmaciones históricas |
 | Logs y parada | Consola Security Observatory y transcripción local. Desde la raíz, `docker --context desktop-linux compose -f docker/compose/ui.yaml logs observatory` o `.\stop.ps1 -Mode Local -Component Observatory`. Para parar el contenedor usa `-Mode Docker` |
 
 ## 9. Docker
@@ -156,9 +158,9 @@ Configúralas en la consola desde la que arrancas. Las credenciales y claves deb
 | Componente | URL o destino predeterminado |
 |---|---|
 | Backend | `https://127.0.0.1:8443/` |
-| Frontend | `https://127.0.0.1:4200/` |
-| Observatorio | `http://127.0.0.1:4173/` |
-| Oracle aislado | `127.0.0.1:1521/UNIJUDPDB` |
+| Frontend | `https://127.0.0.1:4200/` y, en Docker, `https://<ip-del-host>:4200/` |
+| Observatorio | `http://127.0.0.1:4173/` y, en Docker, `http://<ip-del-host>:4173/` |
+| Oracle aislado | Puerto `1521` en todas las interfaces del host, servicio `UNIJUDPDB`. Desde esta máquina sigue valiendo `127.0.0.1`. Desde otro equipo de la red privada usa la IPv4 de la Wi-Fi |
 
 ## 13. Ciclo de vida
 
@@ -177,7 +179,7 @@ Todos los comandos aceptan `All`, `Backend`, `Frontend` y `Observatory`. `All` e
 
 ## 14. Logs y diagnóstico
 
-Desde la raíz, consulta `.poc/runtime/` para los logs locales. En Docker, `docker --context desktop-linux logs unijud-oracle`, `docker --context desktop-linux logs unijud-audit-init` y `docker --context desktop-linux logs unijud-app` muestran cada etapa. Para portales, usa `docker --context desktop-linux compose -f docker/compose/ui.yaml logs frontend observatory`. Conserva los logs en el entorno de la PoC y omite secretos al compartir extractos.
+Desde la raíz, consulta `.poc/runtime/` para los logs locales. En Docker, `docker --context desktop-linux logs unijud-oracle` y `docker --context desktop-linux logs unijud-app` muestran cada etapa. Para portales, usa `docker --context desktop-linux compose -f docker/compose/ui.yaml logs frontend observatory`. Conserva los logs en el entorno de la PoC y omite secretos al compartir extractos.
 
 ## 15. Problemas frecuentes
 
@@ -192,7 +194,7 @@ Desde la raíz, consulta `.poc/runtime/` para los logs locales. En Docker, `dock
 
 ## 16. Validación del entorno
 
-Desde la raíz, ejecuta `.\status.ps1 -Mode Local` o `.\status.ps1 -Mode Docker`. Abre las URLs correspondientes. Si el backend está disponible, entra como `consulta-demo` con TOTP y busca `C-100-2026`. El observatorio conserva la procedencia y el estado de cada prueba. Abre [RUN-01 a RUN-18](../../evidence/run/VALIDACION.md) para consultar la evidencia de arranque.
+Desde la raíz, ejecuta `.\status.ps1 -Mode Local` o `.\status.ps1 -Mode Docker`. Abre las URLs correspondientes. Si el backend está disponible, entra como `consulta-demo` con TOTP. La consulta de causa usa `/api/v1/modelo/causas`. El observatorio conserva la procedencia y el estado de cada prueba. Abre [RUN-01 a RUN-18](../../evidence/run/VALIDACION.md) para consultar la evidencia de arranque.
 
 ## Tablas y datos
 
@@ -206,7 +208,7 @@ flowchart LR
 | Responsable | Resultado |
 |---|---|
 | `docker/oracle/setup/01_poc_users.sh` | Usuarios sintéticos y permisos iniciales |
-| `audit-init` o `--provision-audit` | Tablas de eventos, delegación y revocación |
+| `--provision-audit` en local | Tablas de bitácora del modelo y delegación de causa |
 | Flyway `db/migration-oracle` | Causas, perfiles, documentos y registro RIT desde V1 hasta V6 |
 | Runtime con `POC_CRYPTO_SEED_FIXTURES=true` | Carga inicial de sobres con KEK persistente |
 
@@ -232,3 +234,28 @@ flowchart LR
 | 6. Detener | En un laboratorio desechable o con autorización para la instancia original, ejecuta `docker --context desktop-linux compose -f infra/crypto-poc/compose.yaml stop`. | El contenedor se detiene y los volúmenes Raft y de auditoría se conservan. |
 
 Para diagnóstico usa `docker --context desktop-linux compose -f infra/crypto-poc/compose.yaml logs openbao` y comparte solo extractos redactados. El script `preflight.ps1` recrea el contenedor y corresponde únicamente a la comprobación previa a la ceremonia descrita en el README. La recuperación usa un destino nuevo bajo el [runbook de continuidad](../crypto/continuidad.md).
+
+## Cuentas de prueba
+
+Excepción de esta PoC: las claves y semillas TOTP sintéticas de `.poc/docker-secrets/sistema/` quedan aquí para que otra persona configure el mismo ingreso. El código TOTP de seis dígitos cambia cada 30 segundos; la semilla es la que se carga en el autenticador. Microsoft Authenticator usa «Otra cuenta», SHA1, 6 dígitos y 30 segundos.
+
+```mermaid
+flowchart LR
+  A[Semilla en .poc] --> B[Arranque inyecta la propiedad]
+  B --> C[Pantalla pide clave y código de 6 dígitos]
+```
+
+| Usuario | Rol | Tribunal | Clave | Semilla TOTP |
+|---|---|---|---|---|
+| `consulta-demo` | CONSULTOR | CIVIL-01 | `15014CFB582D72860985517C02991A48CEC4DA360D29B20D811514E6CB4CE548` | `WZB6C7CZOPY4GJGMDT7DW3IH5BQBZYKE` |
+| `lector-civil` | JUEZ | CIVIL-01 | `E43DEE74D401DB1F683CD837B267F685173C4A27E87E37A8937C6E6FDAB82A07` | `SRTJRN5KV5KBODGEFCG2XW4CU7CVR47I` |
+| `lector-laboral` | JUEZ | LABORAL-01 | `C017F0BACF61A533C4E5AB8B96D2A5BDC4B819DD94A4DC4E39CEAA33BA01CE2E` | `SGWXDAIYS3Q333MD2D6QHJT6DMGYNLSF` |
+| `auditor-demo` | AUDITOR | ámbito institucional, sin tribunal en la semilla | `F3562A3BDC81B729EB776E750052CE4EC559B7934BD4B4CC712B2682EFDE01BF` | `BIJ7PI7FJUQ6U4QHT72W6DXIP3N344CM` |
+| `admin-demo` | ADMINISTRADOR_SISTEMA | ámbito institucional, sin tribunal en la semilla | `917C56EDFD5E79F8D0EB14CC3C0D30B3DCD6684286832A89A11422F4B42717D9` | `MNT5C7K2YZJOYDRHTP2QTM35ZDI3P6WP` |
+| `soporte-demo` | fuera del modelo de aceptación | no está en `05-cuentas-sinteticas.sql` | `40155C91563E37ACA1A155529D519CBE4969308F5425A7D2B74945FFECF70145` | `HCKHWFBOHW4MBTLRHKYNUQSROXZFOKXV` |
+| `seguridad-demo` | ADMINISTRADOR_SEGURIDAD | sin tribunal en la semilla | `2F866BA4DC902E5AAF1F4661A93EE7A93525292C0E1B8A354DCAB8F2168F6C4E` | `JYDMBGIHGB3ULC3GEXW3F6BK5MGJEIQF` |
+| `tribunal-demo` | ADMINISTRADOR_TRIBUNAL | CIVIL-01 | `0D2C3EF4EC14650B3959C969A0764E5B19026BF15F25CAD46E2924297FB547A2` | `IGIIEM3CME5IRMVBVFOY4B6VTJPRSPHY` |
+| `ingresador-demo` | INGRESADOR | CIVIL-01 | `3FBC89EE16B91789A39BBF10A0EFA392C9FC5B6312AA7A8BFABEB9C22927EE8D` | `ZLJ6CWRHFLAI3HPZR67PY67UBAJPXZZL` |
+| `tramitador-demo` | TRAMITADOR | CIVIL-01 | `981934BC5CD1838C02626E259AEC35EC76AAA2903981D2DE7A663879EE26F021` | `S77CFTJ3FT4DOHVY7PYFW7YAPXY3I3MK` |
+
+Las diez cuentas exigen clave y semilla. Si falta el archivo de una, el arranque se detiene.

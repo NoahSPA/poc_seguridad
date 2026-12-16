@@ -1,0 +1,13 @@
+✔ observatory\tests\clock.test.mjs (83.7825ms)
+✔ observatory\tests\rules.test.mjs (109.1346ms)
+✔ observatory\tests\surefire.test.mjs (69.8787ms)
+✔ Transit export keeps aggregates and excludes fields outside the safe catalog (7.6449ms)
+✔ an empty recording cannot be published as an operational result (0.5787ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.4372

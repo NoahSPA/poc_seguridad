@@ -1,10 +1,15 @@
 <form class="form-grid" novalidate (submit)="$event.preventDefault(); revoke()">
   <div>
-    <label for="permiso">Identificador del permiso</label>
-    <input id="permiso" type="text" [formControl]="revokeId" [readOnly]="activity.pending()" maxlength="36"
+    <label for="rit-revocar">RIT de la causa</label>
+    <input id="rit-revocar" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
+  </div>
+  <div>
+    <label for="beneficiario-revocar">Beneficiario</label>
+    <input id="beneficiario-revocar" type="text" [formControl]="beneficiary" [readOnly]="activity.pending()" maxlength="64"
       autocomplete="off" spellcheck="false" required>
   </div>
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Revocar permiso</button>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Revocar acceso</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {

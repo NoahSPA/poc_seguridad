@@ -28,7 +28,7 @@
     "planStatus": "VERIFICADO EN POC",
     "planSource": "docs/IMPLEMENTATION-PLAN.md",
     "criteria": [
-      {"id": "G3-UC", "mandatory": true, "kind": "everyUseCaseVerified", "text": "UC-01 a UC-07 verificados para los criterios de la PoC."}
+      {"id": "G3-UC", "mandatory": true, "kind": "everyUseCaseVerified", "text": "Cada caso del catálogo, en su propia fila. Uno nuevo aparece al entrar al catálogo. Solo los obligatorios cierran el gate."}
     ]
   },
   {

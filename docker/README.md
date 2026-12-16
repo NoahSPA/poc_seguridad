@@ -1,12 +1,11 @@
 # UNIJUD en Docker Desktop
 
-El arranque del backend levanta tres contenedores con nombre fijo. Desde la raíz, .\start.ps1 -Mode Docker inicia también Angular y el observatorio. La pantalla y la API van juntas en `unijud-app`: la cookie y el TLS usan el mismo origen. Oracle y la preparación de la bitácora van aparte.
+El arranque del backend levanta dos contenedores con nombre fijo. Desde la raíz, .\start.ps1 -Mode Docker inicia también Angular y el observatorio. La pantalla y la API van juntas en `unijud-app`: la cookie y el TLS usan el mismo origen. La bitácora del modelo ya está en Oracle; la aplicación la valida al iniciar.
 
 | Orden | Contenedor | Qué hace | Cuándo termina |
 | --- | --- | --- | --- |
 | 1 | `unijud-oracle` | Base Oracle 19c, servicio `UNIJUDPDB`, puerto `127.0.0.1:1521` | Sigue encendido. La primera creación tarda varios minutos. |
-| 2 | `unijud-audit-init` | Crea el esquema `AUDIT_OWNER` y las cuentas de la bitácora | Termina con código 0. |
-| 3 | `unijud-app` | Pantalla y API en [https://127.0.0.1:8443/](https://127.0.0.1:8443/) | Sigue encendido. |
+| 2 | `unijud-app` | Pantalla y API en [https://127.0.0.1:8443/](https://127.0.0.1:8443/) | Sigue encendido. |
 
 Requiere Docker Desktop con el motor Linux activo en el contexto `desktop-linux`, Docker Compose, PowerShell 7.4 o superior y una imagen Oracle 19c autorizada. Desde la raíz del proyecto:
 
@@ -76,8 +75,7 @@ Los archivos contienen claves sintéticas en texto plano y están excluidos de G
 | Servicio Compose | Contenedor | Función |
 | --- | --- | --- |
 | `oracle` | `unijud-oracle` | Oracle 19c (`UNIJUDPDB`) con usuarios PoC creados desde `docker/oracle/setup`. La primera creación puede tardar varios minutos. |
-| `audit-init` | `unijud-audit-init` | Prepara el esquema de bitácora y delegaciones en Oracle (`AUDIT_OWNER`). Termina con código `0`. |
-| `app` | `unijud-app` | Flyway sobre `UNIJUD_APP`, valida la bitácora al iniciar y publica HTTPS solo en `127.0.0.1`. |
+| `app` | `unijud-app` | Flyway sobre `UNIJUD_APP`, escribe en `AUDITORIA_SEGURIDAD` y publica HTTPS solo en `127.0.0.1`. |
 
 El volumen `unijud-poc_oracle_data` conserva el catálogo judicial, documentos cifrados, bitácora y delegaciones. Conserva también `.poc/docker-secrets/` (incluidos `ORACLE_PASSWORD`, `ORACLE_JUDICIAL_PASSWORD` y `POC_KEK_V1`) para reabrir ese volumen con las mismas credenciales. Las sesiones y el certificado TLS se regeneran al arrancar `app`; la KEK activa se toma del secreto `POC_KEK_V1`.
 
@@ -95,7 +93,7 @@ docker --context desktop-linux exec unijud-app cat /tmp/unijud-tls/localhost.pem
 curl.exe --cacert .poc/tls/docker-localhost.pem https://127.0.0.1:8443/
 ```
 
-Para renovar el certificado, ejecuta `.\restart.ps1 -Mode Docker -Component Backend -SkipBuild` y vuelve a exportar el PEM. Para consultar los logs, ejecuta `docker logs unijud-app` o `docker logs unijud-audit-init`. Para detener los servicios conservando la bitácora, ejecuta `.\stop.ps1 -Mode Docker`.
+Para renovar el certificado, ejecuta `.\restart.ps1 -Mode Docker -Component Backend -SkipBuild` y vuelve a exportar el PEM. Para consultar los logs, ejecuta `docker logs unijud-app`. Para detener los servicios conservando la bitácora, ejecuta `.\stop.ps1 -Mode Docker`.
 
 ## Oracle 19c solo (depuración)
 

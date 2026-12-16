@@ -55,6 +55,16 @@ export function loadCatalog(dir) {
   catalog.supplyScope.result = readEvidence(path.join(evidenceRoot, path.relative("evidence", catalog.supplyScope.report)));
   catalog.crypto.execution = readEvidence(path.join(evidenceRoot, "crypto", "evidence-index.json"));
   catalog.crypto.metrics = readEvidence(path.join(evidenceRoot, "crypto", "transit-metrics.json"));
+  const auditDir = path.resolve(dir, "../../docs/auditoria-seguridad/data");
+  catalog.externalAudit = {
+    source: "docs/auditoria-seguridad/data",
+    hallazgos: readEvidence(path.join(auditDir, "hallazgos.json")) || [],
+    cumplimiento: readEvidence(path.join(auditDir, "cumplimiento.json")) || [],
+    madurez: readEvidence(path.join(auditDir, "madurez.json")),
+    riesgos: readEvidence(path.join(auditDir, "riesgos.json")) || [],
+    gates: readEvidence(path.join(auditDir, "security-gates.json")),
+    dictamen: readEvidence(path.join(auditDir, "dictamen.json"))
+  };
   return catalog;
 }
 

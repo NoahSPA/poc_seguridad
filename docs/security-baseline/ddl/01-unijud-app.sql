@@ -8,6 +8,8 @@ CREATE TABLE usuario (
     estado VARCHAR2(20 CHAR) NOT NULL,
     creado_en TIMESTAMP(6) WITH TIME ZONE NOT NULL,
     cerrado_en TIMESTAMP(6) WITH TIME ZONE,
+    clave_hash VARCHAR2(500 CHAR),
+    semilla_totp VARCHAR2(128 CHAR),
     CONSTRAINT uk_usuario_identidad UNIQUE (proveedor, subject),
     CONSTRAINT ck_usuario_estado CHECK (estado IN ('ACTIVO', 'SUSPENDIDO', 'CERRADO', 'SISTEMA')),
     CONSTRAINT ck_usuario_cierre CHECK (cerrado_en IS NULL OR cerrado_en >= creado_en)

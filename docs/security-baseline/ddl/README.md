@@ -19,6 +19,8 @@ Ese vaciado no se hizo. La corrida del 15-12-2026 completó el modelo encima del
 
 La semilla carga ocho roles, 39 permisos, la matriz exacta, catálogos técnicos y la fila génesis de `SECURITY_REVISION`. No carga causas, personas ni documentos. El usuario `semilla-modelo` tiene estado `SISTEMA`, proveedor `NINGUNO` y ningún rol: solo firma las filas de catálogo. No es una cuenta de acceso.
 
+`05-cuentas-sinteticas.sql` agrega nueve sujetos `POC` y sus vigencias abiertas. No trae claves. `soporte-demo` no entra. El 15-12-2026 se aplicó en el `UNIJUD_APP` ya sembrado: 9 cuentas activas, 9 roles abiertos y 6 tribunales abiertos. No se reejecutaron `01` a `04`.
+
 `unijud-reservados` queda registrada como KEK documental en estado `ACTIVA`. Las demás claves lógicas quedan en `PENDIENTE_ACL`. Este script no llama a OpenBao y no crea llaves.
 
 ## Qué no hace el DDL

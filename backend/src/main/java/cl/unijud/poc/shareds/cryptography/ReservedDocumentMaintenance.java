@@ -9,7 +9,6 @@ import java.util.UUID;
 
 import javax.sql.DataSource;
 
-import cl.unijud.poc.shareds.support.DatabaseVendor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -41,11 +40,7 @@ final class ReservedDocumentMaintenance implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments arguments) throws GeneralSecurityException, SQLException {
         if ((seedFixtures || rotateKeys) && ephemeralKey) {
-            try (var connection = dataSource.getConnection()) {
-                if (!DatabaseVendor.isInMemory(connection.getMetaData().getURL())) {
-                    throw new IllegalStateException("Una KEK temporal exige una base judicial en memoria.");
-                }
-            }
+            throw new IllegalStateException("La KEK temporal y las fixtures efímeras no están soportadas: el backend usa Oracle.");
         }
         if (seedFixtures) {
             for (String rit : List.of("C-310-2026", "O-410-2026")) {

@@ -36,6 +36,7 @@
           "options": {
             "buildTarget": "unijud:build:development",
             "host": "127.0.0.1",
+            "allowedHosts": true,
             "port": 4200,
             "ssl": true,
             "proxyConfig": "proxy.conf.mjs"

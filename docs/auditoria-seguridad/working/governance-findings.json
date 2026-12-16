@@ -1,0 +1,30 @@
+[
+  {
+    "id":"SEC-4001",
+    "titulo":"La madurez puede subir con una medición nula y ajena a la dimensión",
+    "categoria":"Deficiencia de un control",
+    "componente":"Observatorio / evaluador de madurez",
+    "archivo_linea":["observatory/scripts/lib/evaluate.mjs:175","observatory/data/maturity.json:9","observatory/data/measurements.json:114"],
+    "requisito_relacionado":["Entregables: informe madurez","G8"],
+    "descripcion":"measurementPresent valida únicamente procedencia. No exige valor, entorno, fecha o relación con la dimensión. Autenticación, frontend, logs y mantenibilidad usan tiempo de cifrado para nivel 4.",
+    "evidencia_objetiva":"evidence/observatory-probe.json: catálogo original mantiene MEAS-ENCRYPT sin_evidencia y null; al cambiar solo procedencia a declarado en memoria, conservando null, seis dimensiones suben de 3 a 4.",
+    "condiciones_observadas":"Prueba del evaluador real con entrada sintética en memoria. No se alteró el catálogo; no se afirma que actualmente esas seis dimensiones estén en 4.",
+    "impacto_tecnico":"Un cambio de etiqueta permite declarar medición inexistente y cruzar dimensiones sin validación semántica.",
+    "impacto_institucional":"La madurez puede orientar una aceptación con garantías no demostradas.",
+    "probabilidad":"MEDIA: requiere edición del catálogo, operación ordinaria de mantenimiento.",
+    "severidad":"MEDIO",
+    "confianza":"ALTA",
+    "cwe":null,
+    "referencia":"Modelo interno solicitado; NIST SSDF 1.1 https://csrc.nist.gov/pubs/sp/800/218/final",
+    "causa_raiz":"Presencia declarativa usada como sustituto de medición relevante y verificable.",
+    "medida_correctiva":"Validar número finito, unidad, dimensión, muestra, hash y fecha; definir mediciones específicas por dimensión y conservar null como desconocido.",
+    "medida_compensatoria":"Usar esta evaluación independiente con evidencia explícita y sin promedio para aceptación.",
+    "riesgo_residual":"La calidad metodológica de una medición requiere revisión humana incluso si el esquema es válido.",
+    "esfuerzo_estimado":"S: 0,5–1 día más revisión",
+    "prioridad":"P1",
+    "criterio_aceptacion":"Una medición nula, ajena a la dimensión o sin versión nunca aumenta madurez; una medición válida sí permite evaluar el criterio correcto.",
+    "prueba_requerida":"Repetir observatory-probe con controles negativos y positivo por dimensión.",
+    "estado":"ABIERTO",
+    "evidencia_cierre":null
+  }
+]

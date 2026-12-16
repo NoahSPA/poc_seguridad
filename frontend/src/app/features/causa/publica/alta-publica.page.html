@@ -1,17 +1,14 @@
 <form class="form-grid" novalidate (submit)="$event.preventDefault(); create()">
   <div>
-    <label for="rit-alta-publica">RIT de la causa</label>
-    <input id="rit-alta-publica" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+    <label for="rit-alta">RIT de la causa</label>
+    <input id="rit-alta" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
       autocomplete="off" spellcheck="false" placeholder="C-520-2026" required>
   </div>
   <div>
-    <label for="estado-causa">Estado</label>
-    <select id="estado-causa" [formControl]="caseStatus">
-      <option value="En tramitación">En tramitación</option>
-      <option value="Terminada">Terminada</option>
-    </select>
+    <label for="caratula">Carátula</label>
+    <input id="caratula" type="text" [formControl]="caratula" [readOnly]="activity.pending()" maxlength="200" autocomplete="off" required>
   </div>
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Crear causa pública</button>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Crear causa</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {
@@ -24,9 +21,9 @@
       <section class="panel" aria-labelledby="case-heading">
         <h2 id="case-heading">Causa {{ cause.rit }}</h2>
         <dl>
-          <div><dt>Procedimiento</dt><dd>{{ cause.tipoProcedimiento }}</dd></div>
           <div><dt>Tribunal</dt><dd>{{ cause.tribunal }}</dd></div>
           <div><dt>Estado</dt><dd>{{ cause.estado }}</dd></div>
+          <div><dt>Clasificación</dt><dd>{{ cause.clasificacion }}</dd></div>
         </dl>
       </section>
     }

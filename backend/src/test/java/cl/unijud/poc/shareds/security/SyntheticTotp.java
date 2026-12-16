@@ -12,9 +12,18 @@ public final class SyntheticTotp {
     public static final String ADMIN = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD";
     public static final String AUDITOR = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE";
     public static final String SUPPORT = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF";
+    public static final String SEGURIDAD = "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB";
+    public static final String TRIBUNAL = "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC";
+    public static final String INGRESADOR = "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD";
+    public static final String TRAMITADOR = "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE";
 
     private final Map<String, Long> issued = new HashMap<>();
 
+    /**
+     * Propósito: emitir un TOTP de prueba distinto para cada cuenta sintética.
+     * Detalle: elige el secreto de la cuenta, avanza el paso si ese secreto ya se usó y devuelve el código del reloj de la prueba.
+     * Observación: no guarda el secreto fuera de la prueba y no reutiliza un paso ya emitido para la misma semilla.
+     */
     public String codeFor(String username, AtomicReference<Instant> clock) {
         String encoded = switch (username) {
             case "consulta-demo" -> LOGIN;
@@ -23,6 +32,10 @@ public final class SyntheticTotp {
             case "admin-demo" -> ADMIN;
             case "auditor-demo" -> AUDITOR;
             case "soporte-demo" -> SUPPORT;
+            case "seguridad-demo" -> SEGURIDAD;
+            case "tribunal-demo" -> TRIBUNAL;
+            case "ingresador-demo" -> INGRESADOR;
+            case "tramitador-demo" -> TRAMITADOR;
             default -> throw new IllegalArgumentException("Cuenta sintética desconocida.");
         };
         byte[] secret = Totp.decodeBase32(encoded);

@@ -1,28 +1,10 @@
-<form class="form-grid" novalidate (submit)="$event.preventDefault(); download()">
-  <p class="hint">{{ deviceReady() ? 'Clave lista en memoria.' : 'Sin clave cargada.' }} La clave pública debe estar aprovisionada.</p>
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); list()">
   <div>
-    <label for="clave">Clave privada PKCS#8</label>
-    <input id="clave" type="password" [formControl]="keyMaterial" maxlength="4096" autocomplete="off" spellcheck="false">
+    <label for="rit-documentos">RIT de la causa</label>
+    <input id="rit-documentos" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
   </div>
-  <div class="row-actions">
-    <button class="secondary" type="button" (click)="loadPastedKey()">Usar clave</button>
-    <label class="file-label" for="archivo-clave">Cargar archivo
-      <input id="archivo-clave" type="file" (change)="loadKeyFile($event)">
-    </label>
-  </div>
-  <div>
-    <label for="rit-descarga">RIT de la causa</label>
-    <input id="rit-descarga" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
-      autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
-  </div>
-  <div>
-    <label for="operacion">Operación</label>
-    <select id="operacion" [formControl]="operation">
-      <option value="RESERVADO">Reservada</option>
-      <option value="EXCEPCIONAL">Excepcional</option>
-    </select>
-  </div>
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Descargar documento</button>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Listar documentos</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {
@@ -31,11 +13,12 @@
     @if (activity.message()) {
       <p class="notice">{{ activity.message() }}</p>
     }
-    @if (preview()) {
-      <pre class="panel document">{{ preview() }}</pre>
-    }
-    @if (canSave()) {
-      <button class="secondary save-document" type="button" (click)="saveDocument()">Guardar archivo</button>
+    @if (documents().length > 0) {
+      <ul>
+        @for (item of documents(); track item.id) {
+          <li>{{ item.id }} · v{{ item.version }} · {{ item.clasificacion }}</li>
+        }
+      </ul>
     }
   }
 </div>

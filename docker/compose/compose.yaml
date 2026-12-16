@@ -1,9 +1,9 @@
 name: unijud-poc
 
-# Tres contenedores del arranque completo:
+# Dos contenedores del arranque completo:
 #   unijud-oracle      base Oracle 19c
-#   unijud-audit-init  prepara la bitácora y termina
 #   unijud-app         pantalla y API, mismo origen HTTPS
+# La bitácora del modelo 1.0 ya vive en AUDIT_OWNER (02-audit-owner.sql).
 
 x-runtime: &runtime
   image: unijud-poc:local
@@ -18,22 +18,6 @@ x-runtime: &runtime
 x-oracle-jdbc: &oracle-jdbc jdbc:oracle:thin:@//oracle:1521/UNIJUDPDB
 
 services:
-  audit-init:
-    <<: *runtime
-    container_name: unijud-audit-init
-    command: [--provision-audit]
-    depends_on:
-      oracle:
-        condition: service_healthy
-    networks:
-      - database
-    environment:
-      POC_AUDIT_JDBC_URL: *oracle-jdbc
-    secrets:
-      - POC_AUDIT_DB_OWNER_PASSWORD
-      - POC_AUDIT_DB_WRITER_PASSWORD
-      - POC_AUDIT_DB_READER_PASSWORD
-
   app:
     <<: *runtime
     container_name: unijud-app
@@ -43,10 +27,11 @@ services:
     depends_on:
       oracle:
         condition: service_healthy
-      audit-init:
-        condition: service_completed_successfully
     ports:
       - '127.0.0.1:${UNIJUD_PORT:-8443}:8443'
+    volumes:
+      - ../image/entrypoint.sh:/app/entrypoint.sh:ro
+      - ../../backend/target/unijud-poc-0.1.0-SNAPSHOT.jar:/app/app.jar:ro
     networks:
       - database
       - default
@@ -72,12 +57,20 @@ services:
       - POC_AUDITOR_PASSWORD
       - POC_ADMIN_PASSWORD
       - POC_SOPORTE_PASSWORD
+      - POC_SEGURIDAD_PASSWORD
+      - POC_TRIBUNAL_PASSWORD
+      - POC_INGRESADOR_PASSWORD
+      - POC_TRAMITADOR_PASSWORD
       - POC_LOGIN_TOTP_SECRET
       - POC_RESERVED_CIVIL_TOTP_SECRET
       - POC_RESERVED_LABOR_TOTP_SECRET
       - POC_AUDITOR_TOTP_SECRET
       - POC_ADMIN_TOTP_SECRET
       - POC_SOPORTE_TOTP_SECRET
+      - POC_SEGURIDAD_TOTP_SECRET
+      - POC_TRIBUNAL_TOTP_SECRET
+      - POC_INGRESADOR_TOTP_SECRET
+      - POC_TRAMITADOR_TOTP_SECRET
       - ORACLE_JUDICIAL_PASSWORD
       - POC_KEK_V1
       - POC_AUDIT_DB_WRITER_PASSWORD
@@ -110,7 +103,7 @@ services:
       INIT_SGA_SIZE: 1024
       INIT_PGA_SIZE: 512
     ports:
-      - '127.0.0.1:${UNIJUD_ORACLE_PORT:-1521}:1521'
+      - '${UNIJUD_ORACLE_PORT:-1521}:1521'
     volumes:
       - oracle_data:/opt/oracle/oradata
       - ../oracle/setup:/opt/oracle/scripts/setup:ro
@@ -142,6 +135,14 @@ secrets:
     file: ../../.poc/docker-secrets/sistema/POC_ADMIN_PASSWORD
   POC_SOPORTE_PASSWORD:
     file: ../../.poc/docker-secrets/sistema/POC_SOPORTE_PASSWORD
+  POC_SEGURIDAD_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_SEGURIDAD_PASSWORD
+  POC_TRIBUNAL_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_TRIBUNAL_PASSWORD
+  POC_INGRESADOR_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_INGRESADOR_PASSWORD
+  POC_TRAMITADOR_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_TRAMITADOR_PASSWORD
   POC_LOGIN_TOTP_SECRET:
     file: ../../.poc/docker-secrets/sistema/POC_LOGIN_TOTP_SECRET
   POC_RESERVED_CIVIL_TOTP_SECRET:
@@ -154,12 +155,18 @@ secrets:
     file: ../../.poc/docker-secrets/sistema/POC_ADMIN_TOTP_SECRET
   POC_SOPORTE_TOTP_SECRET:
     file: ../../.poc/docker-secrets/sistema/POC_SOPORTE_TOTP_SECRET
+  POC_SEGURIDAD_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_SEGURIDAD_TOTP_SECRET
+  POC_TRIBUNAL_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_TRIBUNAL_TOTP_SECRET
+  POC_INGRESADOR_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_INGRESADOR_TOTP_SECRET
+  POC_TRAMITADOR_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_TRAMITADOR_TOTP_SECRET
   ORACLE_JUDICIAL_PASSWORD:
     file: ../../.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD
   POC_KEK_V1:
     file: ../../.poc/docker-secrets/crypto/POC_KEK_V1
-  POC_AUDIT_DB_OWNER_PASSWORD:
-    file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_OWNER_PASSWORD
   POC_AUDIT_DB_WRITER_PASSWORD:
     file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_WRITER_PASSWORD
   POC_AUDIT_DB_READER_PASSWORD:

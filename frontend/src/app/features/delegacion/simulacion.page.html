@@ -1,5 +1,15 @@
-<form class="form-grid" (submit)="$event.preventDefault(); load()">
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Ver ejemplo sintético</button>
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); load()">
+  <div>
+    <label for="rit-simular">RIT de la causa</label>
+    <input id="rit-simular" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
+  </div>
+  <div>
+    <label for="beneficiario-simular">Beneficiario</label>
+    <input id="beneficiario-simular" type="text" [formControl]="beneficiary" [readOnly]="activity.pending()" maxlength="64"
+      autocomplete="off" spellcheck="false" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Simular acceso</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {
@@ -8,11 +18,8 @@
     @if (activity.message()) {
       <p class="notice">{{ activity.message() }}</p>
     }
-    @if (simulation(); as sample) {
-      <section class="panel">
-        <h2>Modo {{ sample.modo }}</h2>
-        <p>{{ sample.ejemplo }}</p>
-      </section>
+    @if (efecto()) {
+      <p class="notice">Efecto {{ efecto() }}.</p>
     }
   }
 </div>

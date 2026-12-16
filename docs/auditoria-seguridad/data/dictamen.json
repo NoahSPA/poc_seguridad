@@ -1,0 +1,17 @@
+{
+  "categoria": "APROBACIÓN CONDICIONADA",
+  "confianza": "MEDIA",
+  "resumen": "El corte histórico de UC-01 a UC-07 tiene evidencias publicadas de sesión, denegación, cifrado y bitácora. El árbol de trabajo del 15-12-2026 no queda ligado a esas evidencias y el vertical features/modelo entrega contenido y muta privilegios sin auditoría durable. La PoC no queda autorizada para producción.",
+  "linea_base": {
+    "utc": "2026-12-15T19:01:28Z",
+    "commit": "aafc1992050e60911607a695676080c8ab09912a",
+    "arbol": "HEAD más cambios sin commit; el catálogo del observatorio sigue anclado a 43c74b8",
+    "fuente": "docs/auditoria-seguridad/evidence/baseline-initial.json"
+  },
+  "condiciones": [
+    "La demostración del concurso usa solo el flujo histórico con bitácora previa a la entrega, o el vertical modelo incorpora esa obligación y se revalida.",
+    "Los gates G1–G7 dejan de mostrarse aprobados para el árbol actual hasta repetir las pruebas contra el commit o el artefacto vigente.",
+    "La recuperación Transit/Oracle permanece NO VERIFICADA y no se presenta como garantía cumplida.",
+    "G8 sigue pendiente de operación por otro integrante y de aceptación humana."
+  ]
+}

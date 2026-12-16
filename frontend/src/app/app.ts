@@ -15,6 +15,17 @@ export class App {
   protected readonly activity = inject(Activity);
   private readonly router = inject(Router);
   protected readonly tasks = TASKS;
+  protected readonly menu: { title: string; items: typeof TASKS[number][] }[] = [
+    { title: 'Cuenta', ids: ['inicio'] },
+    { title: 'Causas', ids: ['consulta', 'alta', 'modificar'] },
+    { title: 'Reserva', ids: ['reservar', 'levantar', 'autorizar', 'revocar', 'simular', 'reglas'] },
+    { title: 'Documentos', ids: ['documentos', 'descargar'] },
+    { title: 'Administración', ids: ['definir-rol', 'roles', 'cierre', 'permisos', 'cuentas', 'baja'] },
+    { title: 'Auditoría', ids: ['auditoria'] },
+  ].map((group) => ({
+    title: group.title,
+    items: group.ids.map((id) => TASKS.find((item) => item.id === id)!),
+  }));
   private readonly path = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),

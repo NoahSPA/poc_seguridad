@@ -1,0 +1,9 @@
+[
+  {"id": "PR-01", "nombre": "Probe JCA de AAD del modelo", "utc": "2026-12-15", "comando": "docs/auditoria-seguridad/working/crypto-probe/reproduce.ps1", "resultado": "Intercambio misma causa aceptado; otra causa y bit flip rechazados", "alcance": "JCA local, sin HTTP ni Oracle", "estado": "EJECUTADA"},
+  {"id": "PR-02", "nombre": "Probe del evaluador de madurez", "utc": "2026-12-15", "comando": "docs/auditoria-seguridad/working/observatory-probe.mjs", "resultado": "Medición nula reetiquetada sube dimensiones en memoria", "alcance": "Evaluador, catálogo no persistido", "estado": "EJECUTADA"},
+  {"id": "PR-03", "nombre": "Línea base de hashes", "utc": "2026-12-15T19:01:28Z", "comando": "docs/auditoria-seguridad/capture-baseline.py", "resultado": "baseline-initial.json en commit aafc199", "alcance": "Fuentes no secretas", "estado": "EJECUTADA"},
+  {"id": "PR-04", "nombre": "Relectura descargar y nuevaVersionDocumento", "utc": "2026-12-15T19:10:00Z", "comando": "lectura estática", "resultado": "Sin bitácora en descargar; version_kek copiada del registro anterior", "alcance": "ModeloServicio y ModeloRepositorio", "estado": "EJECUTADA"},
+  {"id": "PR-05", "nombre": "SEC-001 a SEC-035", "utc": null, "comando": "no reejecutado", "resultado": null, "alcance": "Árbol vigente", "estado": "NO VERIFICADA"},
+  {"id": "PR-06", "nombre": "ModeloCasosTest Oracle", "utc": "2026-12-15T18:45:00Z", "comando": "afirmado en docs/PROGRESS.md", "resultado": "8 pruebas, 0 fallos, según el registro de progreso", "alcance": "PDB compartido UNIJUDPDB", "estado": "NO REEJECUTADA POR ESTA AUDITORÍA"},
+  {"id": "PR-07", "nombre": "Restauración Oracle y Transit", "utc": null, "comando": "no ejecutado", "resultado": null, "alcance": "Continuidad", "estado": "BLOQUEADA"}
+]

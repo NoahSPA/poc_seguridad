@@ -26,12 +26,18 @@ export function buildObservatory() {
     discoveries: readJson(path.join(root, ".cache", "discovered.json"), []),
     history: readHistory(path.join(root, "history"))
   });
+  snapshot.governance = readJson(path.join(root, "data", "governance.json"), null);
+  const governanceSecrets = findSecretIndicators(JSON.stringify(snapshot.governance || {}));
+  if (governanceSecrets.length) {
+    throw new Error(`La instantánea de gobierno activó indicadores de secreto: ${governanceSecrets.join(", ")}`);
+  }
   const dist = path.join(root, "dist");
   fs.mkdirSync(dist, { recursive: true });
   compileTailwind(dist);
   copyVendors(dist);
   fs.copyFileSync(path.join(root, "src", "index.html"), path.join(dist, "index.html"));
   fs.copyFileSync(path.join(root, "src", "app.js"), path.join(dist, "app.js"));
+  fs.copyFileSync(path.join(root, "src", "governance.js"), path.join(dist, "governance.js"));
   const payload = stringifyForScript(snapshot);
   if (payload.includes("</")) throw new Error("El JSON embebido no quedó neutralizado.");
   fs.writeFileSync(path.join(dist, "data.js"), `window.OBSERVATORY_SNAPSHOT = ${payload};\n`);

@@ -15,7 +15,24 @@ public class ConsultarPerfil {
         this.profiles = profiles;
     }
 
+    /**
+     * Propósito: describir la cuenta con el rol y los permisos del modelo cuando esa base existe.
+     * Detalle: si hay tabla usuario, arma la vista con el rol abierto y los códigos de ROL_PERMISO. Si no, conserva la lectura histórica.
+     * Observación: la lectura histórica solo corre cuando el modelo no está en esa base.
+     */
     public View execute(String username) {
+        if (profiles.modeloPresente()) {
+            Assignment cuenta = profiles.modelo(username).orElse(null);
+            String rol = cuenta == null ? "SIN_ROL" : cuenta.rol();
+            String tribunal = cuenta == null ? null : cuenta.tribunal();
+            List<Permission> permisos = profiles.permisosModelo(username).stream()
+                    .map(codigo -> new Permission(codigo, tribunal == null ? "Global" : "Tribunal " + tribunal, "Vigente"))
+                    .toList();
+            if (permisos.isEmpty()) {
+                permisos = List.of(new Permission("Sin permiso vigente", "Modelo", "Cerrado"));
+            }
+            return new View(username, rol, tribunal, "Permisos vigentes leídos de ROL_PERMISO.", permisos);
+        }
         Assignment judicial = profiles.judicial(username).orElse(null);
         Assignment simulation = profiles.simulation(username).orElse(null);
         boolean auditor = profiles.auditor(username);

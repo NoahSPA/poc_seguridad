@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Activity } from '../../../core/activity';
-import { ReservedCaseCreated } from '../../../core/models';
-import { CausaReservadaUseCase } from './causa-reservada.use-case';
+import { CausaModelo } from '../../../core/models';
+import { ModeloCliente } from '../../../core/modelo.client';
 
 @Component({
   selector: 'causa-alta-reservada-page',
@@ -10,18 +10,32 @@ import { CausaReservadaUseCase } from './causa-reservada.use-case';
   templateUrl: './alta-reservada.page.html',
 })
 export class AltaReservadaPage {
-  private readonly useCase = inject(CausaReservadaUseCase);
+  private readonly modelo = inject(ModeloCliente);
   protected readonly activity = inject(Activity);
   protected readonly rit = new FormControl('', {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^[A-Z]-[1-9][0-9]{0,8}-[0-9]{4}$/i)],
   });
-  protected readonly reservedCase = signal<ReservedCaseCreated | null>(null);
+  protected readonly result = signal<CausaModelo | null>(null);
 
-  protected create(): void {
+  /**
+   * Propósito: aplicar reserva a una causa.
+   * Detalle: envía el RIT y muestra la clasificación que devuelve el servidor.
+   * Observación: el cliente no elige RESERVADO.
+   */
+  protected save(): void {
     const rit = this.prepared();
     if (!rit) return;
-    this.useCase.create({ rit }, (cause) => this.reservedCase.set(cause), () => this.reservedCase.set(null));
+    this.activity.run(
+      this.modelo.reservar(rit),
+      (cause) => {
+        this.result.set(cause);
+        this.activity.done(200, 'Reserva aplicada.');
+      },
+      'Esta sesión no puede reservar la causa.',
+      'No hay una causa para ese RIT.',
+      () => this.result.set(null),
+    );
   }
 
   private prepared(): string | null {

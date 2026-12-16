@@ -1,0 +1,11 @@
+[
+  {"id": "R-01", "hallazgo": "SEC-2001", "titulo": "Lectura o concesión sin rastro", "probabilidad": "MEDIA", "impacto": "ALTO", "nivel": "ALTO", "estado": "ABIERTO"},
+  {"id": "R-02", "hallazgo": "SEC-2002", "titulo": "Sustitución de contenido dentro de la misma causa", "probabilidad": "MEDIA", "impacto": "ALTO", "nivel": "ALTO", "estado": "ABIERTO"},
+  {"id": "R-03", "hallazgo": "SEC-2003", "titulo": "Custodia atribuida al proveedor incorrecto", "probabilidad": "MEDIA", "impacto": "ALTO", "nivel": "ALTO", "estado": "ABIERTO"},
+  {"id": "R-04", "hallazgo": "SEC-2004", "titulo": "Imposibilidad no ensayada de recuperar el corpus", "probabilidad": "MEDIA", "impacto": "ALTO", "nivel": "ALTO", "estado": "BLOQUEADO"},
+  {"id": "R-05", "hallazgo": "SEC-2005", "titulo": "Documento ilegible tras rotar y modificar", "probabilidad": "MEDIA", "impacto": "ALTO", "nivel": "ALTO", "estado": "ABIERTO"},
+  {"id": "R-06", "hallazgo": "SEC-3001", "titulo": "Aceptación apoyada en otro corte", "probabilidad": "ALTA", "impacto": "ALTO", "nivel": "ALTO", "estado": "ABIERTO"},
+  {"id": "R-07", "hallazgo": "SEC-3002", "titulo": "Contaminación del PDB de laboratorio", "probabilidad": "ALTA", "impacto": "MEDIO", "nivel": "MEDIO", "estado": "ABIERTO"},
+  {"id": "R-08", "hallazgo": "SEC-3003", "titulo": "Contención de recursos insuficiente", "probabilidad": "MEDIA", "impacto": "BAJO", "nivel": "BAJO", "estado": "ABIERTO"},
+  {"id": "R-09", "hallazgo": "SEC-4001", "titulo": "Madurez inflada por medición ajena", "probabilidad": "MEDIA", "impacto": "MEDIO", "nivel": "MEDIO", "estado": "ABIERTO"}
+]

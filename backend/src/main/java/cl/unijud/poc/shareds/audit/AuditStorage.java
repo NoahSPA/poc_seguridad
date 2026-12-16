@@ -42,7 +42,7 @@ public class AuditStorage {
         if (AuditDatabase.vendor(jdbcUrl, path) == DatabaseVendor.ORACLE) {
             return !jdbcUrl.isBlank() && !writerPassword.isBlank() && !readerPassword.isBlank();
         }
-        return !path.isBlank() && !writerPassword.isBlank() && !readerPassword.isBlank();
+        return false;
     }
 
     private void verifyReadiness(String jdbcUrl, String path, String writerPassword) {
@@ -52,19 +52,15 @@ public class AuditStorage {
         var vendor = AuditDatabase.vendor(jdbcUrl, path);
         var checkWriter = JdbcClient.create(AuditDatabase.connect(jdbcUrl, path, AuditDatabase.WRITER, writerPassword, true));
         try {
-            reader.sql("SELECT delegacion_id FROM evento_auditoria WHERE 1 = 0").query().listOfRows();
+            reader.sql("SELECT id_evento FROM auditoria_seguridad WHERE 1 = 0").query().listOfRows();
             checkWriter.sql("SELECT excepcional FROM delegacion_causa WHERE 1 = 0").query().listOfRows();
             checkWriter.sql("SELECT delegacion_id FROM revocacion_delegacion WHERE 1 = 0").query().listOfRows();
             if (vendor == DatabaseVendor.ORACLE) {
                 checkWriter.sql("""
-                        INSERT INTO evento_auditoria (id) SELECT NULL FROM dual WHERE 1 = 0
+                        INSERT INTO auditoria_seguridad (id_evento) SELECT NULL FROM dual WHERE 1 = 0
                         """).update();
                 checkWriter.sql("INSERT INTO delegacion_causa (id) SELECT NULL FROM dual WHERE 1 = 0").update();
                 checkWriter.sql("INSERT INTO revocacion_delegacion (delegacion_id) SELECT NULL FROM dual WHERE 1 = 0").update();
-            } else {
-                checkWriter.sql("INSERT INTO evento_auditoria (id) SELECT CAST(NULL AS UUID) WHERE FALSE").update();
-                checkWriter.sql("INSERT INTO delegacion_causa (id) SELECT CAST(NULL AS UUID) WHERE FALSE").update();
-                checkWriter.sql("INSERT INTO revocacion_delegacion (delegacion_id) SELECT CAST(NULL AS UUID) WHERE FALSE").update();
             }
         } catch (DataAccessException error) {
             throw new IllegalStateException("No se pudo validar el acceso a la bitácora al iniciar.", error);

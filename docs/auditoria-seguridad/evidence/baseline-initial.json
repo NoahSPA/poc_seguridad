@@ -1,0 +1,1524 @@
+{
+  "utc": "2026-12-15T19:01:28.911368+00:00",
+  "commit": "aafc1992050e60911607a695676080c8ab09912a",
+  "scope": "Fuentes/configuración/documentación no secreta versionada o no ignorada; exclusiones explícitas en capture-baseline.py",
+  "files": [
+    {
+      "path": ".agents/skills/unijud-architecture/SKILL.md",
+      "sha256": "7bd8f23334f10f930a16fb1ced7d8604faeedf9b20b9dd68fff0def7f371e82c"
+    },
+    {
+      "path": ".agents/skills/unijud-audit/SKILL.md",
+      "sha256": "48d311bd5b907a378ad1eeed0edae9008a80f894a80af29003f55778e080f1a3"
+    },
+    {
+      "path": ".agents/skills/unijud-authorization/SKILL.md",
+      "sha256": "4ceb992f97f6ec877ef891bed6ba37a62d2d5f3448971832cd799a759a5b55b1"
+    },
+    {
+      "path": ".agents/skills/unijud-comentarios-metodo/SKILL.md",
+      "sha256": "acc24f4180d91562b7b53acb6bc4112dc23e02a147bd6f78ccab486ecd091120"
+    },
+    {
+      "path": ".agents/skills/unijud-cryptography/SKILL.md",
+      "sha256": "c805e6ab7744ab4277e18d71855c5fad3203ce1b6fe723339a4a76eb473ab3b8"
+    },
+    {
+      "path": ".agents/skills/unijud-devsecops/SKILL.md",
+      "sha256": "69c02086a377427e9df61ed87a315a4c35e6b5a0d51909a4e84eb1a4b0adab1e"
+    },
+    {
+      "path": ".agents/skills/unijud-evidence/SKILL.md",
+      "sha256": "ead25349328f5c88b96fa573da85c71512f6d738b41764a080de246c5787586e"
+    },
+    {
+      "path": ".agents/skills/unijud-guia-rapida/SKILL.md",
+      "sha256": "e5c7594588d0b396b5e67211a53aa302e5a3d9979ce51c2db565cd3f36d7eee9"
+    },
+    {
+      "path": ".agents/skills/unijud-identity-api/SKILL.md",
+      "sha256": "130735ca08972a551948209b58c57f155a7752028bcb27eba87ff4a727321e22"
+    },
+    {
+      "path": ".agents/skills/unijud-orchestrator/SKILL.md",
+      "sha256": "2c58900b3a0bca3489e9dc8361e090779bbbe561cc856b868f1571878b21f7fb"
+    },
+    {
+      "path": ".agents/skills/unijud-performance/SKILL.md",
+      "sha256": "e5e8f707d36e762c9ce63b786df002e117f16a82aeea9aca94d41f72f07054ad"
+    },
+    {
+      "path": ".agents/skills/unijud-verification/SKILL.md",
+      "sha256": "e19cc046801e1530c642c462004d56a2ff67d80ff32bf19177f23a47fc690a09"
+    },
+    {
+      "path": ".github/workflows/g5.yml",
+      "sha256": "45e64ef664c96a21cc97d36b7875f223793dde70ff6208b84dad2cfa3e3cf1cb"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "5af69a0ee67da9e3e6079498056169b19695081f637e63243ab1e537b6f8f581"
+    },
+    {
+      "path": "README-SKILLS.md",
+      "sha256": "d86af17d865a8ccdac81ada9747dc3f89072bb09195d82fdaf1d01be43aaf025"
+    },
+    {
+      "path": "README.md",
+      "sha256": "70f435aa5913d4dcdcd70d9dd7796d967519f4e0bba438006ee94be7595fcace"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "9e502ccd36764e7ef437599a89334a04841d6d6d3269af2c32f393a8ea4435ed"
+    },
+    {
+      "path": "backend/README.md",
+      "sha256": "89b2b89684eb6c4bed7e03df59b17acbf3564a0188ab9a91a529a2ab0c6893a9"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "bf21d62c3b265fe8ec98d433e2d5b39ad72532528205cc88cc3386650eb09716"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/UnijudApplication.java",
+      "sha256": "73a247003eb88e8e36dcc6ad1fdf329fa20ef5d7477893c26ad6eeb65444a919"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/auditoria/controllers/AuditSearchController.java",
+      "sha256": "9d542db2a18f7752785e68b102e68bdcc9df08c1bf229c6b2cee3f9d18554722"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/PublicCase.java",
+      "sha256": "3a8a326a2b1a5fd5401c86891303c96790c76772c6581214862db80d67c2747c"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/publica/controllers/PublicCaseController.java",
+      "sha256": "7686f08c28d450426d13ac96111f521f51efd34cf8df7191f47e679a7aa9369b"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/publica/repositories/PublicCaseRepository.java",
+      "sha256": "e6fd133a327baa2d9009e7006e24edcc618283b539a1efb7a723a4ffe4ac83cc"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/publica/usecases/ConsultarCausaPublica.java",
+      "sha256": "42d4cd6e883b76061420112afe23ae96c27309d97efff1764798a41a10fbadd9"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/registro/RitOccupiedException.java",
+      "sha256": "34451afedac30a2a026691dd68d2031f7d8be2621ddcaeb913ee06a611f96bb2"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/registro/controllers/CaseRegistrationController.java",
+      "sha256": "a81ace25bd94cf8cea438706b604691dd49f6f361d2f319da73e785eea25d088"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/registro/repositories/CaseRegistrationRepository.java",
+      "sha256": "1ee264b47c92c61e7447a2fc9817798d0a8d5461292f9e8fe2b68b15c13b0b6c"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/registro/usecases/CaseRegistration.java",
+      "sha256": "15aa85c9aa3fbf45b12a058e4882d5602956e766b6134d0b72249a9af01ae5be"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/causa/reservada/controllers/ReservedCaseController.java",
+      "sha256": "fc6e2edf09a0ac3764a6ca95142d5c26083fff40ac2def725ef60c8558be33ed"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/delegacion/controllers/DelegationController.java",
+      "sha256": "c4926e875e5c80021ff4ae7633081c0d39546f2967686417199cb45ae30fa265"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/documento/controllers/TransitDocumentController.java",
+      "sha256": "06a508e9363627ae198240f06326c4ff8d39ffe9dfdb605889d1f6fea7d0a6d5"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/modelo/ModeloController.java",
+      "sha256": "b050ad631b2bb46cdf1099f995a7105b76568d4f814bed5157068b803fb8d1db"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/modelo/ModeloIdentidad.java",
+      "sha256": "7ed9015335a8962d77cd29605d8e7ee73d12fdfdf193aead520ed9493e41a3bc"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/modelo/ModeloRepositorio.java",
+      "sha256": "eb51adfb0c8985a0d5bea78569cf8085cbda70e85bcb719922e445c4e6743434"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/modelo/ModeloServicio.java",
+      "sha256": "d3af25c70c4db8b7ccd715078055fa4870673a5d3663f0257389844ef30c54b0"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/perfil/controllers/ProfileController.java",
+      "sha256": "b0b96e42f23a6b1be8503c340f8401f096bf0535068e5932801f93a8e28336a2"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/perfil/repositories/PerfilRepository.java",
+      "sha256": "efa4426b1364e45767fecc660cbb1e453bf5d7519265a3750ab05551624ccbb0"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/perfil/usecases/ConsultarPerfil.java",
+      "sha256": "73029896f681b28983d609079e6c3982e7776e8128d885628005a424f4d64f98"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/sesion/controllers/SessionController.java",
+      "sha256": "bfb4b2419ad985854209ec89c82ba3f91efb952e7e0ef1e3b9f340a105103c3d"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/sesion/repositories/AdminPermisosRepository.java",
+      "sha256": "121fa61086cc8f15fbf2a3c06dc83df9f8ece96357fa18140b910afb178c70c3"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/features/sesion/usecases/RevocarSesion.java",
+      "sha256": "86032beb0bf152afe6bfdb5239663e281fc19631e782e3f8f2b1a3fe1bb95d8b"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/audit/AuditDatabase.java",
+      "sha256": "0839bafef65dbebf03d4bbbaeed54675062540331b784949c77503c7c6b268c9"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/audit/AuditProvisioning.java",
+      "sha256": "ed139ea38dba89812242d5567816132dfa4182f04776c075ee2cc49082f84191"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/audit/AuditSession.java",
+      "sha256": "dc9c9d7636a59563c6cce8ddabbd4dca8fe5da9a441c82e6488ee13bd3dfbf29"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/audit/AuditStorage.java",
+      "sha256": "c58025e98a358b57453d8dbd2bdfceb8e6f6edaf6f957aa17d1c30f7baea2c11"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/audit/AuditTrail.java",
+      "sha256": "0d6c3256d01a6f27912c2cdb5cbdaaf24d83c2acb0c4a3cb4fe44e8ca37e9f70"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/audit/RequestCorrelation.java",
+      "sha256": "90885ebb794b4260ad9b7b9b61950e281aa75f018eab631bd9914e26f61f4479"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/authorization/DelegationService.java",
+      "sha256": "e38e50b88d46f037026971c00f1acd4f4c1dba9352daf58db56d85929146e68e"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/authorization/DelegationStore.java",
+      "sha256": "28c5e5a3ac99360fc2a0dc7bc5976bbc454f6bb84f3bb5f80be3745eb4b02219"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/authorization/ReservedCaseAuthorization.java",
+      "sha256": "d9f8a847beaf27a1045f9a90231e7c0e1e83c4b5e04821b4e23534b42a3e1021"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/causa/Rit.java",
+      "sha256": "b58601992e50b839794a742dfdddffe723c46057867053bec27df7aad39fa8c9"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvelopeCrypto.java",
+      "sha256": "5b3b1c4e1c79e2bbe8e8140a226ef49021512e1c69d77565d39bf051cb107d12"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvironmentKeyProvider.java",
+      "sha256": "60da761ec84c3bf8c35b5e838c767b07ae78ae5e5a679041a877a4ff9e78b4bb"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/KeyProvider.java",
+      "sha256": "1c85b8e513d6ca04e68a91e705bb46fe5d76c2e8b583edaf20245a4a1bf04e65"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservadoOperativo.java",
+      "sha256": "978bdf9d0b260e1ee87f3035507f8280c0b30656c53b3a48df3941602fb51a26"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservedDocumentMaintenance.java",
+      "sha256": "021ea8edcfd91a7937ea67c6948d7a609e9fee569755de619a71956c9588aef9"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservedDocumentStore.java",
+      "sha256": "b0162b363f846177f8194e1c308406d978a8317322735e20d7c4bdab6d70b3c1"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservedDocumentVerification.java",
+      "sha256": "50daa8c60862398337692654e65489c7eb1f3776674c5ccb8200cea034a9f584"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/OpenBaoTransit.java",
+      "sha256": "d6a3a1873366ef02370302f0901b49ad2522f22b2c3aefebdb2bb7229f451122"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/OracleActivationFence.java",
+      "sha256": "29857811417552d4f27f6058c2e1196eaef09e582a6615b2c90cd84ee1fe398b"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/OracleTransitRewrap.java",
+      "sha256": "476a1cd90011cb82263c681bcf3f08fd55566c978509babbeffb2eab673b772d"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/SignedActivation.java",
+      "sha256": "1e5212afe0e8b6b69fddfba73ec46ea2c65cf4c90a57175686f4dd45ff854d61"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitConfiguration.java",
+      "sha256": "9ea042e0bcb3ff4991cda666cfc1eb1862d2b051bc584cdf13fc0c987af364e5"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitDocumentStore.java",
+      "sha256": "2a4dfc41fb9ce63beeee745cc07fdf8cc48bcaf6834f35ffca68e4dec8971a17"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitEnvelope.java",
+      "sha256": "2f5b9ec4acbd7a20ffd09fb8159f130f929a8cfcd8054555d77c1951a45fe536"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitKeys.java",
+      "sha256": "0309fed51657110597ae2be84611991860bb1e55dad99e914950f97dd05ef00f"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitOperationEvent.java",
+      "sha256": "dec48434931f7533765a5ccf52b46aa867405a7e0d11f22fc291d1a65e502b33"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitPayload.java",
+      "sha256": "6265ec672e7e6c57560166fceafc6198ee1bc800ceddbff38d8cdfa047b4f796"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/cryptography/transit/TransitRewrap.java",
+      "sha256": "357f5201a78ca879f921f9d89b8d649536f7e41d49c92dd738f54e0af97a6d41"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/AccountSessions.java",
+      "sha256": "0a83be6f81219cf8b1d25f7e2edf7f43e6eb396154c556852203b76618f7d98e"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/DemoIdentity.java",
+      "sha256": "aa4c79970b716fc3e361c40bbf89a26f817872d966d447ee2f225dcba433eda3"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/DevicePossession.java",
+      "sha256": "4526a4302ee3c82426f890a339bb290197ad42af6b43932b1b96878287f1f943"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/FetchMetadataGuard.java",
+      "sha256": "3d6cf3406bab49b22bc628feb27f1b80fe29f41273541a72a7b11668fcd77e9f"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/LoginTotp.java",
+      "sha256": "4f74d684da956c5ebb9dd1e4dcf743f2884497c6bb217cc2ab0a41bffaa69166"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/MfaAuthenticationProvider.java",
+      "sha256": "9cba2273365fe03eb7d289c860a27bb797e31e025b5410ac97116a42bb825d52"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/RequestRateLimit.java",
+      "sha256": "bd87ee1a1746098ed3e02211e911943ce9b7de3c4e393b5edd5f23c109aeb1b8"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/SecurityConfiguration.java",
+      "sha256": "30fe16d078dda1debd5341e709a50cc27b76e7afeae9fdacffe8ce1a091fbfd8"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/SessionLifetime.java",
+      "sha256": "13b9af32ff8977dc38cf4d63170b854b6cf8de9e3a67711ad9a04b3f664ac82c"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/Totp.java",
+      "sha256": "9a070b7fd835ba32ac96da93ff9dea4f089f82f2ba8fa33e298d9c197af2685a"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/security/TotpDetails.java",
+      "sha256": "3e249eb1e62eb990b6c3765d5902ce92861f1cbbc7fce098a4a86555b510ea19"
+    },
+    {
+      "path": "backend/src/main/java/cl/unijud/poc/shareds/support/DatabaseVendor.java",
+      "sha256": "34d2cf4cce79b4c5a4f369d5ac3db23a3e2323021a4e4a04244b67d60080305b"
+    },
+    {
+      "path": "backend/src/main/resources/application-crypto-lab.yaml",
+      "sha256": "3e13a5e287cabd2ac051942e1d123006c41d07df0b57a07f4e7212690d6497b0"
+    },
+    {
+      "path": "backend/src/main/resources/application-oracle.yaml",
+      "sha256": "7f2ea5967c0d317621d679e548d27f4715e11df93149b1034fd6dbe83d4e110b"
+    },
+    {
+      "path": "backend/src/main/resources/application.yaml",
+      "sha256": "60bb3012a395eaaf09b1fb3dfed3c8c06d257bb80a1f578395da1b3e8a53b624"
+    },
+    {
+      "path": "backend/src/main/resources/db/audit/schema-oracle.sql",
+      "sha256": "5afe765cca841c55dd0cee6a5302a62021b860e12d9b1b2ad91cdfd715a0de92"
+    },
+    {
+      "path": "backend/src/main/resources/db/audit/schema.sql",
+      "sha256": "eab8b72a7acca0b3b62705c1dc9afea702b273505832f426cb04e300a5eda6dc"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration-oracle/V1__casos_publicos_sinteticos.sql",
+      "sha256": "75a4f3acc241989ccf0e115addaccdc556105c561621851bcf3aa5b1710676bd"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration-oracle/V2__acceso_restringido_sintetico.sql",
+      "sha256": "2bf27d851be62660de4ed0375033003ae92c96ee44ab0dfd15744ff716480a84"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration-oracle/V3__documentos_reservados_cifrados.sql",
+      "sha256": "4d866e1821b9ba74d67f20457a185f077661366f4583421750187e22697208df"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration-oracle/V4__perfiles_de_auditoria_sinteticos.sql",
+      "sha256": "fffbfe9946d7b834c0ca8ee33dd3a9e66d7bdf4a9293dc7d31de11d347dad7cd"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration-oracle/V5__perfiles_simulacion.sql",
+      "sha256": "1c279784cbc230c1b902c4300131131febabad26511ef28938e4d55caf6def11"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration-oracle/V6__registro_rit.sql",
+      "sha256": "b2e44ccfc370ad63069c6cbbe0c9753f810ecead8f7fa4118dd422f3fd5da77a"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__casos_publicos_sinteticos.sql",
+      "sha256": "d7f4c19e032f8d1434e8721f9e895c1d582c8f5c090c59f8f0798a87a511fc14"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__acceso_restringido_sintetico.sql",
+      "sha256": "54cdf5a98c27762935cf7cb5daad167139b413eaa8ce1dcde3fabc82f28d3a3b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__documentos_reservados_cifrados.sql",
+      "sha256": "195923b855665a9fa78b0f5975736882f6658c23e90556feaec9b8fae4abee80"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__perfiles_de_auditoria_sinteticos.sql",
+      "sha256": "6784756dc3c1a958cf872bdfb59ef9ea36c30504e1443a76f07b57f077df408b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__perfiles_simulacion.sql",
+      "sha256": "683ad3393f1d17e9207dd2bfce500a17dc394296c6c52033a3aeb903613afe3b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__registro_rit.sql",
+      "sha256": "a3a77523f30df505ad4cb9aed368a007a8f2d2c85b9a3d8dabba14a8ee0b4935"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/PublicCaseIntegrationTest.java",
+      "sha256": "636c84016ac73a54358a566aa5898b14a2dc1c8a3f6c973ab1dff825ded79084"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/TlsProtocolTest.java",
+      "sha256": "e29d312777be13e8a00ceb378c4d0838a4727606de8abc80dd3430b6dc6e5a1b"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/architecture/ModuleBoundariesTest.java",
+      "sha256": "bbc09e0c807976cde784d8c19dab140cabc44303c89a9c97c6a7a7ebf0862005"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/features/modelo/ModeloCasosTest.java",
+      "sha256": "33e1de0c3d1274bbf056ae682ad147b346af4559710a14769880e1c864409cd9"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/audit/AuditIntegrationTest.java",
+      "sha256": "9db33b555ad244fab37535d20436d367b45493c4fb8d830a2db28e42f28e22d5"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/audit/PerformanceMeasurements.java",
+      "sha256": "635fa7acab784432efc6802580d4d7b835e694c4220de12f68656c1e9206264b"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/EnvelopeCryptoTest.java",
+      "sha256": "a541baf4b8800e3f1915a374b5f3f25c21e880bcea1c2f13c83d1018111a2658"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/LargeDocumentFixture.java",
+      "sha256": "e9d292d80ee4534cae1f5642758eb466c12773cc06462ad1de6bed647513c0c6"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/OpenBaoTransitContractTest.java",
+      "sha256": "1c8f885b38345b23a804f408e5a8fd2e81eecbb1d025fa0f98d9993948436ced"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/OpenBaoTransitLiveProbe.java",
+      "sha256": "39a4523e7555c7db372f3b0bdcd0c4f008499ed0883c1df8df1a183f4d9b59b8"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/OpenBaoTransitTransportTest.java",
+      "sha256": "4f208779086c9b041902580a75dc2374f63c610aeead96c4f0bc863b3190f0f2"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/OracleActivationFenceTest.java",
+      "sha256": "632aa150c0e975c5e6bc7133a5d0aa9763d994754399518a69a0c64187b32d7f"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/SealedTransitProbe.java",
+      "sha256": "7e381108effd5df7a7bafef02abe7a9e6e8cd84e1624826eb36c37da725ce687"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/SignedActivationTest.java",
+      "sha256": "9d476ba1905537fbe77e1e21bf684f413c52e05ae4ed11453e29970bb7c2f5b0"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/TransitEnvelopeTest.java",
+      "sha256": "1d766f3bea6c041e1e7ca22c7ebad2fb77bb91550c8ad493af60bc9ac36c8764"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/cryptography/transit/TransitOperationEventTest.java",
+      "sha256": "2984530741e3fb4d3ee8b2fa2d3708a773014c821d08360ab38657ede9452dc3"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/security/SyntheticTotp.java",
+      "sha256": "4326d11984d8d923f67841d6216a9cfc7e1fdc382570167abcac47ea309d8d37"
+    },
+    {
+      "path": "backend/src/test/java/cl/unijud/poc/shareds/security/TotpTest.java",
+      "sha256": "03e41e647d1784db17e2b6c1cd796487cab019c35d39b4296219967ee0b98c06"
+    },
+    {
+      "path": "backend/src/test/resources/modelo/schema-h2.sql",
+      "sha256": "de7ba83d0538086b2491c90b7ef8cb4211947b3efa36a875c3bf0961cdd1f604"
+    },
+    {
+      "path": "backend/start.ps1",
+      "sha256": "7bb66f143eb88375ca667e000b720deb72174560e09676196dece05e99a3c159"
+    },
+    {
+      "path": "docker/README.md",
+      "sha256": "46c006eef9b562c3db64a7031253362190b4b1e18ff33154a136fa6ee0bfca40"
+    },
+    {
+      "path": "docker/compose/compose.yaml",
+      "sha256": "fac62dc9d94c1c91ff24dee4be4715fd2cb2ff213d36dc30cf5e85531ba1d906"
+    },
+    {
+      "path": "docker/compose/oracle.yaml",
+      "sha256": "eddeb34b37f50b1057966ee5105405e15e15b61df0d36dc459f46cf2b4bdb4fd"
+    },
+    {
+      "path": "docker/compose/transit.yaml",
+      "sha256": "f96403ca8177a87fa42e4ceca902cb66e5c5207d22bf45ef91c2f46f2ab61e45"
+    },
+    {
+      "path": "docker/compose/ui.yaml",
+      "sha256": "07241d4999d349a09aec16e80c4aab99a9c5a7c6809372f67d5f77850f91a1c5"
+    },
+    {
+      "path": "docker/docs/CONNECT-ORACLE-ADMIN.md",
+      "sha256": "33dc901cb85ec4b527f0736704668c8038e618652c520824a0cba89ed9bfe652"
+    },
+    {
+      "path": "docker/scripts/oracle.ps1",
+      "sha256": "45dc159ec416d6fd1d6cfe5b3088bff84f8fcd527e79437d76f693a5841d8832"
+    },
+    {
+      "path": "docker/scripts/rotate-judicial-password.ps1",
+      "sha256": "a71f3df57563dada6950e422a5096fdd6c9bd9103cd96eb6cde7dc4e0b352634"
+    },
+    {
+      "path": "docker/scripts/start.ps1",
+      "sha256": "a37942a9b4cf5808ac883559800da6d401ffb4330fde449b15b1826aa4dab954"
+    },
+    {
+      "path": "docker/scripts/test-oracle-sys.ps1",
+      "sha256": "b1d339dbcac5771c2ffc3134adced7a3a85675a82a7384b01d902023a0e401f2"
+    },
+    {
+      "path": "docker/sql/verificar-bitacora-oracle.sql",
+      "sha256": "6858d8f44c47f75ebe28e95461f74aa6cfa4661f0a568d06bc66de3d82b6e99a"
+    },
+    {
+      "path": "docker/sql/verificar-datos-oracle.sql",
+      "sha256": "3880562af2561e368a8feb20b4f01d5e4f48ecd38f312c26622e9dfd37dc2f90"
+    },
+    {
+      "path": "docs/BASES-CONCURSO.md",
+      "sha256": "33af17900ca9b09a97e76fe29a04985b034e24265a0159d4a3d41828483777af"
+    },
+    {
+      "path": "docs/IMPLEMENTATION-PLAN.md",
+      "sha256": "7bc3786dde90a1ec08b723584cbf955559434f1ce19788b0fabe39eb56b99c0c"
+    },
+    {
+      "path": "docs/OBSERVATORY-IMPLEMENTATION-PLAN.md",
+      "sha256": "23624721f4cb400a4c703eee80fdc4012b10fa6a86b258d5936c2687e0052715"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "sha256": "515a83be098d3652b6cbc5969b4d28ab830d94849e5fb576dd4f0f411ae224d8"
+    },
+    {
+      "path": "docs/api/INVENTARIO.md",
+      "sha256": "4947a69fe9afd3d2a412dcfe7b0cc8908f7f618a900044e72f44a997fced1580"
+    },
+    {
+      "path": "docs/architecture/ADR-001-arranque-local.md",
+      "sha256": "421d49d1a7c956d1fcc8d82bfa658bda27afb5c1640e5898c56fb45d11a7995b"
+    },
+    {
+      "path": "docs/architecture/ADR-002-sesion-local.md",
+      "sha256": "a633c52fd46bc5277e9887e6dfb9cb33a100ffbfa769ba1c07c991146b7b6cba"
+    },
+    {
+      "path": "docs/architecture/ADR-003-autorizacion-causa-reservada.md",
+      "sha256": "197647825d6839ff6d486da937d4032a888eaa45748d4ec0d6720e84a326ac1e"
+    },
+    {
+      "path": "docs/architecture/ADR-004-cifrado-envelope.md",
+      "sha256": "87def51054fb8481c568abc233bddc45f7d3a160807365e738aeeaeac114310e"
+    },
+    {
+      "path": "docs/architecture/ADR-005-bitacora-durable.md",
+      "sha256": "47ebac283c4fac7969614cceb7ee321cf172efc9c5439a061780adc05e6c9710"
+    },
+    {
+      "path": "docs/architecture/ADR-006-delegaciones-temporales.md",
+      "sha256": "f21c0d968178ff869a85133654c25334d622f83dd12747b134d54d8427fbf4a4"
+    },
+    {
+      "path": "docs/architecture/ADR-007-simulacion-excepcional.md",
+      "sha256": "fdd0a81709345bec9a5f30751398a0ee862dd57300b8b1ba729d81afab684c15"
+    },
+    {
+      "path": "docs/architecture/ADR-008-posesion-local.md",
+      "sha256": "bc44bb1e29615e9fb54e0255df12b3db3125184ca02369b956dccf7d95ef3232"
+    },
+    {
+      "path": "docs/architecture/ADR-009-oracle-runtime.md",
+      "sha256": "d559b289c7b1ae6d6da689e879c2834b75b76fdf9c3d1a065b85179966393748"
+    },
+    {
+      "path": "docs/architecture/ADR-010-mfa-totp.md",
+      "sha256": "e58ce2e1658136681efbc7c73de97236ec6a3f6683a7af65ddc7df962df201f6"
+    },
+    {
+      "path": "docs/architecture/ADR-011-limites-de-modulos.md",
+      "sha256": "e851c1119ef3d0f0c892ba9c3643d08b15b4d0117be33f077a873e24289668b9"
+    },
+    {
+      "path": "docs/architecture/ADR-012-alcance-g5.md",
+      "sha256": "b95b586027785c35cab5a132b268deca3016a1f86c1c6cbe9a46c23491ca0f32"
+    },
+    {
+      "path": "docs/architecture/ADR-013-transit-oracle.md",
+      "sha256": "d1b1e24086cd9ea2eda348d660bb5ed585be877e1d1644916b9fc9a57c63bbe5"
+    },
+    {
+      "path": "docs/architecture/ADR-014-alta-causas.md",
+      "sha256": "bb8e7819e501561c032ef662a251a5ed376d08e8e5231b5d8000a3f8b442ecb8"
+    },
+    {
+      "path": "docs/architecture/ADR-015-cortes-verticales.md",
+      "sha256": "4ee1cf6c2ab554d3d202423ed59f0c836cfbf8bef31fcdb3a7ee8806ba363c7d"
+    },
+    {
+      "path": "docs/architecture/ADR-016-activacion-oracle.md",
+      "sha256": "cf586a1a29c5ccf3fbabd7141c2007e009194950a96e15a5553d48e763cc153c"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "sha256": "c9614109805cfe64cdca791780ce1c3f27a3def69300eea09dbacad135d15265"
+    },
+    {
+      "path": "docs/architecture/DATA-FLOW.md",
+      "sha256": "9454ddce5d790cacd3f4d27f0965c7df686a1ef8245805da9bc2fc708dadb373"
+    },
+    {
+      "path": "docs/architecture/OBSERVATORY-ARCHITECTURE.md",
+      "sha256": "5fdc6388c30dfbaa1629dd6df5d4dc69a8efa9cc29e759ca73f6624a514795a8"
+    },
+    {
+      "path": "docs/architecture/THREAT-MODEL.md",
+      "sha256": "26908672211fc895dd702a3c9cebdd26d7d78dfae9562e0a7863197d271bc9fc"
+    },
+    {
+      "path": "docs/crypto/PLAN-EJECUCION.md",
+      "sha256": "f97b7f766d4470fad0e393f694d70d9ee9622d6c767d2619e19f23f16f34c0a9"
+    },
+    {
+      "path": "docs/crypto/continuidad.md",
+      "sha256": "d22ac14ee08f85d828a73d2c29abd002595f85be21c00709f42d4bf7a34bc7f2"
+    },
+    {
+      "path": "docs/crypto/execution-status.md",
+      "sha256": "b9517d28a2550bc9910d8599df46144c46004a8fcfa7523c5ed663b72438fe99"
+    },
+    {
+      "path": "docs/crypto/oracle-transit.md",
+      "sha256": "1e9e199547f5890829eba7f8c048c8a30ac8ee428872876f9bb07a34164437a5"
+    },
+    {
+      "path": "docs/discovery/PROJECT-ASSESSMENT.md",
+      "sha256": "63bc6293fc08e4c6a14e3076a417f1423733a1dffca214f04906c2f622408e11"
+    },
+    {
+      "path": "docs/discovery/TECHNOLOGY-INVENTORY.md",
+      "sha256": "48e6b0ddf2382f1e302e8dbf02f478859f32466a78f892e67a3328cac86bb8d6"
+    },
+    {
+      "path": "docs/operations/AUDITORIA-LOCAL.md",
+      "sha256": "61c2b5a2c4c701d2f837527221d1453b24de070008cac6839d204ccf35b1bc09"
+    },
+    {
+      "path": "docs/operations/DEMO.md",
+      "sha256": "093ab4ad4ab9d28cfc445ce8f27acddf9c86f5d1cd6e67471a5d85839187d5d0"
+    },
+    {
+      "path": "docs/operations/GUIA-RAPIDA.md",
+      "sha256": "edc2ab4eb103a50b023b5748c918598a88049e1429ad4f0cda9289452e4f3fa9"
+    },
+    {
+      "path": "docs/operations/ROTACION-KEK.md",
+      "sha256": "1c9872f8046a168a27225caa26d7602d637ef91ffc43ce0a5cd85c7819495f09"
+    },
+    {
+      "path": "docs/security-baseline/AGENTS.md",
+      "sha256": "667b7833a492d4301d930a78edf8c10ae14641ce5762a0ab443cfc8a6a9750b5"
+    },
+    {
+      "path": "docs/security-baseline/PROMPT-CODEX.md",
+      "sha256": "084f3f303cd02c4b294264604c698a3721938a92f9b85b9f9f1eb00a362cb154"
+    },
+    {
+      "path": "docs/security-baseline/README.md",
+      "sha256": "54fbb5fd4306150a906be3ec9c15aded05e29d2d34843c92fb1a35d3bce92945"
+    },
+    {
+      "path": "docs/security-baseline/VALIDACION-PAQUETE.md",
+      "sha256": "63ad31a1dfa9202061fd767e36f07f675a8a85efa97ebb80af35606f5d1c0f50"
+    },
+    {
+      "path": "docs/security-baseline/catalogos/roles-permisos.json",
+      "sha256": "27e0a1f7ad909e2fd71b2c57be7dcffdbc6910459411ba00e2266853e0ccc3c5"
+    },
+    {
+      "path": "docs/security-baseline/ddl/01-unijud-app.sql",
+      "sha256": "c6367fe5868c2f78adfa3759e9f8a503be085205de152d61d07d0c1087c3c985"
+    },
+    {
+      "path": "docs/security-baseline/ddl/02-audit-owner.sql",
+      "sha256": "bd4140dd56de784dcdae04d1848ae711604345009bc913aeb59707c1b2c3c83e"
+    },
+    {
+      "path": "docs/security-baseline/ddl/03-seed-catalogo.sql",
+      "sha256": "332029c2053df8cd5be40933cfd6c547b52f8fb6cc66f34e51bcbfd59606fe11"
+    },
+    {
+      "path": "docs/security-baseline/ddl/04-renombrar-legado.sql",
+      "sha256": "3e026675f31d0650efc34a84c9d2b7ce6c1d393ab1cccdbe51e190707174ad5b"
+    },
+    {
+      "path": "docs/security-baseline/ddl/05-cuentas-sinteticas.sql",
+      "sha256": "719351784e016ece87be0e38c52561094bc266becca9fc4e0134083a00d51320"
+    },
+    {
+      "path": "docs/security-baseline/ddl/README.md",
+      "sha256": "c5e6ebf4868bc7f731a8bfb3ff1d564396795fa9453026dcb30ea77f4f1dd87f"
+    },
+    {
+      "path": "docs/security-baseline/docs/00-MASTER-PLAN.md",
+      "sha256": "4189869be413900c675a761737d9825b9f76190e39cf4473ec93adfcc7ebe10c"
+    },
+    {
+      "path": "docs/security-baseline/docs/01-REQUIREMENTS.md",
+      "sha256": "bca0c86f4b1b897a09da1701df4e7b506d484637f53b0625bb250071e691caa8"
+    },
+    {
+      "path": "docs/security-baseline/docs/02-ARCHITECTURE.md",
+      "sha256": "24a3ae017dcf70cea8d470e1cdc4a294e7067addf578d50e08e4aa71aebb2e41"
+    },
+    {
+      "path": "docs/security-baseline/docs/03-DECISION-REGISTER.md",
+      "sha256": "97a6949c51f5919e583dce273bb019029af65542aaf5d110e45d19fe1f5c4593"
+    },
+    {
+      "path": "docs/security-baseline/docs/04-ROLES-PERMISSIONS.md",
+      "sha256": "4229c24da6c73595462a875167cc8370e5ef776242029e7a680f0cc0cdcbbac2"
+    },
+    {
+      "path": "docs/security-baseline/docs/05-SECURITY-ADMINISTRATION.md",
+      "sha256": "696e92cddb37586e656423c82cce597e244330d801ad06680c83d43a79d49849"
+    },
+    {
+      "path": "docs/security-baseline/docs/06-AUTHORIZATION-ENGINE.md",
+      "sha256": "a3cc2486a06d8046f37e5464dfc18b369a20833ab427343788e4dc055ff150b8"
+    },
+    {
+      "path": "docs/security-baseline/docs/07-DATA-MODEL.md",
+      "sha256": "8daf162e2a1cd3d9c553d803a55b4297a85776e732327ceac680724e549ebf3b"
+    },
+    {
+      "path": "docs/security-baseline/docs/08-CRYPTOGRAPHY-OPENBAO.md",
+      "sha256": "b64965049411ded68e8b5c1436d7398a9d2e68e80df43370f85dc1b3fbf05e09"
+    },
+    {
+      "path": "docs/security-baseline/docs/09-DISASTER-RECOVERY.md",
+      "sha256": "d3a165ce2e19258b7de219a008dfcfc48d88e913224cc256d203e3dfccadefb0"
+    },
+    {
+      "path": "docs/security-baseline/docs/10-AUDIT-OBSERVABILITY.md",
+      "sha256": "db4ff59d82c91888cec08e8a9d360cd47fe61f1970d3f1497773a0af2f0a7d05"
+    },
+    {
+      "path": "docs/security-baseline/docs/11-THREAT-MODEL.md",
+      "sha256": "a66965dd583ef7f264e97a421e83def59d264e4ac6c3b8bbdc42d789f8741030"
+    },
+    {
+      "path": "docs/security-baseline/docs/12-TEST-STRATEGY.md",
+      "sha256": "ba5cab5a92cad40c3f1c643a4c2aeada61114db28fec64bb37029d10e4cdacce"
+    },
+    {
+      "path": "docs/security-baseline/docs/13-SECURITY-GATES.md",
+      "sha256": "6ca57aca0c045ada3e438498b454cdb2d3477db7bb1a39664722f59c38eff597"
+    },
+    {
+      "path": "docs/security-baseline/docs/14-MATURITY-MODEL.md",
+      "sha256": "16226f4885a21e1ebde38796cd617148ce4fa1b22e04d7145256e23d5883509d"
+    },
+    {
+      "path": "docs/security-baseline/docs/15-OBSERVATORY.md",
+      "sha256": "ab29d02e50a90d57674483e4f007f78338a2e1da9c040379df9431be9b16f083"
+    },
+    {
+      "path": "docs/security-baseline/docs/16-IMPLEMENTATION-ROADMAP.md",
+      "sha256": "6bf626cd67ec1bea55a255dca94325bec26f61f4831667d9564a1b5083ab873e"
+    },
+    {
+      "path": "docs/security-baseline/docs/17-DEMONSTRATION-GUIDE.md",
+      "sha256": "fc1838f97f8cdf9e4101ee9d6940fd0d561b8bbc16601b661486b1daa7e34dc5"
+    },
+    {
+      "path": "docs/security-baseline/docs/18-RISK-REGISTER.md",
+      "sha256": "4ebc65aebb210cfd65fa314244840987a4f6b714611be63543a397dbfdc505e7"
+    },
+    {
+      "path": "docs/security-baseline/inventario/ADECUACION-PLAN.md",
+      "sha256": "3147659ec5f236bc0bba70e9215c7218f55eea8f704ff5d30d259f175a4013cb"
+    },
+    {
+      "path": "docs/security-baseline/inventario/GAP-ANALYSIS.md",
+      "sha256": "ab192d68a6139a9c83c46ab7085319e660e9e3d064d1ebb919b9a6401048bb50"
+    },
+    {
+      "path": "docs/security-baseline/inventario/INVENTORY.md",
+      "sha256": "60deca04d8d83585b5c9bf8ab87c501cafe44ef99128a3561c70c77486f9b3f7"
+    },
+    {
+      "path": "docs/security-baseline/inventario/QUESTIONS.md",
+      "sha256": "6fb8afd1551e9196d59a3692770702bda11e56acaf9f5fc9a0e8b6ab44e4d3fe"
+    },
+    {
+      "path": "docs/security-baseline/inventario/RISKS.md",
+      "sha256": "ef99567033ddce1924c941322f713e99e7f2bd763f70169d23345e46dc527ddc"
+    },
+    {
+      "path": "docs/security-baseline/plantillas/GAP-ANALYSIS.md",
+      "sha256": "e323e12fd4b2a2e687b87c1eeaefe866a32f57bb80a315be7fb27d83d8f6e781"
+    },
+    {
+      "path": "docs/security-baseline/plantillas/INVENTORY.md",
+      "sha256": "3b5485f1256edb854d7580293687e8a4a31cecc10f041f1651e0b0b10c682cad"
+    },
+    {
+      "path": "docs/security-baseline/plantillas/dr-manifest.json",
+      "sha256": "cc67df3872ae63dc343f6e3d525662b7f5946f8ab57bc456e63b992ca27ac5cd"
+    },
+    {
+      "path": "docs/security-baseline/plantillas/evidence.json",
+      "sha256": "25d48618b6901955b2081f0c8c28ccd197af8b1627cc551531738c0081d812e8"
+    },
+    {
+      "path": "docs/security-baseline/plantillas/run-manifest.json",
+      "sha256": "16a2a101438909dff54579a79a6d8137e18d5acf1eb2e8e6208b68158a3f8595"
+    },
+    {
+      "path": "docs/security/ASVS-MATRIX.md",
+      "sha256": "6852d62e41a2b387692974fff5590af298eafcad8c4fc6b78c5bc3d0caa8b1a6"
+    },
+    {
+      "path": "docs/security/AUDIT-EVENT-CATALOG.md",
+      "sha256": "57ef211a5f34b8f027c9989accbbf2289956b4ee468e9638d5e4815406c5d13a"
+    },
+    {
+      "path": "docs/security/crypto/APROVISIONAMIENTO-LAB.md",
+      "sha256": "c26c8e07ece7dc59dbf624c4aad6fe30a7f0f3703c9978cc71f5fea4f22c9834"
+    },
+    {
+      "path": "docs/security/crypto/ARQUITECTURA-CRIPTOGRAFICA.md",
+      "sha256": "9f4ab28327e6a4ab937251c54b19579a9c773176d6e9144236112d7a266e1f87"
+    },
+    {
+      "path": "docs/security/crypto/AUDITORIA-JAVA-OPENBAO.md",
+      "sha256": "88b19c52138aa628c0d4a8a416639e0b26aaba013d397d1718a4b64841a5af44"
+    },
+    {
+      "path": "docs/security/crypto/CONCILIACION-OPERACIONAL-2026-12-15.md",
+      "sha256": "1349eb4ff0748e5edc1f5e38c4aa9b9a9ab19a5d398c8fca97796b36c0b18edb"
+    },
+    {
+      "path": "docs/security/crypto/CONTRATO-ACTIVACION.md",
+      "sha256": "44459f92dcaacf5c85a2c907ee8f9c24d5cfbade83d5af5060c151916c5fb2f4"
+    },
+    {
+      "path": "docs/security/crypto/CONTRATO-IDENTIDAD.md",
+      "sha256": "2a8231cbdc4707e15bd8cebb17091c78bae02c5ef5f93838373a1e63dd9f4601"
+    },
+    {
+      "path": "docs/security/crypto/EVALUACION-MADUREZ.md",
+      "sha256": "634a57feeae0198d7714f93950f00d9b4e99d6c1ccfb0cd934c6a83c58ac0a93"
+    },
+    {
+      "path": "docs/security/crypto/INFORME-FINAL.md",
+      "sha256": "2e00a71696393cc98b5475c1a8452376b917732aa603d062b2ba71e09cd40953"
+    },
+    {
+      "path": "docs/security/crypto/INTEGRACION-LAB.md",
+      "sha256": "0ebb7da848d0d841e4ecc0f2cab2604243a956fe2b0c5c447907b05c8be06e84"
+    },
+    {
+      "path": "docs/security/crypto/MATRIZ-ACL.md",
+      "sha256": "2300c72217a669ff4686c646ce4cbfd65c01e22655a3e285b397aa7678949b8f"
+    },
+    {
+      "path": "docs/security/crypto/MATRIZ-PRUEBAS.md",
+      "sha256": "c01e168d36d2f59362af977880e3c3da7f6c462eaba2592dec717855d798711e"
+    },
+    {
+      "path": "docs/security/crypto/PLAN-REMEDIACION.md",
+      "sha256": "5dd8ccda66909aabba281440ec27733da6636e3b99ac59872d8bcfb2dd3978bc"
+    },
+    {
+      "path": "docs/security/crypto/RUNBOOK-RECUPERACION.md",
+      "sha256": "adc56890262a1649aba56609718ce784ea3490fb231ec317dbd80f064f747629"
+    },
+    {
+      "path": "frontend/README.md",
+      "sha256": "128f9ac4de7eb84d7d740c1bdcdbf8a9593c80ea625d13851b4d2f6450e28948"
+    },
+    {
+      "path": "frontend/angular.json",
+      "sha256": "17cc1b7a010b3ea9497abe607dddb9a3f5d6bd2917af26e38e2148d1b9571c9e"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "7787853263d564c808e780805b16a6bf13a2ec3a17a64e9c0326202548a18a34"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "78a2e4758d7e1f48c01310cc499a25fd0ff3feca1da9bf66078e66c0bcd6f5bb"
+    },
+    {
+      "path": "frontend/proxy.conf.mjs",
+      "sha256": "ca97cc31ee29185d8ab0e2d86fddb4b9a05f4cfbccdf45ebc8af8c2db540feb6"
+    },
+    {
+      "path": "frontend/scripts/start.mjs",
+      "sha256": "f2510bcceb340fc8a81ea31b0d5cc4dd1b5e2fc7f0ae1ef88611c2c2b04ec089"
+    },
+    {
+      "path": "frontend/src/app/app.html",
+      "sha256": "0d289ac5e85cb9767550eb1431d682aef05245b78fda16640714cc6e5ea69717"
+    },
+    {
+      "path": "frontend/src/app/app.routes.ts",
+      "sha256": "44683a703c57c8d070c3230b19bb66ff7b00705aea8ce164b819780c210af690"
+    },
+    {
+      "path": "frontend/src/app/app.ts",
+      "sha256": "db024c3e23096b3843f4fa99169537cd02ab05f12b696eb245ea993e863cdd60"
+    },
+    {
+      "path": "frontend/src/app/core/activity.ts",
+      "sha256": "5a305add9106cd766496bf6e0d1f87732b6a42c951860cbee4775b452627d94b"
+    },
+    {
+      "path": "frontend/src/app/core/modelo.client.ts",
+      "sha256": "dca77d498a5ca1dff4bcda0a0d2fcf5170142536750c96f2147142c535408410"
+    },
+    {
+      "path": "frontend/src/app/core/models.ts",
+      "sha256": "af5a951aea48314c84235a6f90a51fea3e05fc02044e5a1ff423639ffc9797ab"
+    },
+    {
+      "path": "frontend/src/app/core/possession.ts",
+      "sha256": "5eedf422400a81f1d041a3c6eafc2f6e3141d9cfb516caa6c71dddd577c085b7"
+    },
+    {
+      "path": "frontend/src/app/core/tasks.ts",
+      "sha256": "9c2f5bc097f369ff6087a54800cbc8b24d05faccfed2cea236a97927f68dd853"
+    },
+    {
+      "path": "frontend/src/app/features/auditoria/auditoria.page.html",
+      "sha256": "905591e7a4f495d899e7d9559e99f7f47267b3692ef2685d8155a9786e64a38d"
+    },
+    {
+      "path": "frontend/src/app/features/auditoria/auditoria.page.ts",
+      "sha256": "c3ec1892393799ed5268182a1b2077aeba9704ab775eda06d1b192870cca29c2"
+    },
+    {
+      "path": "frontend/src/app/features/auditoria/auditoria.use-case.ts",
+      "sha256": "683dc49e102eda2dff1841405211ec65d21c30a72fa46e79962e6b1921caa2ba"
+    },
+    {
+      "path": "frontend/src/app/features/causa/publica/alta-publica.page.html",
+      "sha256": "85b1e19e0f9676884fade7ed4282475dc6f3bb61e4a9303f73f08b257b41ef0e"
+    },
+    {
+      "path": "frontend/src/app/features/causa/publica/alta-publica.page.ts",
+      "sha256": "4c09c074b2ab20e956b6527bdd7ef89227e2399f42e0216edbcce6194eb44cc6"
+    },
+    {
+      "path": "frontend/src/app/features/causa/publica/causa-publica.use-case.ts",
+      "sha256": "a792cedcb446b8bb46eb75bea94254b3dabbdcecbd127b7bd0248dce3545ace4"
+    },
+    {
+      "path": "frontend/src/app/features/causa/publica/publica.page.html",
+      "sha256": "088228ee87476334dbdb3fc7e4f1b0f52ec118a1bbefc2dfd3c0176fa8ac7df3"
+    },
+    {
+      "path": "frontend/src/app/features/causa/publica/publica.page.ts",
+      "sha256": "d32601ea2cebe8222238a65d657f1aaafcc5cc3189c29050efae4ad7d018ba70"
+    },
+    {
+      "path": "frontend/src/app/features/causa/reservada/alta-reservada.page.html",
+      "sha256": "3cb06dbffa73ffbdb75d4551fa7017e06ba25e984b77f1178c1a84f65a52eb5f"
+    },
+    {
+      "path": "frontend/src/app/features/causa/reservada/alta-reservada.page.ts",
+      "sha256": "c5cd4c6228d8a68a9834b77a300d4eecf7cd42fb9e63027ac8800f0d17b12e84"
+    },
+    {
+      "path": "frontend/src/app/features/causa/reservada/causa-reservada.use-case.ts",
+      "sha256": "241fd5794b7e2607f6da9cd8238b358db90c8b18acebc876979f9f0995c59b84"
+    },
+    {
+      "path": "frontend/src/app/features/causa/reservada/reservada.page.html",
+      "sha256": "2501528efb5ea45881625ab570a459151b50667fa1f8074b756ddf0d19eb8b74"
+    },
+    {
+      "path": "frontend/src/app/features/causa/reservada/reservada.page.ts",
+      "sha256": "5b03da04c11f4707e4cc8e15462b891ba386da675b870a66afef9a88ffc4f453"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/delegacion.page.html",
+      "sha256": "f1d47c4d622ba8a369d08727161a251e96e4df993f20727ec5ec2c48da4432a4"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/delegacion.page.ts",
+      "sha256": "5b662aa1466310e4ea02303cff8f80f62533bfae2b4e9ed39d23352fd9f64555"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/delegacion.use-case.ts",
+      "sha256": "56c159cce078470f990bd33e07f2ce4364537c99b46aaacdf6fb7c93c2c6ec00"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/excepcional.page.html",
+      "sha256": "23e684af2b74b880fa7f61c1850163a7f0666d8365a054ea43a1247d752b9943"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/excepcional.page.ts",
+      "sha256": "ecb8121e80fbb786e2a1b014414bed3802ae8991d78e5a226245f63c363c2428"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/revocacion.page.html",
+      "sha256": "7c733038a2b8541441096a03a037e8f729e37d7b7109f29802dfb4bea8e70f41"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/revocacion.page.ts",
+      "sha256": "f213db3629c082be4f07549130da110ff0c4e5f2bd3f067f50d92ab2e8fc28f8"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/simulacion.page.html",
+      "sha256": "027d222032fbcb69737042954ed4b008b6fe39d3d6a6e5df0bae24756e19c21b"
+    },
+    {
+      "path": "frontend/src/app/features/delegacion/simulacion.page.ts",
+      "sha256": "ab9a99bbd404fe9dbf64405e50991eaecde79aae269008ed3cda81ffc55b38e3"
+    },
+    {
+      "path": "frontend/src/app/features/documento/descarga.page.html",
+      "sha256": "7b7606a25a11171fae21a06edec2938c850d9b40c861ff29146c359aa8d34c68"
+    },
+    {
+      "path": "frontend/src/app/features/documento/descarga.page.ts",
+      "sha256": "3f59c168e3d7337cf1a88f840de1489d4608aa2e7e978e79cd1d5d8bcf439166"
+    },
+    {
+      "path": "frontend/src/app/features/documento/documento-contenido.page.html",
+      "sha256": "5a4032c7e5ef6ec7752d28800321555351bff985ff505a66f0e903f36d1c28e2"
+    },
+    {
+      "path": "frontend/src/app/features/documento/documento-contenido.page.ts",
+      "sha256": "7d52a3d9e5fa7e9d6a3d0338a10ddc3175d55e522f283e267680a3f4337978c6"
+    },
+    {
+      "path": "frontend/src/app/features/documento/documento.use-case.ts",
+      "sha256": "e2a05738c47e0a8324e64fc7ac67c91d9725967df0d7c8d85459f1b48380feb4"
+    },
+    {
+      "path": "frontend/src/app/features/documento/verificacion.page.html",
+      "sha256": "6b9f4cdeef5aba0f045c1af309c564f467f8754f8aeb576ac7e51381b5d31260"
+    },
+    {
+      "path": "frontend/src/app/features/documento/verificacion.page.ts",
+      "sha256": "287230dc910665eb609c9466497dcf95c05a06f59a6f41d6569c3db77492436b"
+    },
+    {
+      "path": "frontend/src/app/features/modelo/permiso.page.html",
+      "sha256": "42042c9fd5df0f4d47af7ac56b576a9c1257016fa245179f9bb52e368e6a755c"
+    },
+    {
+      "path": "frontend/src/app/features/modelo/permiso.page.ts",
+      "sha256": "73d6f7142d51f2cbb709d340e388843c133a80756ca615cb79c5c39d8e641a5a"
+    },
+    {
+      "path": "frontend/src/app/features/modelo/rol.page.html",
+      "sha256": "2f11d9b3fb8f94b84fa15955c0c5a99b8891a777a014fad4198bd3e5458d62d6"
+    },
+    {
+      "path": "frontend/src/app/features/modelo/rol.page.ts",
+      "sha256": "1311c0dbd50476e51b0065e0b797dfa4ad38a1c0efef88b296c29d2a6138d70c"
+    },
+    {
+      "path": "frontend/src/app/features/sesion/sesion.page.html",
+      "sha256": "585170ce9e1b7d2af96cc80d255a61837499bd5b7af8050139d42e12a4f1a44a"
+    },
+    {
+      "path": "frontend/src/app/features/sesion/sesion.page.ts",
+      "sha256": "e7c168a22c1ad7976c131d72b55d29c316606dafa06c4f9be55638c0fafd021c"
+    },
+    {
+      "path": "frontend/src/index.html",
+      "sha256": "9f2604681054822fbf4f7d9facff10aad5001ec5d4fde4182346a4e20b969657"
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "sha256": "91ac8d4408fd0732a9352cf5edfe693079ea897a56715182ef4feef9305b37c0"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "sha256": "90a620e82ff59a996889a39507c7e49f336cba66540fa78141f130e08d2b4f56"
+    },
+    {
+      "path": "frontend/start.ps1",
+      "sha256": "0d38d5f9bc329ee2731ef3fca8379d88577c6d953ab03342d3cc2c34f362fbca"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "00997ebc4396f2e5aa5d81111bd477e0643e6d96e2b073633a8b1e2f53e17cda"
+    },
+    {
+      "path": "infra/crypto-poc/README.md",
+      "sha256": "2a8055134d1ad145122819186ddac717fe787b3914ca278554f26b7ae53afea8"
+    },
+    {
+      "path": "infra/crypto-poc/agent.compose.yaml",
+      "sha256": "e4ae7cccea52511ae5e3eb2c661c62c1aee401ca64b8de78c7733926dde36bc7"
+    },
+    {
+      "path": "infra/crypto-poc/compose.yaml",
+      "sha256": "b4711f52eb879f927635e96303bf94e63ccddf7ba11a313051837ea978acc735"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/new-tls.ps1",
+      "sha256": "5d504077ea84ddbc594efc88cef582331caaa3aeb7aec91fe0a99021a1ff62bc"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/preflight.ps1",
+      "sha256": "c207eb842f2babe08105ef0e594e00be388d451f8daa02eb11f9100df2a9ef78"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/save-snapshot.ps1",
+      "sha256": "840071305bf15c93afa2a6ed92b1b55d88c1abac6e76485be9b9efefe1012bb9"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/test-transit-contract.ps1",
+      "sha256": "649fbce53563d7a0c73601f8d231ca8cfe84b81e5a527703a0bcf69b57229722"
+    },
+    {
+      "path": "infra/crypto-poc/scripts/test-transit-java.ps1",
+      "sha256": "d23f417ee048a8dc5ed61cb98ba7d324628bf065c30e5579bf82512446ef9091"
+    },
+    {
+      "path": "infra/crypto-poc/tests/test-identity-contract.ps1",
+      "sha256": "60055b5b2b2a58ff741d1c9f4e8267d88ff756a37604c94fc8e024342647fa86"
+    },
+    {
+      "path": "infra/crypto-poc/tests/test-raft-backup-contract.ps1",
+      "sha256": "bf8fdcb318b570a4bc4976b2f8a80dccc4b3aa6542b4ebda9ba8c62a69a74f87"
+    },
+    {
+      "path": "infra/crypto-poc/tests/test-save-snapshot.ps1",
+      "sha256": "1636d252266fc73ae29f61695d58c846091b8bf5dc57681f7bc087e9f23212c3"
+    },
+    {
+      "path": "observatory/README.md",
+      "sha256": "a521495f459dbccf990b8082afbbb98bb53ef9081bf4f9781ceb3bb68dc21db0"
+    },
+    {
+      "path": "observatory/data/agents.json",
+      "sha256": "6f021fb2998f0bcd63f274141f7bed2997594d969e88be9df961e76889f34276"
+    },
+    {
+      "path": "observatory/data/audit-events.json",
+      "sha256": "9d126ce89b24e684e58cadc135b2a40aa57db80039d1493435d301ced691a965"
+    },
+    {
+      "path": "observatory/data/bases.json",
+      "sha256": "e68326c91306552bbba6a1379ff623cd3d3d3d6ee4594eb3b206d6bcf856a899"
+    },
+    {
+      "path": "observatory/data/components.json",
+      "sha256": "e5b81eb91decc00cb89e2e01770ef394468183fed1c5814eb99e8ab418cdc872"
+    },
+    {
+      "path": "observatory/data/controls.json",
+      "sha256": "f447732f57c961b883c07554978cfe2a6cc1add6fab398c2420bfc1af8e28abb"
+    },
+    {
+      "path": "observatory/data/crypto.json",
+      "sha256": "2a1df9dc57b85cffa04ebc30890a529820ed375b88b5453c708f5492cb6454a9"
+    },
+    {
+      "path": "observatory/data/decisions.json",
+      "sha256": "be7d72a36a7ceca17ec6ebacf10e962505917dc8e5fecc57e347a7b6154ee5db"
+    },
+    {
+      "path": "observatory/data/dependencies.json",
+      "sha256": "b74f0340f7e2df745f42f9dad54000be63d24ee4b863412afdc634efbcabd689"
+    },
+    {
+      "path": "observatory/data/endpoints.json",
+      "sha256": "d5ba1b7efb0c8960f9bbc35d140e5dba73feaaaa0c77e7e071c14d82fd4c61f2"
+    },
+    {
+      "path": "observatory/data/evidence.json",
+      "sha256": "a11b484fa20d03885d91a47aefdb3670d918ddd385bafb0ec4063f8f951a45a5"
+    },
+    {
+      "path": "observatory/data/facts.json",
+      "sha256": "d8bd0898552fa7ebd94ab11a67632ac2f3e308b5a8a1a8d8e465182fb509d005"
+    },
+    {
+      "path": "observatory/data/flows.json",
+      "sha256": "ce95bc34362dc3c8dad572df573713eef280df1dc844df11a5a4a35b54037ffa"
+    },
+    {
+      "path": "observatory/data/gates.json",
+      "sha256": "850129fef20e01158e2c8ec106cf6960088305c8568aafdf9c1999bbd5ea2478"
+    },
+    {
+      "path": "observatory/data/guides.json",
+      "sha256": "d3596c228c75ebaa0203ce62f37c28c825910c8ca210459aa1fd4c5860cc702a"
+    },
+    {
+      "path": "observatory/data/inconsistencies.json",
+      "sha256": "1ee444127224f3f2dd6b118a49d066cf8c5e1dd9083a6507b18d3d5437d13d0c"
+    },
+    {
+      "path": "observatory/data/maturity.json",
+      "sha256": "9f285df0bc8f179bbbd5c7d06a8e9dfa9ececabc8857f180baf3977cfab4896d"
+    },
+    {
+      "path": "observatory/data/measurements.json",
+      "sha256": "0aa61bd705bdad562602b04cd68fde7ada2a7668cd6b5f15154843393504ccdb"
+    },
+    {
+      "path": "observatory/data/pillars.json",
+      "sha256": "12c2ac8752113e7077bc7aadef8dd7ae1555d5a1da5271661afc6182b762797e"
+    },
+    {
+      "path": "observatory/data/presentation.json",
+      "sha256": "2ea865c4e76032eaade9deeb96d679beded40cdb5b74633d6f1da8738c35400e"
+    },
+    {
+      "path": "observatory/data/project.json",
+      "sha256": "82dd3d1e371947e4b982c7a82af66d1adfd183e2ef27004642db472b0341e7cf"
+    },
+    {
+      "path": "observatory/data/relationships.json",
+      "sha256": "cfc22e9d05ec2f897a855524b1282011f687523e271d8481d4f3864b8f467953"
+    },
+    {
+      "path": "observatory/data/requirements.json",
+      "sha256": "79f52176b219c2c462557c90385bd052c781f962ef9ccfb45927b51cdff6fb8f"
+    },
+    {
+      "path": "observatory/data/resilience.json",
+      "sha256": "1152260b830b555e6abe3e2919af06287f58d0121668ff7ba5f8f74af161168a"
+    },
+    {
+      "path": "observatory/data/risks.json",
+      "sha256": "dba29e5c10fbc25844ad58fa8e0ff96762e0714c36337c21e4af4f79ff724f2d"
+    },
+    {
+      "path": "observatory/data/sources.json",
+      "sha256": "84dbc497229f112e01439e737a80b2aa083ad4ed24afa57cf9c243e41aff64bd"
+    },
+    {
+      "path": "observatory/data/suites.json",
+      "sha256": "a569612001c39c206737f34b0d409bb55ea99f1f741c348f47d6ebbe5733ef40"
+    },
+    {
+      "path": "observatory/data/supply-scope.json",
+      "sha256": "c6f3ad87b4b0d7d9a87b7d23b468cde37cab63c2ebb2fdc413a7e36cb2cfaf3f"
+    },
+    {
+      "path": "observatory/data/tests.json",
+      "sha256": "c485c9a8efd21df962cbe8c9f6bfaafd44420182ae4a40369368c508da80c3d4"
+    },
+    {
+      "path": "observatory/data/threat-context.json",
+      "sha256": "6006fde121ea1c0dcae7d2700c126b13f23a063d6ee720015dfc984d5b31aefb"
+    },
+    {
+      "path": "observatory/data/threats.json",
+      "sha256": "2e035378fafd14d05f69d0d6fa14f178e036299be5f6af6722684dbfc65e3e86"
+    },
+    {
+      "path": "observatory/data/tool-gaps.json",
+      "sha256": "83823f82adeaa1983f9bece79b8caa9ffd491e7dff4aeb1c4655c71773b6b282"
+    },
+    {
+      "path": "observatory/data/use-cases.json",
+      "sha256": "1f70dd49f038f24e3fad65d4ac12d643a590665eee5bf4ff0964db87e2bb1478"
+    },
+    {
+      "path": "observatory/data/vulnerabilities.json",
+      "sha256": "d9394f3424e9c6e673a88260db16d1d830877661a9eb4d72638046519fa2cf99"
+    },
+    {
+      "path": "observatory/package-lock.json",
+      "sha256": "d622bfbb4d4d44faa686a2a016db894b27a3db10358302d30c06aa3c224b9887"
+    },
+    {
+      "path": "observatory/package.json",
+      "sha256": "dbde876bc26eb9021b10aa1e375e85fe3c92258094cdbe5c3a558c02c266ea21"
+    },
+    {
+      "path": "observatory/schemas/entity.schema.json",
+      "sha256": "a64a091918e2f0bf8afcef28a0ac1c3c3a8c0c2047d865eb895026014aaf7396"
+    },
+    {
+      "path": "observatory/scripts/build.mjs",
+      "sha256": "9e5a87242f5436729e1c4c3e70fea49dcec5b11b1bd1cadc76a0720fbe3a01aa"
+    },
+    {
+      "path": "observatory/scripts/export-transit-metrics.mjs",
+      "sha256": "09df7d65c3e36f2efc63f5216e8f76fe8ea3b7651962e5c37aadb89133844cdb"
+    },
+    {
+      "path": "observatory/scripts/export.mjs",
+      "sha256": "6acc24de2e0ce7ce895bb377679d8d4a02d7054f0e10ec691c5b66164fafa670"
+    },
+    {
+      "path": "observatory/scripts/import-surefire.mjs",
+      "sha256": "32606e037554f74fdc6f9314d025a62e826ef3cbd5c6e64a40780b125e8963b9"
+    },
+    {
+      "path": "observatory/scripts/lib/clock.mjs",
+      "sha256": "94f00a6de4ce1d2797ea45515e7f661b49b83edde31fb51b6a648f9c6120dd20"
+    },
+    {
+      "path": "observatory/scripts/lib/evaluate.mjs",
+      "sha256": "33ef5846f13ac4c169c6193e6faa4a3521ce54815a32a5d11c593fc9f2a31ce0"
+    },
+    {
+      "path": "observatory/scripts/lib/load.mjs",
+      "sha256": "8377107bfae790cde4d8dced2377f78b40a4330d476e261c04502767a4ca5237"
+    },
+    {
+      "path": "observatory/scripts/lib/safe-json.mjs",
+      "sha256": "b9b0beb4fa9956df07500e55d767ede298618f10137e48c6ce0460ef01ef0c8e"
+    },
+    {
+      "path": "observatory/scripts/lib/surefire.mjs",
+      "sha256": "c069837f29f38c84c8527731434d3cb392710c79fce1a89023e95a852bc5bc7e"
+    },
+    {
+      "path": "observatory/scripts/lib/transit-metrics.mjs",
+      "sha256": "d3d475b50ab1b9c7510aeec7d5d760e8ee5344b8ea685cb55c182e689a18e06f"
+    },
+    {
+      "path": "observatory/scripts/observatory.ps1",
+      "sha256": "d1fb658793d1151da18caae4f7646667485015090c934c8b37d4a56b28a98cb6"
+    },
+    {
+      "path": "observatory/scripts/serve.mjs",
+      "sha256": "9047d66656a4290165472401b465a497dd2303537d268fd6d5e5d761310ed4ad"
+    },
+    {
+      "path": "observatory/scripts/update.mjs",
+      "sha256": "89d98dc33bb05e397dd97a178fdf0d2fda90c3ab088c2addb25b0dc2165ac5bd"
+    },
+    {
+      "path": "observatory/scripts/validate.mjs",
+      "sha256": "714222c78749618ccb5c38e1dd0c774ffea53f77bd7add9c84929cfc4f96ab02"
+    },
+    {
+      "path": "observatory/src/app.js",
+      "sha256": "732482f9b1815edaccd8a1f5aa2779fb46f6fcfb46b1cb42ccb1eedd320fc183"
+    },
+    {
+      "path": "observatory/src/index.html",
+      "sha256": "5625b195779573e8f884d41e81a4ed0202831a3c74e5d1488d2ffa7c8e920446"
+    },
+    {
+      "path": "observatory/src/tailwind.css",
+      "sha256": "cc83ae6239620f299f6cc80eaf8db5fadfa4fc786573b77d351a7bb2ffd27f43"
+    },
+    {
+      "path": "observatory/start.ps1",
+      "sha256": "1855b02a84a6ed9689f6cd9a648871e919d7079728d0661f9644142ccf229921"
+    },
+    {
+      "path": "observatory/tests/clock.test.mjs",
+      "sha256": "05829feea3581ca783407a7baf380057c4f969d5b1b96805f5db734357128376"
+    },
+    {
+      "path": "observatory/tests/rules.test.mjs",
+      "sha256": "d3c7210992662da53eb57a0ea89e09c757916ac28504fe3ee02a98218f7f7f79"
+    },
+    {
+      "path": "observatory/tests/surefire.test.mjs",
+      "sha256": "5709b6f06cb77ee867540c42bbaeb2d4055a84ed51e3ad9b659bb2a24428872e"
+    },
+    {
+      "path": "observatory/tests/transit-metrics.test.mjs",
+      "sha256": "156c64045bb387be40352dcc3ae05c51203f6d9234da06d3baea88e2d2bc875b"
+    },
+    {
+      "path": "restart.ps1",
+      "sha256": "55f53b10941bc548315972172e070a6c81ad33b7b58461ea3640d855fdd40224"
+    },
+    {
+      "path": "scripts/assert-g5.ps1",
+      "sha256": "d963e09d8cf61d7ce3a0e7ad7badcf20a80f8b9d2446e6e805388bfec596b21f"
+    },
+    {
+      "path": "scripts/bootstrap.ps1",
+      "sha256": "cc5981b79e0558b0d63cf6e7a74dc15627077070ceace6c838f9c68088e79da3"
+    },
+    {
+      "path": "scripts/crypto-lab/AgentOracleProbe.java",
+      "sha256": "4a59b5702993eaf886daec37c91a3343b5caaff3afa17ebf58a78d2998ebdd6b"
+    },
+    {
+      "path": "scripts/crypto-lab/CryptoLab.java",
+      "sha256": "c727ce0fe8e2d41fbc4a46367b02a989e8a5c744b1a00db530a40e370ee4f4dd"
+    },
+    {
+      "path": "scripts/crypto-lab/TransitProbeAccess.java",
+      "sha256": "ec9ac819ca0dcdef942aef1f6eb87947c9e677872437dc6e2175af5427304df7"
+    },
+    {
+      "path": "scripts/g5-scope-policy.json",
+      "sha256": "4ece93331ed1ded0264d6f2df8844a8793f3723578b236f4532c77c52c749965"
+    },
+    {
+      "path": "scripts/g5-semgrep.yml",
+      "sha256": "3111b763aa7217f7b577f78d48120468da08cc7d8b92eceb7001d3bdf75401d9"
+    },
+    {
+      "path": "scripts/measure-b08.ps1",
+      "sha256": "761af47ab99bf04fc71da22ad42e89361b8a603f9e1b5ffa87ce4d42aab50ad7"
+    },
+    {
+      "path": "scripts/provision-crypto-lab.ps1",
+      "sha256": "c060b57b4595392b4d8a5af765e1baa635de0cc21ee2205c0b28c66edbc92a9f"
+    },
+    {
+      "path": "scripts/run-component.ps1",
+      "sha256": "0f4dce0763df8fd063d061b1a4d576d1c1173ef134d9a59b973031bdb894ab87"
+    },
+    {
+      "path": "scripts/runtime.ps1",
+      "sha256": "df3a1d7b1ced0cedaa4972f838212ade07c11ce975b8f3051d208c363e3f8ec5"
+    },
+    {
+      "path": "scripts/start.ps1",
+      "sha256": "8728da99d5f38eff78d2fee4511f72bea662d70b08213e71a0e6b34766ac2ed0"
+    },
+    {
+      "path": "scripts/test-crypto-agents-oracle.ps1",
+      "sha256": "fea8ebfdd3502202cb1e037073afec2f813b785c5e00fb422148a894fa22008e"
+    },
+    {
+      "path": "scripts/totp-code.ps1",
+      "sha256": "163512b4b20aac9a88d643659b111a208c9b3e0cca364e5bcf1dcb902df52e99"
+    },
+    {
+      "path": "scripts/verify-crypto-recovery.ps1",
+      "sha256": "9465d4f182448cb29cbe494d1b2cd6143491c70dbfced1339fcacff75f0dba6e"
+    },
+    {
+      "path": "scripts/verify-dependencies.ps1",
+      "sha256": "db704547c584ec2e14d0743f424cbb4daab5492c147b601357d02b8f0aa26175"
+    },
+    {
+      "path": "scripts/verify-g5-scope.ps1",
+      "sha256": "55364a60dc50a00e506f90f88df474888ba03f6988d2c8e7119f9b707b9d7362"
+    },
+    {
+      "path": "scripts/verify-history.ps1",
+      "sha256": "5074f7c3f924d3ca7409537b94bb01a01c1c4bad2ce05315bcf9053e4eeac640"
+    },
+    {
+      "path": "scripts/verify-image.ps1",
+      "sha256": "02ad0b21ed0f3741eda0d11e68fcf08321a99ffc0519944e03e9c4d8bed5ebf9"
+    },
+    {
+      "path": "scripts/verify-source.ps1",
+      "sha256": "6a6cd5775726cc4eb466901440a741e7ed376d83052be79576534bb55b4b77e6"
+    },
+    {
+      "path": "sql/crypto-poc/01-create.sql",
+      "sha256": "89eb5aa664850e6b827f06db22540c6dddb5dd85e2077d749b6ec9222dd52e39"
+    },
+    {
+      "path": "sql/crypto-poc/02-grants.sql",
+      "sha256": "5df649987717f40e86f177b2eb67fac8e22dc77a9869e1696a172bf73aa17c78"
+    },
+    {
+      "path": "sql/crypto-poc/03-verify.sql",
+      "sha256": "dbfc67df07e49a595a70e50df972a882099b3124fb81643d56aa679ed9101913"
+    },
+    {
+      "path": "sql/crypto-poc/04-rollback-reviewed.sql",
+      "sha256": "5dec59af1c3cdf7642350e695dbe1a426d84cc07c6177983928537189931b448"
+    },
+    {
+      "path": "sql/crypto-poc/05-test-transactions.sql",
+      "sha256": "9cfe0106cc816192ea68cdd619cf502b83c6fb0e3f5b1fcb1a02e507175ed30a"
+    },
+    {
+      "path": "sql/crypto-poc/06-activation-fence.sql",
+      "sha256": "eaec8772149befa59c739abd7f5d2d5d8a2bb8e050456b7c2e8340c058df9dad"
+    },
+    {
+      "path": "sql/crypto-poc/07-test-closed-fence.sql",
+      "sha256": "049f9327221dd92f8c9262e2f60b60759e552f040c998283f63662964bfa93c2"
+    },
+    {
+      "path": "sql/crypto-poc/08-rewrap-metadata.sql",
+      "sha256": "b50aab4cf6bbe573bc4d66c2c14c202881c3cf129d2ded972d8a6c667365c4cb"
+    },
+    {
+      "path": "sql/crypto-poc/09-test-fence-contended.sql",
+      "sha256": "640aefd17e440a4024965723d77d131f9b1a7a7a5070cd218571e73bf745a040"
+    },
+    {
+      "path": "sql/crypto-poc/10-judicial-runtime-grants.sql",
+      "sha256": "fd28e6243b3c9f69be4c8590e34ca156e983ff01d3396239689b21daf6209ea6"
+    },
+    {
+      "path": "start.ps1",
+      "sha256": "223912e976a753fc5ac1c5ebe99953d060f694628d59f8ddb8697ee1fb144983"
+    },
+    {
+      "path": "status.ps1",
+      "sha256": "999195919de4280bb628b12e44a34e121905b52e041189e5358f6ee974019bd2"
+    },
+    {
+      "path": "stop.ps1",
+      "sha256": "46d5928075f30cc3ea96fc91a2c90af2945e13fc0cbb7ff82c40042153b4c24c"
+    }
+  ],
+  "tree_sha256": "cd869ce674d4e22bcc466afa81acbf79a333c21fc98956ab9d3d627a63cfac1f"
+}

@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Activity } from '../../../core/activity';
-import { PublicCase } from '../../../core/models';
-import { CausaPublicaUseCase } from './causa-publica.use-case';
+import { CausaModelo } from '../../../core/models';
+import { ModeloCliente } from '../../../core/modelo.client';
 
 @Component({
   selector: 'causa-alta-publica-page',
@@ -10,24 +10,41 @@ import { CausaPublicaUseCase } from './causa-publica.use-case';
   templateUrl: './alta-publica.page.html',
 })
 export class AltaPublicaPage {
-  private readonly useCase = inject(CausaPublicaUseCase);
+  private readonly modelo = inject(ModeloCliente);
   protected readonly activity = inject(Activity);
-  protected readonly caseStatus = new FormControl('En tramitación', { nonNullable: true });
   protected readonly rit = new FormControl('', {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^[A-Z]-[1-9][0-9]{0,8}-[0-9]{4}$/i)],
   });
-  protected readonly result = signal<PublicCase | null>(null);
+  protected readonly caratula = new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.required, Validators.maxLength(200)],
+  });
+  protected readonly result = signal<CausaModelo | null>(null);
 
+  /**
+   * Propósito: crear una causa con el permiso CAUSA_CREAR.
+   * Detalle: envía RIT y carátula y muestra los metadatos que devuelve el servidor.
+   * Observación: el tribunal y la clasificación no se eligen aquí.
+   */
   protected create(): void {
     const rit = this.prepared();
     if (!rit) return;
-    const estado = this.caseStatus.value;
-    if (estado !== 'En tramitación' && estado !== 'Terminada') {
-      this.activity.message.set('Elige un estado de la lista.');
+    const caratula = this.caratula.value.trim();
+    if (caratula.length === 0 || caratula.length > 200) {
+      this.activity.message.set('Ingresa la carátula.');
       return;
     }
-    this.useCase.create({ rit, estado }, (cause) => this.result.set(cause), () => this.result.set(null));
+    this.activity.run(
+      this.modelo.crear(rit, caratula),
+      (cause) => {
+        this.result.set(cause);
+        this.activity.done(201, 'Causa creada.');
+      },
+      'Esta sesión no puede crear causas.',
+      'No hay un recurso para ese dato.',
+      () => this.result.set(null),
+    );
   }
 
   private prepared(): string | null {

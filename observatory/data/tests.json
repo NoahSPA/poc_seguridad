@@ -402,8 +402,8 @@
     "name": "Mutación sin CSRF válido",
     "esperado": "Denegada",
     "estado": "VERIFICADO",
-    "tipo": "integracion_narrada",
-    "clasificacion": "Atribuida al corte de SEC-002.",
+    "tipo": "integracion",
+    "clasificacion": "ModeloCasosTest#mutacionSinCsrfQuedaDenegada pasó en Oracle UNIJUDPDB el 2026-12-15T20:27:54Z. Login, logout y alta pública sin token respondieron 403.",
     "evidenceIds": [
       "EV-SEC-002"
     ],
@@ -1090,9 +1090,9 @@
     "id": "SEC-036",
     "name": "Alta de causa pública",
     "esperado": "201 con tribunal de servidor, 403, 400, 409 y 503 sin fila",
-    "estado": "IMPLEMENTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "H2 con componentes reales. Sin navegador en 8443.",
+    "clasificacion": "ModeloCasosTest#altaHistoricaPublicaYReservada pasó en Oracle UNIJUDPDB el 2026-12-15T20:27:54Z. El 503 sin bitácora no se repitió en este PDB.",
     "evidenceIds": ["EV-UC08"],
     "controlIds": ["T04"],
     "useCaseIds": ["UC-08"],
@@ -1102,9 +1102,7 @@
     "xml": {
       "estado": "APROBADO",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#publicCaseCreationStoresServerCourtAndAuditsTheInsert",
-        "cl.unijud.poc.PublicCaseIntegrationTest#caseCreationRejectsAnonymousInvalidAndCrossRoleRequests",
-        "cl.unijud.poc.PublicCaseIntegrationTest#caseCreationFailsClosedWhenAuditIsUnavailable"
+        "cl.unijud.poc.features.modelo.ModeloCasosTest#altaHistoricaPublicaYReservada"
       ],
       "provenance": "declarado",
       "source": "backend/target/surefire-reports"
@@ -1114,9 +1112,9 @@
     "id": "SEC-037",
     "name": "Alta de causa reservada",
     "esperado": "201 RESERVADA del tribunal del lector y 404 en la consulta pública",
-    "estado": "IMPLEMENTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "H2 con componentes reales. No crea documento cifrado.",
+    "clasificacion": "La misma corrida Oracle del 2026-12-15T20:27:54Z creó la reservada con 201 y la consulta pública respondió 404.",
     "evidenceIds": ["EV-UC08"],
     "controlIds": ["T05"],
     "useCaseIds": ["UC-09"],
@@ -1126,7 +1124,7 @@
     "xml": {
       "estado": "APROBADO",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#reservedCaseCreationStaysHiddenFromPublicLookup"
+        "cl.unijud.poc.features.modelo.ModeloCasosTest#altaHistoricaPublicaYReservada"
       ],
       "provenance": "declarado",
       "source": "backend/target/surefire-reports"

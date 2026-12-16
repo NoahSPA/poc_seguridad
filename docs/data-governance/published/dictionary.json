@@ -1,0 +1,7392 @@
+[
+  {
+    "table": "ambito",
+    "column": "id_ambito",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_ambito",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "ambito",
+    "column": "tipo",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "ambito",
+    "column": "id_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ambito_competencia",
+        "kind": "R",
+        "reference": {
+          "table": "competencia",
+          "columns": [
+            "id_competencia"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "ambito",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ambito_tribunal",
+        "kind": "R",
+        "reference": {
+          "table": "tribunal",
+          "columns": [
+            "id_tribunal"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "ambito",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "ambito",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "autoridad_delegacion",
+    "column": "id_autoridad",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_autoridad_delegacion",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "autoridad_delegacion",
+    "column": "id_usuario_rol",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ad_usuario_rol",
+        "kind": "R",
+        "reference": {
+          "table": "usuario_rol",
+          "columns": [
+            "id_usuario_rol"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "autoridad_delegacion",
+    "column": "id_ambito",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ad_ambito",
+        "kind": "R",
+        "reference": {
+          "table": "ambito",
+          "columns": [
+            "id_ambito"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "autoridad_delegacion",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "autoridad_delegacion",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "autoridad_delegacion",
+    "column": "responsable",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ad_responsable",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_causa",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa",
+    "column": "id_creador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_causa_creador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa",
+    "column": "creado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa",
+    "column": "id_version_vigente",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa",
+    "column": "version_registro",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": "0",
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona",
+    "column": "id_causa_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_causa_persona",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_cp_en_causa",
+        "kind": "U",
+        "reference": null
+      },
+      {
+        "name": "uk_cp_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cp_causa",
+        "kind": "R",
+        "reference": {
+          "table": "causa",
+          "columns": [
+            "id_causa"
+          ]
+        }
+      },
+      {
+        "name": "uk_cp_en_causa",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona",
+    "column": "id_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cp_persona",
+        "kind": "R",
+        "reference": {
+          "table": "persona",
+          "columns": [
+            "id_persona"
+          ]
+        }
+      },
+      {
+        "name": "uk_cp_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona",
+    "column": "id_version_vigente",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona",
+    "column": "creado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "id_causa_persona_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_causa_persona_version",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_cpv_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "id_causa_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cpv_participacion",
+        "kind": "R",
+        "reference": {
+          "table": "causa_persona",
+          "columns": [
+            "id_causa_persona",
+            "id_persona"
+          ]
+        }
+      },
+      {
+        "name": "uk_cpv_num",
+        "kind": "U",
+        "reference": null
+      },
+      {
+        "name": "uk_cpv_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "id_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cpv_civil",
+        "kind": "R",
+        "reference": {
+          "table": "persona_version",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ]
+        }
+      },
+      {
+        "name": "fk_cpv_participacion",
+        "kind": "R",
+        "reference": {
+          "table": "causa_persona",
+          "columns": [
+            "id_causa_persona",
+            "id_persona"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "id_persona_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cpv_civil",
+        "kind": "R",
+        "reference": {
+          "table": "persona_version",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_cpv_num",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "id_tipo_participacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cpv_tipo",
+        "kind": "R",
+        "reference": {
+          "table": "tipo_participacion",
+          "columns": [
+            "id_tipo_participacion"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "domicilio_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "domicilio_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "email_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "email_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "telefono_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "telefono_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "motivo_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "motivo_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "vigencia_desde",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "registrado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "actor",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cpv_actor",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cpv_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "version_clave",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_persona_version",
+    "column": "version_aad",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_causa_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_causa_version",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_causa_version_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_causa",
+        "kind": "R",
+        "reference": {
+          "table": "causa",
+          "columns": [
+            "id_causa"
+          ]
+        }
+      },
+      {
+        "name": "uk_causa_version_num",
+        "kind": "U",
+        "reference": null
+      },
+      {
+        "name": "uk_causa_version_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_causa_version_num",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_tribunal",
+        "kind": "R",
+        "reference": {
+          "table": "tribunal",
+          "columns": [
+            "id_tribunal"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_competencia",
+        "kind": "R",
+        "reference": {
+          "table": "competencia",
+          "columns": [
+            "id_competencia"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_tipo_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_tipo",
+        "kind": "R",
+        "reference": {
+          "table": "tipo_causa",
+          "columns": [
+            "id_tipo_causa"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_estado_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_estado",
+        "kind": "R",
+        "reference": {
+          "table": "estado_causa",
+          "columns": [
+            "id_estado_causa"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_clasificacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_clasificacion",
+        "kind": "R",
+        "reference": {
+          "table": "clasificacion_seguridad",
+          "columns": [
+            "id_clasificacion"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "rit_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "rit_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "ruc_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "ruc_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "caratula_cifrada",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "caratula_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "descripcion_cifrada",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "descripcion_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "motivo_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "motivo_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "fecha_ingreso",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "vigencia_desde",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "registrado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "actor",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_actor",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_cv_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "version_clave",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "causa_version",
+    "column": "version_aad",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clasificacion_seguridad",
+    "column": "id_clasificacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_clasificacion_seguridad",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clasificacion_seguridad",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_clasificacion_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clasificacion_seguridad",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_clave_referencia",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_clave_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "proposito",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "proveedor",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "mount",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "identidad_clave",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "ambiente",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "clave_referencia",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 30,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "competencia",
+    "column": "id_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_competencia",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "competencia",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_competencia_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "competencia",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "competencia",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "delegacion_permiso",
+    "column": "id_autoridad",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dp_autoridad",
+        "kind": "R",
+        "reference": {
+          "table": "autoridad_delegacion",
+          "columns": [
+            "id_autoridad"
+          ]
+        }
+      },
+      {
+        "name": "pk_delegacion_permiso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "delegacion_permiso",
+    "column": "id_permiso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dp_permiso",
+        "kind": "R",
+        "reference": {
+          "table": "permiso",
+          "columns": [
+            "id_permiso"
+          ]
+        }
+      },
+      {
+        "name": "pk_delegacion_permiso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento",
+    "column": "id_documento",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_documento",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_doc_en_causa",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_doc_causa",
+        "kind": "R",
+        "reference": {
+          "table": "causa",
+          "columns": [
+            "id_causa"
+          ]
+        }
+      },
+      {
+        "name": "uk_doc_en_causa",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento",
+    "column": "id_creador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_doc_creador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento",
+    "column": "creado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento",
+    "column": "id_version_vigente",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "id_documento_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_documento_version",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_dv_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "id_documento",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dv_documento",
+        "kind": "R",
+        "reference": {
+          "table": "documento",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ]
+        }
+      },
+      {
+        "name": "uk_dv_num",
+        "kind": "U",
+        "reference": null
+      },
+      {
+        "name": "uk_dv_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dv_documento",
+        "kind": "R",
+        "reference": {
+          "table": "documento",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_dv_num",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "nombre_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "nombre_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "contenido",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "dek_envuelta",
+    "type": "VARCHAR2",
+    "length": 1024,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dv_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "version_kek",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "formato",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "version_aad",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "id_clasificacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dv_clasificacion",
+        "kind": "R",
+        "reference": {
+          "table": "clasificacion_seguridad",
+          "columns": [
+            "id_clasificacion"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "actor",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_dv_actor",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "documento_version",
+    "column": "creado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "estado_causa",
+    "column": "id_estado_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_estado_causa",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "estado_causa",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_estado_causa_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "estado_causa",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo",
+    "column": "id_grupo",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_grupo",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_grupo_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo",
+    "column": "nombre",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo",
+    "column": "id_ambito",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_grupo_ambito",
+        "kind": "R",
+        "reference": {
+          "table": "ambito",
+          "columns": [
+            "id_ambito"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo_usuario",
+    "column": "id_grupo_usuario",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_grupo_usuario",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo_usuario",
+    "column": "id_grupo",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_gu_grupo",
+        "kind": "R",
+        "reference": {
+          "table": "grupo",
+          "columns": [
+            "id_grupo"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo_usuario",
+    "column": "id_usuario",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_gu_usuario",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo_usuario",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo_usuario",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "grupo_usuario",
+    "column": "asignador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_gu_asignador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "id_historial",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_historial_seguridad",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "tipo_entidad",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "id_entidad",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "version_antes",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "version_despues",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "actor",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_hs_actor",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "ocurrido_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "motivo_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "motivo_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "generacion",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "historial_seguridad",
+    "column": "num_revision",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "id_indice",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_indice_ciego",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "id_recurso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ic_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      },
+      {
+        "name": "uk_indice_ciego",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ic_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "num_version_datos",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_indice_ciego",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "id_persona_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ic_civil",
+        "kind": "R",
+        "reference": {
+          "table": "persona_version",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "id_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ic_civil",
+        "kind": "R",
+        "reference": {
+          "table": "persona_version",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "campo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_indice_ciego",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "hmac",
+    "type": "RAW",
+    "length": 32,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ic_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      },
+      {
+        "name": "uk_indice_ciego",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "version_clave",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_indice_ciego",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "indice_ciego",
+    "column": "version_normalizacion",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_indice_ciego",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "id_operacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_operacion_criptografica",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "tipo",
+    "type": "VARCHAR2",
+    "length": 30,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "conteo",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": "0",
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "version_clave",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "checkpoint",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "evidencia",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "iniciado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "operacion_criptografica",
+    "column": "cerrado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "permiso",
+    "column": "id_permiso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_permiso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "permiso",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_permiso_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "permiso",
+    "column": "dominio",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "permiso",
+    "column": "operacion",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "permiso",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona",
+    "column": "id_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_persona",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona",
+    "column": "tipo",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona",
+    "column": "creado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "id_persona_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_persona_version",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_persona_version_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "id_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pv_persona",
+        "kind": "R",
+        "reference": {
+          "table": "persona",
+          "columns": [
+            "id_persona"
+          ]
+        }
+      },
+      {
+        "name": "uk_persona_version_num",
+        "kind": "U",
+        "reference": null
+      },
+      {
+        "name": "uk_persona_version_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_persona_version_num",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "rut_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "rut_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "nombres_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "nombres_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "apellidos_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "apellidos_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "razon_social_cifrada",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "razon_social_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "nacimiento_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "nacimiento_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "motivo_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "motivo_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "vigencia_desde",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "registrado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "actor",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pv_actor",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pv_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "version_clave",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "persona_version",
+    "column": "version_aad",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_politica_alcance",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_politica_alcance",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_politica_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_version",
+        "kind": "R",
+        "reference": {
+          "table": "politica_reserva_version",
+          "columns": [
+            "id_politica_version"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "tipo",
+    "type": "VARCHAR2",
+    "length": 30,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_competencia",
+        "kind": "R",
+        "reference": {
+          "table": "competencia",
+          "columns": [
+            "id_competencia"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_tribunal",
+        "kind": "R",
+        "reference": {
+          "table": "tribunal",
+          "columns": [
+            "id_tribunal"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_tipo_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_tipo_causa",
+        "kind": "R",
+        "reference": {
+          "table": "tipo_causa",
+          "columns": [
+            "id_tipo_causa"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_clasificacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_clasificacion",
+        "kind": "R",
+        "reference": {
+          "table": "clasificacion_seguridad",
+          "columns": [
+            "id_clasificacion"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "codigo_tipo_recurso",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_tipo_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "tipo_recurso",
+          "columns": [
+            "codigo"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_causa",
+        "kind": "R",
+        "reference": {
+          "table": "causa",
+          "columns": [
+            "id_causa"
+          ]
+        }
+      },
+      {
+        "name": "fk_pa_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "id_recurso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pa_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_alcance",
+    "column": "codigo_campo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "id_politica_aprobacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_politica_aprobacion",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "operacion",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "id_ambito",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_pap_ambito",
+        "kind": "R",
+        "reference": {
+          "table": "ambito",
+          "columns": [
+            "id_ambito"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "condicion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_aprobacion",
+    "column": "exige_independencia",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 1,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva",
+    "column": "id_politica",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_politica_reserva",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_politica_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva",
+    "column": "proposito",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva",
+    "column": "id_version_publicada",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "id_politica_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_politica_reserva_version",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_prv_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "id_politica",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_prv_politica",
+        "kind": "R",
+        "reference": {
+          "table": "politica_reserva",
+          "columns": [
+            "id_politica"
+          ]
+        }
+      },
+      {
+        "name": "uk_prv_num",
+        "kind": "U",
+        "reference": null
+      },
+      {
+        "name": "uk_prv_par",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_prv_num",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "hash_contenido",
+    "type": "RAW",
+    "length": 32,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "id_autor",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_prv_autor",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "aprobado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "politica_reserva_version",
+    "column": "publicado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "id_recurso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_recurso_protegido",
+        "kind": "P",
+        "reference": null
+      },
+      {
+        "name": "uk_recurso_en_causa",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_recurso_causa",
+        "kind": "R",
+        "reference": {
+          "table": "causa",
+          "columns": [
+            "id_causa"
+          ]
+        }
+      },
+      {
+        "name": "fk_recurso_documento",
+        "kind": "R",
+        "reference": {
+          "table": "documento",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ]
+        }
+      },
+      {
+        "name": "fk_recurso_padre",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      },
+      {
+        "name": "fk_recurso_participacion",
+        "kind": "R",
+        "reference": {
+          "table": "causa_persona",
+          "columns": [
+            "id_causa",
+            "id_causa_persona"
+          ]
+        }
+      },
+      {
+        "name": "uk_recurso_en_causa",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "id_recurso_padre",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_recurso_padre",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "codigo_tipo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_recurso_tipo",
+        "kind": "R",
+        "reference": {
+          "table": "tipo_recurso",
+          "columns": [
+            "codigo"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "id_clasificacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_recurso_clasificacion",
+        "kind": "R",
+        "reference": {
+          "table": "clasificacion_seguridad",
+          "columns": [
+            "id_clasificacion"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "id_causa_persona",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_recurso_participacion",
+        "kind": "R",
+        "reference": {
+          "table": "causa_persona",
+          "columns": [
+            "id_causa",
+            "id_causa_persona"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "id_documento",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_recurso_documento",
+        "kind": "R",
+        "reference": {
+          "table": "documento",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "codigo_campo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "recurso_protegido",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_regla",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_regla_acceso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_politica_version",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_politica",
+        "kind": "R",
+        "reference": {
+          "table": "politica_reserva_version",
+          "columns": [
+            "id_politica_version"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_recurso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_recurso",
+        "kind": "R",
+        "reference": {
+          "table": "recurso_protegido",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "tipo_destinatario",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_usuario",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_usuario",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_rol",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_rol",
+        "kind": "R",
+        "reference": {
+          "table": "rol",
+          "columns": [
+            "id_rol"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_tribunal",
+        "kind": "R",
+        "reference": {
+          "table": "tribunal",
+          "columns": [
+            "id_tribunal"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_grupo",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_grupo",
+        "kind": "R",
+        "reference": {
+          "table": "grupo",
+          "columns": [
+            "id_grupo"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_ambito",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_ambito",
+        "kind": "R",
+        "reference": {
+          "table": "ambito",
+          "columns": [
+            "id_ambito"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "efecto",
+    "type": "VARCHAR2",
+    "length": 10,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "heredable",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 1,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "revocado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "otorgante",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_otorgante",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "revocante",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_revocante",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "motivo_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "motivo_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_regla_anterior",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_anterior",
+        "kind": "R",
+        "reference": {
+          "table": "regla_acceso",
+          "columns": [
+            "id_regla"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ra_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_condicion",
+    "column": "id_regla_condicion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_regla_acceso_condicion",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_condicion",
+    "column": "id_regla",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_rac_regla",
+        "kind": "R",
+        "reference": {
+          "table": "regla_acceso",
+          "columns": [
+            "id_regla"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_condicion",
+    "column": "tipo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_condicion",
+    "column": "operador",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_condicion",
+    "column": "valor",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_condicion",
+    "column": "composicion",
+    "type": "VARCHAR2",
+    "length": 10,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_permiso",
+    "column": "id_regla",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_rap_regla",
+        "kind": "R",
+        "reference": {
+          "table": "regla_acceso",
+          "columns": [
+            "id_regla"
+          ]
+        }
+      },
+      {
+        "name": "pk_regla_permiso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "regla_acceso_permiso",
+    "column": "id_permiso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_rap_permiso",
+        "kind": "R",
+        "reference": {
+          "table": "permiso",
+          "columns": [
+            "id_permiso"
+          ]
+        }
+      },
+      {
+        "name": "pk_regla_permiso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "id_respaldo",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_respaldo_recuperacion",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "inventario",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "hash_manifiesto",
+    "type": "RAW",
+    "length": 32,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "version_esquema",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "version_clave",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "rpo_minutos",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "rto_minutos",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 10,
+    "scale": 0,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "verificado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "respaldo_recuperacion",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol",
+    "column": "id_rol",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_rol",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_rol_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol",
+    "column": "nombre",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol_permiso",
+    "column": "id_rol_permiso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_rol_permiso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol_permiso",
+    "column": "id_rol",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_rp_rol",
+        "kind": "R",
+        "reference": {
+          "table": "rol",
+          "columns": [
+            "id_rol"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol_permiso",
+    "column": "id_permiso",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_rp_permiso",
+        "kind": "R",
+        "reference": {
+          "table": "permiso",
+          "columns": [
+            "id_permiso"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol_permiso",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol_permiso",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "rol_permiso",
+    "column": "asignador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_rp_asignador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "security_revision",
+    "column": "id_control",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 1,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_security_revision",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "security_revision",
+    "column": "generacion",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "security_revision",
+    "column": "num_revision",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "security_revision",
+    "column": "actualizado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "security_revision",
+    "column": "operacion",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "id_aprobacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_solicitud_aprobacion",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "id_solicitud",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_sa_solicitud",
+        "kind": "R",
+        "reference": {
+          "table": "solicitud_seguridad",
+          "columns": [
+            "id_solicitud"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "id_aprobador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_sa_aprobador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "decision",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "hash_version",
+    "type": "RAW",
+    "length": 32,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "num_version",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "decidido_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "motivo_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_aprobacion",
+    "column": "motivo_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "id_solicitud",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_solicitud_seguridad",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "id_solicitante",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ss_solicitante",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "operacion",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "payload_cifrado",
+    "type": "BLOB",
+    "length": null,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "payload_nonce",
+    "type": "RAW",
+    "length": 12,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "RESERVADO",
+    "encryption": "no exponer; cifrado según diseño si el dato es reservado",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "hash_canonico",
+    "type": "RAW",
+    "length": 32,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "expira_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "num_revision",
+    "type": "NUMBER",
+    "length": null,
+    "precision": 19,
+    "scale": 0,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "resultado",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "idempotency_key",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_solicitud_idempotencia",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "solicitud_seguridad",
+    "column": "id_clave",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ss_clave",
+        "kind": "R",
+        "reference": {
+          "table": "clave_referencia",
+          "columns": [
+            "id_clave"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_causa",
+    "column": "id_tipo_causa",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_tipo_causa",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_causa",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_tipo_causa_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_causa",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_causa",
+    "column": "id_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_tipo_causa_competencia",
+        "kind": "R",
+        "reference": {
+          "table": "competencia",
+          "columns": [
+            "id_competencia"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_participacion",
+    "column": "id_tipo_participacion",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_tipo_participacion",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_participacion",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_tipo_participacion_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_participacion",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_recurso",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_tipo_recurso",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_recurso",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tipo_recurso",
+    "column": "codigo_padre",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_tipo_recurso_padre",
+        "kind": "R",
+        "reference": {
+          "table": "tipo_recurso",
+          "columns": [
+            "codigo"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_tribunal",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal",
+    "column": "codigo",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_tribunal_codigo",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal",
+    "column": "descripcion",
+    "type": "VARCHAR2",
+    "length": 400,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal_competencia",
+    "column": "id_tribunal_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_tribunal_competencia",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal_competencia",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_tc_tribunal",
+        "kind": "R",
+        "reference": {
+          "table": "tribunal",
+          "columns": [
+            "id_tribunal"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal_competencia",
+    "column": "id_competencia",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_tc_competencia",
+        "kind": "R",
+        "reference": {
+          "table": "competencia",
+          "columns": [
+            "id_competencia"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal_competencia",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal_competencia",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "tribunal_competencia",
+    "column": "asignador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_tc_asignador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario",
+    "column": "id_usuario",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_usuario",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario",
+    "column": "proveedor",
+    "type": "VARCHAR2",
+    "length": 100,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_usuario_identidad",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario",
+    "column": "subject",
+    "type": "VARCHAR2",
+    "length": 200,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "uk_usuario_identidad",
+        "kind": "U",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario",
+    "column": "estado",
+    "type": "VARCHAR2",
+    "length": 20,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario",
+    "column": "creado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario",
+    "column": "cerrado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "id_usuario_rol",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_usuario_rol",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "id_usuario",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ur_usuario",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "id_rol",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ur_rol",
+        "kind": "R",
+        "reference": {
+          "table": "rol",
+          "columns": [
+            "id_rol"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "id_ambito",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ur_ambito",
+        "kind": "R",
+        "reference": {
+          "table": "ambito",
+          "columns": [
+            "id_ambito"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "revocado_en",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_rol",
+    "column": "asignador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ur_asignador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_tribunal",
+    "column": "id_usuario_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "pk_usuario_tribunal",
+        "kind": "P",
+        "reference": null
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_tribunal",
+    "column": "id_usuario",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ut_usuario",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_tribunal",
+    "column": "id_tribunal",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ut_tribunal",
+        "kind": "R",
+        "reference": {
+          "table": "tribunal",
+          "columns": [
+            "id_tribunal"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_tribunal",
+    "column": "inicio",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_tribunal",
+    "column": "fin",
+    "type": "TIMESTAMP WITH TIME ZONE",
+    "length": null,
+    "precision": 6,
+    "scale": null,
+    "nullable": true,
+    "defaultValue": null,
+    "keys": [],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  },
+  {
+    "table": "usuario_tribunal",
+    "column": "asignador",
+    "type": "RAW",
+    "length": 16,
+    "precision": null,
+    "scale": null,
+    "nullable": false,
+    "defaultValue": null,
+    "keys": [
+      {
+        "name": "fk_ut_asignador",
+        "kind": "R",
+        "reference": {
+          "table": "usuario",
+          "columns": [
+            "id_usuario"
+          ]
+        }
+      }
+    ],
+    "description": null,
+    "descriptionProvenance": "pendiente_validacion",
+    "sensitivity": "INTERNO",
+    "encryption": "no aplica al metadato",
+    "example": null,
+    "structuralProvenance": "extraido"
+  }
+]

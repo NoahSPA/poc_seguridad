@@ -1,0 +1,5771 @@
+{
+  "tables": [
+    {
+      "name": "ambito",
+      "columns": [
+        {
+          "name": "id_ambito",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ambito_tipo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "( (tipo = 'GLOBAL' AND id_competencia IS NULL AND id_tribunal IS NULL) OR (tipo = 'COMPETENCIA' AND id_competencia IS NOT NULL AND id_tribunal IS NULL) OR (tipo = 'TRIBUNAL' AND id_tribunal IS NOT NULL) )"
+        },
+        {
+          "name": "ck_ambito_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_ambito_competencia",
+          "kind": "R",
+          "columns": [
+            "id_competencia"
+          ],
+          "reference": {
+            "table": "competencia",
+            "columns": [
+              "id_competencia"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ambito_tribunal",
+          "kind": "R",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": {
+            "table": "tribunal",
+            "columns": [
+              "id_tribunal"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_ambito",
+          "kind": "P",
+          "columns": [
+            "id_ambito"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "autoridad_delegacion",
+      "columns": [
+        {
+          "name": "id_autoridad",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_usuario_rol",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_ambito",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "responsable",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ad_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_ad_ambito",
+          "kind": "R",
+          "columns": [
+            "id_ambito"
+          ],
+          "reference": {
+            "table": "ambito",
+            "columns": [
+              "id_ambito"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ad_responsable",
+          "kind": "R",
+          "columns": [
+            "responsable"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ad_usuario_rol",
+          "kind": "R",
+          "columns": [
+            "id_usuario_rol"
+          ],
+          "reference": {
+            "table": "usuario_rol",
+            "columns": [
+              "id_usuario_rol"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_autoridad_delegacion",
+          "kind": "P",
+          "columns": [
+            "id_autoridad"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "causa",
+      "columns": [
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_creador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "creado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_version_vigente",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "version_registro",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": "0"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_causa_version_registro",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(version_registro >= 0)"
+        },
+        {
+          "name": "fk_causa_creador",
+          "kind": "R",
+          "columns": [
+            "id_creador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_causa",
+          "kind": "P",
+          "columns": [
+            "id_causa"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "causa_persona",
+      "columns": [
+        {
+          "name": "id_causa_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_version_vigente",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "creado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_cp_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'CERRADO'))"
+        },
+        {
+          "name": "fk_cp_causa",
+          "kind": "R",
+          "columns": [
+            "id_causa"
+          ],
+          "reference": {
+            "table": "causa",
+            "columns": [
+              "id_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cp_persona",
+          "kind": "R",
+          "columns": [
+            "id_persona"
+          ],
+          "reference": {
+            "table": "persona",
+            "columns": [
+              "id_persona"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_causa_persona",
+          "kind": "P",
+          "columns": [
+            "id_causa_persona"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_cp_en_causa",
+          "kind": "U",
+          "columns": [
+            "id_causa",
+            "id_causa_persona"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_cp_par",
+          "kind": "U",
+          "columns": [
+            "id_causa_persona",
+            "id_persona"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "causa_persona_version",
+      "columns": [
+        {
+          "name": "id_causa_persona_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_persona_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tipo_participacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "domicilio_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "domicilio_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "email_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "email_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "telefono_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "telefono_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "vigencia_desde",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "registrado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "actor",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_clave",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_aad",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_cpv_num",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(num_version > 0)"
+        },
+        {
+          "name": "fk_cpv_actor",
+          "kind": "R",
+          "columns": [
+            "actor"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cpv_civil",
+          "kind": "R",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ],
+          "reference": {
+            "table": "persona_version",
+            "columns": [
+              "id_persona",
+              "id_persona_version"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cpv_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cpv_participacion",
+          "kind": "R",
+          "columns": [
+            "id_causa_persona",
+            "id_persona"
+          ],
+          "reference": {
+            "table": "causa_persona",
+            "columns": [
+              "id_causa_persona",
+              "id_persona"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cpv_tipo",
+          "kind": "R",
+          "columns": [
+            "id_tipo_participacion"
+          ],
+          "reference": {
+            "table": "tipo_participacion",
+            "columns": [
+              "id_tipo_participacion"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_causa_persona_version",
+          "kind": "P",
+          "columns": [
+            "id_causa_persona_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_cpv_num",
+          "kind": "U",
+          "columns": [
+            "id_causa_persona",
+            "num_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_cpv_par",
+          "kind": "U",
+          "columns": [
+            "id_causa_persona",
+            "id_causa_persona_version"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "causa_version",
+      "columns": [
+        {
+          "name": "id_causa_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tipo_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_estado_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clasificacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "rit_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "rit_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "ruc_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "ruc_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "caratula_cifrada",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "caratula_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion_cifrada",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "fecha_ingreso",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "vigencia_desde",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "registrado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "actor",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_clave",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_aad",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_cv_nonce_desc",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((descripcion_cifrada IS NULL AND descripcion_nonce IS NULL) OR (descripcion_cifrada IS NOT NULL AND descripcion_nonce IS NOT NULL))"
+        },
+        {
+          "name": "ck_cv_nonce_motivo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))"
+        },
+        {
+          "name": "ck_cv_nonce_ruc",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((ruc_cifrado IS NULL AND ruc_nonce IS NULL) OR (ruc_cifrado IS NOT NULL AND ruc_nonce IS NOT NULL))"
+        },
+        {
+          "name": "ck_cv_num",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(num_version > 0)"
+        },
+        {
+          "name": "fk_cv_actor",
+          "kind": "R",
+          "columns": [
+            "actor"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_causa",
+          "kind": "R",
+          "columns": [
+            "id_causa"
+          ],
+          "reference": {
+            "table": "causa",
+            "columns": [
+              "id_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_clasificacion",
+          "kind": "R",
+          "columns": [
+            "id_clasificacion"
+          ],
+          "reference": {
+            "table": "clasificacion_seguridad",
+            "columns": [
+              "id_clasificacion"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_competencia",
+          "kind": "R",
+          "columns": [
+            "id_competencia"
+          ],
+          "reference": {
+            "table": "competencia",
+            "columns": [
+              "id_competencia"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_estado",
+          "kind": "R",
+          "columns": [
+            "id_estado_causa"
+          ],
+          "reference": {
+            "table": "estado_causa",
+            "columns": [
+              "id_estado_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_tipo",
+          "kind": "R",
+          "columns": [
+            "id_tipo_causa"
+          ],
+          "reference": {
+            "table": "tipo_causa",
+            "columns": [
+              "id_tipo_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_cv_tribunal",
+          "kind": "R",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": {
+            "table": "tribunal",
+            "columns": [
+              "id_tribunal"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_causa_version",
+          "kind": "P",
+          "columns": [
+            "id_causa_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_causa_version_num",
+          "kind": "U",
+          "columns": [
+            "id_causa",
+            "num_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_causa_version_par",
+          "kind": "U",
+          "columns": [
+            "id_causa",
+            "id_causa_version"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "clasificacion_seguridad",
+      "columns": [
+        {
+          "name": "id_clasificacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "pk_clasificacion_seguridad",
+          "kind": "P",
+          "columns": [
+            "id_clasificacion"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_clasificacion_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "clave_referencia",
+      "columns": [
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "proposito",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "proveedor",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "mount",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "identidad_clave",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "ambiente",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 30,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_clave_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ( 'PENDIENTE_ACL', 'ACTIVA', 'EN_ROTACION', 'HISTORICA', 'SUSPENDIDA', 'COMPROMETIDA' ))"
+        },
+        {
+          "name": "pk_clave_referencia",
+          "kind": "P",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_clave_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "competencia",
+      "columns": [
+        {
+          "name": "id_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_competencia_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'RETIRADO'))"
+        },
+        {
+          "name": "pk_competencia",
+          "kind": "P",
+          "columns": [
+            "id_competencia"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_competencia_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "delegacion_permiso",
+      "columns": [
+        {
+          "name": "id_autoridad",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_permiso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "fk_dp_autoridad",
+          "kind": "R",
+          "columns": [
+            "id_autoridad"
+          ],
+          "reference": {
+            "table": "autoridad_delegacion",
+            "columns": [
+              "id_autoridad"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_dp_permiso",
+          "kind": "R",
+          "columns": [
+            "id_permiso"
+          ],
+          "reference": {
+            "table": "permiso",
+            "columns": [
+              "id_permiso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_delegacion_permiso",
+          "kind": "P",
+          "columns": [
+            "id_autoridad",
+            "id_permiso"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "documento",
+      "columns": [
+        {
+          "name": "id_documento",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_creador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "creado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_version_vigente",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "fk_doc_causa",
+          "kind": "R",
+          "columns": [
+            "id_causa"
+          ],
+          "reference": {
+            "table": "causa",
+            "columns": [
+              "id_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_doc_creador",
+          "kind": "R",
+          "columns": [
+            "id_creador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_documento",
+          "kind": "P",
+          "columns": [
+            "id_documento"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_doc_en_causa",
+          "kind": "U",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "documento_version",
+      "columns": [
+        {
+          "name": "id_documento_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_documento",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "nombre_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "nombre_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "contenido",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "dek_envuelta",
+          "type": "VARCHAR2",
+          "length": 1024,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_kek",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "formato",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_aad",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clasificacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "actor",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "creado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_dv_num",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(num_version > 0)"
+        },
+        {
+          "name": "fk_dv_actor",
+          "kind": "R",
+          "columns": [
+            "actor"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_dv_clasificacion",
+          "kind": "R",
+          "columns": [
+            "id_clasificacion"
+          ],
+          "reference": {
+            "table": "clasificacion_seguridad",
+            "columns": [
+              "id_clasificacion"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_dv_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_dv_documento",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ],
+          "reference": {
+            "table": "documento",
+            "columns": [
+              "id_causa",
+              "id_documento"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_documento_version",
+          "kind": "P",
+          "columns": [
+            "id_documento_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_dv_num",
+          "kind": "U",
+          "columns": [
+            "id_documento",
+            "num_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_dv_par",
+          "kind": "U",
+          "columns": [
+            "id_documento",
+            "id_documento_version"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "estado_causa",
+      "columns": [
+        {
+          "name": "id_estado_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "pk_estado_causa",
+          "kind": "P",
+          "columns": [
+            "id_estado_causa"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_estado_causa_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "grupo",
+      "columns": [
+        {
+          "name": "id_grupo",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "nombre",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_ambito",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_grupo_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'RETIRADO'))"
+        },
+        {
+          "name": "fk_grupo_ambito",
+          "kind": "R",
+          "columns": [
+            "id_ambito"
+          ],
+          "reference": {
+            "table": "ambito",
+            "columns": [
+              "id_ambito"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_grupo",
+          "kind": "P",
+          "columns": [
+            "id_grupo"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_grupo_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "grupo_usuario",
+      "columns": [
+        {
+          "name": "id_grupo_usuario",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_grupo",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_usuario",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "asignador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_gu_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_gu_asignador",
+          "kind": "R",
+          "columns": [
+            "asignador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_gu_grupo",
+          "kind": "R",
+          "columns": [
+            "id_grupo"
+          ],
+          "reference": {
+            "table": "grupo",
+            "columns": [
+              "id_grupo"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_gu_usuario",
+          "kind": "R",
+          "columns": [
+            "id_usuario"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_grupo_usuario",
+          "kind": "P",
+          "columns": [
+            "id_grupo_usuario"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "historial_seguridad",
+      "columns": [
+        {
+          "name": "id_historial",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo_entidad",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_entidad",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_antes",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "version_despues",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "actor",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "ocurrido_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "generacion",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_revision",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_hs_motivo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))"
+        },
+        {
+          "name": "fk_hs_actor",
+          "kind": "R",
+          "columns": [
+            "actor"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_historial_seguridad",
+          "kind": "P",
+          "columns": [
+            "id_historial"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "indice_ciego",
+      "columns": [
+        {
+          "name": "id_indice",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_recurso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version_datos",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_persona_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "campo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "hmac",
+          "type": "RAW",
+          "length": 32,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_clave",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_normalizacion",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ic_civil",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((id_persona IS NULL AND id_persona_version IS NULL) OR (id_persona IS NOT NULL AND id_persona_version IS NOT NULL))"
+        },
+        {
+          "name": "fk_ic_civil",
+          "kind": "R",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ],
+          "reference": {
+            "table": "persona_version",
+            "columns": [
+              "id_persona",
+              "id_persona_version"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ic_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ic_recurso",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ],
+          "reference": {
+            "table": "recurso_protegido",
+            "columns": [
+              "id_causa",
+              "id_recurso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_indice_ciego",
+          "kind": "P",
+          "columns": [
+            "id_indice"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_indice_ciego",
+          "kind": "U",
+          "columns": [
+            "id_recurso",
+            "num_version_datos",
+            "campo",
+            "id_clave",
+            "version_clave",
+            "version_normalizacion"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "operacion_criptografica",
+      "columns": [
+        {
+          "name": "id_operacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo",
+          "type": "VARCHAR2",
+          "length": 30,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "conteo",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "version_clave",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "checkpoint",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "evidencia",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "iniciado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "cerrado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_oc_conteo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(conteo >= 0)"
+        },
+        {
+          "name": "ck_oc_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('PENDIENTE', 'EN_CURSO', 'COMPLETADA', 'BLOQUEADA'))"
+        },
+        {
+          "name": "ck_oc_tipo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(tipo IN ('ROTACION', 'REWRAP', 'REINDEXACION'))"
+        },
+        {
+          "name": "pk_operacion_criptografica",
+          "kind": "P",
+          "columns": [
+            "id_operacion"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "permiso",
+      "columns": [
+        {
+          "name": "id_permiso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "dominio",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operacion",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_permiso_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'RETIRADO'))"
+        },
+        {
+          "name": "pk_permiso",
+          "kind": "P",
+          "columns": [
+            "id_permiso"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_permiso_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "persona",
+      "columns": [
+        {
+          "name": "id_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "creado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_persona_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'CERRADO'))"
+        },
+        {
+          "name": "ck_persona_tipo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(tipo IN ('NATURAL', 'JURIDICA'))"
+        },
+        {
+          "name": "pk_persona",
+          "kind": "P",
+          "columns": [
+            "id_persona"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "persona_version",
+      "columns": [
+        {
+          "name": "id_persona_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "rut_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "rut_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "nombres_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "nombres_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "apellidos_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "apellidos_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "razon_social_cifrada",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "razon_social_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "nacimiento_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "nacimiento_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "vigencia_desde",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "registrado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "actor",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_clave",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_aad",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_pv_num",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(num_version > 0)"
+        },
+        {
+          "name": "fk_pv_actor",
+          "kind": "R",
+          "columns": [
+            "actor"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pv_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pv_persona",
+          "kind": "R",
+          "columns": [
+            "id_persona"
+          ],
+          "reference": {
+            "table": "persona",
+            "columns": [
+              "id_persona"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_persona_version",
+          "kind": "P",
+          "columns": [
+            "id_persona_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_persona_version_num",
+          "kind": "U",
+          "columns": [
+            "id_persona",
+            "num_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_persona_version_par",
+          "kind": "U",
+          "columns": [
+            "id_persona",
+            "id_persona_version"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "politica_alcance",
+      "columns": [
+        {
+          "name": "id_politica_alcance",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_politica_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo",
+          "type": "VARCHAR2",
+          "length": 30,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tipo_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clasificacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo_tipo_recurso",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_recurso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo_campo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_pa_tipo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(tipo IN ('GLOBAL', 'COMPETENCIA', 'TRIBUNAL', 'TIPO_CAUSA', 'CLASIFICACION', 'CONJUNTO', 'CAUSA', 'RECURSO', 'CAMPO'))"
+        },
+        {
+          "name": "fk_pa_causa",
+          "kind": "R",
+          "columns": [
+            "id_causa"
+          ],
+          "reference": {
+            "table": "causa",
+            "columns": [
+              "id_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_clasificacion",
+          "kind": "R",
+          "columns": [
+            "id_clasificacion"
+          ],
+          "reference": {
+            "table": "clasificacion_seguridad",
+            "columns": [
+              "id_clasificacion"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_competencia",
+          "kind": "R",
+          "columns": [
+            "id_competencia"
+          ],
+          "reference": {
+            "table": "competencia",
+            "columns": [
+              "id_competencia"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_recurso",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ],
+          "reference": {
+            "table": "recurso_protegido",
+            "columns": [
+              "id_causa",
+              "id_recurso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_tipo_causa",
+          "kind": "R",
+          "columns": [
+            "id_tipo_causa"
+          ],
+          "reference": {
+            "table": "tipo_causa",
+            "columns": [
+              "id_tipo_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_tipo_recurso",
+          "kind": "R",
+          "columns": [
+            "codigo_tipo_recurso"
+          ],
+          "reference": {
+            "table": "tipo_recurso",
+            "columns": [
+              "codigo"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_tribunal",
+          "kind": "R",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": {
+            "table": "tribunal",
+            "columns": [
+              "id_tribunal"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_pa_version",
+          "kind": "R",
+          "columns": [
+            "id_politica_version"
+          ],
+          "reference": {
+            "table": "politica_reserva_version",
+            "columns": [
+              "id_politica_version"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_politica_alcance",
+          "kind": "P",
+          "columns": [
+            "id_politica_alcance"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "politica_aprobacion",
+      "columns": [
+        {
+          "name": "id_politica_aprobacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operacion",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_ambito",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "condicion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "exige_independencia",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_pap_independencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(exige_independencia IN (0, 1))"
+        },
+        {
+          "name": "ck_pap_version",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(num_version > 0)"
+        },
+        {
+          "name": "ck_pap_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_pap_ambito",
+          "kind": "R",
+          "columns": [
+            "id_ambito"
+          ],
+          "reference": {
+            "table": "ambito",
+            "columns": [
+              "id_ambito"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_politica_aprobacion",
+          "kind": "P",
+          "columns": [
+            "id_politica_aprobacion"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "politica_reserva",
+      "columns": [
+        {
+          "name": "id_politica",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "proposito",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_version_publicada",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "pk_politica_reserva",
+          "kind": "P",
+          "columns": [
+            "id_politica"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_politica_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "politica_reserva_version",
+      "columns": [
+        {
+          "name": "id_politica_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_politica",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "hash_contenido",
+          "type": "RAW",
+          "length": 32,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_autor",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "aprobado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "publicado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_prv_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('BORRADOR', 'APROBADA', 'PUBLICADA', 'RETIRADA'))"
+        },
+        {
+          "name": "ck_prv_num",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(num_version > 0)"
+        },
+        {
+          "name": "ck_prv_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR inicio IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_prv_autor",
+          "kind": "R",
+          "columns": [
+            "id_autor"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_prv_politica",
+          "kind": "R",
+          "columns": [
+            "id_politica"
+          ],
+          "reference": {
+            "table": "politica_reserva",
+            "columns": [
+              "id_politica"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_politica_reserva_version",
+          "kind": "P",
+          "columns": [
+            "id_politica_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_prv_num",
+          "kind": "U",
+          "columns": [
+            "id_politica",
+            "num_version"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_prv_par",
+          "kind": "U",
+          "columns": [
+            "id_politica",
+            "id_politica_version"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "recurso_protegido",
+      "columns": [
+        {
+          "name": "id_recurso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_recurso_padre",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo_tipo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clasificacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa_persona",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_documento",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo_campo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_recurso_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'CERRADO'))"
+        },
+        {
+          "name": "ck_recurso_refs",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "( (codigo_tipo = 'CAUSA' AND id_recurso_padre IS NULL AND id_causa_persona IS NULL AND id_documento IS NULL) OR (codigo_tipo = 'DOCUMENTO' AND id_documento IS NOT NULL AND id_causa_persona IS NULL) OR (codigo_tipo = 'PERSONA' AND id_causa_persona IS NOT NULL AND id_documento IS NULL) OR (codigo_tipo NOT IN ('CAUSA', 'DOCUMENTO', 'PERSONA')) )"
+        },
+        {
+          "name": "fk_recurso_causa",
+          "kind": "R",
+          "columns": [
+            "id_causa"
+          ],
+          "reference": {
+            "table": "causa",
+            "columns": [
+              "id_causa"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_recurso_clasificacion",
+          "kind": "R",
+          "columns": [
+            "id_clasificacion"
+          ],
+          "reference": {
+            "table": "clasificacion_seguridad",
+            "columns": [
+              "id_clasificacion"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_recurso_documento",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_documento"
+          ],
+          "reference": {
+            "table": "documento",
+            "columns": [
+              "id_causa",
+              "id_documento"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_recurso_padre",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_recurso_padre"
+          ],
+          "reference": {
+            "table": "recurso_protegido",
+            "columns": [
+              "id_causa",
+              "id_recurso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_recurso_participacion",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_causa_persona"
+          ],
+          "reference": {
+            "table": "causa_persona",
+            "columns": [
+              "id_causa",
+              "id_causa_persona"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_recurso_tipo",
+          "kind": "R",
+          "columns": [
+            "codigo_tipo"
+          ],
+          "reference": {
+            "table": "tipo_recurso",
+            "columns": [
+              "codigo"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_recurso_protegido",
+          "kind": "P",
+          "columns": [
+            "id_recurso"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_recurso_en_causa",
+          "kind": "U",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "regla_acceso",
+      "columns": [
+        {
+          "name": "id_regla",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_politica_version",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_recurso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo_destinatario",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_usuario",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_rol",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_grupo",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_ambito",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "efecto",
+          "type": "VARCHAR2",
+          "length": 10,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "heredable",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "revocado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "otorgante",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "revocante",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_regla_anterior",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ra_destinatario",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "( (tipo_destinatario = 'USUARIO' AND id_usuario IS NOT NULL AND id_rol IS NULL AND id_tribunal IS NULL AND id_grupo IS NULL) OR (tipo_destinatario = 'ROL' AND id_rol IS NOT NULL AND id_usuario IS NULL AND id_tribunal IS NULL AND id_grupo IS NULL) OR (tipo_destinatario = 'TRIBUNAL' AND id_tribunal IS NOT NULL AND id_usuario IS NULL AND id_rol IS NULL AND id_grupo IS NULL) OR (tipo_destinatario = 'GRUPO' AND id_grupo IS NOT NULL AND id_usuario IS NULL AND id_rol IS NULL AND id_tribunal IS NULL) OR (tipo_destinatario = 'TODOS' AND id_usuario IS NULL AND id_rol IS NULL AND id_tribunal IS NULL AND id_grupo IS NULL) )"
+        },
+        {
+          "name": "ck_ra_efecto",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(efecto IN ('ALLOW', 'DENY'))"
+        },
+        {
+          "name": "ck_ra_heredable",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(heredable IN (0, 1))"
+        },
+        {
+          "name": "ck_ra_motivo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))"
+        },
+        {
+          "name": "ck_ra_origen",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(id_recurso IS NOT NULL OR id_politica_version IS NOT NULL)"
+        },
+        {
+          "name": "ck_ra_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_ra_ambito",
+          "kind": "R",
+          "columns": [
+            "id_ambito"
+          ],
+          "reference": {
+            "table": "ambito",
+            "columns": [
+              "id_ambito"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_anterior",
+          "kind": "R",
+          "columns": [
+            "id_regla_anterior"
+          ],
+          "reference": {
+            "table": "regla_acceso",
+            "columns": [
+              "id_regla"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_grupo",
+          "kind": "R",
+          "columns": [
+            "id_grupo"
+          ],
+          "reference": {
+            "table": "grupo",
+            "columns": [
+              "id_grupo"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_otorgante",
+          "kind": "R",
+          "columns": [
+            "otorgante"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_politica",
+          "kind": "R",
+          "columns": [
+            "id_politica_version"
+          ],
+          "reference": {
+            "table": "politica_reserva_version",
+            "columns": [
+              "id_politica_version"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_recurso",
+          "kind": "R",
+          "columns": [
+            "id_causa",
+            "id_recurso"
+          ],
+          "reference": {
+            "table": "recurso_protegido",
+            "columns": [
+              "id_causa",
+              "id_recurso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_revocante",
+          "kind": "R",
+          "columns": [
+            "revocante"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_rol",
+          "kind": "R",
+          "columns": [
+            "id_rol"
+          ],
+          "reference": {
+            "table": "rol",
+            "columns": [
+              "id_rol"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_tribunal",
+          "kind": "R",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": {
+            "table": "tribunal",
+            "columns": [
+              "id_tribunal"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ra_usuario",
+          "kind": "R",
+          "columns": [
+            "id_usuario"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_regla_acceso",
+          "kind": "P",
+          "columns": [
+            "id_regla"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "regla_acceso_condicion",
+      "columns": [
+        {
+          "name": "id_regla_condicion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_regla",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "tipo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operador",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "valor",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "composicion",
+          "type": "VARCHAR2",
+          "length": 10,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_rac_composicion",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(composicion IN ('AND', 'OR'))"
+        },
+        {
+          "name": "ck_rac_operador",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(operador IN ('IGUAL', 'DISTINTO', 'VIGENTE'))"
+        },
+        {
+          "name": "fk_rac_regla",
+          "kind": "R",
+          "columns": [
+            "id_regla"
+          ],
+          "reference": {
+            "table": "regla_acceso",
+            "columns": [
+              "id_regla"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_regla_acceso_condicion",
+          "kind": "P",
+          "columns": [
+            "id_regla_condicion"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "regla_acceso_permiso",
+      "columns": [
+        {
+          "name": "id_regla",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_permiso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "fk_rap_permiso",
+          "kind": "R",
+          "columns": [
+            "id_permiso"
+          ],
+          "reference": {
+            "table": "permiso",
+            "columns": [
+              "id_permiso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_rap_regla",
+          "kind": "R",
+          "columns": [
+            "id_regla"
+          ],
+          "reference": {
+            "table": "regla_acceso",
+            "columns": [
+              "id_regla"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_regla_permiso",
+          "kind": "P",
+          "columns": [
+            "id_regla",
+            "id_permiso"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "respaldo_recuperacion",
+      "columns": [
+        {
+          "name": "id_respaldo",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inventario",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "hash_manifiesto",
+          "type": "RAW",
+          "length": 32,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_esquema",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "version_clave",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "rpo_minutos",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "rto_minutos",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "verificado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_rr_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('REGISTRADO', 'VERIFICADO', 'RECHAZADO'))"
+        },
+        {
+          "name": "pk_respaldo_recuperacion",
+          "kind": "P",
+          "columns": [
+            "id_respaldo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "rol",
+      "columns": [
+        {
+          "name": "id_rol",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "nombre",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_rol_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'RETIRADO'))"
+        },
+        {
+          "name": "pk_rol",
+          "kind": "P",
+          "columns": [
+            "id_rol"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_rol_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "rol_permiso",
+      "columns": [
+        {
+          "name": "id_rol_permiso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_rol",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_permiso",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "asignador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_rp_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_rp_asignador",
+          "kind": "R",
+          "columns": [
+            "asignador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_rp_permiso",
+          "kind": "R",
+          "columns": [
+            "id_permiso"
+          ],
+          "reference": {
+            "table": "permiso",
+            "columns": [
+              "id_permiso"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_rp_rol",
+          "kind": "R",
+          "columns": [
+            "id_rol"
+          ],
+          "reference": {
+            "table": "rol",
+            "columns": [
+              "id_rol"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_rol_permiso",
+          "kind": "P",
+          "columns": [
+            "id_rol_permiso"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "security_revision",
+      "columns": [
+        {
+          "name": "id_control",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "generacion",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_revision",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "actualizado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operacion",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_sr_fila",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(id_control = 1)"
+        },
+        {
+          "name": "ck_sr_numeros",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(generacion > 0 AND num_revision >= 0)"
+        },
+        {
+          "name": "pk_security_revision",
+          "kind": "P",
+          "columns": [
+            "id_control"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "solicitud_aprobacion",
+      "columns": [
+        {
+          "name": "id_aprobacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_solicitud",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_aprobador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "decision",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "hash_version",
+          "type": "RAW",
+          "length": 32,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_version",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "decidido_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "motivo_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_sa_decision",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(decision IN ('APROBADA', 'RECHAZADA'))"
+        },
+        {
+          "name": "ck_sa_motivo",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))"
+        },
+        {
+          "name": "fk_sa_aprobador",
+          "kind": "R",
+          "columns": [
+            "id_aprobador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_sa_solicitud",
+          "kind": "R",
+          "columns": [
+            "id_solicitud"
+          ],
+          "reference": {
+            "table": "solicitud_seguridad",
+            "columns": [
+              "id_solicitud"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_solicitud_aprobacion",
+          "kind": "P",
+          "columns": [
+            "id_aprobacion"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "solicitud_seguridad",
+      "columns": [
+        {
+          "name": "id_solicitud",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_solicitante",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operacion",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "payload_cifrado",
+          "type": "BLOB",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "payload_nonce",
+          "type": "RAW",
+          "length": 12,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "hash_canonico",
+          "type": "RAW",
+          "length": 32,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "expira_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "num_revision",
+          "type": "NUMBER",
+          "length": null,
+          "precision": 19,
+          "scale": 0,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "resultado",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "idempotency_key",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_clave",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ss_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('PENDIENTE', 'APROBADA', 'RECHAZADA', 'EJECUTADA', 'EXPIRADA'))"
+        },
+        {
+          "name": "fk_ss_clave",
+          "kind": "R",
+          "columns": [
+            "id_clave"
+          ],
+          "reference": {
+            "table": "clave_referencia",
+            "columns": [
+              "id_clave"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ss_solicitante",
+          "kind": "R",
+          "columns": [
+            "id_solicitante"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_solicitud_seguridad",
+          "kind": "P",
+          "columns": [
+            "id_solicitud"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_solicitud_idempotencia",
+          "kind": "U",
+          "columns": [
+            "idempotency_key"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "tipo_causa",
+      "columns": [
+        {
+          "name": "id_tipo_causa",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "fk_tipo_causa_competencia",
+          "kind": "R",
+          "columns": [
+            "id_competencia"
+          ],
+          "reference": {
+            "table": "competencia",
+            "columns": [
+              "id_competencia"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_tipo_causa",
+          "kind": "P",
+          "columns": [
+            "id_tipo_causa"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_tipo_causa_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "tipo_participacion",
+      "columns": [
+        {
+          "name": "id_tipo_participacion",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "pk_tipo_participacion",
+          "kind": "P",
+          "columns": [
+            "id_tipo_participacion"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_tipo_participacion_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "tipo_recurso",
+      "columns": [
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo_padre",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "fk_tipo_recurso_padre",
+          "kind": "R",
+          "columns": [
+            "codigo_padre"
+          ],
+          "reference": {
+            "table": "tipo_recurso",
+            "columns": [
+              "codigo"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_tipo_recurso",
+          "kind": "P",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "tribunal",
+      "columns": [
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "codigo",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "descripcion",
+          "type": "VARCHAR2",
+          "length": 400,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_tribunal_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'RETIRADO'))"
+        },
+        {
+          "name": "pk_tribunal",
+          "kind": "P",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_tribunal_codigo",
+          "kind": "U",
+          "columns": [
+            "codigo"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "tribunal_competencia",
+      "columns": [
+        {
+          "name": "id_tribunal_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_competencia",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "asignador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_tc_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_tc_asignador",
+          "kind": "R",
+          "columns": [
+            "asignador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_tc_competencia",
+          "kind": "R",
+          "columns": [
+            "id_competencia"
+          ],
+          "reference": {
+            "table": "competencia",
+            "columns": [
+              "id_competencia"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_tc_tribunal",
+          "kind": "R",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": {
+            "table": "tribunal",
+            "columns": [
+              "id_tribunal"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_tribunal_competencia",
+          "kind": "P",
+          "columns": [
+            "id_tribunal_competencia"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "usuario",
+      "columns": [
+        {
+          "name": "id_usuario",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "proveedor",
+          "type": "VARCHAR2",
+          "length": 100,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "subject",
+          "type": "VARCHAR2",
+          "length": 200,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "estado",
+          "type": "VARCHAR2",
+          "length": 20,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "creado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "cerrado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_usuario_cierre",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(cerrado_en IS NULL OR cerrado_en >= creado_en)"
+        },
+        {
+          "name": "ck_usuario_estado",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(estado IN ('ACTIVO', 'SUSPENDIDO', 'CERRADO', 'SISTEMA'))"
+        },
+        {
+          "name": "pk_usuario",
+          "kind": "P",
+          "columns": [
+            "id_usuario"
+          ],
+          "reference": null,
+          "check": null
+        },
+        {
+          "name": "uk_usuario_identidad",
+          "kind": "U",
+          "columns": [
+            "proveedor",
+            "subject"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "usuario_rol",
+      "columns": [
+        {
+          "name": "id_usuario_rol",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_usuario",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_rol",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_ambito",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "revocado_en",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "asignador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ur_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_ur_ambito",
+          "kind": "R",
+          "columns": [
+            "id_ambito"
+          ],
+          "reference": {
+            "table": "ambito",
+            "columns": [
+              "id_ambito"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ur_asignador",
+          "kind": "R",
+          "columns": [
+            "asignador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ur_rol",
+          "kind": "R",
+          "columns": [
+            "id_rol"
+          ],
+          "reference": {
+            "table": "rol",
+            "columns": [
+              "id_rol"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ur_usuario",
+          "kind": "R",
+          "columns": [
+            "id_usuario"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_usuario_rol",
+          "kind": "P",
+          "columns": [
+            "id_usuario_rol"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "usuario_tribunal",
+      "columns": [
+        {
+          "name": "id_usuario_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_usuario",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "id_tribunal",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "inicio",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "fin",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "length": null,
+          "precision": 6,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "asignador",
+          "type": "RAW",
+          "length": 16,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ck_ut_vigencia",
+          "kind": "C",
+          "columns": [],
+          "reference": null,
+          "check": "(fin IS NULL OR fin > inicio)"
+        },
+        {
+          "name": "fk_ut_asignador",
+          "kind": "R",
+          "columns": [
+            "asignador"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ut_tribunal",
+          "kind": "R",
+          "columns": [
+            "id_tribunal"
+          ],
+          "reference": {
+            "table": "tribunal",
+            "columns": [
+              "id_tribunal"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "fk_ut_usuario",
+          "kind": "R",
+          "columns": [
+            "id_usuario"
+          ],
+          "reference": {
+            "table": "usuario",
+            "columns": [
+              "id_usuario"
+            ]
+          },
+          "check": null
+        },
+        {
+          "name": "pk_usuario_tribunal",
+          "kind": "P",
+          "columns": [
+            "id_usuario_tribunal"
+          ],
+          "reference": null,
+          "check": null
+        }
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "name": "ix_causa_persona_par",
+      "unique": false,
+      "table": "causa_persona",
+      "expression": "id_causa, id_persona"
+    },
+    {
+      "name": "ix_causa_version_ubicacion",
+      "unique": false,
+      "table": "causa_version",
+      "expression": "id_tribunal, id_competencia, id_estado_causa"
+    },
+    {
+      "name": "ix_grupo_usuario_busqueda",
+      "unique": false,
+      "table": "grupo_usuario",
+      "expression": "id_usuario, id_grupo"
+    },
+    {
+      "name": "ix_indice_ciego_hmac",
+      "unique": false,
+      "table": "indice_ciego",
+      "expression": "campo, id_clave, version_clave, version_normalizacion, hmac"
+    },
+    {
+      "name": "ix_recurso_padre",
+      "unique": false,
+      "table": "recurso_protegido",
+      "expression": "id_causa, id_recurso_padre"
+    },
+    {
+      "name": "ix_regla_politica_destinatario",
+      "unique": false,
+      "table": "regla_acceso",
+      "expression": "id_politica_version, tipo_destinatario"
+    },
+    {
+      "name": "ix_regla_recurso_efecto",
+      "unique": false,
+      "table": "regla_acceso",
+      "expression": "id_recurso, efecto"
+    },
+    {
+      "name": "ix_rol_permiso_busqueda",
+      "unique": false,
+      "table": "rol_permiso",
+      "expression": "id_rol, id_permiso"
+    },
+    {
+      "name": "ix_usuario_rol_busqueda",
+      "unique": false,
+      "table": "usuario_rol",
+      "expression": "id_usuario, id_rol, id_ambito"
+    },
+    {
+      "name": "ix_usuario_tribunal_busqueda",
+      "unique": false,
+      "table": "usuario_tribunal",
+      "expression": "id_usuario, id_tribunal"
+    },
+    {
+      "name": "ux_grupo_usuario_abierto",
+      "unique": true,
+      "table": "grupo_usuario",
+      "expression": "CASE WHEN fin IS NULL THEN id_grupo END, CASE WHEN fin IS NULL THEN id_usuario END"
+    },
+    {
+      "name": "ux_recurso_una_raiz",
+      "unique": true,
+      "table": "recurso_protegido",
+      "expression": "CASE WHEN id_recurso_padre IS NULL THEN id_causa END"
+    },
+    {
+      "name": "ux_rol_permiso_abierto",
+      "unique": true,
+      "table": "rol_permiso",
+      "expression": "CASE WHEN fin IS NULL THEN id_rol END, CASE WHEN fin IS NULL THEN id_permiso END"
+    },
+    {
+      "name": "ux_tc_abierta",
+      "unique": true,
+      "table": "tribunal_competencia",
+      "expression": "CASE WHEN fin IS NULL THEN id_tribunal END, CASE WHEN fin IS NULL THEN id_competencia END"
+    },
+    {
+      "name": "ux_usuario_rol_abierto",
+      "unique": true,
+      "table": "usuario_rol",
+      "expression": "CASE WHEN fin IS NULL AND revocado_en IS NULL THEN id_usuario END, CASE WHEN fin IS NULL AND revocado_en IS NULL THEN id_rol END, CASE WHEN fin IS NULL AND revocado_en IS NULL THEN id_ambito END"
+    },
+    {
+      "name": "ux_usuario_tribunal_abierto",
+      "unique": true,
+      "table": "usuario_tribunal",
+      "expression": "CASE WHEN fin IS NULL THEN id_usuario END, CASE WHEN fin IS NULL THEN id_tribunal END"
+    }
+  ]
+}

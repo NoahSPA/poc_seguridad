@@ -18,3 +18,7 @@
 !observatory/src/**
 !observatory/scripts/
 !observatory/scripts/**
+!docs/
+!docs/auditoria-seguridad/
+!docs/auditoria-seguridad/data/
+!docs/auditoria-seguridad/data/**

@@ -1,0 +1,184 @@
+[
+  {
+    "fingerprint": "d2e4b0310ed0153435bb74acbaf653a859642c4d5f7aa17533a8811a16f3fe20",
+    "previousFingerprint": null,
+    "recordedAt": "2026-12-16T13:01:19.853Z",
+    "revision": "aafc199",
+    "author": null,
+    "justification": "Diferencia estructural entre el modelo publicado y el DDL versionado.",
+    "events": [
+      {
+        "kind": "tabla_creada",
+        "table": "ambito"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "autoridad_delegacion"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "causa_persona_version"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "causa_persona"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "causa_version"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "causa"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "clasificacion_seguridad"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "clave_referencia"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "competencia"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "delegacion_permiso"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "documento_version"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "documento"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "estado_causa"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "grupo_usuario"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "grupo"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "historial_seguridad"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "indice_ciego"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "operacion_criptografica"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "permiso"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "persona_version"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "persona"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "politica_alcance"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "politica_aprobacion"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "politica_reserva_version"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "politica_reserva"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "recurso_protegido"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "regla_acceso_condicion"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "regla_acceso_permiso"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "regla_acceso"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "respaldo_recuperacion"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "rol_permiso"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "rol"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "security_revision"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "solicitud_aprobacion"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "solicitud_seguridad"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "tipo_causa"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "tipo_participacion"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "tipo_recurso"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "tribunal_competencia"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "tribunal"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "usuario_rol"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "usuario_tribunal"
+      },
+      {
+        "kind": "tabla_creada",
+        "table": "usuario"
+      }
+    ]
+  }
+]

@@ -86,6 +86,10 @@ class AuditIntegrationTest {
     private static final String AUDITOR_PASSWORD = UUID.randomUUID().toString();
     private static final String CIVIL_PASSWORD = UUID.randomUUID().toString();
     private static final String LABOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String SEGURIDAD_PASSWORD = UUID.randomUUID().toString();
+    private static final String TRIBUNAL_PASSWORD = UUID.randomUUID().toString();
+    private static final String INGRESADOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String TRAMITADOR_PASSWORD = UUID.randomUUID().toString();
     private static final String OWNER_PASSWORD = UUID.randomUUID().toString();
     private static final String WRITER_PASSWORD = UUID.randomUUID().toString();
     private static final String READER_PASSWORD = UUID.randomUUID().toString();
@@ -139,6 +143,14 @@ class AuditIntegrationTest {
         properties.add("POC_RESERVED_CIVIL_TOTP_SECRET", () -> cl.unijud.poc.shareds.security.SyntheticTotp.CIVIL);
         properties.add("POC_RESERVED_LABOR_PASSWORD", () -> LABOR_PASSWORD);
         properties.add("POC_RESERVED_LABOR_TOTP_SECRET", () -> cl.unijud.poc.shareds.security.SyntheticTotp.LABOR);
+        properties.add("POC_SEGURIDAD_PASSWORD", () -> SEGURIDAD_PASSWORD);
+        properties.add("POC_TRIBUNAL_PASSWORD", () -> TRIBUNAL_PASSWORD);
+        properties.add("POC_INGRESADOR_PASSWORD", () -> INGRESADOR_PASSWORD);
+        properties.add("POC_TRAMITADOR_PASSWORD", () -> TRAMITADOR_PASSWORD);
+        properties.add("POC_SEGURIDAD_TOTP_SECRET", () -> cl.unijud.poc.shareds.security.SyntheticTotp.SEGURIDAD);
+        properties.add("POC_TRIBUNAL_TOTP_SECRET", () -> cl.unijud.poc.shareds.security.SyntheticTotp.TRIBUNAL);
+        properties.add("POC_INGRESADOR_TOTP_SECRET", () -> cl.unijud.poc.shareds.security.SyntheticTotp.INGRESADOR);
+        properties.add("POC_TRAMITADOR_TOTP_SECRET", () -> cl.unijud.poc.shareds.security.SyntheticTotp.TRAMITADOR);
         properties.add("POC_ACTIVE_KEK_VERSION", () -> "V1");
         properties.add("POC_KEK_V1", () -> fixtureKey);
         if (System.getenv("UNIJUD_B08_RESULTS") != null) {
@@ -215,12 +227,12 @@ class AuditIntegrationTest {
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("bitácora al iniciar");
 
         var owner = database(AuditDatabase.OWNER, OWNER_PASSWORD);
-        owner.sql("REVOKE INSERT ON evento_auditoria FROM AUDIT_WRITER").update();
+        owner.sql("REVOKE INSERT ON auditoria_seguridad FROM AUDIT_WRITER").update();
         try {
             assertThatThrownBy(() -> new AuditStorage("", databasePath(), WRITER_PASSWORD, READER_PASSWORD, true))
                     .isInstanceOf(IllegalStateException.class).hasMessageContaining("bitácora al iniciar");
         } finally {
-            owner.sql("GRANT INSERT ON evento_auditoria TO AUDIT_WRITER").update();
+            owner.sql("GRANT INSERT ON auditoria_seguridad TO AUDIT_WRITER").update();
         }
     }
 
@@ -421,7 +433,7 @@ class AuditIntegrationTest {
         assertThat(delivery.headers().firstValue("Content-Disposition")).hasValue("attachment; filename=\"documento-sintetico.txt\"");
 
         String filters = "?usuario=lector-civil&desde=" + encode(from) + "&hasta=" + encode(fixtureNow.get().plusSeconds(10).toString())
-                + "&ip=127.0.0.1&dispositivo=equipo-civil-sintetico&accion=RESERVED_CONTENT_ACCESS"
+                + "&accion=RESERVED_CONTENT_ACCESS"
                 + "&resultado=RELEASE_AUTHORIZED&limite=1";
         var search = get(SEARCH + filters, auditor);
         assertThat(search.statusCode()).isEqualTo(200);
@@ -431,11 +443,11 @@ class AuditIntegrationTest {
         assertThat(events.length()).isEqualTo(1);
         var event = events.getJSONObject(0);
         assertThat(event.getString("solicitudId")).isEqualTo(requestId(delivery));
-        assertThat(event.getString("dispositivoRef")).isEqualTo("equipo-civil-sintetico");
-        assertThat(event.getString("ip")).isEqualTo("127.0.0.1");
-        assertThat(event.getString("agente")).isEqualTo("Java/21");
-        assertThat(reader.contains(event.getString("sesionRef"))).isFalse();
-        assertThat(event.getString("recurso")).isEqualTo("C-310-2026");
+        assertThat(event.isNull("dispositivoRef")).isTrue();
+        assertThat(event.isNull("ip")).isTrue();
+        assertThat(event.isNull("agente")).isTrue();
+        assertThat(event.isNull("sesionRef")).isTrue();
+        assertThat(event.isNull("recurso")).isTrue();
         assertThat(eventCount(requestId(search), "AUDIT_QUERY_EXECUTED", "COMPLETED")).isEqualTo(1);
         assertThat(eventCount(requestId(delivery), "RESERVED_CONTENT_ACCESS", "RELEASE_AUTHORIZED")).isEqualTo(1);
 
@@ -457,7 +469,7 @@ class AuditIntegrationTest {
         assertThat(delivered.body()).isNotBlank();
 
         var administrator = database(AuditDatabase.OWNER, OWNER_PASSWORD);
-        administrator.sql("REVOKE INSERT ON evento_auditoria FROM AUDIT_WRITER").update();
+        administrator.sql("REVOKE INSERT ON auditoria_seguridad FROM AUDIT_WRITER").update();
         try {
             var blocked = get(CONTENT, reader);
             assertEmpty(blocked, 503);
@@ -474,7 +486,7 @@ class AuditIntegrationTest {
                         .isTrue();
             }
         } finally {
-            administrator.sql("GRANT INSERT ON evento_auditoria TO AUDIT_WRITER").update();
+            administrator.sql("GRANT INSERT ON auditoria_seguridad TO AUDIT_WRITER").update();
         }
 
         var restored = get(CONTENT, reader);
@@ -493,12 +505,12 @@ class AuditIntegrationTest {
         String auditor = login("auditor-demo", AUDITOR_PASSWORD);
         var administrator = database(AuditDatabase.OWNER, OWNER_PASSWORD);
         HttpResponse<String> blocked;
-        administrator.sql("REVOKE SELECT ON evento_auditoria FROM AUDIT_READER").update();
+        administrator.sql("REVOKE SELECT ON auditoria_seguridad FROM AUDIT_READER").update();
         try {
             blocked = get(SEARCH, auditor);
             assertEmpty(blocked, 503);
         } finally {
-            administrator.sql("GRANT SELECT ON evento_auditoria TO AUDIT_READER").update();
+            administrator.sql("GRANT SELECT ON auditoria_seguridad TO AUDIT_READER").update();
         }
         assertThat(eventCount(requestId(blocked), "AUDIT_QUERY_EXECUTED", "UNAVAILABLE")).isEqualTo(1);
     }
@@ -525,13 +537,13 @@ class AuditIntegrationTest {
                         """).query(String.class).list()).isNotEmpty().containsOnly("0");
         var writer = auditStorage.writer();
         var reader = auditStorage.reader();
-        assertThatThrownBy(() -> writer.sql("SELECT COUNT(*) FROM evento_auditoria").query(Long.class).single())
+        assertThatThrownBy(() -> writer.sql("SELECT COUNT(*) FROM auditoria_seguridad").query(Long.class).single())
                 .isInstanceOf(org.springframework.dao.DataAccessException.class);
-        assertThatThrownBy(() -> writer.sql("UPDATE evento_auditoria SET resultado = 'DENIED' WHERE 1 = 0").update())
+        assertThatThrownBy(() -> writer.sql("UPDATE auditoria_seguridad SET resultado = 'DENIED' WHERE 1 = 0").update())
                 .isInstanceOf(org.springframework.dao.DataAccessException.class);
-        assertThatThrownBy(() -> writer.sql("DELETE FROM evento_auditoria WHERE 1 = 0").update())
+        assertThatThrownBy(() -> writer.sql("DELETE FROM auditoria_seguridad WHERE 1 = 0").update())
                 .isInstanceOf(org.springframework.dao.DataAccessException.class);
-        assertThatThrownBy(() -> reader.sql("INSERT INTO evento_auditoria SELECT * FROM evento_auditoria WHERE 1 = 0").update())
+        assertThatThrownBy(() -> reader.sql("INSERT INTO auditoria_seguridad SELECT * FROM auditoria_seguridad WHERE 1 = 0").update())
                 .isInstanceOf(org.springframework.dao.DataAccessException.class);
     }
 
@@ -724,18 +736,18 @@ class AuditIntegrationTest {
         String grantor = login("lector-civil", CIVIL_PASSWORD);
         var owner = database(AuditDatabase.OWNER, OWNER_PASSWORD);
         long original = owner.sql("SELECT COUNT(*) FROM delegacion_causa").query(Long.class).single();
-        owner.sql("REVOKE INSERT ON evento_auditoria FROM AUDIT_WRITER").update();
+        owner.sql("REVOKE INSERT ON auditoria_seguridad FROM AUDIT_WRITER").update();
         try {
             assertEmpty(create(grantor, CIVIL_CASE, "consulta-demo", 30), 503);
             assertThat(owner.sql("SELECT COUNT(*) FROM delegacion_causa").query(Long.class).single()).isEqualTo(original);
             assertEmpty(get(RESERVED_CASE + CIVIL_CASE, beneficiary), 403);
         } finally {
-            owner.sql("GRANT INSERT ON evento_auditoria TO AUDIT_WRITER").update();
+            owner.sql("GRANT INSERT ON auditoria_seguridad TO AUDIT_WRITER").update();
         }
 
         var grant = receipt(create(grantor, CIVIL_CASE, "consulta-demo", 30));
         var id = grant.getString("id");
-        owner.sql("REVOKE INSERT ON evento_auditoria FROM AUDIT_WRITER").update();
+        owner.sql("REVOKE INSERT ON auditoria_seguridad FROM AUDIT_WRITER").update();
         try {
             assertEmpty(mutation(revocation(grant), grantor, null), 503);
             assertThat(owner.sql("SELECT COUNT(*) FROM revocacion_delegacion WHERE delegacion_id = :id")
@@ -743,7 +755,7 @@ class AuditIntegrationTest {
             assertThat(get(RESERVED_CASE + CIVIL_CASE, beneficiary).statusCode()).isEqualTo(200);
             assertThat(grantEventCount(id, "GRANT_REVOKED")).isZero();
         } finally {
-            owner.sql("GRANT INSERT ON evento_auditoria TO AUDIT_WRITER").update();
+            owner.sql("GRANT INSERT ON auditoria_seguridad TO AUDIT_WRITER").update();
         }
         assertEmpty(mutation(revocation(grant), grantor, null), 204);
         assertThat(grantEventCount(id, "GRANT_REVOKED")).isEqualTo(1);
@@ -793,7 +805,7 @@ class AuditIntegrationTest {
 
     private long grantEventCount(String id, String action) {
         return database(AuditDatabase.READER, READER_PASSWORD).sql("""
-                        SELECT COUNT(*) FROM evento_auditoria WHERE delegacion_id = :id AND accion = :action
+                        SELECT COUNT(*) FROM auditoria_seguridad WHERE decision_id = :id AND accion = :action
                         """).param("id", UUID.fromString(id)).param("action", action).query(Long.class).single();
     }
 
@@ -835,10 +847,10 @@ class AuditIntegrationTest {
 
     private long eventCount(String requestId, String action, String outcome) {
         return database(AuditDatabase.READER, READER_PASSWORD).sql("""
-                        SELECT COUNT(*) FROM evento_auditoria
-                        WHERE solicitud_id = :request AND accion = :action AND resultado = :outcome
+                        SELECT COUNT(*) FROM auditoria_seguridad
+                        WHERE correlacion = :request AND accion = :action AND motivo LIKE :outcome
                         """)
-                .param("request", UUID.fromString(requestId)).param("action", action).param("outcome", outcome)
+                .param("request", UUID.fromString(requestId)).param("action", action).param("outcome", outcome + "%")
                 .query(Long.class).single();
     }
 

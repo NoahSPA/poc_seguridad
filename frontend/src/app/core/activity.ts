@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { finalize, Observable, switchMap } from 'rxjs';
 import { AccountProfile, Attempt, CsrfToken } from './models';
 
@@ -8,6 +9,7 @@ const SESSION = '/api/v1/sesion';
 @Injectable({ providedIn: 'root' })
 export class Activity {
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
   private attemptSeq = 0;
   private profileRequest = 0;
 
@@ -19,13 +21,15 @@ export class Activity {
   readonly evidence = signal<Attempt[]>([]);
   readonly profile = signal<AccountProfile | null>(null);
   readonly profileMissing = signal(false);
-  label = 'Pública';
+  label = 'Consulta';
 
   constructor() {
     this.http.get<void>(SESSION).subscribe({
       next: () => {
         this.session.set('signedIn');
         this.loadProfile();
+        const path = this.router.url.replace(/^\//, '').split('?')[0];
+        if (path.length === 0 || path === 'consulta') void this.router.navigateByUrl('/inicio');
       },
       error: (error: HttpErrorResponse) => {
         this.session.set('signedOut');
@@ -47,7 +51,12 @@ export class Activity {
     );
   }
 
-  run<T>(source: Observable<T>, onOk: (value: T) => void, denied: string, missing = 'No hay un recurso para ese dato.', clear: () => void = () => undefined): void {
+  /**
+   * Propósito: ejecutar una prueba y mostrar el resultado en la pantalla.
+   * Detalle: espera la respuesta y elige el texto según 403, 404 o 409.
+   * Observación: el texto de 409 queda en el RIT salvo que la pantalla pase otro.
+   */
+  run<T>(source: Observable<T>, onOk: (value: T) => void, denied: string, missing = 'No hay un recurso para ese dato.', clear: () => void = () => undefined, conflict = 'Ese RIT ya está registrado.'): void {
     if (!this.canRun()) return;
     this.pending.set(true);
     this.message.set('');
@@ -55,7 +64,7 @@ export class Activity {
     source.pipe(finalize(() => this.pending.set(false))).subscribe({
       next: onOk,
       error: (error: unknown) => {
-        if (error instanceof HttpErrorResponse) this.fail(error, denied, missing);
+        if (error instanceof HttpErrorResponse) this.fail(error, denied, missing, conflict);
         else this.note(0, 'No se pudo firmar el desafío.');
       },
     });
@@ -66,6 +75,11 @@ export class Activity {
     this.note(status, text);
   }
 
+  /**
+   * Propósito: abrir la sesión y mostrar la cuenta antes que una prueba.
+   * Detalle: envía usuario, clave y código, carga el perfil y abre Inicio.
+   * Observación: un rechazo no navega y deja el aviso que entrega el formulario.
+   */
   signIn(body: HttpParams, onFailure: (error: HttpErrorResponse) => void): void {
     this.authMessage.set('');
     this.authPending.set(true);
@@ -74,6 +88,7 @@ export class Activity {
         this.authMessage.set('');
         this.session.set('signedIn');
         this.loadProfile();
+        void this.router.navigateByUrl('/inicio');
       },
       error: onFailure,
     });
@@ -97,7 +112,12 @@ export class Activity {
     this.evidence.update((items) => [entry, ...items].slice(0, 20));
   }
 
-  private fail(error: HttpErrorResponse, denied: string, missing: string): void {
+  /**
+   * Propósito: traducir el error HTTP al aviso de la pantalla.
+   * Detalle: usa el texto de la prueba para 403, 404 y 409, y cierra la sesión en 401.
+   * Observación: el 409 de causas sigue diciendo que el RIT ya está registrado.
+   */
+  private fail(error: HttpErrorResponse, denied: string, missing: string, conflict: string): void {
     if (error.status === 401) {
       this.clearSession('Respuesta 401. La sesión finalizó. Inicia sesión para continuar.');
       return;
@@ -105,13 +125,18 @@ export class Activity {
     const detail = error.status === 403 ? denied
       : error.status === 404 ? missing
         : error.status === 400 ? 'Revisa el formato de los datos.'
-          : error.status === 409 ? 'Ese RIT ya está registrado.'
+          : error.status === 409 ? conflict
             : error.status === 429 ? 'Espera un minuto y vuelve a intentarlo.'
             : error.status === 503 ? 'La operación no está disponible.'
               : 'No se pudo completar.';
     this.done(error.status, detail);
   }
 
+  /**
+   * Propósito: llenar la pantalla con la cuenta que el servidor reconoce.
+   * Detalle: pide el perfil, exige rol y permisos, y guarda tribunal aunque venga vacío.
+   * Observación: un 503 deja el aviso de perfil ausente y no consulta causas.
+   */
   private loadProfile(): void {
     const request = ++this.profileRequest;
     this.profile.set(null);
@@ -137,6 +162,11 @@ export class Activity {
     });
   }
 
+  /**
+   * Propósito: aceptar solo un perfil que la pantalla puede mostrar.
+   * Detalle: exige usuario, rol, propósito y al menos un permiso con nombre, alcance y estado.
+   * Observación: el tribunal puede venir vacío cuando la cuenta no tiene uno asignado.
+   */
   private validProfile(account: AccountProfile): boolean {
     return typeof account?.usuario === 'string' && account.usuario.length > 0
       && typeof account.rol === 'string' && account.rol.length > 0
@@ -148,7 +178,13 @@ export class Activity {
         && typeof item.estado === 'string' && item.estado.length > 0);
   }
 
+  /**
+   * Propósito: dejar la pantalla sin sesión ni restos de la cuenta en el navegador.
+   * Detalle: borra almacenes y cookies legibles, anula el perfil y marca la sesión como cerrada.
+   * Observación: la cookie HttpOnly de sesión la vence el servidor en el logout; este método no la lee.
+   */
   private clearSession(message: string): void {
+    this.forgetBrowser();
     this.profileRequest += 1;
     this.profile.set(null);
     this.profileMissing.set(false);
@@ -156,5 +192,20 @@ export class Activity {
     this.evidence.set([]);
     this.authMessage.set(message);
     this.session.set('signedOut');
+  }
+
+  /**
+   * Propósito: impedir que un cierre de sesión deje datos de la cuenta en el navegador.
+   * Detalle: vacía localStorage y sessionStorage y vence cada cookie que el script puede leer.
+   * Observación: una cookie HttpOnly no aparece en document.cookie y sigue dependiendo del Set-Cookie del servidor.
+   */
+  private forgetBrowser(): void {
+    localStorage.clear();
+    sessionStorage.clear();
+    for (const part of document.cookie.split(';')) {
+      const name = part.split('=')[0]?.trim();
+      if (!name) continue;
+      document.cookie = `${name}=; Max-Age=0; Path=/; Secure; SameSite=Strict`;
+    }
   }
 }

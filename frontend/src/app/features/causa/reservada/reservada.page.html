@@ -1,15 +1,27 @@
-<form class="form-grid" novalidate (submit)="$event.preventDefault(); check()">
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); save()">
   <div>
-    <label for="rit-reservada">RIT de la causa</label>
-    <input id="rit-reservada" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
-      autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
+    <label for="rit-modificar">RIT de la causa</label>
+    <input id="rit-modificar" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
   </div>
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Consultar acceso</button>
+  <div>
+    <label for="estado-modelo">Estado</label>
+    <select id="estado-modelo" [formControl]="estado">
+      <option value="EN_TRAMITE">EN_TRAMITE</option>
+      <option value="TERMINADA">TERMINADA</option>
+    </select>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Modificar causa</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {
     <p class="notice">Ejecutando…</p>
-  } @else if (activity.message()) {
-    <p class="notice">{{ activity.message() }}</p>
+  } @else {
+    @if (activity.message()) {
+      <p class="notice">{{ activity.message() }}</p>
+    }
+    @if (result(); as cause) {
+      <p class="notice">{{ cause.rit }} quedó {{ cause.estado }}.</p>
+    }
   }
 </div>

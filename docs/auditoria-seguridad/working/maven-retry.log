@@ -1,0 +1,278 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24885 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< cl.unijud.poc:unijud-poc >----------------------
+[INFO] Building unijud-poc 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ unijud-poc ---
+[INFO] Copying 17 resources from src\main\resources to target\classes
+[INFO] Copying 18 resources from ..\frontend\dist\unijud\browser to target\classes\static
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ unijud-poc ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ unijud-poc ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ unijud-poc ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ unijud-poc ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cl.unijud.poc.architecture.ModuleBoundariesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in cl.unijud.poc.architecture.ModuleBoundariesTest
+[INFO] Running cl.unijud.poc.PublicCaseIntegrationTest
+16:02:11.258 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.unijud.poc.UnijudApplication for test class cl.unijud.poc.PublicCaseIntegrationTest
+16:02:11.335 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cl.unijud.poc.UnijudApplication for test class cl.unijud.poc.PublicCaseIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-15T16:02:11.755-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] c.unijud.poc.PublicCaseIntegrationTest   : Starting PublicCaseIntegrationTest using Java 25.0.5.1 with PID 26260 (started by joses in C:\Projects\CAPJ\PoC_Seguridad\backend)
+2026-12-15T16:02:11.756-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] c.unijud.poc.PublicCaseIntegrationTest   : The following 1 profile is active: "h2"
+2026-12-15T16:02:13.196-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-15T16:02:13.216-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T16:02:13.216-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-15T16:02:13.294-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1514 ms
+2026-12-15T16:02:13.705-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-15T16:02:14.016-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:unijud user=SA
+2026-12-15T16:02:14.017-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-15T16:02:14.024-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] org.flywaydb.core.FlywayExecutor         : Environment: default
+2026-12-15T16:02:14.025-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:******** (H2 2.4)
+2026-12-15T16:02:14.101-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-15T16:02:14.103-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.016s)
+2026-12-15T16:02:14.109-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-15T16:02:14.133-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-15T16:02:14.138-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - casos publicos sinteticos"
+2026-12-15T16:02:14.150-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - acceso restringido sintetico"
+2026-12-15T16:02:14.158-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - documentos reservados cifrados"
+2026-12-15T16:02:14.167-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - perfiles de auditoria sinteticos"
+2026-12-15T16:02:14.180-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - perfiles simulacion"
+2026-12-15T16:02:14.188-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - registro rit"
+2026-12-15T16:02:14.198-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "PUBLIC", now at version v6 (execution time 00:00.020s)
+2026-12-15T16:02:15.656-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name loginAuthentication
+2026-12-15T16:02:15.828-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-15T16:02:16.216-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52148 (http) with context path '/'
+2026-12-15T16:02:16.224-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] c.unijud.poc.PublicCaseIntegrationTest   : Started PublicCaseIntegrationTest in 4.817 seconds (process running for 6.228)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Projects\CAPJ\PoC_Seguridad\.tools\cache\maven\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T16:02:17.625-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T16:02:17.625-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T16:02:17.626-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.61 s -- in cl.unijud.poc.PublicCaseIntegrationTest
+[INFO] Running cl.unijud.poc.shareds.audit.AuditIntegrationTest
+2026-12-15T16:02:28.707-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.unijud.poc.UnijudApplication for test class cl.unijud.poc.shareds.audit.AuditIntegrationTest
+2026-12-15T16:02:28.710-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.unijud.poc.UnijudApplication for test class cl.unijud.poc.shareds.audit.AuditIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-15T16:02:29.056-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] c.u.p.s.audit.AuditIntegrationTest       : Starting AuditIntegrationTest using Java 25.0.5.1 with PID 26260 (started by joses in C:\Projects\CAPJ\PoC_Seguridad\backend)
+2026-12-15T16:02:29.057-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] c.u.p.s.audit.AuditIntegrationTest       : The following 1 profile is active: "h2"
+2026-12-15T16:02:29.453-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-15T16:02:29.454-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T16:02:29.455-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-15T16:02:29.499-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 439 ms
+2026-12-15T16:02:29.543-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-15T16:02:29.546-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn20: url=jdbc:h2:mem:audit-http user=SA
+2026-12-15T16:02:29.547-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-15T16:02:29.547-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] org.flywaydb.core.FlywayExecutor         : Environment: default
+2026-12-15T16:02:29.547-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:******** (H2 2.4)
+2026-12-15T16:02:29.565-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-15T16:02:29.566-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.008s)
+2026-12-15T16:02:29.568-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-15T16:02:29.576-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-15T16:02:29.586-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - casos publicos sinteticos"
+2026-12-15T16:02:29.599-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - acceso restringido sintetico"
+2026-12-15T16:02:29.611-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - documentos reservados cifrados"
+2026-12-15T16:02:29.623-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - perfiles de auditoria sinteticos"
+2026-12-15T16:02:29.638-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - perfiles simulacion"
+2026-12-15T16:02:29.649-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - registro rit"
+2026-12-15T16:02:29.656-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "PUBLIC", now at version v6 (execution time 00:00.024s)
+2026-12-15T16:02:31.571-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name loginAuthentication
+2026-12-15T16:02:31.591-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-15T16:02:31.636-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52648 (http) with context path '/'
+2026-12-15T16:02:31.639-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] c.u.p.s.audit.AuditIntegrationTest       : Started AuditIntegrationTest in 2.925 seconds (process running for 21.644)
+2026-12-15T16:02:31.663-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [1-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T16:02:31.664-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T16:02:31.665-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-15T16:02:32.441-03:00  INFO [solicitud:5ba44a92-c17d-434f-b8bb-a8a57cfd8f66] 26260 --- [unijud-poc] [1-auto-2-exec-8] com.zaxxer.hikari.HikariDataSource       : unijud-audit-writer - Starting...
+2026-12-15T16:02:32.441-03:00  INFO [solicitud:5ba44a92-c17d-434f-b8bb-a8a57cfd8f66] 26260 --- [unijud-poc] [1-auto-2-exec-8] com.zaxxer.hikari.pool.PoolBase          : unijud-audit-writer - Failed to set login timeout for data source. (setLoginTimeout)
+2026-12-15T16:02:32.441-03:00  INFO [solicitud:5ba44a92-c17d-434f-b8bb-a8a57cfd8f66] 26260 --- [unijud-poc] [1-auto-2-exec-8] com.zaxxer.hikari.HikariDataSource       : unijud-audit-writer - Start completed.
+2026-12-15T16:02:36.245-03:00  WARN [solicitud:8f71f743-a9d2-4f00-9a49-ac4a67f53d0e] 26260 --- [unijud-poc] [1-auto-2-exec-7] cl.unijud.poc.shareds.audit.AuditTrail   : No se pudo confirmar el registro de auditor�a.
+2026-12-15T16:02:36.289-03:00  WARN [solicitud:7d245eec-3861-4010-927a-5b77a0e9d056] 26260 --- [unijud-poc] [1-auto-2-exec-4] cl.unijud.poc.shareds.audit.AuditTrail   : No se pudo confirmar el registro de auditor�a.
+2026-12-15T16:02:37.314-03:00 ERROR [solicitud:2be9a3f0-2e08-4a1c-8d2f-cc37702f30e7] 26260 --- [unijud-poc] [1-auto-2-exec-1] w.a.UsernamePasswordAuthenticationFilter : An internal error occurred while trying to authenticate the user.
+
+org.springframework.security.authentication.InternalAuthenticationServiceException: Fallo sint�tico del proveedor de identidad
+	at cl.unijud.poc.shareds.audit.AuditIntegrationTest$IdentityOutage.lambda$postProcessAfterInitialization$0(AuditIntegrationTest.java:1057) ~[test-classes/:na]
+	at org.springframework.security.authentication.dao.DaoAuthenticationProvider.retrieveUser(DaoAuthenticationProvider.java:106) ~[spring-security-core-7.0.9.jar:7.0.9]
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider.authenticate(AbstractUserDetailsAuthenticationProvider.java:145) ~[spring-security-core-7.0.9.jar:7.0.9]
+	at cl.unijud.poc.shareds.security.MfaAuthenticationProvider.authenticate(MfaAuthenticationProvider.java:27) ~[classes/:na]
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:185) ~[spring-security-core-7.0.9.jar:7.0.9]
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:217) ~[spring-security-core-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.attemptAuthentication(UsernamePasswordAuthenticationFilter.java:87) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:250) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:240) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at cl.unijud.poc.shareds.security.RequestRateLimit.doFilterInternal(RequestRateLimit.java:49) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:135) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:91) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:76) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at cl.unijud.poc.shareds.security.SessionLifetime.doFilterInternal(SessionLifetime.java:52) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at cl.unijud.poc.shareds.audit.RequestCorrelation.doFilterInternal(RequestCorrelation.java:28) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.11.jar:7.0.11]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+
+2026-12-15T16:02:41.390-03:00  WARN [solicitud:111dd867-c252-4ca3-bd49-fc5ff957fe5c] 26260 --- [unijud-poc] [1-auto-2-exec-5] cl.unijud.poc.shareds.audit.AuditTrail   : No se pudo confirmar el registro de auditor�a.
+2026-12-15T16:02:41.403-03:00  WARN [solicitud:df0e2845-90fa-47f7-8e48-8ad56c33d628] 26260 --- [unijud-poc] [1-auto-2-exec-2] cl.unijud.poc.shareds.audit.AuditTrail   : No se pudo confirmar el registro de auditor�a.
+[WARNING] Tests run: 30, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 16.96 s -- in cl.unijud.poc.shareds.audit.AuditIntegrationTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.476 s -- in cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.transit.OpenBaoTransitContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in cl.unijud.poc.shareds.cryptography.transit.OpenBaoTransitContractTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.transit.OpenBaoTransitTransportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.532 s -- in cl.unijud.poc.shareds.cryptography.transit.OpenBaoTransitTransportTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.transit.OracleActivationFenceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in cl.unijud.poc.shareds.cryptography.transit.OracleActivationFenceTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.transit.SignedActivationTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.296 s -- in cl.unijud.poc.shareds.cryptography.transit.SignedActivationTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.transit.TransitEnvelopeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in cl.unijud.poc.shareds.cryptography.transit.TransitEnvelopeTest
+[INFO] Running cl.unijud.poc.shareds.cryptography.transit.TransitOperationEventTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in cl.unijud.poc.shareds.cryptography.transit.TransitOperationEventTest
+[INFO] Running cl.unijud.poc.shareds.security.TotpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in cl.unijud.poc.shareds.security.TotpTest
+[INFO] Running cl.unijud.poc.TlsProtocolTest
+2026-12-15T16:02:56.071-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.unijud.poc.TlsProtocolTest]: TlsProtocolTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T16:02:56.072-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.unijud.poc.UnijudApplication for test class cl.unijud.poc.TlsProtocolTest
+2026-12-15T16:02:56.072-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cl.unijud.poc.TlsProtocolTest]: TlsProtocolTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T16:02:56.073-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cl.unijud.poc.UnijudApplication for test class cl.unijud.poc.TlsProtocolTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-15T16:02:56.645-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] cl.unijud.poc.TlsProtocolTest            : Starting TlsProtocolTest using Java 25.0.5.1 with PID 26260 (started by joses in C:\Projects\CAPJ\PoC_Seguridad\backend)
+2026-12-15T16:02:56.645-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] cl.unijud.poc.TlsProtocolTest            : The following 1 profile is active: "h2"
+2026-12-15T16:02:56.957-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (https)
+2026-12-15T16:02:56.962-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T16:02:56.962-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-15T16:02:56.987-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 340 ms
+2026-12-15T16:02:57.013-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-15T16:02:57.016-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn117: url=jdbc:h2:mem:tls-check user=SA
+2026-12-15T16:02:57.016-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-15T16:02:57.016-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] org.flywaydb.core.FlywayExecutor         : Environment: default
+2026-12-15T16:02:57.016-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:******** (H2 2.4)
+2026-12-15T16:02:57.027-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-15T16:02:57.027-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.005s)
+2026-12-15T16:02:57.028-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-15T16:02:57.032-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-15T16:02:57.034-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - casos publicos sinteticos"
+2026-12-15T16:02:57.040-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - acceso restringido sintetico"
+2026-12-15T16:02:57.045-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - documentos reservados cifrados"
+2026-12-15T16:02:57.050-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - perfiles de auditoria sinteticos"
+2026-12-15T16:02:57.055-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - perfiles simulacion"
+2026-12-15T16:02:57.059-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - registro rit"
+2026-12-15T16:02:57.062-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "PUBLIC", now at version v6 (execution time 00:00.008s)
+2026-12-15T16:02:57.358-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name loginAuthentication
+2026-12-15T16:02:57.378-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-15T16:02:57.469-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.a.t.util.net.NioEndpoint.certificate   : Connector [https-jsse-nio-127.0.0.1-auto-3], TLS virtual host [_default_], certificate type [UNDEFINED] configured from keystore [Set directly - location unknown] using alias [tomcat] with trust store [null]
+2026-12-15T16:02:57.473-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 59651 (https) with context path '/'
+2026-12-15T16:02:57.475-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] cl.unijud.poc.TlsProtocolTest            : Started TlsProtocolTest in 0.852 seconds (process running for 47.479)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.495 s -- in cl.unijud.poc.TlsProtocolTest
+[INFO] Running cl.unijud.poc.architecture.ModuleBoundariesTest
+2026-12-15T16:02:57.591-03:00  INFO [solicitud:] 26260 --- [unijud-poc] [           main] com.tngtech.archunit.core.PluginLoader   : Detected Java version 25.0.5.1
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.467 s -- in cl.unijud.poc.architecture.ModuleBoundariesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 127, Failures: 0, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  52.907 s
+[INFO] Finished at: 2026-12-15T16:03:01-03:00
+[INFO] ------------------------------------------------------------------------

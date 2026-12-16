@@ -1,0 +1,2030 @@
+[
+  {
+    "id": "columna-sin-doc:ambito.id_ambito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "ambito.id_ambito"
+  },
+  {
+    "id": "columna-sin-doc:ambito.tipo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "ambito.tipo"
+  },
+  {
+    "id": "columna-sin-doc:ambito.id_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "ambito.id_competencia"
+  },
+  {
+    "id": "columna-sin-doc:ambito.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "ambito.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:ambito.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "ambito.inicio"
+  },
+  {
+    "id": "columna-sin-doc:ambito.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "ambito.fin"
+  },
+  {
+    "id": "columna-sin-doc:autoridad_delegacion.id_autoridad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "autoridad_delegacion.id_autoridad"
+  },
+  {
+    "id": "columna-sin-doc:autoridad_delegacion.id_usuario_rol",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "autoridad_delegacion.id_usuario_rol"
+  },
+  {
+    "id": "columna-sin-doc:autoridad_delegacion.id_ambito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "autoridad_delegacion.id_ambito"
+  },
+  {
+    "id": "columna-sin-doc:autoridad_delegacion.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "autoridad_delegacion.inicio"
+  },
+  {
+    "id": "columna-sin-doc:autoridad_delegacion.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "autoridad_delegacion.fin"
+  },
+  {
+    "id": "columna-sin-doc:autoridad_delegacion.responsable",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "autoridad_delegacion.responsable"
+  },
+  {
+    "id": "columna-sin-doc:causa.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:causa.id_creador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa.id_creador"
+  },
+  {
+    "id": "columna-sin-doc:causa.creado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa.creado_en"
+  },
+  {
+    "id": "columna-sin-doc:causa.id_version_vigente",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa.id_version_vigente"
+  },
+  {
+    "id": "columna-sin-doc:causa.version_registro",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa.version_registro"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona.id_causa_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona.id_causa_persona"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona.id_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona.id_persona"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona.id_version_vigente",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona.id_version_vigente"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona.estado"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona.creado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona.creado_en"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.id_causa_persona_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.id_causa_persona_version"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.id_causa_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.id_causa_persona"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.id_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.id_persona"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.id_persona_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.id_persona_version"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.num_version"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.id_tipo_participacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.id_tipo_participacion"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.domicilio_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.domicilio_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.domicilio_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.domicilio_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.email_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.email_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.email_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.email_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.telefono_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.telefono_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.telefono_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.telefono_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.motivo_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.motivo_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.motivo_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.motivo_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.vigencia_desde",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.vigencia_desde"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.registrado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.registrado_en"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.actor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.actor"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.version_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.version_clave"
+  },
+  {
+    "id": "columna-sin-doc:causa_persona_version.version_aad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_persona_version.version_aad"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_causa_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_causa_version"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.num_version"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_competencia"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_tipo_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_tipo_causa"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_estado_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_estado_causa"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_clasificacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_clasificacion"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.rit_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.rit_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.rit_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.rit_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.ruc_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.ruc_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.ruc_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.ruc_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.caratula_cifrada",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.caratula_cifrada"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.caratula_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.caratula_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.descripcion_cifrada",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.descripcion_cifrada"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.descripcion_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.descripcion_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.motivo_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.motivo_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.motivo_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.motivo_nonce"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.fecha_ingreso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.fecha_ingreso"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.vigencia_desde",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.vigencia_desde"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.registrado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.registrado_en"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.actor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.actor"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.version_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.version_clave"
+  },
+  {
+    "id": "columna-sin-doc:causa_version.version_aad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "causa_version.version_aad"
+  },
+  {
+    "id": "columna-sin-doc:clasificacion_seguridad.id_clasificacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clasificacion_seguridad.id_clasificacion"
+  },
+  {
+    "id": "columna-sin-doc:clasificacion_seguridad.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clasificacion_seguridad.codigo"
+  },
+  {
+    "id": "columna-sin-doc:clasificacion_seguridad.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clasificacion_seguridad.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.codigo"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.proposito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.proposito"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.proveedor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.proveedor"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.mount",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.mount"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.identidad_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.identidad_clave"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.ambiente",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.ambiente"
+  },
+  {
+    "id": "columna-sin-doc:clave_referencia.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "clave_referencia.estado"
+  },
+  {
+    "id": "columna-sin-doc:competencia.id_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "competencia.id_competencia"
+  },
+  {
+    "id": "columna-sin-doc:competencia.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "competencia.codigo"
+  },
+  {
+    "id": "columna-sin-doc:competencia.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "competencia.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:competencia.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "competencia.estado"
+  },
+  {
+    "id": "columna-sin-doc:delegacion_permiso.id_autoridad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "delegacion_permiso.id_autoridad"
+  },
+  {
+    "id": "columna-sin-doc:delegacion_permiso.id_permiso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "delegacion_permiso.id_permiso"
+  },
+  {
+    "id": "columna-sin-doc:documento.id_documento",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento.id_documento"
+  },
+  {
+    "id": "columna-sin-doc:documento.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:documento.id_creador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento.id_creador"
+  },
+  {
+    "id": "columna-sin-doc:documento.creado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento.creado_en"
+  },
+  {
+    "id": "columna-sin-doc:documento.id_version_vigente",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento.id_version_vigente"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.id_documento_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.id_documento_version"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.id_documento",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.id_documento"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.num_version"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.nombre_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.nombre_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.nombre_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.nombre_nonce"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.contenido",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.contenido"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.dek_envuelta",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.dek_envuelta"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.nonce"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.version_kek",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.version_kek"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.formato",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.formato"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.version_aad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.version_aad"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.id_clasificacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.id_clasificacion"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.actor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.actor"
+  },
+  {
+    "id": "columna-sin-doc:documento_version.creado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "documento_version.creado_en"
+  },
+  {
+    "id": "columna-sin-doc:estado_causa.id_estado_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "estado_causa.id_estado_causa"
+  },
+  {
+    "id": "columna-sin-doc:estado_causa.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "estado_causa.codigo"
+  },
+  {
+    "id": "columna-sin-doc:estado_causa.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "estado_causa.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:grupo.id_grupo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo.id_grupo"
+  },
+  {
+    "id": "columna-sin-doc:grupo.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo.codigo"
+  },
+  {
+    "id": "columna-sin-doc:grupo.nombre",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo.nombre"
+  },
+  {
+    "id": "columna-sin-doc:grupo.id_ambito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo.id_ambito"
+  },
+  {
+    "id": "columna-sin-doc:grupo.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo.estado"
+  },
+  {
+    "id": "columna-sin-doc:grupo_usuario.id_grupo_usuario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo_usuario.id_grupo_usuario"
+  },
+  {
+    "id": "columna-sin-doc:grupo_usuario.id_grupo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo_usuario.id_grupo"
+  },
+  {
+    "id": "columna-sin-doc:grupo_usuario.id_usuario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo_usuario.id_usuario"
+  },
+  {
+    "id": "columna-sin-doc:grupo_usuario.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo_usuario.inicio"
+  },
+  {
+    "id": "columna-sin-doc:grupo_usuario.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo_usuario.fin"
+  },
+  {
+    "id": "columna-sin-doc:grupo_usuario.asignador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "grupo_usuario.asignador"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.id_historial",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.id_historial"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.tipo_entidad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.tipo_entidad"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.id_entidad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.id_entidad"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.version_antes",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.version_antes"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.version_despues",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.version_despues"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.actor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.actor"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.ocurrido_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.ocurrido_en"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.motivo_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.motivo_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.motivo_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.motivo_nonce"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.generacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.generacion"
+  },
+  {
+    "id": "columna-sin-doc:historial_seguridad.num_revision",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "historial_seguridad.num_revision"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.id_indice",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.id_indice"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.id_recurso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.id_recurso"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.num_version_datos",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.num_version_datos"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.id_persona_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.id_persona_version"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.id_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.id_persona"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.campo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.campo"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.hmac",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.hmac"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.version_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.version_clave"
+  },
+  {
+    "id": "columna-sin-doc:indice_ciego.version_normalizacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "indice_ciego.version_normalizacion"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.id_operacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.id_operacion"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.tipo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.tipo"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.estado"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.conteo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.conteo"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.version_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.version_clave"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.checkpoint",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.checkpoint"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.evidencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.evidencia"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.iniciado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.iniciado_en"
+  },
+  {
+    "id": "columna-sin-doc:operacion_criptografica.cerrado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "operacion_criptografica.cerrado_en"
+  },
+  {
+    "id": "columna-sin-doc:permiso.id_permiso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "permiso.id_permiso"
+  },
+  {
+    "id": "columna-sin-doc:permiso.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "permiso.codigo"
+  },
+  {
+    "id": "columna-sin-doc:permiso.dominio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "permiso.dominio"
+  },
+  {
+    "id": "columna-sin-doc:permiso.operacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "permiso.operacion"
+  },
+  {
+    "id": "columna-sin-doc:permiso.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "permiso.estado"
+  },
+  {
+    "id": "columna-sin-doc:persona.id_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona.id_persona"
+  },
+  {
+    "id": "columna-sin-doc:persona.tipo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona.tipo"
+  },
+  {
+    "id": "columna-sin-doc:persona.creado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona.creado_en"
+  },
+  {
+    "id": "columna-sin-doc:persona.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona.estado"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.id_persona_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.id_persona_version"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.id_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.id_persona"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.num_version"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.rut_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.rut_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.rut_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.rut_nonce"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.nombres_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.nombres_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.nombres_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.nombres_nonce"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.apellidos_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.apellidos_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.apellidos_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.apellidos_nonce"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.razon_social_cifrada",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.razon_social_cifrada"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.razon_social_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.razon_social_nonce"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.nacimiento_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.nacimiento_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.nacimiento_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.nacimiento_nonce"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.motivo_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.motivo_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.motivo_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.motivo_nonce"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.vigencia_desde",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.vigencia_desde"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.registrado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.registrado_en"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.actor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.actor"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.version_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.version_clave"
+  },
+  {
+    "id": "columna-sin-doc:persona_version.version_aad",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "persona_version.version_aad"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_politica_alcance",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_politica_alcance"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_politica_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_politica_version"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.tipo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.tipo"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_competencia"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_tipo_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_tipo_causa"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_clasificacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_clasificacion"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.codigo_tipo_recurso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.codigo_tipo_recurso"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.id_recurso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.id_recurso"
+  },
+  {
+    "id": "columna-sin-doc:politica_alcance.codigo_campo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_alcance.codigo_campo"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.id_politica_aprobacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.id_politica_aprobacion"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.operacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.operacion"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.id_ambito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.id_ambito"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.condicion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.condicion"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.num_version"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.inicio"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.fin"
+  },
+  {
+    "id": "columna-sin-doc:politica_aprobacion.exige_independencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_aprobacion.exige_independencia"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva.id_politica",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva.id_politica"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva.codigo"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva.proposito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva.proposito"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva.id_version_publicada",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva.id_version_publicada"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.id_politica_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.id_politica_version"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.id_politica",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.id_politica"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.num_version"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.estado"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.hash_contenido",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.hash_contenido"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.inicio"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.fin"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.id_autor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.id_autor"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.aprobado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.aprobado_en"
+  },
+  {
+    "id": "columna-sin-doc:politica_reserva_version.publicado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "politica_reserva_version.publicado_en"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.id_recurso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.id_recurso"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.id_recurso_padre",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.id_recurso_padre"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.codigo_tipo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.codigo_tipo"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.id_clasificacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.id_clasificacion"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.id_causa_persona",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.id_causa_persona"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.id_documento",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.id_documento"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.codigo_campo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.codigo_campo"
+  },
+  {
+    "id": "columna-sin-doc:recurso_protegido.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "recurso_protegido.estado"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_regla",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_regla"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_politica_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_politica_version"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_recurso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_recurso"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_causa"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.tipo_destinatario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.tipo_destinatario"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_usuario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_usuario"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_rol",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_rol"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_grupo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_grupo"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_ambito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_ambito"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.efecto",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.efecto"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.heredable",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.heredable"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.inicio"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.fin"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.revocado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.revocado_en"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.otorgante",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.otorgante"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.revocante",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.revocante"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.motivo_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.motivo_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.motivo_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.motivo_nonce"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_regla_anterior",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_regla_anterior"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_condicion.id_regla_condicion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_condicion.id_regla_condicion"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_condicion.id_regla",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_condicion.id_regla"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_condicion.tipo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_condicion.tipo"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_condicion.operador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_condicion.operador"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_condicion.valor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_condicion.valor"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_condicion.composicion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_condicion.composicion"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_permiso.id_regla",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_permiso.id_regla"
+  },
+  {
+    "id": "columna-sin-doc:regla_acceso_permiso.id_permiso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "regla_acceso_permiso.id_permiso"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.id_respaldo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.id_respaldo"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.inventario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.inventario"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.hash_manifiesto",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.hash_manifiesto"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.version_esquema",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.version_esquema"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.version_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.version_clave"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.rpo_minutos",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.rpo_minutos"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.rto_minutos",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.rto_minutos"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.verificado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.verificado_en"
+  },
+  {
+    "id": "columna-sin-doc:respaldo_recuperacion.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "respaldo_recuperacion.estado"
+  },
+  {
+    "id": "columna-sin-doc:rol.id_rol",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol.id_rol"
+  },
+  {
+    "id": "columna-sin-doc:rol.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol.codigo"
+  },
+  {
+    "id": "columna-sin-doc:rol.nombre",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol.nombre"
+  },
+  {
+    "id": "columna-sin-doc:rol.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:rol.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol.estado"
+  },
+  {
+    "id": "columna-sin-doc:rol_permiso.id_rol_permiso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol_permiso.id_rol_permiso"
+  },
+  {
+    "id": "columna-sin-doc:rol_permiso.id_rol",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol_permiso.id_rol"
+  },
+  {
+    "id": "columna-sin-doc:rol_permiso.id_permiso",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol_permiso.id_permiso"
+  },
+  {
+    "id": "columna-sin-doc:rol_permiso.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol_permiso.inicio"
+  },
+  {
+    "id": "columna-sin-doc:rol_permiso.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol_permiso.fin"
+  },
+  {
+    "id": "columna-sin-doc:rol_permiso.asignador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "rol_permiso.asignador"
+  },
+  {
+    "id": "columna-sin-doc:security_revision.id_control",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "security_revision.id_control"
+  },
+  {
+    "id": "columna-sin-doc:security_revision.generacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "security_revision.generacion"
+  },
+  {
+    "id": "columna-sin-doc:security_revision.num_revision",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "security_revision.num_revision"
+  },
+  {
+    "id": "columna-sin-doc:security_revision.actualizado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "security_revision.actualizado_en"
+  },
+  {
+    "id": "columna-sin-doc:security_revision.operacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "security_revision.operacion"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.id_aprobacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.id_aprobacion"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.id_solicitud",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.id_solicitud"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.id_aprobador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.id_aprobador"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.decision",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.decision"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.hash_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.hash_version"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.num_version",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.num_version"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.decidido_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.decidido_en"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.motivo_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.motivo_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_aprobacion.motivo_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_aprobacion.motivo_nonce"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.id_solicitud",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.id_solicitud"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.id_solicitante",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.id_solicitante"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.operacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.operacion"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.payload_cifrado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.payload_cifrado"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.payload_nonce",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.payload_nonce"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.hash_canonico",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.hash_canonico"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.estado"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.expira_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.expira_en"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.num_revision",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.num_revision"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.resultado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.resultado"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.idempotency_key",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.idempotency_key"
+  },
+  {
+    "id": "columna-sin-doc:solicitud_seguridad.id_clave",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "solicitud_seguridad.id_clave"
+  },
+  {
+    "id": "columna-sin-doc:tipo_causa.id_tipo_causa",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_causa.id_tipo_causa"
+  },
+  {
+    "id": "columna-sin-doc:tipo_causa.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_causa.codigo"
+  },
+  {
+    "id": "columna-sin-doc:tipo_causa.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_causa.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:tipo_causa.id_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_causa.id_competencia"
+  },
+  {
+    "id": "columna-sin-doc:tipo_participacion.id_tipo_participacion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_participacion.id_tipo_participacion"
+  },
+  {
+    "id": "columna-sin-doc:tipo_participacion.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_participacion.codigo"
+  },
+  {
+    "id": "columna-sin-doc:tipo_participacion.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_participacion.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:tipo_recurso.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_recurso.codigo"
+  },
+  {
+    "id": "columna-sin-doc:tipo_recurso.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_recurso.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:tipo_recurso.codigo_padre",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tipo_recurso.codigo_padre"
+  },
+  {
+    "id": "columna-sin-doc:tribunal.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:tribunal.codigo",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal.codigo"
+  },
+  {
+    "id": "columna-sin-doc:tribunal.descripcion",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal.descripcion"
+  },
+  {
+    "id": "columna-sin-doc:tribunal.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal.estado"
+  },
+  {
+    "id": "columna-sin-doc:tribunal_competencia.id_tribunal_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal_competencia.id_tribunal_competencia"
+  },
+  {
+    "id": "columna-sin-doc:tribunal_competencia.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal_competencia.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:tribunal_competencia.id_competencia",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal_competencia.id_competencia"
+  },
+  {
+    "id": "columna-sin-doc:tribunal_competencia.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal_competencia.inicio"
+  },
+  {
+    "id": "columna-sin-doc:tribunal_competencia.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal_competencia.fin"
+  },
+  {
+    "id": "columna-sin-doc:tribunal_competencia.asignador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "tribunal_competencia.asignador"
+  },
+  {
+    "id": "columna-sin-doc:usuario.id_usuario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario.id_usuario"
+  },
+  {
+    "id": "columna-sin-doc:usuario.proveedor",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario.proveedor"
+  },
+  {
+    "id": "columna-sin-doc:usuario.subject",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario.subject"
+  },
+  {
+    "id": "columna-sin-doc:usuario.estado",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario.estado"
+  },
+  {
+    "id": "columna-sin-doc:usuario.creado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario.creado_en"
+  },
+  {
+    "id": "columna-sin-doc:usuario.cerrado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario.cerrado_en"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.id_usuario_rol",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.id_usuario_rol"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.id_usuario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.id_usuario"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.id_rol",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.id_rol"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.id_ambito",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.id_ambito"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.inicio"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.fin"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.revocado_en",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.revocado_en"
+  },
+  {
+    "id": "columna-sin-doc:usuario_rol.asignador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_rol.asignador"
+  },
+  {
+    "id": "columna-sin-doc:usuario_tribunal.id_usuario_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_tribunal.id_usuario_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:usuario_tribunal.id_usuario",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_tribunal.id_usuario"
+  },
+  {
+    "id": "columna-sin-doc:usuario_tribunal.id_tribunal",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_tribunal.id_tribunal"
+  },
+  {
+    "id": "columna-sin-doc:usuario_tribunal.inicio",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_tribunal.inicio"
+  },
+  {
+    "id": "columna-sin-doc:usuario_tribunal.fin",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_tribunal.fin"
+  },
+  {
+    "id": "columna-sin-doc:usuario_tribunal.asignador",
+    "estado": "APROBADA_COMO_DEUDA",
+    "motivo": "La línea base documenta la tabla en el diseño físico. La descripción de esta columna queda pendiente de revisión humana.",
+    "alcance": "usuario_tribunal.asignador"
+  }
+]

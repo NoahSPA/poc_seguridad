@@ -2,7 +2,7 @@
   <div class="masthead-content" [class.masthead-wide]="activity.session() === 'signedIn'">
     <span class="brand">UNIJUD</span>
     @if (activity.session() === 'signedIn') {
-      <button class="sign-out" type="button" [disabled]="activity.authPending() || activity.pending()" (click)="activity.signOut()">Cerrar sesión</button>
+      <button class="sign-out" type="button" title="Borra la cookie de sesión, localStorage y sessionStorage." [disabled]="activity.authPending() || activity.pending()" (click)="activity.signOut()">Cerrar sesión</button>
     } @else {
       <span class="environment">Entorno de prueba</span>
     }
@@ -27,12 +27,16 @@
         <p class="notice" role="status">Leyendo perfil…</p>
       }
       <nav class="tasks" aria-label="Pruebas">
-        @for (item of tasks; track item.id; let index = $index) {
-          <button type="button" [attr.aria-current]="current().id === item.id ? 'page' : null"
-            [disabled]="activity.pending() || activity.authPending()" (click)="open(item.path)">
-            <span class="idx" aria-hidden="true">{{ index < 9 ? '0' + (index + 1) : (index + 1) }}</span>
-            {{ item.label }}
-          </button>
+        @for (group of menu; track group.title) {
+          <section class="task-group" [attr.aria-label]="group.title">
+            <h2>{{ group.title }}</h2>
+            @for (item of group.items; track item.id) {
+              <button type="button" [attr.aria-current]="current().id === item.id ? 'page' : null"
+                [disabled]="activity.pending() || activity.authPending()" (click)="open(item.path)">
+                {{ item.label }}
+              </button>
+            }
+          </section>
         }
       </nav>
       @if (activity.profile(); as account) {
@@ -53,6 +57,15 @@
     <section class="panel stage">
       <h1>{{ current().title }}</h1>
       <p class="intro">{{ current().hint }}</p>
+      @if (current().id !== 'inicio') {
+      <section class="drills-block" aria-label="Ejercicios">
+        <h2>Ejercicios</h2>
+        <ul class="drills">
+          <li class="ok"><strong>Positivo.</strong> {{ current().positive }}</li>
+          <li class="deny"><strong>Negativo.</strong> {{ current().negative }}</li>
+        </ul>
+      </section>
+      }
       @if (activity.authMessage()) {
         <p class="notice" role="status">{{ activity.authMessage() }}</p>
       }
@@ -61,6 +74,7 @@
     <aside class="side">
       <section class="panel explain" aria-labelledby="explain-heading">
         <h2 id="explain-heading">Explicación</h2>
+        <p class="soft-delete">Baja lógica: la fila queda cerrada.</p>
         <p>{{ current().explanation }}</p>
         <dl>
           <div>

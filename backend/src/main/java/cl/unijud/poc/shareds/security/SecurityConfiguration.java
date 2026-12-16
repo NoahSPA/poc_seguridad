@@ -7,6 +7,7 @@ import cl.unijud.poc.shareds.audit.AuditSession;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -48,18 +49,32 @@ public class SecurityConfiguration {
     }
 
     @Bean
+    @Profile("!oracle")
     DemoIdentity identities(Environment environment, PasswordEncoder passwordEncoder) {
         return DemoIdentity.load(environment, passwordEncoder);
     }
 
     @Bean
+    @Profile("!oracle")
     UserDetailsService demoIdentity(DemoIdentity identities) {
         return identities.users();
     }
 
     @Bean
-    LoginTotp loginTotp(DemoIdentity identities) {
+    @Profile("!oracle")
+    LoginTotp memoryTotp(DemoIdentity identities) {
         return identities.totp();
+    }
+
+    /**
+     * Propósito: comprobar el TOTP leyendo la semilla de esa cuenta en Oracle.
+     * Detalle: cada ingreso pide una sola semilla al repositorio.
+     * Observación: no recibe el mapa de las diez cuentas de arranque.
+     */
+    @Bean
+    @Profile("oracle")
+    LoginTotp oracleTotp(CredencialRepositorio credenciales) {
+        return new LoginTotp(credenciales::semilla);
     }
 
     @Bean
@@ -75,6 +90,11 @@ public class SecurityConfiguration {
         return new AccountSessions();
     }
 
+    /**
+     * Propósito: fijar qué rutas exige sesión y cuáles quedan cerradas por defecto.
+     * Detalle: permite el arranque público y el login, exige autenticación en el modelo y en las rutas ya existentes, y niega el resto.
+     * Observación: el permiso judicial del modelo no se decide aquí; cada request lo vuelve a leer de la base.
+     */
     @Bean
     SecurityFilterChain publicLookupSecurity(HttpSecurity http, Clock clock, AccountSessions accounts,
             @Value("${poc.session.max-age:PT8H}") Duration maxAge,
@@ -99,6 +119,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/api/v1/causas/reservadas",
                                 "/api/v1/causas/reservadas/contenido/verificacion", RESERVED_CONTENT,
                                 "/api/v1/auditoria/eventos", "/api/v1/simulacion", "/api/v1/simulacion/excepcional/contenido").authenticated()
+                        .requestMatchers("/api/v1/modelo/**").authenticated()
                         .anyRequest().denyAll())
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                         .sessionFixation(fixation -> fixation.changeSessionId())

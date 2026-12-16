@@ -2,8 +2,6 @@ package cl.unijud.poc.shareds.security;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.util.Map;
-
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -30,7 +28,7 @@ class TotpTest {
     @Test
     void rejectsAConsumedStepAndAcceptsTheFollowingOne() {
         byte[] secret = Totp.decodeBase32(SyntheticTotp.LOGIN);
-        var totp = new LoginTotp(Map.of("consulta-demo", secret));
+        var totp = new LoginTotp(name -> "consulta-demo".equals(name) ? secret.clone() : null);
         Instant now = Instant.parse("2026-12-11T13:00:00Z");
         String code = Totp.code(secret, now);
         assertThat(totp.consume("consulta-demo", code, now)).isTrue();

@@ -1,0 +1,13 @@
+{
+  "nota": "Identificadores G1–G8 del plan. El estado del plan no se reescribe. estado_auditoria es el juicio de esta pasada sobre el árbol vigente.",
+  "gates": [
+    {"id": "G1", "nombre": "Build", "estado_plan": "VERIFICADO", "estado_auditoria": "NO VERIFICADO", "motivo": "La evidencia de instalación limpia y el JAR no corresponden al HEAD aafc199 ni a los cambios sin commit. SEC-3001."},
+    {"id": "G2", "nombre": "Arquitectura", "estado_plan": "VERIFICADO EN POC", "estado_auditoria": "PARCIAL", "motivo": "Las reglas de módulos existen. El segundo motor del modelo rompe la mediación única descrita en el plan."},
+    {"id": "G3", "nombre": "Funcionalidad", "estado_plan": "VERIFICADO EN POC", "estado_auditoria": "NO VERIFICADO", "motivo": "UC-01 a UC-07 no se reejecutaron. El progreso del 15-12 afirma pruebas Oracle del modelo; esta auditoría no las repitió y las trata como ajenas."},
+    {"id": "G4", "nombre": "Seguridad", "estado_plan": "VERIFICADO EN POC", "estado_auditoria": "NO APROBADO", "motivo": "Hallazgos altos abiertos SEC-2001, SEC-2002, SEC-2003 y SEC-2005 en el alcance del árbol actual. El plan exige cero altos abiertos relevantes."},
+    {"id": "G5", "nombre": "Cadena de suministro", "estado_plan": "VERIFICADO EN POC", "estado_auditoria": "NO VERIFICADO", "motivo": "El propio plan indica que la imagen Temurin 25 no se reconstruyó para el criterio G5 vigente."},
+    {"id": "G6", "nombre": "Resiliencia", "estado_plan": "VERIFICADO EN POC", "estado_auditoria": "NO VERIFICADO", "motivo": "Los fallos cerrados están narrados en otro corte. El modelo no demuestra fallo cerrado de bitácora."},
+    {"id": "G7", "nombre": "Rendimiento", "estado_plan": "VERIFICADO EN POC", "estado_auditoria": "NO VERIFICADO", "motivo": "Medición de 1 y 10 sesiones de un corte anterior."},
+    {"id": "G8", "nombre": "Documentación y operación", "estado_plan": "EN PROGRESO", "estado_auditoria": "NO APROBADO", "motivo": "Falta aceptación humana y ensayo de un integrante. La recuperación no está acreditada."}
+  ]
+}

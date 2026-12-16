@@ -1,0 +1,27 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); save()">
+  <div>
+    <label for="rol-nuevo">Código</label>
+    <input id="rol-nuevo" type="text" [formControl]="codigo" [readOnly]="activity.pending()" maxlength="40" autocomplete="off" spellcheck="false" placeholder="SECRETARIA_A" required>
+  </div>
+  <div>
+    <label for="rol-nombre">Nombre</label>
+    <input id="rol-nombre" type="text" [formControl]="nombre" [readOnly]="activity.pending()" maxlength="200" autocomplete="off" required>
+  </div>
+  <fieldset class="checks">
+    <legend>Permisos</legend>
+    @for (item of catalogo(); track item.codigo) {
+      <label>
+        <input type="checkbox" [checked]="elegidos().includes(item.codigo)" (change)="alternar(item.codigo)">
+        {{ item.operacion }}
+      </label>
+    }
+  </fieldset>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Crear rol</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else if (activity.message()) {
+    <p class="notice">{{ activity.message() }}</p>
+  }
+</div>

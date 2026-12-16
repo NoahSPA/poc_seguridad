@@ -5,6 +5,30 @@ export interface PublicCase {
   estado: string;
 }
 
+export interface CausaModelo {
+  rit: string;
+  tribunal: string;
+  estado: string;
+  clasificacion: string;
+}
+
+export interface DocumentoModelo {
+  id: string;
+  version: number;
+  clasificacion: string;
+}
+
+export interface SimulacionModelo {
+  efecto: string;
+}
+
+export interface ReglaModelo {
+  efecto: string;
+  beneficiario: string;
+  fin: string | null;
+  revocada: boolean;
+}
+
 export interface ReservedCaseCreated {
   rit: string;
   clasificacion: string;
@@ -93,4 +117,6 @@ export interface TaskView {
   explanation: string;
   useCase: string;
   pillars: readonly string[];
+  positive: string;
+  negative: string;
 }

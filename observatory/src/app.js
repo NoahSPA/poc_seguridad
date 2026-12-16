@@ -29,7 +29,9 @@
     ["evidencias", "Evidencias", "file-search"],
     ["historial", "Historial", "history"],
     ["fuentes", "Fuentes", "library"],
-    ["agentes", "Registro de IA", "bot"]
+    ["agentes", "Registro de IA", "bot"],
+    ["dictamen", "Dictamen", "scale"],
+    ["gobierno", "Gobierno de Datos", "database"]
   ];
   const cardClass = "rounded-xl border border-line bg-card p-5 shadow-sm";
   const stackClass = "grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3";
@@ -484,12 +486,21 @@
     ];
   }
 
-  function levelMeter(level, target) {
-    return h("div", { class: "mt-3 flex gap-1", role: "img", "aria-label": "Nivel " + level + " de 5. Meta " + target + "." }, [1, 2, 3, 4, 5].map(function (step) {
-      const reached = step <= level;
-      const goal = step === target;
-      return h("span", { class: "h-2 flex-1 rounded-full " + (reached ? "bg-pine" : "bg-line") + (goal ? " ring-2 ring-amber-700 dark:ring-amber-200" : "") });
-    }));
+  function levelCompare(level, target) {
+    const gap = Math.max(0, target - level);
+    return h("div", { class: "min-w-[11rem]" },
+      h("div", { class: "mb-1 flex items-baseline justify-between gap-3 text-xs" },
+        h("span", {}, h("span", { class: "text-base font-semibold text-pine" }, String(level)), " ahora"),
+        h("span", { class: "text-muted" }, "objetivo ", h("span", { class: "text-base font-semibold text-amber-800 dark:text-amber-200" }, String(target)))
+      ),
+      h("div", { class: "flex gap-1", role: "img", "aria-label": "Nivel " + level + " de 5. Objetivo " + target + "." }, [1, 2, 3, 4, 5].map(function (step) {
+        const reached = step <= level;
+        const pending = step > level && step <= target;
+        const mark = reached ? "bg-pine" : pending ? "bg-amber-300 dark:bg-amber-700" : "bg-line";
+        return h("span", { class: "h-2 flex-1 rounded-full " + mark });
+      })),
+      h("p", { class: "mb-0 mt-1 text-xs " + (gap ? "text-muted" : "text-pine") }, gap ? "Faltan " + gap : "En el objetivo")
+    );
   }
 
   function pillars() {
@@ -509,15 +520,13 @@
       h("p", {}, behind.length
         ? named.concat([behind.length === 1 ? " no llega a la meta del catálogo. " : " no llegan a la meta del catálogo. ", "El nivel 5 sigue pendiente de aceptación humana en todos."])
         : "Los nueve pilares cubren la meta del catálogo. El nivel 5 sigue pendiente de aceptación humana."),
-      table(["Pilar", "Nivel", "Meta", "Hueco", "Siguiente"], rows.map(function (row) {
+      table(["Pilar", "Nivel y objetivo", "Siguiente"], rows.map(function (row) {
         const dimension = row.dimension;
         const item = row.item;
-        if (!dimension) return [link("#/ficha/" + item.id, item.id + " " + item.name), "sin regla", "—", "—", "—"];
+        if (!dimension) return [link("#/ficha/" + item.id, item.id + " " + item.name), "sin regla", "—"];
         return [
-          link("#/ficha/" + item.id, item.id + " " + item.name),
-          dimension.level + " " + dimension.nameAtLevel,
-          String(dimension.target),
-          String(dimension.gap),
+          h("div", {}, link("#/ficha/" + item.id, item.id + " " + item.name), h("p", { class: "mb-0 mt-1 text-xs text-muted" }, dimension.nameAtLevel)),
+          levelCompare(dimension.level, dimension.target),
           dimension.next ? dimension.next.detail : "Nivel objetivo alcanzado en la regla, sujeto a validación humana."
         ];
       })),
@@ -533,7 +542,7 @@
             dimension ? pill(dimension.gap > 0 ? "Falta " + dimension.gap : "Meta cubierta") : ""
           ),
           h("p", { class: "mb-0 mt-2" }, item.objetivo),
-          dimension ? levelMeter(dimension.level, dimension.target) : "",
+          dimension ? h("div", { class: "mt-3" }, levelCompare(dimension.level, dimension.target)) : "",
           dimension ? h("p", { class: "mb-0 mt-2 text-sm text-muted" }, "Nivel ", String(dimension.level), " · meta ", String(dimension.target), ". ", dimension.limitation) : "",
           dimension && dimension.next ? h("p", { class: "mb-0 mt-2 text-sm" }, "Siguiente: ", linkedText(dimension.next.detail)) : "",
           h("ul", { class: "mb-0 mt-3 list-disc space-y-1 pl-5 text-sm" }, item.brechas.map(function (gap) { return h("li", {}, gap); })),
@@ -559,11 +568,10 @@
       h("p", {}, "Mínimo en dimensiones críticas: ", String(snapshot.maturity.criticalMinimum), " de 5. No se calcula promedio."),
       h("p", {}, "Todos los niveles quedan pendientes de validación humana. El nivel 5 no se otorga con documentación generada por un agente."),
       h("div", { class: cardClass + " mb-4" }, chartHost(maturityChartOption, "Barras de madurez actual y objetivo", "h-[36rem]")),
-      table(["Dimensión", "Nivel", "Objetivo", "Siguiente requisito", "Límite"], snapshot.maturity.dimensions.map(function (item) {
+      table(["Dimensión", "Nivel y objetivo", "Siguiente requisito", "Límite"], snapshot.maturity.dimensions.map(function (item) {
         return [
-          link("#/ficha/" + item.id, item.name),
-          item.level + " " + item.nameAtLevel,
-          String(item.target),
+          h("div", {}, link("#/ficha/" + item.id, item.name), h("p", { class: "mb-0 mt-1 text-xs text-muted" }, item.nameAtLevel)),
+          levelCompare(item.level, item.target),
           item.next ? item.next.detail : "Nivel objetivo alcanzado en la regla, sujeto a validación humana.",
           item.limitation
         ];
@@ -952,13 +960,20 @@
     ];
   }
 
+  function fieldText(value) {
+    if (Array.isArray(value)) return value.map(fieldText).join("; ");
+    if (value && typeof value === "object") {
+      if (value.level != null && value.detail) return "Nivel " + value.level + ": " + value.detail;
+      return JSON.stringify(value);
+    }
+    return String(value);
+  }
+
   function ficha(id) {
     const item = entities.get(id) || catalog.inconsistencies.find(function (entry) { return entry.id === id; });
     if (!item) return [h("p", {}, "No hay ficha para ", id)];
     const rows = Object.keys(item).filter(function (key) { return key !== "place"; }).map(function (key) {
-      const value = item[key];
-      const text = Array.isArray(value) ? value.join(", ") : (value && typeof value === "object" ? JSON.stringify(value) : String(value));
-      return [key, hora(text)];
+      return [key, hora(fieldText(item[key]))];
     });
     const score = (snapshot.threatMatrix.items || []).find(function (entry) { return entry.id === id; });
     return [
@@ -1017,6 +1032,50 @@
     return { id: section.id, title: section.title, when: section.when || "", before: section.before || [], steps: section.steps || [] };
   }
 
+  function marcaPermiso(valor) {
+    if (valor !== "1") return h("span", { class: "sr-only" }, "sin permiso");
+    return h("span", { class: "inline-flex size-7 items-center justify-center rounded-full bg-emerald-600 text-white", title: "Con permiso" },
+      h("i", { "data-lucide": "check", class: "size-4", "aria-hidden": "true" }),
+      h("span", { class: "sr-only" }, "con permiso")
+    );
+  }
+
+  function matrizPermisos(section) {
+    const params = new URLSearchParams(location.hash.split("?")[1] || "");
+    const perfil = params.get("perfil") || "";
+    const columnas = section.columns.slice(1);
+    const indice = columnas.indexOf(perfil);
+    const activo = indice >= 0;
+    const visibles = activo ? [section.columns[0], perfil] : section.columns;
+    const filas = section.rows.filter(function (fila) {
+      return !activo || fila[indice + 1] === "1";
+    }).map(function (fila) {
+      const celdas = activo ? [fila[0], fila[indice + 1]] : fila;
+      return celdas.map(function (celda, posicion) {
+        return posicion === 0 ? celda : marcaPermiso(celda);
+      });
+    });
+    const chips = h("div", { class: filtersClass, role: "navigation", "aria-label": "Filtro por perfil" },
+      h("a", {
+        href: "#/levantamiento",
+        class: activo ? chipClass : navOn,
+        "aria-current": activo ? null : "true"
+      }, "Todos"),
+      columnas.map(function (usuario) {
+        const on = usuario === perfil;
+        return h("a", {
+          href: "#/levantamiento?perfil=" + encodeURIComponent(usuario),
+          class: on ? navOn : chipClass,
+          "aria-current": on ? "true" : null
+        }, usuario);
+      })
+    );
+    return h("div", {},
+      chips,
+      filas.length ? table(visibles, filas) : h("p", { class: "text-sm text-muted" }, "Este perfil no tiene permisos en la matriz.")
+    );
+  }
+
   function levantamiento() {
     const via = new URLSearchParams(location.hash.split("?")[1] || "").get("via") || "docker";
     const sections = (catalog.guides || []).slice().sort(function (a, b) { return a.order - b.order; });
@@ -1037,14 +1096,17 @@
         (track.before || []).length
           ? h("ul", { class: "mb-4 list-disc space-y-1 pl-5 text-sm text-muted" }, track.before.map(function (item) { return h("li", {}, item); }))
           : null,
-        h("ol", { class: "mb-4 flex list-none flex-wrap gap-2 p-0", "aria-label": "Orden de " + track.title }, track.steps.map(function (step, index) {
+        (section.columns && section.rows)
+          ? (section.id === "MATRIZ" ? matrizPermisos(section) : table(section.columns, section.rows))
+          : null,
+        (section.columns && section.rows) ? null : h("ol", { class: "mb-4 flex list-none flex-wrap gap-2 p-0", "aria-label": "Orden de " + track.title }, track.steps.map(function (step, index) {
           return h("li", { class: "inline-flex items-center gap-2 text-sm" },
             h("span", { class: "grid size-6 place-items-center rounded-full bg-pine text-xs font-medium text-white dark:text-paper" }, String(step.n)),
             step.title,
             index < track.steps.length - 1 ? h("span", { class: "text-muted", "aria-hidden": "true" }, "→") : null
           );
         })),
-        h("ol", { class: "m-0 grid list-none gap-3 p-0" }, track.steps.map(function (step) {
+        (section.columns && section.rows) ? null : h("ol", { class: "m-0 grid list-none gap-3 p-0" }, track.steps.map(function (step) {
           return h("li", { class: cardClass + " grid grid-cols-[2.5rem_1fr] items-start gap-3" },
             h("span", { class: "grid size-10 place-items-center rounded-full bg-pine text-sm font-medium text-white dark:text-paper", "aria-hidden": "true" }, String(step.n)),
             h("div", {},
@@ -1057,6 +1119,33 @@
         }))
       );
     });
+  }
+
+  function dictamen() {
+    const pack = catalog.externalAudit || {};
+    const verdict = pack.dictamen || {};
+    const findings = pack.hallazgos || [];
+    const maturity = (pack.madurez && pack.madurez.dimensiones) || [];
+    const gates = (pack.gates && pack.gates.gates) || [];
+    return [
+      h("h2", {}, "Dictamen independiente"),
+      h("p", {}, verdict.categoria || "Sin dictamen cargado"),
+      h("p", {}, verdict.resumen || "La fuente docs/auditoria-seguridad/data no está disponible en este catálogo."),
+      h("p", { class: "technical" }, "Confianza: ", verdict.confianza || "sin dato", ". Árbol: ", (verdict.linea_base && verdict.linea_base.commit) || "sin commit", ". UTC: ", hora(verdict.linea_base && verdict.linea_base.utc)),
+      h("h3", {}, "Hallazgos"),
+      table(["ID", "Severidad", "Estado", "Título"], findings.map(function (item) {
+        return [item.id, item.severidad, item.estado, item.titulo];
+      })),
+      h("h3", {}, "Madurez observada"),
+      table(["Dimensión", "Nivel", "Cobertura"], maturity.map(function (item) {
+        return [item.dimension, String(item.observada), item.cobertura_evidencia];
+      })),
+      h("h3", {}, "Gates según esta auditoría"),
+      table(["Gate", "Estado auditoría", "Motivo"], gates.map(function (item) {
+        return [item.id, item.estado_auditoria, item.motivo];
+      })),
+      h("p", {}, "El veredicto automático del observatorio no sustituye este dictamen. La ausencia de filas significa que el JSON de auditoría no se cargó.")
+    ];
   }
 
   const views = {
@@ -1082,6 +1171,10 @@
     historial: history,
     fuentes: sources,
     agentes: agents,
+    dictamen: dictamen,
+    gobierno: function () {
+      return window.renderGobiernoDatos(snapshot, { h: h, pill: pill, cardClass: cardClass, buttonClass: buttonClass, hora: hora });
+    },
     ficha: function () { return ficha(decodeURIComponent(location.hash.split("/")[2] || "")); }
   };
 
@@ -1097,7 +1190,8 @@
       ["Lectura", ["", "levantamiento", "arquitectura", "flujos", "casos"]],
       ["Controles", ["pilares", "madurez", "pruebas", "asvs", "amenazas", "rendimiento", "gates"]],
       ["Superficie", ["apis", "auditoria", "criptografia", "suministro"]],
-      ["Gobierno", ["decisiones", "trazabilidad", "evidencias", "historial", "fuentes", "agentes"]]
+      ["Datos", ["gobierno"]],
+      ["Gobierno", ["decisiones", "trazabilidad", "evidencias", "historial", "fuentes", "agentes", "dictamen"]]
     ];
     nav.replaceChildren.apply(nav, groups.map(function (group) {
       return h("div", { class: "mb-4" },

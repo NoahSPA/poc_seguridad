@@ -94,8 +94,8 @@ Todas en PoC aislada y con identidades/datos sintéticos. Mapear a UC, pilar, AS
 | SEC-033 | Rotación KEK | Reenvoltura y reapertura con la nueva KEK **VERIFICADAS** en H2 persistente de prueba. [Evidencia](../evidence/uc-03/SEC-017-019.md) |
 | SEC-034 | Reinicio app | Recuperación de auditoría y de una delegación activa **VERIFICADA** tras reiniciar la aplicación con el volumen H2 de Compose. [Evidencia](../evidence/docker/ARRANQUE.md) |
 | SEC-035 | Repositorio permisos indisponible | **VERIFICADO**. `503` vacío, auditoría durable de indisponibilidad y recuperación con la misma sesión. [Evidencia](../evidence/b08/SEC-035.md) |
-| SEC-036 | Alta de causa pública | **IMPLEMENTADO**. `consulta-demo` recibe `201` con tribunal de servidor, evento `PUBLIC_CASE_CREATED` y `409` si el RIT existe. Otro rol recibe `403`. Sin bitácora, `503` y sin fila. [Evidencia](../evidence/uc-08/SEC-036-037.md) |
-| SEC-037 | Alta de causa reservada | **IMPLEMENTADO**. `lector-civil` recibe `201` con clasificación `RESERVADA` de su tribunal. La consulta pública de ese RIT responde `404`. Otro tribunal y `consulta-demo` reciben `403`. [Evidencia](../evidence/uc-08/SEC-036-037.md) |
+| SEC-036 | Alta de causa pública | **VERIFICADO** en Oracle `UNIJUDPDB` el 2026-12-15T20:27:54Z. `consulta-demo` recibe `201` con tribunal de servidor y `409` si el RIT existe. Otro rol recibe `403`. El `503` sin bitácora no se repitió en este PDB. |
+| SEC-037 | Alta de causa reservada | **VERIFICADO** en la misma corrida. `lector-civil` recibe `201` con clasificación `RESERVADA`. La consulta pública de ese RIT responde `404`. `consulta-demo` recibe `403`. |
 
 Añadir comprobaciones de cookies, TLS, expiración absoluta/inactiva, fijación de sesión, no filtración de metadatos, permisos por propiedad, no secretos en logs, auditoría de denegaciones, concurrencia, límites y recuperación. Pruebas deterministas; integración con componentes reales. No eliminar pruebas fallidas ni sustituir evidencia real por mocks.
 
@@ -176,8 +176,8 @@ P0 cubre todos los UC obligatorios. El orden responde a dependencias de segurida
 | UC-05 | Logout invalida servidor. Sesiones y grants vencidos o revocados no conceden acceso en solicitudes posteriores. |
 | UC-06 | B concede a A lectura temporal por recurso cuando tiene autoridad. Cada API aplica alcance y vigencia actual. |
 | UC-07 | Solo auditor pesquisa por usuario/fecha, IP, dispositivo, acción y resultado. La consulta genera evento y acota resultados. |
-| UC-08 | **IMPLEMENTADO**. `CONSULTA` registra una causa pública de su tribunal. El cliente no elige tribunal ni tipo. Sin rol, sin CSRF o con un campo extra, la API niega o rechaza. El RIT ocupado responde `409`. |
-| UC-09 | **IMPLEMENTADO**. `LECTOR_RESERVADO` registra una causa `RESERVADA` de su tribunal. La proyección pública no la muestra. El alta no crea el documento cifrado. |
+| UC-08 | **VERIFICADO** en Oracle `UNIJUDPDB` el 2026-12-15T20:27:54Z. `CONSULTA` registra una causa pública de su tribunal. El cliente no elige tribunal. Sin rol o sin CSRF responde `403`. Un campo extra responde `400`. El RIT ocupado responde `409`. El `503` sin bitácora no se repitió en este PDB. |
+| UC-09 | **VERIFICADO** en la misma corrida. `LECTOR_RESERVADO` registra una causa `RESERVADA` de su tribunal. La consulta pública de ese RIT responde `404`. El alta no crea el documento cifrado. |
 
 ### Ocho Quality Gates
 

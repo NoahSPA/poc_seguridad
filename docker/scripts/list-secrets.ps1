@@ -16,12 +16,20 @@ $appSecrets = $layout.SistemaNames | ForEach-Object {
             'POC_AUDITOR_PASSWORD' { 'auditor-demo' }
             'POC_ADMIN_PASSWORD' { 'admin-demo' }
             'POC_SOPORTE_PASSWORD' { 'soporte-demo' }
+            'POC_SEGURIDAD_PASSWORD' { 'seguridad-demo' }
+            'POC_TRIBUNAL_PASSWORD' { 'tribunal-demo' }
+            'POC_INGRESADOR_PASSWORD' { 'ingresador-demo' }
+            'POC_TRAMITADOR_PASSWORD' { 'tramitador-demo' }
             'POC_LOGIN_TOTP_SECRET' { 'TOTP consulta-demo' }
             'POC_RESERVED_CIVIL_TOTP_SECRET' { 'TOTP lector-civil' }
             'POC_RESERVED_LABOR_TOTP_SECRET' { 'TOTP lector-laboral' }
             'POC_AUDITOR_TOTP_SECRET' { 'TOTP auditor-demo' }
             'POC_ADMIN_TOTP_SECRET' { 'TOTP admin-demo' }
             'POC_SOPORTE_TOTP_SECRET' { 'TOTP soporte-demo' }
+            'POC_SEGURIDAD_TOTP_SECRET' { 'TOTP seguridad-demo' }
+            'POC_TRIBUNAL_TOTP_SECRET' { 'TOTP tribunal-demo' }
+            'POC_INGRESADOR_TOTP_SECRET' { 'TOTP ingresador-demo' }
+            'POC_TRAMITADOR_TOTP_SECRET' { 'TOTP tramitador-demo' }
         } }
 }
 $dbSecrets = $layout.DbNames | ForEach-Object {

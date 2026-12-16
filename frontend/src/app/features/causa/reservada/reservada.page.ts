@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Activity } from '../../../core/activity';
-import { CausaReservadaUseCase } from './causa-reservada.use-case';
+import { CausaModelo } from '../../../core/models';
+import { ModeloCliente } from '../../../core/modelo.client';
 
 @Component({
   selector: 'causa-reservada-page',
@@ -9,17 +10,38 @@ import { CausaReservadaUseCase } from './causa-reservada.use-case';
   templateUrl: './reservada.page.html',
 })
 export class ReservadaPage {
-  private readonly useCase = inject(CausaReservadaUseCase);
+  private readonly modelo = inject(ModeloCliente);
   protected readonly activity = inject(Activity);
+  protected readonly result = signal<CausaModelo | null>(null);
   protected readonly rit = new FormControl('', {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^[A-Z]-[1-9][0-9]{0,8}-[0-9]{4}$/i)],
   });
+  protected readonly estado = new FormControl('EN_TRAMITE', { nonNullable: true });
 
-  protected check(): void {
+  /**
+   * Propósito: modificar el estado de una causa.
+   * Detalle: envía el RIT y EN_TRAMITE o TERMINADA.
+   * Observación: no envía carátula ni antecedentes.
+   */
+  protected save(): void {
     const rit = this.prepared();
     if (!rit) return;
-    this.useCase.check(rit, () => undefined);
+    const estado = this.estado.value;
+    if (estado !== 'EN_TRAMITE' && estado !== 'TERMINADA') {
+      this.activity.message.set('Elige un estado de la lista.');
+      return;
+    }
+    this.activity.run(
+      this.modelo.modificarCausa(rit, estado),
+      (cause) => {
+        this.result.set(cause);
+        this.activity.done(200, 'Causa modificada.');
+      },
+      'Esta sesión no puede modificar la causa.',
+      'No hay una causa para ese RIT.',
+      () => this.result.set(null),
+    );
   }
 
   private prepared(): string | null {

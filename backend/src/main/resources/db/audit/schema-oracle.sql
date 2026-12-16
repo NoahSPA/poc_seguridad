@@ -1,21 +1,19 @@
-CREATE TABLE evento_auditoria (
-    id VARCHAR2(36) PRIMARY KEY,
-    ocurrido_en TIMESTAMP WITH TIME ZONE NOT NULL,
-    solicitud_id VARCHAR2(36) NOT NULL,
-    usuario VARCHAR2(64) NOT NULL,
-    sesion_ref VARCHAR2(36) NOT NULL,
-    accion VARCHAR2(40) NOT NULL,
-    recurso VARCHAR2(32),
-    resultado VARCHAR2(24) NOT NULL,
-    decision_id VARCHAR2(36),
-    politica VARCHAR2(32) NOT NULL,
-    ip VARCHAR2(64) NOT NULL,
-    agente VARCHAR2(160),
-    dispositivo_ref VARCHAR2(64),
-    delegacion_id VARCHAR2(36)
+CREATE TABLE auditoria_seguridad (
+    id_evento RAW(16) PRIMARY KEY,
+    correlacion RAW(16) NOT NULL,
+    decision_id RAW(16),
+    actor RAW(16),
+    id_recurso RAW(16),
+    accion VARCHAR2(100 CHAR) NOT NULL,
+    resultado VARCHAR2(30 CHAR) NOT NULL,
+    motivo VARCHAR2(100 CHAR),
+    ocurrido_en TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    hash_anterior RAW(32),
+    hash_propio RAW(32) NOT NULL,
+    CONSTRAINT ck_aud_resultado CHECK (resultado IN ('PERMIT', 'DENY', 'NOT_APPLICABLE', 'INDETERMINATE', 'ERROR'))
 );
 
-CREATE INDEX evento_auditoria_fecha ON evento_auditoria(ocurrido_en, id);
+CREATE INDEX ix_aud_actor_fecha ON auditoria_seguridad (actor, ocurrido_en);
 
 CREATE TABLE delegacion_causa (
     id VARCHAR2(36) PRIMARY KEY,

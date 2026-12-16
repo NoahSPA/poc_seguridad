@@ -1,0 +1,24 @@
+{
+  "auditoria_seguridad": {
+    "purpose": "Evento de auditoría previsto en el diseño. En la PoC la bitácora vive en AUDIT_OWNER, fuera de este DDL de UNIJUD_APP.",
+    "decisions": ["D156"],
+    "emptyJustification": "No es tabla de UNIJUD_APP. La ausencia de filas en este esquema es el diseño vigente."
+  },
+  "auditoria_decision_regla": {
+    "purpose": "Fundamento de decisión previsto en el diseño. No forma parte del DDL de UNIJUD_APP.",
+    "decisions": ["D156"],
+    "emptyJustification": "No es tabla de UNIJUD_APP."
+  },
+  "operacion_criptografica": {
+    "purpose": "Registro del trabajo de rotación o reindexación: estado, conteo, versión y evidencia, sin material de clave.",
+    "sensitivity": "INTERNO",
+    "decisions": ["D139"],
+    "emptyJustification": "Catálogo sintético de demostración. Esta tabla no recibe filas en las semillas versionadas."
+  },
+  "respaldo_recuperacion": {
+    "purpose": "Manifiesto de recuperación: inventario, hashes y verificación. No almacena respaldos ni secretos.",
+    "sensitivity": "INTERNO",
+    "decisions": ["D139"],
+    "emptyJustification": "El manifiesto real permanece en evidencia externa. La tabla puede existir vacía."
+  }
+}

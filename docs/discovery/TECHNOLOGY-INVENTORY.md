@@ -10,7 +10,7 @@ Línea base inspeccionada el 10 de diciembre de 2026. Versiones obtenidas de man
 | Node.js y npm | 24.24.0 y 11.21.3 | Solo build. ZIP fijado y verificado por bootstrap. [Compatibilidad de Angular](https://angular.dev/reference/versions) |
 | Spring Boot | 4.0.10 | BOM y starters MVC, Security, JDBC, Flyway y test. [Requisitos de Spring Boot 4.0](https://docs.spring.io/spring-boot/4.0/system-requirements.html) |
 | Spring MVC, Spring Security y Tomcat embebido | 7.0.11, 7.0.9 y 11.0.27 | API, protección HTTP y servidor TLS local. |
-| Flyway, HikariCP y Oracle JDBC | 13.13.0, 7.0.2 y ojdbc11 | El runtime usa Oracle 19c aislado. Flyway aplica `db/migration-oracle`. El motor embebido queda solo en la suite, con alcance `test`, y no entra en el JAR. [ADR-009](../architecture/ADR-009-oracle-runtime.md) |
+| Flyway, HikariCP y Oracle JDBC | 13.13.0, 7.0.2 y ojdbc11 | El backend usa exclusivamente Oracle 19c aislado. Flyway aplica `db/migration-oracle`; H2 y sus migraciones fueron retirados. [ADR-009](../architecture/ADR-009-oracle-runtime.md) |
 | Jackson Databind y JUnit Jupiter | 3.1.8 y 6.0.3 | JSON para DTOs y pruebas de integración en puerto aleatorio. |
 | ArchUnit JUnit 6 | 1.5.1 | Solo pruebas. Comprueba separación y dependencias de los módulos. No entra en el JAR. |
 | Temurin y Maven | 25.0.5.1+2 y 3.10.3 | Bootstrap local en `.tools`, sin cambiar herramientas del equipo. Spring Boot sigue en 4.0.10. |
@@ -31,7 +31,7 @@ La PoC sirve UI y API en `127.0.0.1:8443` con certificados locales de ejecución
 | Spring Framework `7.0.11` | `spring-aop`, `spring-beans`, `spring-context`, `spring-core`, `spring-expression`, `spring-jdbc`, `spring-tx`, `spring-web`, `spring-webmvc`. |
 | Spring Security `7.0.9` | `spring-security-config`, `spring-security-core`, `spring-security-crypto`, `spring-security-web`. |
 | Tomcat `11.0.27` | `tomcat-embed-core`, `tomcat-embed-el`, `tomcat-embed-websocket`. |
-| Datos y serialización | `HikariCP 7.0.2`, `flyway-core 11.14.1`, `h2 2.4.240`, `jackson-annotations 2.21`, `jackson-core` y `jackson-databind` en `2.21.8` y `3.1.8`, `snakeyaml 2.5`. |
+| Datos y serialización | `HikariCP 7.0.2`, `flyway-core 11.14.1`, Oracle JDBC, `jackson-annotations 2.21`, `jackson-core` y `jackson-databind` en `2.21.8` y `3.1.8`, `snakeyaml 2.5`. |
 | Logging y observación | `commons-logging 1.3.6`, `jul-to-slf4j` y `slf4j-api 2.0.20`, `log4j-api` y `log4j-to-slf4j 2.25.5`, `logback-classic` y `logback-core 1.5.38`, `micrometer-commons` y `micrometer-observation 1.16.9`. |
 | Anotaciones | `jakarta.annotation-api 3.0.0`, `jspecify 1.0.1`. |
 

@@ -1,0 +1,29 @@
+> Building...
+√ Building...
+Initial chunk files | Names                    |  Raw size | Estimated transfer size
+main.js             | main                     | 307.70 kB |                79.91 kB
+styles.css          | styles                   |   5.46 kB |                 1.47 kB
+
+                    | Initial total            | 313.16 kB |                81.39 kB
+
+Lazy chunk files    | Names                    |  Raw size | Estimated transfer size
+chunk-DaEnUmVd.js   | auditoria-page           |   7.94 kB |                 2.64 kB
+chunk-BHbUGLG3.js   | delegacion-page          |   3.44 kB |                 1.31 kB
+chunk-CYYrL-I0.js   | alta-publica-page        |   3.11 kB |                 1.33 kB
+chunk-lG26-QA8.js   | reservada-page           |   2.80 kB |                 1.26 kB
+chunk-B7orN9B6.js   | simulacion-page          |   2.75 kB |                 1.14 kB
+chunk-B5Ms8fbB.js   | publica-page             |   2.63 kB |                 1.22 kB
+chunk-Cwhbo9ox.js   | permiso-page             |   2.52 kB |                 1.12 kB
+chunk-Cvu4LvKH.js   | descarga-page            |   2.50 kB |                 1.16 kB
+chunk-EVkl3cYu.js   | revocacion-page          |   2.43 kB |                 1.05 kB
+chunk-BD4QeO90.js   | rol-page                 |   2.42 kB |                 1.08 kB
+chunk-CBzx-jTL.js   | excepcional-page         |   2.41 kB |                 1.13 kB
+chunk-BShAlKTv.js   | verificacion-page        |   2.29 kB |                 1.09 kB
+chunk-1DbtW5c9.js   | alta-reservada-page      |   2.28 kB |                 1.10 kB
+chunk-wvSTGMc6.js   | documento-contenido-page |   2.24 kB |                 1.01 kB
+chunk-BZahht4u.js   | -                        |   1.51 kB |               463 bytes
+
+Application bundle generation complete. [7.737 seconds] - 2026-12-15T19:03:43.500Z
+
+Output location: C:\Projects\CAPJ\PoC_Seguridad\frontend\dist\unijud
+

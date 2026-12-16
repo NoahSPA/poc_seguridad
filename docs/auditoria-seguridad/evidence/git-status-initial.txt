@@ -1,0 +1,53 @@
+ M backend/src/main/java/cl/unijud/poc/features/perfil/repositories/PerfilRepository.java
+ M backend/src/main/java/cl/unijud/poc/features/perfil/usecases/ConsultarPerfil.java
+ M backend/src/main/java/cl/unijud/poc/shareds/audit/AuditTrail.java
+ M backend/src/main/java/cl/unijud/poc/shareds/security/DemoIdentity.java
+ M backend/src/main/java/cl/unijud/poc/shareds/security/SecurityConfiguration.java
+ M backend/src/test/java/cl/unijud/poc/shareds/security/SyntheticTotp.java
+ M docs/PROGRESS.md
+ M docs/api/INVENTARIO.md
+ M docs/operations/GUIA-RAPIDA.md
+ M docs/security-baseline/ddl/README.md
+ M docs/security-baseline/inventario/GAP-ANALYSIS.md
+ M frontend/src/app/app.routes.ts
+ M frontend/src/app/core/activity.ts
+ M frontend/src/app/core/models.ts
+ M frontend/src/app/core/tasks.ts
+ M frontend/src/app/features/causa/publica/alta-publica.page.html
+ M frontend/src/app/features/causa/publica/alta-publica.page.ts
+ M frontend/src/app/features/causa/publica/publica.page.html
+ M frontend/src/app/features/causa/publica/publica.page.ts
+ M frontend/src/app/features/causa/reservada/alta-reservada.page.html
+ M frontend/src/app/features/causa/reservada/alta-reservada.page.ts
+ M frontend/src/app/features/causa/reservada/reservada.page.html
+ M frontend/src/app/features/causa/reservada/reservada.page.ts
+ M frontend/src/app/features/delegacion/delegacion.page.html
+ M frontend/src/app/features/delegacion/delegacion.page.ts
+ M frontend/src/app/features/delegacion/excepcional.page.html
+ M frontend/src/app/features/delegacion/excepcional.page.ts
+ M frontend/src/app/features/delegacion/revocacion.page.html
+ M frontend/src/app/features/delegacion/revocacion.page.ts
+ M frontend/src/app/features/delegacion/simulacion.page.html
+ M frontend/src/app/features/delegacion/simulacion.page.ts
+ M frontend/src/app/features/documento/descarga.page.html
+ M frontend/src/app/features/documento/descarga.page.ts
+ M frontend/src/app/features/documento/verificacion.page.html
+ M frontend/src/app/features/documento/verificacion.page.ts
+ M frontend/src/app/features/sesion/sesion.page.html
+ M observatory/data/endpoints.json
+ M observatory/data/gates.json
+ M observatory/data/guides.json
+ M observatory/data/inconsistencies.json
+ M observatory/data/use-cases.json
+ M observatory/scripts/lib/evaluate.mjs
+ M observatory/tests/rules.test.mjs
+?? backend/src/main/java/cl/unijud/poc/features/modelo/
+?? backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservadoOperativo.java
+?? backend/src/test/java/cl/unijud/poc/features/
+?? backend/src/test/resources/
+?? docs/auditoria-seguridad/
+?? docs/security-baseline/ddl/05-cuentas-sinteticas.sql
+?? frontend/src/app/core/modelo.client.ts
+?? frontend/src/app/features/documento/documento-contenido.page.html
+?? frontend/src/app/features/documento/documento-contenido.page.ts
+?? frontend/src/app/features/modelo/

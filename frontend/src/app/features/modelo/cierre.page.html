@@ -1,0 +1,18 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); save()">
+  <div>
+    <label for="usuario-cierre">Cuenta</label>
+    <input id="usuario-cierre" type="text" [formControl]="usuario" [readOnly]="activity.pending()" maxlength="64" autocomplete="off" required>
+  </div>
+  <div>
+    <label for="rol-cierre">Rol</label>
+    <input id="rol-cierre" type="text" [formControl]="rol" maxlength="40" autocomplete="off" spellcheck="false" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Cerrar rol</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else if (activity.message()) {
+    <p class="notice">{{ activity.message() }}</p>
+  }
+</div>

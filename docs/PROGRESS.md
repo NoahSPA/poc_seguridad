@@ -12,6 +12,88 @@
 
 Para continuar, parte del [plan maestro](IMPLEMENTATION-PLAN.md), consulta los estados de la [matriz](security/ASVS-MATRIX.md) y registra el próximo cambio con comando, hash, resultados, bloqueos y siguiente acción. La aceptación final corresponde al equipo humano.
 
+## 2026-12-16 22:50 UTC
+
+**IMPLEMENTADO** el registro de eventos sobre `AUDITORIA_SEGURIDAD` y la salida de `unijud-audit-init` del arranque Docker. `delegacion_causa` y `revocacion_delegacion` siguen: el modelo 1.0 no tiene una tabla de delegación de causa. No se ejecutó DROP. `AuditIntegrationTest` con Java 25.0.5.1 y Maven 3.10.3 terminó en 2026-12-16T22:54:41Z con 30 pruebas, 1 omitida, 0 fallos y salida 0. No se reejecutó el arranque Docker. Falta revisión independiente.
+
+## 2026-12-16 17:30 UTC
+
+**IMPLEMENTADO** el alta y la baja de usuario para `admin-demo`. `POST /api/v1/modelo/usuarios` y `POST /api/v1/modelo/usuarios/baja`. UC-18 queda IMPLEMENTADO. `ModeloCasosTest.altaYBajaDeUsuario` no se ejecutó: esa prueba escribe en el Oracle de la PoC. La cuenta nueva no inicia sesión. Falta revisión independiente.
+
+## 2026-12-16 17:15 UTC
+
+**VERIFICADO** en el Oracle de la PoC el vaciado de las 15 causas que `ModeloCasosTest` cifró con su clave fija. Quedaron 0 causas. Tras reiniciar `unijud-app`, el alta de `tramitador-demo` respondió `201` para `C-250-2026`, `C-310-2026` y `O-410-2026`. Quedan 3 causas y 3 versiones, todas `version_clave=1`. El segundo y el tercer alta recorren los RIT ya guardados antes de insertar; ambos respondieron `201`, así que la KEK del proceso los abre. Falta revisión independiente.
+
+## 2026-12-16 16:00 UTC
+
+**IMPLEMENTADO** el ingreso con clave y TOTP obligatorios para las diez cuentas. `DemoIdentity` rechaza el arranque si falta cualquiera. Se crearon los archivos de `seguridad-demo`, `tribunal-demo`, `ingresador-demo` y `tramitador-demo`. `DemoIdentityTest` con Java 25.0.5.1 y Maven 3.10.3 terminó en 2026-12-16T15:56:20Z con 3 pruebas, 0 fallos y salida 0. La suite completa y el contenedor en ejecución no se reejecutaron. Falta revisión independiente.
+
+## 2026-12-16 15:50 UTC
+
+**IMPLEMENTADO** el listado de cuentas sintéticas en Levantamiento. La guía y `observatory/data/guides.json` copian clave y semilla TOTP de `.poc/docker-secrets/sistema/` para `consulta-demo`, `lector-civil`, `lector-laboral`, `auditor-demo`, `admin-demo` y `soporte-demo`. `seguridad-demo`, `tribunal-demo`, `ingresador-demo` y `tramitador-demo` siguen sin archivo de secreto. El arranque de la PoC no se reejecutó. Falta revisión independiente.
+
+## 2026-12-16 13:00 UTC
+
+**IMPLEMENTADO** el gobierno del modelo sobre el DDL versionado de `UNIJUD_APP`. `node --test scripts/data-governance/governance.test.mjs` aprobó 9 pruebas. `node scripts/data-governance/cli.mjs validate` y `seed` salieron 0. El inventario parseado dio 43 tablas. Oracle no se consultó: el modelo desplegado queda `NO_VERIFICADO`. No hay revisión independiente.
+
+## 2026-12-16 12:30 UTC
+
+**IMPLEMENTADO** el listener Oracle del Compose principal publicado en todas las interfaces del host, puerto `1521`, servicio `UNIJUDPDB`. El arranque reconoce `0.0.0.0` además de `127.0.0.1`. La aplicación local sigue usando `127.0.0.1`. Queda abierto a la red privada mientras exista la regla de firewall. No hay revisión independiente.
+
+## 2026-12-15 20:40 UTC
+
+**VERIFICADO** UC-17 en el navegador. `ng serve` en `http://127.0.0.1:4211` contra `https://127.0.0.1:8443`. Tras **Cerrar sesión** la pantalla mostró `204`, `localStorage` y `sessionStorage` quedaron en 0, la cookie legible desapareció y `GET /api/v1/sesion` respondió `401`. Los `main.js` de 4200 y 8443 todavía no incluyen ese borrado. [Evidencia](../evidence/uc-17/CIERRE-NAVEGADOR.md). No hay revisión independiente.
+
+## 2026-12-15 20:27 UTC
+
+**VERIFICADO** SEC-036 y SEC-037 en Oracle `UNIJUDPDB`, perfil `oracle`, Java 25.0.5.1, Maven 3.10.3. `ModeloCasosTest` ejecutó dos pruebas, cero fallos, salida 0, fin 2026-12-15T20:27:54Z. SEC-014 quedó cubierto en esa misma base por `mutacionSinCsrfQuedaDenegada`. SEC-031 sigue en la prueba H2 de revocación concurrente; no se movió porque usa el fixture histórico de grants. El `503` sin bitácora no se reejecutó. No hay revisión independiente.
+
+## 2026-12-15 19:33 UTC
+
+**IMPLEMENTADO** UC-17. El cierre de sesión vacía localStorage y sessionStorage y vence las cookies que el script puede leer. La cookie HttpOnly la sigue borrando el logout del servidor. Sin prueba de navegador. El caso no es obligatorio para G3.
+
+## 2026-12-15 19:25 UTC
+
+**IMPLEMENTADO** ayuda de ejercicios en el panel Explicación. Cada ítem del menú muestra un caso positivo y uno negativo. Sin prueba de navegador en este corte.
+
+## 2026-12-15 19:20 UTC
+
+Auditoría independiente de lectura. Dictamen **APROBACIÓN CONDICIONADA**, confianza media. Hallazgos altos abiertos SEC-2001, SEC-2002, SEC-2003, SEC-2005 y SEC-3001. SEC-2004 bloqueado. No se reejecutó SEC-001 a SEC-035 ni `ModeloCasosTest`. Informes en `docs/auditoria-seguridad/`. Vista `#/dictamen` del observatorio lee `docs/auditoria-seguridad/data/`.
+
+## 2026-12-15 18:45 UTC
+
+UC-08 a UC-16 quedan VERIFICADO. `ModeloCasosTest` en Oracle `UNIJUDPDB`: 8 pruebas, 0 fallos, fin 2026-12-15T18:45:00Z. UC-08 y UC-09 se ejercitaron por las rutas históricas. UC-10 a UC-16, por `/api/v1/modelo`. No hay revisión independiente. G8 sigue sin aceptación humana.
+
+## 2026-12-15 18:41 UTC
+
+G3 lista cada caso del catálogo en su propia fila. Un caso nuevo aparece al agregarlo a `use-cases.json`. Solo los obligatorios cierran el gate. La imagen del observatorio se republicó a las 15:41 hora local.
+
+## 2026-12-15 18:35 UTC
+
+G3 queda calculado **APROBADO**: UC-01 a UC-07 pasan a VERIFICADO porque ModeloCasosTest terminó en Oracle con 7 pruebas y 0 fallos. UC-08 a UC-16 no entran en el gate. El veredicto del observatorio queda **APTO PARA PRUEBA**. G8 sigue sin aceptación humana. `node --test tests/rules.test.mjs`, `node scripts/validate.mjs` y `node scripts/build.mjs` se ejecutan en este corte.
+
+## 2026-12-15 18:31 UTC
+
+ModeloCasosTest corre contra Oracle `127.0.0.1:1521/UNIJUDPDB`, perfil oracle, Flyway apagado en la prueba. Resultado: 7 pruebas, 0 fallos, 2026-12-15T18:31:18Z. La bitácora de esa corrida usa AUDIT_WRITER en la misma PDB. G3 sigue FALLIDO: los casos quedan IMPLEMENTADO. No hay revisión independiente.
+
+## 2026-12-15 18:22 UTC
+
+G3 del observatorio queda acotado a UC-01–UC-07. El cálculo sigue **FALLIDO** porque esos siete están IMPLEMENTADO. UC-08 a UC-16 no lo cierran. `node --test observatory/tests/rules.test.mjs` y `node scripts/validate.mjs` se ejecutan en este corte. No se declara el gate verificado.
+
+## 2026-12-15 18:16 UTC
+
+**IMPLEMENTADO** el apuntado de la pantalla, el perfil y el catálogo al modelo 1.0. La interfaz llama `/api/v1/modelo` para consulta, alta, modificación, reserva, levantamiento, documentos, autorización, simulación, reglas, roles y permisos. `GET /api/v1/perfil` lee `USUARIO_ROL` y `ROL_PERMISO` cuando la tabla `usuario` existe. Las rutas históricas de causa pública, reservada y delegación siguen montadas para la suite anterior. El arranque no se reejecutó. Ningún gate queda VERIFICADO.
+
+## 2026-12-15 17:57 UTC
+
+**IMPLEMENTADO** el corte de casos sobre el modelo 1.0 en `/api/v1/modelo`. La sesión, el TOTP, el CSRF y el cliente Transit no se rehicieron. El permiso judicial se lee en cada request desde `USUARIO`, `USUARIO_ROL` y `ROL_PERMISO`. Las rutas históricas siguen sobre los sinónimos `OLD_*`; UC-08 y UC-09 conservan su evidencia anterior y dejan de ser la aceptación de este modelo. `DOCUMENTO_EXPORTAR` sigue sin asignación. D71 y D95 no entraron. El DDL nuevo no se movió al classpath de Flyway.
+
+La aceptación nueva cubre consulta, alta, acceso por tribunal, vigencia y logout, modificación de causa, documento cifrado y su modificación, reserva y levantamiento, autorización y revocación, simulación que no salta un DENY, consulta de reglas, asignación y cierre de rol, asignación de permiso, y borrador de política. La pesquisa sigue en la bitácora que la aplicación ya escribe; solo el Auditor con `AUDITORIA_CONSULTAR` la consulta. El documento de este corte se cifra con el sobre local ya existente y la clave de catálogo `unijud-reservados`. Esta corrida no invocó Transit.
+
+Comando, desde la raíz, con Temurin 25.0.5.1 y Maven 3.10.3: `mvn -B -ntp -f backend/pom.xml "-Dtest=ModeloCasosTest,ModuleBoundariesTest,PublicCaseIntegrationTest,AuditIntegrationTest" test`. Terminó a las 17:54:57 UTC con salida 0: 80 pruebas, 0 fallos y 1 omitida. HEAD `aafc1992050e` con cambios locales sin commit. Perfil de esa suite: H2 en memoria. No hubo revisión independiente. Ningún gate queda VERIFICADO.
+
+En `UNIJUDPDB` del contenedor `unijud-oracle`, `sqlplus -s -L / as sysdba` con `CURRENT_SCHEMA = UNIJUD_APP` aplicó [05-cuentas-sinteticas.sql](security-baseline/ddl/05-cuentas-sinteticas.sql). Salida del diccionario: `CUENTAS_POC=9`, `ROLES_ABIERTOS=9`, `TRIBUNALES_ABIERTOS=6`. El script no contiene claves. El arranque de la aplicación no se reejecutó. La guía nombra las cuatro cuentas opcionales y sus propiedades, sin valores.
+
 ## 2026-12-15 17:12 UTC
 
 Renombre de las ocho tablas Flyway V1–V6 en `UNIJUD_APP`, PDB `UNIJUDPDB`, contenedor `unijud-oracle`. Comando: `sqlplus -s -L` dentro del contenedor, servicio `localhost:1521/UNIJUDPDB`, `WHENEVER SQLERROR EXIT FAILURE`. La credencial no se imprimió. `ALTER TABLE ... RENAME TO old_*` como `UNIJUD_APP`. `CREATE SYNONYM` como `UNIJUD_APP` devolvió `ORA-01031`; los ocho sinónimos los creó `SYS` en el esquema `UNIJUD_APP`, sin otorgar `CREATE SYNONYM`. No hubo `DROP` ni `TRUNCATE`. El modelo 1.0, `flyway_schema_history`, `AUDIT_OWNER` y OpenBao no se tocaron. Script: [04-renombrar-legado.sql](security-baseline/ddl/04-renombrar-legado.sql).

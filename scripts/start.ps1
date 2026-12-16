@@ -188,21 +188,20 @@ try {
             @{ Password = 'POC_RESERVED_LABOR_PASSWORD'; Totp = 'POC_RESERVED_LABOR_TOTP_SECRET' },
             @{ Password = 'POC_AUDITOR_PASSWORD'; Totp = 'POC_AUDITOR_TOTP_SECRET' },
             @{ Password = 'POC_ADMIN_PASSWORD'; Totp = 'POC_ADMIN_TOTP_SECRET' },
-            @{ Password = 'POC_SOPORTE_PASSWORD'; Totp = 'POC_SOPORTE_TOTP_SECRET' }
+            @{ Password = 'POC_SOPORTE_PASSWORD'; Totp = 'POC_SOPORTE_TOTP_SECRET' },
+            @{ Password = 'POC_SEGURIDAD_PASSWORD'; Totp = 'POC_SEGURIDAD_TOTP_SECRET' },
+            @{ Password = 'POC_TRIBUNAL_PASSWORD'; Totp = 'POC_TRIBUNAL_TOTP_SECRET' },
+            @{ Password = 'POC_INGRESADOR_PASSWORD'; Totp = 'POC_INGRESADOR_TOTP_SECRET' },
+            @{ Password = 'POC_TRAMITADOR_PASSWORD'; Totp = 'POC_TRAMITADOR_TOTP_SECRET' }
         )) {
-        if (-not (Get-Item -Path "Env:$($pair.Password)" -ErrorAction SilentlyContinue)) { continue }
         $previousTotp[$pair.Totp] = [Environment]::GetEnvironmentVariable($pair.Totp, 'Process')
+        if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($pair.Password, 'Process'))) {
+            Set-Item -Path "Env:$($pair.Password)" -Value (Read-UnijudSecretFile $pair.Password $secretLayout)
+        }
         $current = $previousTotp[$pair.Totp]
         if ([string]::IsNullOrWhiteSpace($current)) {
-            $totpPath = Get-UnijudSecretPath -Name $pair.Totp -Layout $secretLayout
-            if (Test-Path -LiteralPath $totpPath -PathType Leaf) {
-                $current = ([System.IO.File]::ReadAllText($totpPath)).Trim()
-            } else {
-                $current = ConvertTo-UnijudBase32 -Bytes ([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(20))
-                New-Item -ItemType File -Path $totpPath -Value $current | Out-Null
-            }
+            $current = Read-UnijudSecretFile $pair.Totp $secretLayout
             Set-Item -Path "Env:$($pair.Totp)" -Value $current
-            Write-Host "Archivo TOTP para $($pair.Totp): $totpPath. Usa scripts/totp-code.ps1 -SecretFile en una sesión privada."
         }
     }
     & $java -jar $jar

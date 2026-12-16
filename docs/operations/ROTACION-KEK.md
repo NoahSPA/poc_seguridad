@@ -6,6 +6,8 @@ Ejecuta `.\scripts\start.ps1 -ReservedFixtures -EncryptedFixtures` con el Oracle
 
 Las variables `POC_KEK_V1`, `POC_KEK_V2` y equivalentes se aprovisionan fuera del repositorio. Cada una contiene 32 bytes aleatorios codificados Base64. `POC_ACTIVE_KEK_VERSION` elige el identificador de escritura. El operador custodia esas claves. Una clave nueva no se inventa para sembrar sobres en Oracle.
 
+La base de demostración solo se carga con la aplicación en marcha y la KEK del archivo `POC_KEK_V1`. `ModeloCasosTest` no es esa carga: arranca otro proceso contra el mismo Oracle y cifra con una clave fija de prueba. Esas filas no las abre la aplicación. Después de esa prueba hay que vaciar las causas y volver a crearlas por la API.
+
 ## Rotación en una BD aislada persistente
 
 1. Trabaja en una copia aislada y conserva un respaldo de la BD cifrada y una custodia externa de las versiones actuales. Confirma que cada versión es recuperable por el operador autorizado.

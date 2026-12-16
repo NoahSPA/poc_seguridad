@@ -1,0 +1,20 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); download()">
+  <div>
+    <label for="id-documento">Identificador</label>
+    <input id="id-documento" type="text" [formControl]="id" [readOnly]="activity.pending()" maxlength="32"
+      autocomplete="off" spellcheck="false" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Descargar documento</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) {
+    <p class="notice">Ejecutando…</p>
+  } @else {
+    @if (activity.message()) {
+      <p class="notice">{{ activity.message() }}</p>
+    }
+    @if (contenido()) {
+      <pre class="panel document">{{ contenido() }}</pre>
+    }
+  }
+</div>

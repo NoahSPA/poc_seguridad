@@ -1,0 +1,181 @@
+{
+  "utc": "2026-12-15T19:02:51.549Z",
+  "command": "node docs/auditoria-seguridad/working/observatory-probe.mjs",
+  "scope": "Evaluador real con catálogo en memoria; caso negativo sintético explícito, sin persistencia",
+  "originalMeasurement": {
+    "id": "MEAS-ENCRYPT",
+    "name": "Tiempo de cifrado",
+    "metric": "p95_ms",
+    "value": null,
+    "unit": "ms",
+    "threshold": null,
+    "sample": "percentiles.csv no trae una etapa de cifrado. La siembra del sobre queda fuera de la ventana medida.",
+    "provenance": "sin_evidencia",
+    "source": "evidence/g7/percentiles.csv",
+    "conditionsId": "COND-G7"
+  },
+  "before": [
+    {
+      "id": "DIM-AUTH",
+      "level": 3
+    },
+    {
+      "id": "DIM-AUTHZ",
+      "level": 4
+    },
+    {
+      "id": "DIM-INT",
+      "level": 3
+    },
+    {
+      "id": "DIM-FE",
+      "level": 3
+    },
+    {
+      "id": "DIM-CRYPTO",
+      "level": 3
+    },
+    {
+      "id": "DIM-LOGS",
+      "level": 3
+    },
+    {
+      "id": "DIM-AUDIT",
+      "level": 4
+    },
+    {
+      "id": "DIM-API",
+      "level": 4
+    },
+    {
+      "id": "DIM-PERF",
+      "level": 4
+    },
+    {
+      "id": "DIM-MAINT",
+      "level": 3
+    },
+    {
+      "id": "DIM-OPS",
+      "level": 3
+    },
+    {
+      "id": "DIM-SUPPLY",
+      "level": 4
+    },
+    {
+      "id": "DIM-QTEST",
+      "level": 3
+    },
+    {
+      "id": "DIM-REPRO",
+      "level": 4
+    },
+    {
+      "id": "DIM-GOV",
+      "level": 1
+    }
+  ],
+  "afterNullMeasurement": [
+    {
+      "id": "DIM-AUTH",
+      "level": 4
+    },
+    {
+      "id": "DIM-AUTHZ",
+      "level": 4
+    },
+    {
+      "id": "DIM-INT",
+      "level": 4
+    },
+    {
+      "id": "DIM-FE",
+      "level": 4
+    },
+    {
+      "id": "DIM-CRYPTO",
+      "level": 4
+    },
+    {
+      "id": "DIM-LOGS",
+      "level": 4
+    },
+    {
+      "id": "DIM-AUDIT",
+      "level": 4
+    },
+    {
+      "id": "DIM-API",
+      "level": 4
+    },
+    {
+      "id": "DIM-PERF",
+      "level": 4
+    },
+    {
+      "id": "DIM-MAINT",
+      "level": 4
+    },
+    {
+      "id": "DIM-OPS",
+      "level": 3
+    },
+    {
+      "id": "DIM-SUPPLY",
+      "level": 4
+    },
+    {
+      "id": "DIM-QTEST",
+      "level": 3
+    },
+    {
+      "id": "DIM-REPRO",
+      "level": 4
+    },
+    {
+      "id": "DIM-GOV",
+      "level": 1
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G2",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G3",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G4",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G5",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G6",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G7",
+      "status": "APROBADO"
+    },
+    {
+      "id": "G8",
+      "status": "NO EVALUADO"
+    }
+  ],
+  "verdict": {
+    "value": "APTO PARA PRUEBA",
+    "reason": "G1 a G7 están aprobados y el manual alcanza para que otra persona arranque y pruebe. La aceptación humana queda fuera de este veredicto.",
+    "criticalMinimum": 3,
+    "provenance": "inferido"
+  }
+}

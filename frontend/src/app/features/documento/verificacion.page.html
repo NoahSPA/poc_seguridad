@@ -1,15 +1,20 @@
-<form class="form-grid" novalidate (submit)="$event.preventDefault(); verify()">
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); save()">
   <div>
-    <label for="rit-verificacion">RIT de la causa</label>
-    <input id="rit-verificacion" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
-      autocomplete="off" spellcheck="false" placeholder="C-310-2026" required>
+    <label for="rit-levantar">RIT de la causa</label>
+    <input id="rit-levantar" type="text" [formControl]="rit" [readOnly]="activity.pending()" maxlength="16"
+      autocomplete="off" spellcheck="false" placeholder="C-100-2026" required>
   </div>
-  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Verificar documento</button>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Levantar reserva</button>
 </form>
 <div class="results" role="status">
   @if (activity.pending()) {
     <p class="notice">Ejecutando…</p>
-  } @else if (activity.message()) {
-    <p class="notice">{{ activity.message() }}</p>
+  } @else {
+    @if (activity.message()) {
+      <p class="notice">{{ activity.message() }}</p>
+    }
+    @if (result(); as cause) {
+      <p class="notice">{{ cause.rit }} quedó {{ cause.clasificacion }}.</p>
+    }
   }
 </div>

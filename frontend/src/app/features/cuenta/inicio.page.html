@@ -1,0 +1,30 @@
+@if (activity.profile(); as account) {
+  <section class="account-home" aria-labelledby="account-heading">
+    <h2 id="account-heading">{{ account.usuario }}</h2>
+    <dl>
+      <div><dt>Rol</dt><dd>{{ account.rol }}</dd></div>
+      <div><dt>Tribunal</dt><dd>{{ account.tribunal ?? 'Sin tribunal' }}</dd></div>
+      <div><dt>Propósito</dt><dd>{{ account.proposito }}</dd></div>
+    </dl>
+    <h3>Permisos</h3>
+    <table class="matrix">
+      <caption class="sr-only">Permisos vigentes</caption>
+      <thead>
+        <tr><th>Permiso</th><th>Alcance</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        @for (item of account.permisos; track item.nombre) {
+          <tr>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.alcance }}</td>
+            <td>{{ item.estado }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+} @else if (activity.profileMissing()) {
+  <p class="notice" role="status">No se pudo leer el perfil de la cuenta.</p>
+} @else {
+  <p class="notice" role="status">Leyendo perfil…</p>
+}

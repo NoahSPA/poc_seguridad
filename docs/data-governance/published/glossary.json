@@ -1,0 +1,2512 @@
+[
+  {
+    "name": "ambito",
+    "functionalName": "AMBITO",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "ID, tipo GLOBAL/COMPETENCIA/TRIBUNAL, FK opcionales coherentes con tipo, vigencia si procede. No combinar IDs incompatibles; validar par tribunal-competencia.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, tipo GLOBAL/COMPETENCIA/TRIBUNAL, FK opcionales coherentes con tipo, vigencia si procede. No combinar IDs incompatibles; validar par tribunal-competencia.",
+    "businessRules": [
+      "( (tipo = 'GLOBAL' AND id_competencia IS NULL AND id_tribunal IS NULL) OR (tipo = 'COMPETENCIA' AND id_competencia IS NOT NULL AND id_tribunal IS NULL) OR (tipo = 'TRIBUNAL' AND id_tribunal IS NOT NULL) )",
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ambito_competencia",
+        "kind": "fisica",
+        "from": "ambito",
+        "columns": [
+          "id_competencia"
+        ],
+        "to": "competencia",
+        "toColumns": [
+          "id_competencia"
+        ]
+      },
+      {
+        "name": "fk_ambito_tribunal",
+        "kind": "fisica",
+        "from": "ambito",
+        "columns": [
+          "id_tribunal"
+        ],
+        "to": "tribunal",
+        "toColumns": [
+          "id_tribunal"
+        ]
+      }
+    ],
+    "syntheticCount": 3,
+    "samples": [
+      {
+        "tipo": "GLOBAL"
+      },
+      {
+        "tipo": "TRIBUNAL"
+      },
+      {
+        "tipo": "TRIBUNAL"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "autoridad_delegacion",
+    "functionalName": "AUTORIDAD DELEGACION",
+    "domain": "Administración y delegación",
+    "domainId": "delegacion",
+    "purpose": "ID, FK asignación rol y ámbito, destinatarios/tipos de recursos y sensibilidad delegables, vigencia, responsable.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK asignación rol y ámbito, destinatarios/tipos de recursos y sensibilidad delegables, vigencia, responsable.",
+    "businessRules": [
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ad_ambito",
+        "kind": "fisica",
+        "from": "autoridad_delegacion",
+        "columns": [
+          "id_ambito"
+        ],
+        "to": "ambito",
+        "toColumns": [
+          "id_ambito"
+        ]
+      },
+      {
+        "name": "fk_ad_responsable",
+        "kind": "fisica",
+        "from": "autoridad_delegacion",
+        "columns": [
+          "responsable"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_ad_usuario_rol",
+        "kind": "fisica",
+        "from": "autoridad_delegacion",
+        "columns": [
+          "id_usuario_rol"
+        ],
+        "to": "usuario_rol",
+        "toColumns": [
+          "id_usuario_rol"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "causa",
+    "functionalName": "CAUSA",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID_CAUSA, FK creador, fecha creación, ID_VERSION_VIGENTE, VERSION_REGISTRO (optimistic lock).",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_CAUSA, FK creador, fecha creación, ID_VERSION_VIGENTE, VERSION_REGISTRO (optimistic lock).",
+    "businessRules": [
+      "(version_registro >= 0)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_causa_creador",
+        "kind": "fisica",
+        "from": "causa",
+        "columns": [
+          "id_creador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "causa_persona",
+    "functionalName": "CAUSA PERSONA",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID_CAUSA_PERSONA, FK causa/persona, referencia versión procesal vigente, estado/creación.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_CAUSA_PERSONA, FK causa/persona, referencia versión procesal vigente, estado/creación.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'CERRADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_cp_causa",
+        "kind": "fisica",
+        "from": "causa_persona",
+        "columns": [
+          "id_causa"
+        ],
+        "to": "causa",
+        "toColumns": [
+          "id_causa"
+        ]
+      },
+      {
+        "name": "fk_cp_persona",
+        "kind": "fisica",
+        "from": "causa_persona",
+        "columns": [
+          "id_persona"
+        ],
+        "to": "persona",
+        "toColumns": [
+          "id_persona"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "causa_persona_version",
+    "functionalName": "CAUSA PERSONA VERSION",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID versión, FK participación, ID_PERSONA redundante controlada, FK versión civil de esa persona, calidad procesal, domicilio/email/teléfono/motivo cifrados, fechas y actor.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID versión, FK participación, ID_PERSONA redundante controlada, FK versión civil de esa persona, calidad procesal, domicilio/email/teléfono/motivo cifrados, fechas y actor.",
+    "businessRules": [
+      "(num_version > 0)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_cpv_actor",
+        "kind": "fisica",
+        "from": "causa_persona_version",
+        "columns": [
+          "actor"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_cpv_civil",
+        "kind": "fisica",
+        "from": "causa_persona_version",
+        "columns": [
+          "id_persona",
+          "id_persona_version"
+        ],
+        "to": "persona_version",
+        "toColumns": [
+          "id_persona",
+          "id_persona_version"
+        ]
+      },
+      {
+        "name": "fk_cpv_clave",
+        "kind": "fisica",
+        "from": "causa_persona_version",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_cpv_participacion",
+        "kind": "fisica",
+        "from": "causa_persona_version",
+        "columns": [
+          "id_causa_persona",
+          "id_persona"
+        ],
+        "to": "causa_persona",
+        "toColumns": [
+          "id_causa_persona",
+          "id_persona"
+        ]
+      },
+      {
+        "name": "fk_cpv_tipo",
+        "kind": "fisica",
+        "from": "causa_persona_version",
+        "columns": [
+          "id_tipo_participacion"
+        ],
+        "to": "tipo_participacion",
+        "toColumns": [
+          "id_tipo_participacion"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "causa_version",
+    "functionalName": "CAUSA VERSION",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID_CAUSA_VERSION, FK causa, NUM_VERSION, tribunal/competencia (FK compuesta válida), tipo/estado, RIT/RUC/carátula/descripción cifrados, fecha ingreso según clasificación, fecha vigencia/registro, actor, motivo cifrado.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_CAUSA_VERSION, FK causa, NUM_VERSION, tribunal/competencia (FK compuesta válida), tipo/estado, RIT/RUC/carátula/descripción cifrados, fecha ingreso según clasificación, fecha vigencia/registro, actor, motivo cifrado.",
+    "businessRules": [
+      "((descripcion_cifrada IS NULL AND descripcion_nonce IS NULL) OR (descripcion_cifrada IS NOT NULL AND descripcion_nonce IS NOT NULL))",
+      "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))",
+      "((ruc_cifrado IS NULL AND ruc_nonce IS NULL) OR (ruc_cifrado IS NOT NULL AND ruc_nonce IS NOT NULL))",
+      "(num_version > 0)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_cv_actor",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "actor"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_cv_causa",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_causa"
+        ],
+        "to": "causa",
+        "toColumns": [
+          "id_causa"
+        ]
+      },
+      {
+        "name": "fk_cv_clasificacion",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_clasificacion"
+        ],
+        "to": "clasificacion_seguridad",
+        "toColumns": [
+          "id_clasificacion"
+        ]
+      },
+      {
+        "name": "fk_cv_clave",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_cv_competencia",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_competencia"
+        ],
+        "to": "competencia",
+        "toColumns": [
+          "id_competencia"
+        ]
+      },
+      {
+        "name": "fk_cv_estado",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_estado_causa"
+        ],
+        "to": "estado_causa",
+        "toColumns": [
+          "id_estado_causa"
+        ]
+      },
+      {
+        "name": "fk_cv_tipo",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_tipo_causa"
+        ],
+        "to": "tipo_causa",
+        "toColumns": [
+          "id_tipo_causa"
+        ]
+      },
+      {
+        "name": "fk_cv_tribunal",
+        "kind": "fisica",
+        "from": "causa_version",
+        "columns": [
+          "id_tribunal"
+        ],
+        "to": "tribunal",
+        "toColumns": [
+          "id_tribunal"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "clasificacion_seguridad",
+    "functionalName": "CLASIFICACION SEGURIDAD",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, código, descripción; RESTRINGIDO mínimo, CONFIDENCIAL, RESERVADO, ALTAMENTE_SENSIBLE son catálogo técnico candidato.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código, descripción; RESTRINGIDO mínimo, CONFIDENCIAL, RESERVADO, ALTAMENTE_SENSIBLE son catálogo técnico candidato.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 4,
+    "samples": [
+      {
+        "codigo": "RESTRINGIDO",
+        "descripcion": "Minimo del catalogo tecnico"
+      },
+      {
+        "codigo": "CONFIDENCIAL",
+        "descripcion": "Catalogo tecnico candidato"
+      },
+      {
+        "codigo": "RESERVADO",
+        "descripcion": "Catalogo tecnico candidato"
+      },
+      {
+        "codigo": "ALTAMENTE_SENSIBLE",
+        "descripcion": "Catalogo tecnico candidato"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "clave_referencia",
+    "functionalName": "CLAVE REFERENCIA",
+    "domain": "Protección criptográfica",
+    "domainId": "criptografia",
+    "purpose": "ID, código lógico, propósito, proveedor, mount/referencia externa, identidad de clave/ambiente, estado. Nunca material secreto.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código lógico, propósito, proveedor, mount/referencia externa, identidad de clave/ambiente, estado. Nunca material secreto.",
+    "businessRules": [
+      "(estado IN ( 'PENDIENTE_ACL', 'ACTIVA', 'EN_ROTACION', 'HISTORICA', 'SUSPENDIDA', 'COMPROMETIDA' ))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 11,
+    "samples": [
+      {
+        "codigo": "unijud-reservados",
+        "estado": "ACTIVA"
+      },
+      {
+        "codigo": "unijud-causa-enc",
+        "estado": "PENDIENTE_ACL"
+      },
+      {
+        "codigo": "unijud-persona-enc",
+        "estado": "PENDIENTE_ACL"
+      },
+      {
+        "codigo": "unijud-participacion-enc",
+        "estado": "PENDIENTE_ACL"
+      },
+      {
+        "codigo": "unijud-politica-enc",
+        "estado": "PENDIENTE_ACL"
+      },
+      {
+        "codigo": "unijud-idx-rit",
+        "estado": "PENDIENTE_ACL"
+      },
+      {
+        "codigo": "unijud-idx-ruc",
+        "estado": "PENDIENTE_ACL"
+      },
+      {
+        "codigo": "unijud-idx-rut",
+        "estado": "PENDIENTE_ACL"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "competencia",
+    "functionalName": "COMPETENCIA",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "ID, código único, descripción, estado.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código único, descripción, estado.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'RETIRADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 2,
+    "samples": [
+      {
+        "codigo": "CIVIL",
+        "descripcion": "Competencia civil sintetica",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "LABORAL",
+        "descripcion": "Competencia laboral sintetica",
+        "estado": "ACTIVO"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "delegacion_permiso",
+    "functionalName": "DELEGACION PERMISO",
+    "domain": "Administración y delegación",
+    "domainId": "delegacion",
+    "purpose": "FK delegación y permiso/acción reconocida, combinación única, restricciones de alcance.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "FK delegación y permiso/acción reconocida, combinación única, restricciones de alcance.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_dp_autoridad",
+        "kind": "fisica",
+        "from": "delegacion_permiso",
+        "columns": [
+          "id_autoridad"
+        ],
+        "to": "autoridad_delegacion",
+        "toColumns": [
+          "id_autoridad"
+        ]
+      },
+      {
+        "name": "fk_dp_permiso",
+        "kind": "fisica",
+        "from": "delegacion_permiso",
+        "columns": [
+          "id_permiso"
+        ],
+        "to": "permiso",
+        "toColumns": [
+          "id_permiso"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "documento",
+    "functionalName": "DOCUMENTO",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID, FK causa, creador, fecha, referencia versión vigente.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK causa, creador, fecha, referencia versión vigente.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_doc_causa",
+        "kind": "fisica",
+        "from": "documento",
+        "columns": [
+          "id_causa"
+        ],
+        "to": "causa",
+        "toColumns": [
+          "id_causa"
+        ]
+      },
+      {
+        "name": "fk_doc_creador",
+        "kind": "fisica",
+        "from": "documento",
+        "columns": [
+          "id_creador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "documento_version",
+    "functionalName": "DOCUMENTO VERSION",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID versión, FK documento, número, nombre cifrado, ciphertext BLOB o referencia privada, DEK envuelta, referencia KEK/versión, formato y AAD versionados, clasificación, integridad, actor y fechas.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID versión, FK documento, número, nombre cifrado, ciphertext BLOB o referencia privada, DEK envuelta, referencia KEK/versión, formato y AAD versionados, clasificación, integridad, actor y fechas.",
+    "businessRules": [
+      "(num_version > 0)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_dv_actor",
+        "kind": "fisica",
+        "from": "documento_version",
+        "columns": [
+          "actor"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_dv_clasificacion",
+        "kind": "fisica",
+        "from": "documento_version",
+        "columns": [
+          "id_clasificacion"
+        ],
+        "to": "clasificacion_seguridad",
+        "toColumns": [
+          "id_clasificacion"
+        ]
+      },
+      {
+        "name": "fk_dv_clave",
+        "kind": "fisica",
+        "from": "documento_version",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_dv_documento",
+        "kind": "fisica",
+        "from": "documento_version",
+        "columns": [
+          "id_causa",
+          "id_documento"
+        ],
+        "to": "documento",
+        "toColumns": [
+          "id_causa",
+          "id_documento"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "estado_causa",
+    "functionalName": "ESTADO CAUSA",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID, código, descripción; estados reconocidos por condiciones.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código, descripción; estados reconocidos por condiciones.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 3,
+    "samples": [
+      {
+        "codigo": "INGRESADA",
+        "descripcion": "Estado sintetico"
+      },
+      {
+        "codigo": "EN_TRAMITE",
+        "descripcion": "Estado sintetico"
+      },
+      {
+        "codigo": "TERMINADA",
+        "descripcion": "Estado sintetico"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "grupo",
+    "functionalName": "GRUPO",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "ID, código, nombre, FK ámbito, estado.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código, nombre, FK ámbito, estado.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'RETIRADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_grupo_ambito",
+        "kind": "fisica",
+        "from": "grupo",
+        "columns": [
+          "id_ambito"
+        ],
+        "to": "ambito",
+        "toColumns": [
+          "id_ambito"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "grupo_usuario",
+    "functionalName": "GRUPO USUARIO",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "FK grupo/usuario, vigencia, asignador. Control de beneficio indirecto.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "FK grupo/usuario, vigencia, asignador. Control de beneficio indirecto.",
+    "businessRules": [
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_gu_asignador",
+        "kind": "fisica",
+        "from": "grupo_usuario",
+        "columns": [
+          "asignador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_gu_grupo",
+        "kind": "fisica",
+        "from": "grupo_usuario",
+        "columns": [
+          "id_grupo"
+        ],
+        "to": "grupo",
+        "toColumns": [
+          "id_grupo"
+        ]
+      },
+      {
+        "name": "fk_gu_usuario",
+        "kind": "fisica",
+        "from": "grupo_usuario",
+        "columns": [
+          "id_usuario"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "historial_seguridad",
+    "functionalName": "HISTORIAL SEGURIDAD",
+    "domain": "Auditoría y consistencia",
+    "domainId": "auditoria",
+    "purpose": "ID, tipo entidad, ID opaco, versión/intervalo antes y después o referencia de eventos, actor, fecha, motivo protegido, revisión. Historia reproducible de roles, grupos, atributos, reglas y delegaciones.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, tipo entidad, ID opaco, versión/intervalo antes y después o referencia de eventos, actor, fecha, motivo protegido, revisión. Historia reproducible de roles, grupos, atributos, reglas y delegaciones.",
+    "businessRules": [
+      "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_hs_actor",
+        "kind": "fisica",
+        "from": "historial_seguridad",
+        "columns": [
+          "actor"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "indice_ciego",
+    "functionalName": "INDICE CIEGO",
+    "domain": "Protección criptográfica",
+    "domainId": "criptografia",
+    "purpose": "ID, FK recurso, versión de datos (causa/participación y versión civil para búsquedas históricas cuando corresponda), campo, RAW(32) HMAC, referencia clave, versión clave y normalización; unicidad por recurso/versión/campo/clave/normalización.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK recurso, versión de datos (causa/participación y versión civil para búsquedas históricas cuando corresponda), campo, RAW(32) HMAC, referencia clave, versión clave y normalización; unicidad por recurso/versión/campo/clave/normalización.",
+    "businessRules": [
+      "((id_persona IS NULL AND id_persona_version IS NULL) OR (id_persona IS NOT NULL AND id_persona_version IS NOT NULL))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ic_civil",
+        "kind": "fisica",
+        "from": "indice_ciego",
+        "columns": [
+          "id_persona",
+          "id_persona_version"
+        ],
+        "to": "persona_version",
+        "toColumns": [
+          "id_persona",
+          "id_persona_version"
+        ]
+      },
+      {
+        "name": "fk_ic_clave",
+        "kind": "fisica",
+        "from": "indice_ciego",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_ic_recurso",
+        "kind": "fisica",
+        "from": "indice_ciego",
+        "columns": [
+          "id_causa",
+          "id_recurso"
+        ],
+        "to": "recurso_protegido",
+        "toColumns": [
+          "id_causa",
+          "id_recurso"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "operacion_criptografica",
+    "functionalName": "operacion_criptografica",
+    "domain": "Protección criptográfica",
+    "domainId": "criptografia",
+    "purpose": "Registro del trabajo de rotación o reindexación: estado, conteo, versión y evidencia, sin material de clave.",
+    "purposeProvenance": "declarado",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": null,
+    "businessRules": [
+      "(conteo >= 0)",
+      "(estado IN ('PENDIENTE', 'EN_CURSO', 'COMPLETADA', 'BLOQUEADA'))",
+      "(tipo IN ('ROTACION', 'REWRAP', 'REINDEXACION'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [
+      "D139"
+    ],
+    "emptyJustification": "Catálogo sintético de demostración. Esta tabla no recibe filas en las semillas versionadas."
+  },
+  {
+    "name": "permiso",
+    "functionalName": "PERMISO",
+    "domain": "Identidad y RBAC",
+    "domainId": "identidad",
+    "purpose": "ID_PERMISO, código único, dominio, operación reconocida, estado.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_PERMISO, código único, dominio, operación reconocida, estado.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'RETIRADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 39,
+    "samples": [
+      {
+        "codigo": "CAUSA_CREAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CAUSA_LISTAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CAUSA_BUSCAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CAUSA_VISUALIZAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CAUSA_MODIFICAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CAUSA_EXPORTAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CAUSA_PERSONA_ASOCIAR",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "PERSONA_BUSCAR_RUT",
+        "estado": "ACTIVO"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "persona",
+    "functionalName": "PERSONA",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID_PERSONA permanente, tipo natural/jurídica, fecha creación, estado; sin RUT como PK.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_PERSONA permanente, tipo natural/jurídica, fecha creación, estado; sin RUT como PK.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'CERRADO'))",
+      "(tipo IN ('NATURAL', 'JURIDICA'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "persona_version",
+    "functionalName": "PERSONA VERSION",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID_PERSONA_VERSION, FK persona, NUM_VERSION, RUT/nombres/apellidos/razón social/nacimiento/motivo cifrados, vigencia civil y registro, actor. No propagar cambios.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_PERSONA_VERSION, FK persona, NUM_VERSION, RUT/nombres/apellidos/razón social/nacimiento/motivo cifrados, vigencia civil y registro, actor. No propagar cambios.",
+    "businessRules": [
+      "(num_version > 0)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_pv_actor",
+        "kind": "fisica",
+        "from": "persona_version",
+        "columns": [
+          "actor"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_pv_clave",
+        "kind": "fisica",
+        "from": "persona_version",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_pv_persona",
+        "kind": "fisica",
+        "from": "persona_version",
+        "columns": [
+          "id_persona"
+        ],
+        "to": "persona",
+        "toColumns": [
+          "id_persona"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "politica_alcance",
+    "functionalName": "POLITICA ALCANCE",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, FK versión política, tipo, filtros opcionales competencia, tribunal, tipo causa, clasificación, tipo recurso, causa, recurso/campo. AND en fila, OR entre filas; conjuntos mediante múltiples filas.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK versión política, tipo, filtros opcionales competencia, tribunal, tipo causa, clasificación, tipo recurso, causa, recurso/campo. AND en fila, OR entre filas; conjuntos mediante múltiples filas.",
+    "businessRules": [
+      "(tipo IN ('GLOBAL', 'COMPETENCIA', 'TRIBUNAL', 'TIPO_CAUSA', 'CLASIFICACION', 'CONJUNTO', 'CAUSA', 'RECURSO', 'CAMPO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_pa_causa",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_causa"
+        ],
+        "to": "causa",
+        "toColumns": [
+          "id_causa"
+        ]
+      },
+      {
+        "name": "fk_pa_clasificacion",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_clasificacion"
+        ],
+        "to": "clasificacion_seguridad",
+        "toColumns": [
+          "id_clasificacion"
+        ]
+      },
+      {
+        "name": "fk_pa_competencia",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_competencia"
+        ],
+        "to": "competencia",
+        "toColumns": [
+          "id_competencia"
+        ]
+      },
+      {
+        "name": "fk_pa_recurso",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_causa",
+          "id_recurso"
+        ],
+        "to": "recurso_protegido",
+        "toColumns": [
+          "id_causa",
+          "id_recurso"
+        ]
+      },
+      {
+        "name": "fk_pa_tipo_causa",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_tipo_causa"
+        ],
+        "to": "tipo_causa",
+        "toColumns": [
+          "id_tipo_causa"
+        ]
+      },
+      {
+        "name": "fk_pa_tipo_recurso",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "codigo_tipo_recurso"
+        ],
+        "to": "tipo_recurso",
+        "toColumns": [
+          "codigo"
+        ]
+      },
+      {
+        "name": "fk_pa_tribunal",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_tribunal"
+        ],
+        "to": "tribunal",
+        "toColumns": [
+          "id_tribunal"
+        ]
+      },
+      {
+        "name": "fk_pa_version",
+        "kind": "fisica",
+        "from": "politica_alcance",
+        "columns": [
+          "id_politica_version"
+        ],
+        "to": "politica_reserva_version",
+        "toColumns": [
+          "id_politica_version"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "politica_aprobacion",
+    "functionalName": "POLITICA APROBACION",
+    "domain": "Administración y delegación",
+    "domainId": "delegacion",
+    "purpose": "ID, operación crítica, ámbito, condiciones, versión, vigencia, requerimiento de independencia.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, operación crítica, ámbito, condiciones, versión, vigencia, requerimiento de independencia.",
+    "businessRules": [
+      "(exige_independencia IN (0, 1))",
+      "(num_version > 0)",
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_pap_ambito",
+        "kind": "fisica",
+        "from": "politica_aprobacion",
+        "columns": [
+          "id_ambito"
+        ],
+        "to": "ambito",
+        "toColumns": [
+          "id_ambito"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "politica_reserva",
+    "functionalName": "POLITICA RESERVA",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, código único, propósito y referencia de versión publicada.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código único, propósito y referencia de versión publicada.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "politica_reserva_version",
+    "functionalName": "POLITICA RESERVA VERSION",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, FK política, número, estado, hash de contenido, vigencia, aprobación/publicación, autor; inmutable publicada.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK política, número, estado, hash de contenido, vigencia, aprobación/publicación, autor; inmutable publicada.",
+    "businessRules": [
+      "(estado IN ('BORRADOR', 'APROBADA', 'PUBLICADA', 'RETIRADA'))",
+      "(num_version > 0)",
+      "(fin IS NULL OR inicio IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_prv_autor",
+        "kind": "fisica",
+        "from": "politica_reserva_version",
+        "columns": [
+          "id_autor"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_prv_politica",
+        "kind": "fisica",
+        "from": "politica_reserva_version",
+        "columns": [
+          "id_politica"
+        ],
+        "to": "politica_reserva",
+        "toColumns": [
+          "id_politica"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "recurso_protegido",
+    "functionalName": "RECURSO PROTEGIDO",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID_RECURSO, FK causa y padre de misma causa, tipo, clasificación, FK participación/documento cuando aplique, código campo, estado. Raíz única; sin ciclos; historial de clasificación/jerarquía.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_RECURSO, FK causa y padre de misma causa, tipo, clasificación, FK participación/documento cuando aplique, código campo, estado. Raíz única; sin ciclos; historial de clasificación/jerarquía.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'CERRADO'))",
+      "( (codigo_tipo = 'CAUSA' AND id_recurso_padre IS NULL AND id_causa_persona IS NULL AND id_documento IS NULL) OR (codigo_tipo = 'DOCUMENTO' AND id_documento IS NOT NULL AND id_causa_persona IS NULL) OR (codigo_tipo = 'PERSONA' AND id_causa_persona IS NOT NULL AND id_documento IS NULL) OR (codigo_tipo NOT IN ('CAUSA', 'DOCUMENTO', 'PERSONA')) )"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_recurso_causa",
+        "kind": "fisica",
+        "from": "recurso_protegido",
+        "columns": [
+          "id_causa"
+        ],
+        "to": "causa",
+        "toColumns": [
+          "id_causa"
+        ]
+      },
+      {
+        "name": "fk_recurso_clasificacion",
+        "kind": "fisica",
+        "from": "recurso_protegido",
+        "columns": [
+          "id_clasificacion"
+        ],
+        "to": "clasificacion_seguridad",
+        "toColumns": [
+          "id_clasificacion"
+        ]
+      },
+      {
+        "name": "fk_recurso_documento",
+        "kind": "fisica",
+        "from": "recurso_protegido",
+        "columns": [
+          "id_causa",
+          "id_documento"
+        ],
+        "to": "documento",
+        "toColumns": [
+          "id_causa",
+          "id_documento"
+        ]
+      },
+      {
+        "name": "fk_recurso_padre",
+        "kind": "fisica",
+        "from": "recurso_protegido",
+        "columns": [
+          "id_causa",
+          "id_recurso_padre"
+        ],
+        "to": "recurso_protegido",
+        "toColumns": [
+          "id_causa",
+          "id_recurso"
+        ]
+      },
+      {
+        "name": "fk_recurso_participacion",
+        "kind": "fisica",
+        "from": "recurso_protegido",
+        "columns": [
+          "id_causa",
+          "id_causa_persona"
+        ],
+        "to": "causa_persona",
+        "toColumns": [
+          "id_causa",
+          "id_causa_persona"
+        ]
+      },
+      {
+        "name": "fk_recurso_tipo",
+        "kind": "fisica",
+        "from": "recurso_protegido",
+        "columns": [
+          "codigo_tipo"
+        ],
+        "to": "tipo_recurso",
+        "toColumns": [
+          "codigo"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "regla_acceso",
+    "functionalName": "REGLA ACCESO",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, FK versión política y/o recurso según origen, tipo destinatario, FK usuario/rol/tribunal/grupo, ámbito destinatario, efecto ALLOW/DENY, heredable, fechas inicio/fin/revocación, otorgante, revocante, motivo cifrado, referencia regla anterior.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK versión política y/o recurso según origen, tipo destinatario, FK usuario/rol/tribunal/grupo, ámbito destinatario, efecto ALLOW/DENY, heredable, fechas inicio/fin/revocación, otorgante, revocante, motivo cifrado, referencia regla anterior.",
+    "businessRules": [
+      "( (tipo_destinatario = 'USUARIO' AND id_usuario IS NOT NULL AND id_rol IS NULL AND id_tribunal IS NULL AND id_grupo IS NULL) OR (tipo_destinatario = 'ROL' AND id_rol IS NOT NULL AND id_usuario IS NULL AND id_tribunal IS NULL AND id_grupo IS NULL) OR (tipo_destinatario = 'TRIBUNAL' AND id_tribunal IS NOT NULL AND id_usuario IS NULL AND id_rol IS NULL AND id_grupo IS NULL) OR (tipo_destinatario = 'GRUPO' AND id_grupo IS NOT NULL AND id_usuario IS NULL AND id_rol IS NULL AND id_tribunal IS NULL) OR (tipo_destinatario = 'TODOS' AND id_usuario IS NULL AND id_rol IS NULL AND id_tribunal IS NULL AND id_grupo IS NULL) )",
+      "(efecto IN ('ALLOW', 'DENY'))",
+      "(heredable IN (0, 1))",
+      "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))",
+      "(id_recurso IS NOT NULL OR id_politica_version IS NOT NULL)",
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ra_ambito",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_ambito"
+        ],
+        "to": "ambito",
+        "toColumns": [
+          "id_ambito"
+        ]
+      },
+      {
+        "name": "fk_ra_anterior",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_regla_anterior"
+        ],
+        "to": "regla_acceso",
+        "toColumns": [
+          "id_regla"
+        ]
+      },
+      {
+        "name": "fk_ra_clave",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_ra_grupo",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_grupo"
+        ],
+        "to": "grupo",
+        "toColumns": [
+          "id_grupo"
+        ]
+      },
+      {
+        "name": "fk_ra_otorgante",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "otorgante"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_ra_politica",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_politica_version"
+        ],
+        "to": "politica_reserva_version",
+        "toColumns": [
+          "id_politica_version"
+        ]
+      },
+      {
+        "name": "fk_ra_recurso",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_causa",
+          "id_recurso"
+        ],
+        "to": "recurso_protegido",
+        "toColumns": [
+          "id_causa",
+          "id_recurso"
+        ]
+      },
+      {
+        "name": "fk_ra_revocante",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "revocante"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_ra_rol",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_rol"
+        ],
+        "to": "rol",
+        "toColumns": [
+          "id_rol"
+        ]
+      },
+      {
+        "name": "fk_ra_tribunal",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_tribunal"
+        ],
+        "to": "tribunal",
+        "toColumns": [
+          "id_tribunal"
+        ]
+      },
+      {
+        "name": "fk_ra_usuario",
+        "kind": "fisica",
+        "from": "regla_acceso",
+        "columns": [
+          "id_usuario"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "regla_acceso_condicion",
+    "functionalName": "REGLA ACCESO CONDICION",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, FK regla, tipo de condición reconocido, operador y valor tipado/validado (estado procesal, vigencia, pertenencia), composición explícita. Sin código ejecutable.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK regla, tipo de condición reconocido, operador y valor tipado/validado (estado procesal, vigencia, pertenencia), composición explícita. Sin código ejecutable.",
+    "businessRules": [
+      "(composicion IN ('AND', 'OR'))",
+      "(operador IN ('IGUAL', 'DISTINTO', 'VIGENTE'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_rac_regla",
+        "kind": "fisica",
+        "from": "regla_acceso_condicion",
+        "columns": [
+          "id_regla"
+        ],
+        "to": "regla_acceso",
+        "toColumns": [
+          "id_regla"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "regla_acceso_permiso",
+    "functionalName": "REGLA ACCESO PERMISO",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "FK regla y permiso (o acción reconocida mapeada), combinación única. Al menos una acción válida por regla.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "FK regla y permiso (o acción reconocida mapeada), combinación única. Al menos una acción válida por regla.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_rap_permiso",
+        "kind": "fisica",
+        "from": "regla_acceso_permiso",
+        "columns": [
+          "id_permiso"
+        ],
+        "to": "permiso",
+        "toColumns": [
+          "id_permiso"
+        ]
+      },
+      {
+        "name": "fk_rap_regla",
+        "kind": "fisica",
+        "from": "regla_acceso_permiso",
+        "columns": [
+          "id_regla"
+        ],
+        "to": "regla_acceso",
+        "toColumns": [
+          "id_regla"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "respaldo_recuperacion",
+    "functionalName": "respaldo_recuperacion",
+    "domain": "Auditoría y consistencia",
+    "domainId": "auditoria",
+    "purpose": "Manifiesto de recuperación: inventario, hashes y verificación. No almacena respaldos ni secretos.",
+    "purposeProvenance": "declarado",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": null,
+    "businessRules": [
+      "(estado IN ('REGISTRADO', 'VERIFICADO', 'RECHAZADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [
+      "D139"
+    ],
+    "emptyJustification": "El manifiesto real permanece en evidencia externa. La tabla puede existir vacía."
+  },
+  {
+    "name": "rol",
+    "functionalName": "ROL",
+    "domain": "Identidad y RBAC",
+    "domainId": "identidad",
+    "purpose": "ID_ROL, código único, nombre, descripción, estado.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_ROL, código único, nombre, descripción, estado.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'RETIRADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 8,
+    "samples": [
+      {
+        "codigo": "ADMINISTRADOR_SISTEMA",
+        "nombre": "Administrador Sistema",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "ADMINISTRADOR_SEGURIDAD",
+        "nombre": "Administrador Seguridad",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "ADMINISTRADOR_TRIBUNAL",
+        "nombre": "Administrador Tribunal",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "JUEZ",
+        "nombre": "Juez",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "INGRESADOR",
+        "nombre": "Ingresador",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "TRAMITADOR",
+        "nombre": "Tramitador",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "CONSULTOR",
+        "nombre": "Consultor",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "AUDITOR",
+        "nombre": "Auditor",
+        "descripcion": "Rol aprobado de la matriz 1.0",
+        "estado": "ACTIVO"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "rol_permiso",
+    "functionalName": "ROL PERMISO",
+    "domain": "Identidad y RBAC",
+    "domainId": "identidad",
+    "purpose": "ID, FK rol/permiso, vigencia, asignador. Sin solapamiento equivalente.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK rol/permiso, vigencia, asignador. Sin solapamiento equivalente.",
+    "businessRules": [
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_rp_asignador",
+        "kind": "fisica",
+        "from": "rol_permiso",
+        "columns": [
+          "asignador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_rp_permiso",
+        "kind": "fisica",
+        "from": "rol_permiso",
+        "columns": [
+          "id_permiso"
+        ],
+        "to": "permiso",
+        "toColumns": [
+          "id_permiso"
+        ]
+      },
+      {
+        "name": "fk_rp_rol",
+        "kind": "fisica",
+        "from": "rol_permiso",
+        "columns": [
+          "id_rol"
+        ],
+        "to": "rol",
+        "toColumns": [
+          "id_rol"
+        ]
+      }
+    ],
+    "syntheticCount": 75,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "security_revision",
+    "functionalName": "SECURITY REVISION",
+    "domain": "Auditoría y consistencia",
+    "domainId": "auditoria",
+    "purpose": "fila control global, generación (tras recuperación), NUM_REVISION monotónica dentro de generación, fecha, operación.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "fila control global, generación (tras recuperación), NUM_REVISION monotónica dentro de generación, fecha, operación.",
+    "businessRules": [
+      "(id_control = 1)",
+      "(generacion > 0 AND num_revision >= 0)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 1,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "solicitud_aprobacion",
+    "functionalName": "SOLICITUD APROBACION",
+    "domain": "Administración y delegación",
+    "domainId": "delegacion",
+    "purpose": "ID, FK solicitud, aprobador distinto de solicitante, decisión, hash/version exactos, fecha y motivo protegido.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK solicitud, aprobador distinto de solicitante, decisión, hash/version exactos, fecha y motivo protegido.",
+    "businessRules": [
+      "(decision IN ('APROBADA', 'RECHAZADA'))",
+      "((motivo_cifrado IS NULL AND motivo_nonce IS NULL) OR (motivo_cifrado IS NOT NULL AND motivo_nonce IS NOT NULL))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_sa_aprobador",
+        "kind": "fisica",
+        "from": "solicitud_aprobacion",
+        "columns": [
+          "id_aprobador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_sa_solicitud",
+        "kind": "fisica",
+        "from": "solicitud_aprobacion",
+        "columns": [
+          "id_solicitud"
+        ],
+        "to": "solicitud_seguridad",
+        "toColumns": [
+          "id_solicitud"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "solicitud_seguridad",
+    "functionalName": "SOLICITUD SEGURIDAD",
+    "domain": "Administración y delegación",
+    "domainId": "delegacion",
+    "purpose": "ID, solicitante, operación tipada, payload protegido, hash canónico, estado, expiración, revisión, resultado de ejecución e idempotency key.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, solicitante, operación tipada, payload protegido, hash canónico, estado, expiración, revisión, resultado de ejecución e idempotency key.",
+    "businessRules": [
+      "(estado IN ('PENDIENTE', 'APROBADA', 'RECHAZADA', 'EJECUTADA', 'EXPIRADA'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "RESERVADO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ss_clave",
+        "kind": "fisica",
+        "from": "solicitud_seguridad",
+        "columns": [
+          "id_clave"
+        ],
+        "to": "clave_referencia",
+        "toColumns": [
+          "id_clave"
+        ]
+      },
+      {
+        "name": "fk_ss_solicitante",
+        "kind": "fisica",
+        "from": "solicitud_seguridad",
+        "columns": [
+          "id_solicitante"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "tipo_causa",
+    "functionalName": "TIPO CAUSA",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID, código, descripción; dependencia competencia si procede.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código, descripción; dependencia competencia si procede.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_tipo_causa_competencia",
+        "kind": "fisica",
+        "from": "tipo_causa",
+        "columns": [
+          "id_competencia"
+        ],
+        "to": "competencia",
+        "toColumns": [
+          "id_competencia"
+        ]
+      }
+    ],
+    "syntheticCount": 2,
+    "samples": [
+      {
+        "codigo": "CIVIL",
+        "descripcion": "Tipo sintetico civil"
+      },
+      {
+        "codigo": "LABORAL",
+        "descripcion": "Tipo sintetico laboral"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "tipo_participacion",
+    "functionalName": "TIPO PARTICIPACION",
+    "domain": "Dominio judicial",
+    "domainId": "judicial",
+    "purpose": "ID, código, descripción (demandante, demandado, abogado, representante, testigo, víctima, imputado, perito, tercero: candidatos). No roles de acceso.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código, descripción (demandante, demandado, abogado, representante, testigo, víctima, imputado, perito, tercero: candidatos). No roles de acceso.",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 9,
+    "samples": [
+      {
+        "codigo": "DEMANDANTE",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "DEMANDADO",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "ABOGADO",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "REPRESENTANTE",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "TESTIGO",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "VICTIMA",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "IMPUTADO",
+        "descripcion": "Calidad procesal sintetica"
+      },
+      {
+        "codigo": "PERITO",
+        "descripcion": "Calidad procesal sintetica"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "tipo_recurso",
+    "functionalName": "TIPO RECURSO",
+    "domain": "Recursos y políticas",
+    "domainId": "politicas",
+    "purpose": "ID, código y tipos padres/hijos reconocidos (causa, identificación, carátula, personas, persona, campo, documentos, documento, actuaciones, actuación).",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código y tipos padres/hijos reconocidos (causa, identificación, carátula, personas, persona, campo, documentos, documento, actuaciones, actuación).",
+    "businessRules": [],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_tipo_recurso_padre",
+        "kind": "fisica",
+        "from": "tipo_recurso",
+        "columns": [
+          "codigo_padre"
+        ],
+        "to": "tipo_recurso",
+        "toColumns": [
+          "codigo"
+        ]
+      }
+    ],
+    "syntheticCount": 10,
+    "samples": [
+      {
+        "codigo": "CAUSA",
+        "descripcion": "Raiz de la causa"
+      },
+      {
+        "codigo": "IDENTIFICACION",
+        "descripcion": "Identificacion de la causa"
+      },
+      {
+        "codigo": "CARATULA",
+        "descripcion": "Caratula"
+      },
+      {
+        "codigo": "PERSONAS",
+        "descripcion": "Conjunto de personas"
+      },
+      {
+        "codigo": "DOCUMENTOS",
+        "descripcion": "Conjunto de documentos"
+      },
+      {
+        "codigo": "ACTUACIONES",
+        "descripcion": "Conjunto de actuaciones"
+      },
+      {
+        "codigo": "PERSONA",
+        "descripcion": "Persona de la causa"
+      },
+      {
+        "codigo": "CAMPO",
+        "descripcion": "Campo protegido"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "tribunal",
+    "functionalName": "TRIBUNAL",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "ID, código único, descripción, estado.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, código único, descripción, estado.",
+    "businessRules": [
+      "(estado IN ('ACTIVO', 'RETIRADO'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 2,
+    "samples": [
+      {
+        "codigo": "CIVIL-01",
+        "descripcion": "Tribunal civil sintetico",
+        "estado": "ACTIVO"
+      },
+      {
+        "codigo": "LABORAL-01",
+        "descripcion": "Tribunal laboral sintetico",
+        "estado": "ACTIVO"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "tribunal_competencia",
+    "functionalName": "TRIBUNAL COMPETENCIA",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "FK tribunal y competencia, vigencia, UNIQUE de combinación según versionamiento. Un tribunal puede ejercer varias competencias.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "FK tribunal y competencia, vigencia, UNIQUE de combinación según versionamiento. Un tribunal puede ejercer varias competencias.",
+    "businessRules": [
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_tc_asignador",
+        "kind": "fisica",
+        "from": "tribunal_competencia",
+        "columns": [
+          "asignador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_tc_competencia",
+        "kind": "fisica",
+        "from": "tribunal_competencia",
+        "columns": [
+          "id_competencia"
+        ],
+        "to": "competencia",
+        "toColumns": [
+          "id_competencia"
+        ]
+      },
+      {
+        "name": "fk_tc_tribunal",
+        "kind": "fisica",
+        "from": "tribunal_competencia",
+        "columns": [
+          "id_tribunal"
+        ],
+        "to": "tribunal",
+        "toColumns": [
+          "id_tribunal"
+        ]
+      }
+    ],
+    "syntheticCount": 2,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "usuario",
+    "functionalName": "USUARIO",
+    "domain": "Identidad y RBAC",
+    "domainId": "identidad",
+    "purpose": "ID_USUARIO, proveedor+subject autenticado único, estado, fechas. No FK a PERSONA. No almacenar credenciales en claro.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID_USUARIO, proveedor+subject autenticado único, estado, fechas. No FK a PERSONA. No almacenar credenciales en claro.",
+    "businessRules": [
+      "(cerrado_en IS NULL OR cerrado_en >= creado_en)",
+      "(estado IN ('ACTIVO', 'SUSPENDIDO', 'CERRADO', 'SISTEMA'))"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [],
+    "syntheticCount": 1,
+    "samples": [
+      {
+        "estado": "SISTEMA"
+      }
+    ],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "usuario_rol",
+    "functionalName": "USUARIO ROL",
+    "domain": "Identidad y RBAC",
+    "domainId": "identidad",
+    "purpose": "ID, FK usuario/rol/ámbito, vigencia, asignador. Sin solapamiento equivalente.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "ID, FK usuario/rol/ámbito, vigencia, asignador. Sin solapamiento equivalente.",
+    "businessRules": [
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ur_ambito",
+        "kind": "fisica",
+        "from": "usuario_rol",
+        "columns": [
+          "id_ambito"
+        ],
+        "to": "ambito",
+        "toColumns": [
+          "id_ambito"
+        ]
+      },
+      {
+        "name": "fk_ur_asignador",
+        "kind": "fisica",
+        "from": "usuario_rol",
+        "columns": [
+          "asignador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_ur_rol",
+        "kind": "fisica",
+        "from": "usuario_rol",
+        "columns": [
+          "id_rol"
+        ],
+        "to": "rol",
+        "toColumns": [
+          "id_rol"
+        ]
+      },
+      {
+        "name": "fk_ur_usuario",
+        "kind": "fisica",
+        "from": "usuario_rol",
+        "columns": [
+          "id_usuario"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  },
+  {
+    "name": "usuario_tribunal",
+    "functionalName": "USUARIO TRIBUNAL",
+    "domain": "Organización",
+    "domainId": "organizacion",
+    "purpose": "FK usuario y tribunal, vigencia, asignador. No concede permisos automáticamente.",
+    "purposeProvenance": "extraido",
+    "responsibility": "Responsabilidad de la tabla según el dominio documentado en el diseño físico.",
+    "justification": "FK usuario y tribunal, vigencia, asignador. No concede permisos automáticamente.",
+    "businessRules": [
+      "(fin IS NULL OR fin > inicio)"
+    ],
+    "services": [],
+    "lifecycle": "Vigencia y cierre según columnas de estado o intervalo, cuando existen.",
+    "sensitivity": "INTERNO",
+    "security": [
+      "Deny by default en la aplicación",
+      "Sin secretos en el catálogo publicado"
+    ],
+    "relations": [
+      {
+        "name": "fk_ut_asignador",
+        "kind": "fisica",
+        "from": "usuario_tribunal",
+        "columns": [
+          "asignador"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      },
+      {
+        "name": "fk_ut_tribunal",
+        "kind": "fisica",
+        "from": "usuario_tribunal",
+        "columns": [
+          "id_tribunal"
+        ],
+        "to": "tribunal",
+        "toColumns": [
+          "id_tribunal"
+        ]
+      },
+      {
+        "name": "fk_ut_usuario",
+        "kind": "fisica",
+        "from": "usuario_tribunal",
+        "columns": [
+          "id_usuario"
+        ],
+        "to": "usuario",
+        "toColumns": [
+          "id_usuario"
+        ]
+      }
+    ],
+    "syntheticCount": 0,
+    "samples": [],
+    "tests": [],
+    "decisions": [],
+    "emptyJustification": null
+  }
+]

@@ -1,0 +1,5 @@
+UTC: 2026-12-15T19:02:12.6596527Z
+Source SHA256: D3AF25C70C4DB8B7CCD715078055FA4870673A5D3663F0257389844EF30C54B0
+PROBE-01 reserved + permission + court + no ALLOW => true; policy violation
+PROBE-02 ALLOW + no functional permission => true; policy violation
+PROBE-03 matching personal DENY => false; positive control

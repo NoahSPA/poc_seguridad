@@ -140,19 +140,22 @@ function criterionResult(result, detail) {
 export function evaluateRule(rule, catalog, indexes) {
   switch (rule.kind) {
     case "everyUseCaseVerified": {
-      const na = catalog.useCases.filter((item) => item.estado === "NO APLICABLE" && item.obligatorio);
+      const scope = rule.ids?.length
+        ? rule.ids.map((id) => indexes.useCases.get(id) || { id, estado: "AUSENTE", provenance: "ausente", obligatorio: true })
+        : catalog.useCases;
+      const na = scope.filter((item) => item.estado === "NO APLICABLE" && item.obligatorio);
       if (na.length) {
         return criterionResult("FAIL", `Caso obligatorio declarado no aplicable: ${na.map((item) => item.id).join(", ")}`);
       }
-      if (!catalog.useCases.length) return criterionResult("MISSING", "No hay casos de uso en el catálogo.");
-      const pending = catalog.useCases.filter((item) => item.estado !== "VERIFICADO" || !USABLE.has(item.provenance));
+      if (!scope.length) return criterionResult("MISSING", "No hay casos de uso en el catálogo.");
+      const pending = scope.filter((item) => item.estado !== "VERIFICADO" || !USABLE.has(item.provenance));
       if (pending.length) {
         return criterionResult(
           "FAIL",
           `Sin verificación utilizable: ${pending.map((item) => `${item.id} ${item.estado} ${item.provenance}`).join("; ")}`
         );
       }
-      return criterionResult("PASS", `${catalog.useCases.length} de ${catalog.useCases.length} casos verificados.`);
+      return criterionResult("PASS", `${scope.length} de ${scope.length} casos verificados.`);
     }
     case "testsVerified": {
       const missing = [];
@@ -256,6 +259,26 @@ export function evaluateRule(rule, catalog, indexes) {
     default:
       return criterionResult("MISSING", `Regla desconocida ${rule.kind}. El motor no la interpreta como aprobación.`);
   }
+}
+
+function expandCriterion(criterion, catalog, indexes) {
+  if (criterion.kind !== "everyUseCaseVerified") {
+    return [{ ...criterion, ...evaluateRule(criterion, catalog, indexes) }];
+  }
+  return catalog.useCases.map((useCase) => {
+    const verified = useCase.estado === "VERIFICADO" && USABLE.has(useCase.provenance);
+    const obligatorioNoAplicable = useCase.estado === "NO APLICABLE" && useCase.obligatorio;
+    return {
+      id: useCase.id,
+      kind: criterion.kind,
+      mandatory: Boolean(useCase.obligatorio),
+      text: `${useCase.id} ${useCase.nombre}`,
+      ...criterionResult(
+        verified && !obligatorioNoAplicable ? "PASS" : "FAIL",
+        obligatorioNoAplicable ? "Obligatorio declarado no aplicable" : useCase.estado
+      )
+    };
+  });
 }
 
 function gateStatus(results) {
@@ -399,10 +422,7 @@ export function evaluate(catalog, options = {}) {
     .map((item) => item.id);
 
   const gateResults = (catalog.gates || []).map((gate) => {
-    const criteria = gate.criteria.map((criterion) => {
-      const outcome = evaluateRule(criterion, catalog, indexes);
-      return { ...criterion, ...outcome };
-    });
+    const criteria = gate.criteria.flatMap((criterion) => expandCriterion(criterion, catalog, indexes));
     return {
       id: gate.id,
       name: gate.name,

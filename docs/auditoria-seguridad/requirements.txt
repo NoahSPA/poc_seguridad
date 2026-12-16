@@ -1,0 +1,116 @@
+Propósito|OBLIGATORIO|Manejo total: construir desde código fuente|T11
+Propósito|OBLIGATORIO|Manejo total: ejecutar componentes|T11
+Propósito|OBLIGATORIO|Manejo total: explicar dependencias y decisiones|T11
+Propósito|OBLIGATORIO|Configuración y secretos comprendidos por el equipo|T07
+Propósito|OBLIGATORIO|Operar y evolucionar sin cajas negras críticas|T11
+Propósito|OBLIGATORIO|Confianza cero en el cliente y mínimo privilegio|T05
+Propósito|OBLIGATORIO|Permisos efectivos por cada solicitud|T05
+Propósito|OBLIGATORIO|Auditoría con IP y señales de equipo sin atribución física falsa|T08
+Entregables|OBLIGATORIO|Frontend ejecutable desde fuentes|T11
+Entregables|OBLIGATORIO|Backend ejecutable desde fuentes|T11
+Entregables|OBLIGATORIO|Guía reproducible para otro integrante|T11
+Entregables|OBLIGATORIO|No modificar legacy productivo|T11
+Entregables|OBLIGATORIO|Matriz control implementación prueba|T11
+Entregables|OBLIGATORIO|Inventario de APIs|T04
+Entregables|OBLIGATORIO|Catálogo de auditoría|T08
+Entregables|OBLIGATORIO|Informe de madurez seguridad rendimiento y herramientas|T11
+Entregables|OBLIGATORIO|Guion de presentación|T11
+Entregables|OBLIGATORIO|Registro del uso de IA|T11
+Entregables|OBLIGATORIO|Demo en vivo de 15 a 25 minutos|T11
+Entregables|OBLIGATORIO|Demostrar flujos UC y al menos una denegación en PoC aislada|T05
+Entregables|DESEABLE|Otro integrante opera la demostración|T11
+Stack y herramientas|OBLIGATORIO|Angular 22 o superior con guards solo UX|T04
+Stack y herramientas|OBLIGATORIO|Spring Boot 4|T11
+Stack y herramientas|OBLIGATORIO|Cookie HttpOnly|T02
+Stack y herramientas|OBLIGATORIO|H2 u Oracle aislado|T11
+Stack y herramientas|OBLIGATORIO|Secretos mediante variables de entorno|T07
+Stack y herramientas|OBLIGATORIO|Diseño hacia KMS e IdP|T07
+Stack y herramientas|OBLIGATORIO|Herramientas justifican problema y necesidad|T11
+Stack y herramientas|OBLIGATORIO|Herramientas sin debilitar postura ni exponer puertos innecesarios|T11
+Stack y herramientas|OBLIGATORIO|Equipo puede instalar configurar actualizar y operar herramientas|T11
+Stack y herramientas|OBLIGATORIO|Registrar herramienta versión configuración mínima riesgo y evidencia|T11
+UC-01|OBLIGATORIO|Consultar causa pública por RIT|T04
+UC-01|OBLIGATORIO|Entregar únicamente metadatos públicos acordados|T04
+UC-02|OBLIGATORIO|Sin permiso reservado: 403 o resumen no identificable|T05
+UC-02|OBLIGATORIO|Con permiso reservado: flujo acotado al recurso|T05
+UC-03|OBLIGATORIO|Contenido reservado cifrado en BD con envelope AES-GCM|T07
+UC-03|OBLIGATORIO|Descifrado en servidor solo tras autorización|T07
+UC-04|OBLIGATORIO|Simulación usa sintéticos o anonimizados por defecto|T06
+UC-04|OBLIGATORIO|Acceso excepcional mediante grant de administrador|T06
+UC-04|OBLIGATORIO|Grant excepcional acotado a causa o recurso|T06
+UC-04|OBLIGATORIO|Grant excepcional con TTL|T06
+UC-04|OBLIGATORIO|Grant excepcional con motivo y ticket|T06
+UC-04|OBLIGATORIO|Grant excepcional auditado|T08
+UC-04|OBLIGATORIO|Grant excepcional revocable|T06
+UC-04|OBLIGATORIO|Sin auto-otorgamiento excepcional|T06
+UC-04|OBLIGATORIO|Modo excepcional representado con fixture protegido|T06
+UC-05|OBLIGATORIO|Logout y revocación efectiva de sesión servidor|T03
+UC-05|OBLIGATORIO|Grant expirado denegado sin actualizar frontend|T06
+UC-06|OBLIGATORIO|Delegación de B a A de lectura reservada temporal|T06
+UC-06|OBLIGATORIO|Evaluación de delegación en cada API|T06
+UC-07|OBLIGATORIO|Pesquisa solo por auditor|T08
+UC-07|OBLIGATORIO|La consulta de pesquisa se audita|T08
+UC-07|OBLIGATORIO|Filtro pesquisa por usuario|T08
+UC-07|OBLIGATORIO|Filtro pesquisa por fecha|T08
+UC-07|OBLIGATORIO|Filtro pesquisa por IP|T08
+UC-07|OBLIGATORIO|Filtro pesquisa por dispositivo|T08
+UC-07|OBLIGATORIO|Filtro pesquisa por acción|T08
+UC-07|OBLIGATORIO|Filtro pesquisa por resultado|T08
+Pilar A|OBLIGATORIO|TLS en autenticación|T02
+Pilar A|OBLIGATORIO|Token sin PII|T01
+Pilar A|OBLIGATORIO|Token sin hash de credenciales|T01
+Pilar B|OBLIGATORIO|RBAC y atributos vigentes|T05
+Pilar B|OBLIGATORIO|Permisos dinámicos|T06
+Pilar B|OBLIGATORIO|Resolución del recurso en servidor|T05
+Pilar B|OBLIGATORIO|Prueba negativa de IDOR|T05
+Pilar C|OBLIGATORIO|Validación de entradas|T04
+Pilar C|OBLIGATORIO|Nonce y firma de dispositivo en operaciones sensibles|T09
+Pilar C|OBLIGATORIO|Rate limit de login|T09
+Pilar C|OBLIGATORIO|Rate limit de contenido|T09
+Pilar D|OBLIGATORIO|CSP|T10
+Pilar D|OBLIGATORIO|No innerHTML con datos de usuario|T10
+Pilar D|OBLIGATORIO|Protección CSRF|T03
+Pilar D|OBLIGATORIO|Headers seguros|T02
+Pilar E|OBLIGATORIO|Solo ciphertext reservado en base de datos|T07
+Pilar E|OBLIGATORIO|Claves maestras fuera del código|T07
+Pilar E|OBLIGATORIO|Demostración de mantenedor sin lectura|T07
+Pilar F|OBLIGATORIO|Request ID de correlación|T10
+Pilar F|OBLIGATORIO|Logs operacionales sin secretos|T10
+Pilar F|OBLIGATORIO|Separación de logs operacionales y auditoría|T08
+Pilar G|OBLIGATORIO|Eventos servidor append-only|T08
+Pilar G|OBLIGATORIO|Evento identifica usuario|T08
+Pilar G|OBLIGATORIO|Evento identifica sesión de forma no reutilizable|T08
+Pilar G|OBLIGATORIO|Evento identifica acción|T08
+Pilar G|OBLIGATORIO|Evento identifica recurso|T08
+Pilar G|OBLIGATORIO|Evento registra resultado|T08
+Pilar G|OBLIGATORIO|Evento registra IP y User-Agent|T08
+Pilar G|OBLIGATORIO|Evento registra dispositivo cuando aplica|T08
+Pilar G|OBLIGATORIO|Evento registra fecha UTC|T08
+Pilar G|OBLIGATORIO|Catálogo de eventos disponible|T08
+Pilar H|OBLIGATORIO|Inventario de endpoints|T04
+Pilar H|OBLIGATORIO|Denegación por defecto|T05
+Pilar H|OBLIGATORIO|Pruebas BOLA|T05
+Pilar H|OBLIGATORIO|Pruebas BFLA|T05
+Pilar H|OBLIGATORIO|DTO mínimo|T04
+Pilar H|OBLIGATORIO|Tribunal no confiado al cliente|T05
+Pilar H|OBLIGATORIO|Rol no confiado al cliente|T05
+Pilar H|OBLIGATORIO|Pruebas HTTP 401|T01
+Pilar H|OBLIGATORIO|Pruebas HTTP 403|T05
+Pilar I|OBLIGATORIO|Controles proporcionales al riesgo|T09
+Pilar I|OBLIGATORIO|Coste de auditoría y cifrado acotado con medición y narrativa|T09
+Pilar I|OBLIGATORIO|Rendimiento no sacrifica autorización ni cifrado|T09
+Permisos efectivos|OBLIGATORIO|Rol base y grants activos sujetos a restricciones obligatorias por request|T05
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual XSS y sesión|T10
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual replay de firma|T09
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual IDOR causa y tribunal|T05
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual deep link de visualizador|T05
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual simulación sin grant|T06
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual mass assignment|T04
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual BFLA administrativo|T05
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual grant revocado o expirado|T06
+Escenarios de referencia|OBLIGATORIO|Resistir o documentar residual auto-otorgamiento|T06
+Escenarios de referencia|OBLIGATORIO|Lectura directa BD observa solo ciphertext|T07
+Fuera de alcance|NO APLICABLE|Integración MAO/APISIX completa|T11
+Fuera de alcance|NO APLICABLE|Certificación formal|T11
+Fuera de alcance|NO APLICABLE|Usuarios productivos masivos|T11
+Fuera de alcance|NO APLICABLE|Migración histórica cifrada|T07

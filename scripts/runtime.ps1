@@ -198,7 +198,7 @@ function Invoke-Docker([string]$operation) {
     docker --context desktop-linux compose version --short | Out-Null
     $services = @($parts | ForEach-Object { $serviceNames[$_] })
     if ($operation -ne 'Start') {
-        if ($Component -eq 'All') { $services += 'audit-init','oracle' }
+        if ($Component -eq 'All') { $services += 'oracle' }
         foreach ($service in $services) {
             $containers = @(Get-DockerContainer $service)
             if (!$containers.Count) { Write-Host "$service sin contenedor."; continue }
@@ -220,7 +220,7 @@ function Invoke-Docker([string]$operation) {
         $ports += $port
         $container = Get-DockerContainer $serviceNames[$part]
         $published = if ($container) { docker --context desktop-linux inspect --format '{{range .NetworkSettings.Ports}}{{range .}}{{.HostIp}}:{{.HostPort}} {{end}}{{end}}' $container }
-        if ("$published" -notmatch "\b127\.0\.0\.1:$port\s") { Assert-FreePort $port }
+        if ("$published" -notmatch "\b(127\.0\.0\.1|0\.0\.0\.0):$port\s") { Assert-FreePort $port }
     }
     $compose = @('--context','desktop-linux','compose','--project-name','unijud-poc')
     $oldPassword = $env:ORACLE_PASSWORD
@@ -229,7 +229,7 @@ function Invoke-Docker([string]$operation) {
             if (!$env:ORACLE_19C_IMAGE) { throw 'Define ORACLE_19C_IMAGE con la imagen Oracle 19c autorizada.' }
             $oracle = Get-DockerContainer oracle
             $published = if ($oracle) { docker --context desktop-linux inspect --format '{{range .NetworkSettings.Ports}}{{range .}}{{.HostIp}}:{{.HostPort}} {{end}}{{end}}' $oracle }
-            if ("$published" -notmatch "\b127\.0\.0\.1:$oraclePort\s") { Assert-FreePort $oraclePort }
+            if ("$published" -notmatch "\b(127\.0\.0\.1|0\.0\.0\.0):$oraclePort\s") { Assert-FreePort $oraclePort }
             $path = & (Join-Path $root 'docker/scripts/prepare-secrets.ps1')
             $env:ORACLE_PASSWORD = [IO.File]::ReadAllText($path).Trim()
             $compose += '-f', (Join-Path $root 'docker/compose/compose.yaml')

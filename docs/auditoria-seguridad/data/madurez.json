@@ -1,0 +1,26 @@
+{
+  "escala": "0 inexistente, 1 inicial, 2 parcial, 3 definido e implementado, 4 medido y verificado en el árbol vigente, 5 mejora continua. Escala de esta auditoría. No es la escala 0-5 del plan ni una certificación.",
+  "nota": "Ninguna dimensión alcanza 4 o 5: las mediciones publicadas pertenecen a cortes anteriores y el árbol vigente no está ligado a ellas.",
+  "dimensiones": [
+    {"id": "D01", "dimension": "Arquitectura de seguridad", "observada": 3, "objetivo": 4, "brecha": 1, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["Dos motores de autorización"], "no_evaluado": ["Fallo de red entre contenedores en esta pasada"]},
+    {"id": "D02", "dimension": "Identidad", "observada": 3, "objetivo": 4, "brecha": 1, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["IdP externo sigue propuesto"], "no_evaluado": ["Indisponibilidad del proveedor reejecutada"]},
+    {"id": "D03", "dimension": "Autenticación", "observada": 3, "objetivo": 4, "brecha": 1, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["Cookies no recapturadas"], "no_evaluado": ["Fijación de sesión en el árbol actual"]},
+    {"id": "D04", "dimension": "Autorización", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "ALTA", "riesgos": ["SEC-2001"], "no_evaluado": ["IDOR HTTP del modelo"]},
+    {"id": "D05", "dimension": "Protección de información judicial", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "ALTA", "riesgos": ["Canales inconsistentes"], "no_evaluado": ["Cachés y exportaciones del modelo"]},
+    {"id": "D06", "dimension": "Criptografía", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "ALTA", "confianza": "ALTA", "riesgos": ["SEC-2002", "SEC-2005"], "no_evaluado": ["Exploit HTTP del intercambio de sobres"]},
+    {"id": "D07", "dimension": "Gestión de claves y secretos", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "ALTA", "riesgos": ["SEC-2003", "SEC-2004"], "no_evaluado": ["Restore"]},
+    {"id": "D08", "dimension": "Seguridad de datos", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "BAJA", "confianza": "MEDIA", "riesgos": ["Privilegios Oracle del modelo no reauditados"], "no_evaluado": ["Grants efectivos en el PDB"]},
+    {"id": "D09", "dimension": "Seguridad de APIs", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["Superficie nueva"], "no_evaluado": ["Barrido 401/403 del modelo"]},
+    {"id": "D10", "dimension": "Seguridad de frontend", "observada": 2, "objetivo": 3, "brecha": 1, "cobertura_evidencia": "BAJA", "confianza": "BAJA", "riesgos": ["UI modificada sin recorrido"], "no_evaluado": ["CSP en vivo, consola, caché"]},
+    {"id": "D11", "dimension": "Infraestructura", "observada": 2, "objetivo": 3, "brecha": 1, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["SEC-3003", "laboratorio"], "no_evaluado": ["TLS interno entre contenedores"]},
+    {"id": "D12", "dimension": "Cadena de suministro", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["G5 de imagen anterior"], "no_evaluado": ["SCA del artefacto Temurin 25 vigente"]},
+    {"id": "D13", "dimension": "DevSecOps", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["CI remoto pendiente según el plan"], "no_evaluado": ["Pipeline en esta pasada"]},
+    {"id": "D14", "dimension": "Auditoría y trazabilidad", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "ALTA", "confianza": "ALTA", "riesgos": ["SEC-2001"], "no_evaluado": ["Encadenamiento criptográfico de la bitácora"]},
+    {"id": "D15", "dimension": "Observabilidad", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "ALTA", "confianza": "ALTA", "riesgos": ["SEC-3001", "SEC-4001"], "no_evaluado": ["Alertas operativas"]},
+    {"id": "D16", "dimension": "Resiliencia", "observada": 3, "objetivo": 4, "brecha": 1, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["Evidencia de otro corte"], "no_evaluado": ["Fallo de Oracle en vivo"]},
+    {"id": "D17", "dimension": "Recuperación", "observada": 1, "objetivo": 4, "brecha": 3, "cobertura_evidencia": "MEDIA", "confianza": "ALTA", "riesgos": ["SEC-2004"], "no_evaluado": ["RPO y RTO medidos"]},
+    {"id": "D18", "dimension": "Pruebas de seguridad", "observada": 2, "objetivo": 4, "brecha": 2, "cobertura_evidencia": "MEDIA", "confianza": "ALTA", "riesgos": ["SEC-3002"], "no_evaluado": ["Reejecución SEC-001 a SEC-035"]},
+    {"id": "D19", "dimension": "Gobernanza y documentación", "observada": 3, "objetivo": 4, "brecha": 1, "cobertura_evidencia": "ALTA", "confianza": "ALTA", "riesgos": ["Estados VERIFICADO del plan no distinguen el árbol"], "no_evaluado": ["Aceptación humana"]},
+    {"id": "D20", "dimension": "Mantenibilidad y dominio tecnológico", "observada": 3, "objetivo": 4, "brecha": 1, "cobertura_evidencia": "MEDIA", "confianza": "MEDIA", "riesgos": ["Dos esquemas de cifrado"], "no_evaluado": ["Ensayo de un integrante ajeno al agente"]}
+  ]
+}

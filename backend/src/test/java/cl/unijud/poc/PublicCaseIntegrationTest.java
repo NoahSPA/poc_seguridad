@@ -59,6 +59,10 @@ class PublicCaseIntegrationTest {
     private static final String SUPPORT_PASSWORD = UUID.randomUUID().toString();
     private static final String CIVIL_PASSWORD = UUID.randomUUID().toString();
     private static final String LABOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String SEGURIDAD_PASSWORD = UUID.randomUUID().toString();
+    private static final String TRIBUNAL_PASSWORD = UUID.randomUUID().toString();
+    private static final String INGRESADOR_PASSWORD = UUID.randomUUID().toString();
+    private static final String TRAMITADOR_PASSWORD = UUID.randomUUID().toString();
     private static final AtomicReference<String> FIXTURE_KEK = new AtomicReference<>(fixtureKey());
 
     @LocalServerPort
@@ -85,7 +89,15 @@ class PublicCaseIntegrationTest {
         registry.add("POC_RESERVED_LABOR_TOTP_SECRET", () -> SyntheticTotp.LABOR);
         registry.add("POC_ADMIN_TOTP_SECRET", () -> SyntheticTotp.ADMIN);
         registry.add("POC_AUDITOR_TOTP_SECRET", () -> SyntheticTotp.AUDITOR);
+        registry.add("POC_SEGURIDAD_PASSWORD", () -> SEGURIDAD_PASSWORD);
+        registry.add("POC_TRIBUNAL_PASSWORD", () -> TRIBUNAL_PASSWORD);
+        registry.add("POC_INGRESADOR_PASSWORD", () -> INGRESADOR_PASSWORD);
+        registry.add("POC_TRAMITADOR_PASSWORD", () -> TRAMITADOR_PASSWORD);
         registry.add("POC_SOPORTE_TOTP_SECRET", () -> SyntheticTotp.SUPPORT);
+        registry.add("POC_SEGURIDAD_TOTP_SECRET", () -> SyntheticTotp.SEGURIDAD);
+        registry.add("POC_TRIBUNAL_TOTP_SECRET", () -> SyntheticTotp.TRIBUNAL);
+        registry.add("POC_INGRESADOR_TOTP_SECRET", () -> SyntheticTotp.INGRESADOR);
+        registry.add("POC_TRAMITADOR_TOTP_SECRET", () -> SyntheticTotp.TRAMITADOR);
         registry.add("POC_ACTIVE_KEK_VERSION", () -> "V1");
         registry.add("POC_KEK_V1", FIXTURE_KEK::get);
     }

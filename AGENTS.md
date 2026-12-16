@@ -30,3 +30,12 @@ Inspeccionar y entregar `docs/discovery/PROJECT-ASSESSMENT.md`, inventario de de
 
 ## Skills de proyecto
 Usa `$unijud-orchestrator` para coordinar el trabajo y los skills especializados en `.agents/skills/` según la tarea. Consulta README-SKILLS.md. Los skills no reemplazan las bases ni la política de seguridad.
+
+## Gobierno del modelo de datos
+Toda modificación que afecte el modelo de datos, persistencia, restricciones, relaciones, migraciones o seguridad de la información deberá utilizar el skill `database-model-governance`.
+
+Una modificación del modelo no se considerará finalizada mientras sus artefactos derivados, documentación, datos sintéticos, pruebas y Observatorio permanezcan desactualizados.
+
+No está permitido omitir verificaciones, modificar artificialmente indicadores ni declarar sincronización sin evidencias.
+
+Los cambios que no puedan verificarse deberán quedar explícitamente registrados como bloqueados o pendientes.
