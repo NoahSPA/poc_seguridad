@@ -2,6 +2,9 @@
 
 | Fecha UTC | Estado | Trabajo y evidencia | Dependencia y siguiente acción |
 | --- | --- | --- | --- |
+| 2026-12-17 03:05 | **BLOQUEADO** | La ficha UC-18 del Observatorio deja de citar solo el loopback de las 02:40Z. La suite de las 02:48:42Z ejecutó `ModeloCasosTest.altaYBajaDeUsuario` y recibió 401 donde esperaba 204. El caso sigue IMPLEMENTADO. | Volver a correr esa prueba cuando el ingreso de prueba responda 204. |
+| 2026-12-17 02:48 | **BLOQUEADO** | `mvn -B -ntp -f backend/pom.xml test` con Temurin 25.0.5.1 y Maven 3.10.3 terminó en 2026-12-17T02:48:42Z, salida 1. Surefire: 141 casos, 70 aprobados, 12 fallos, 59 errores, 0 omitidos. Las integraciones siguen en `jdbc:h2` y Flyway usa `OracleDriver`. `ModeloCasosTest` recibió 401 en el ingreso. El XML se importó al Observatorio. No hay revisión independiente. | Separar el motor de prueba del driver Oracle, o apuntar esas clases al Oracle aislado, y volver a importar. |
+| 2026-12-17 02:40 | **BLOQUEADO** | Se intentó ejecutar `ModeloCasosTest#altaYBajaDeUsuario` con Java 25 y Maven offline. Spring no pudo abrir el servidor embebido por `Permission denied: connect` en la conexión loopback; código 1. Se registró la evidencia sin modificar prueba ni datos. [Intento UC-18](../evidence/uc-18/EXECUTION-ATTEMPT-2026-12-17.md) | Repetir en el entorno Oracle aislado con loopback permitido; después enlazar el resultado verificable al Observatorio. |
 | 2026-12-10 14:39 | **VERIFICADO** | Inspección documental inicial y huellas de fuentes. [Diagnóstico](discovery/PROJECT-ASSESSMENT.md) | Base para estructura inicial. |
 | 2026-12-10 14:58 | **VERIFICADO** | Arranque público sintético previo al corte. JAR `99b265fcaf05ed7ad2afc47faebf7f76fe30bacff7e38c695b0add77531b0c10`. [Evidencia histórica](../evidence/uc-01/ARRANQUE-LOCAL.md) | SEC-002 pendiente en esa revisión. |
 | 2026-12-10 15:02 | **VERIFICADO** | Reinspección de árbol, configuración, dependencias y diez skills. Dio origen al diagnóstico, modelo STRIDE, decisiones, backlog, matriz y gates que se publicaron antes de editar código. | Iniciar corte de identidad y probar SEC-002 con componentes reales. |
@@ -11,6 +14,10 @@
 | 2026-12-10 16:39 | **VERIFICADO** | B05 para entregas y UC-07: SEC-022/023/024, privilegios de auditoría y reapertura del evento tras reiniciar la PoC. Treinta pruebas aprobadas y revisión independiente. JAR `34dc7ce50d66d3df8e1953202800f2fe49ae4e26cef920bdf397d2a9a9dd3c1b`. [Evidencia](../evidence/uc-07/SEC-022-024.md) | B03 conserva grants y su evento atómico. DA-08 conserva retención y dispositivo operativos. |
 
 Para continuar, parte del [plan maestro](IMPLEMENTATION-PLAN.md), consulta los estados de la [matriz](security/ASVS-MATRIX.md) y registra el próximo cambio con comando, hash, resultados, bloqueos y siguiente acción. La aceptación final corresponde al equipo humano.
+
+## 2026-12-17 02:48 UTC
+
+**BLOQUEADO** el resultado de la suite Maven. Comando `mvn -B -ntp -f backend/pom.xml test`, Temurin 25.0.5.1, Maven 3.10.3, Windows. Inicio 2026-12-17T02:47:43Z, fin 2026-12-17T02:48:42Z, salida 1. Surefire contó 141 casos: 70 aprobados, 12 fallos, 59 errores y 0 omitidos. `PublicCaseIntegrationTest`, `AuditIntegrationTest` y `TlsProtocolTest` no cargan el contexto porque el driver Oracle rechaza `jdbc:h2`. `ModeloCasosTest` esperaba 204 en el ingreso y recibió 401. `EnvelopeCryptoTest` espera el mensaje de KEK temporal en memoria. El adaptador `observatory/scripts/import-surefire.mjs` escribió el XML en el catálogo. La matriz de cada SEC no se recalificó. Falta revisión independiente.
 
 ## 2026-12-16 22:50 UTC
 
@@ -345,3 +352,8 @@ Apply, Apply repetido y Verify terminaron con salida 0. Flyway validó V1–V6 y
 - `03-seed-catalogo.sql` **fallido**. `ORA-00942` en `INSERT INTO security_revision`. El `ROLLBACK` dejó la semilla en 0. Roles 0, permisos 0, `ROL_PERMISO` 0, filas de `DOCUMENTO_EXPORTAR` 0, `SECURITY_REVISION` ausente.
 
 Siguen `USUARIO`, `ROL`, `PERMISO`, `ROL_PERMISO`, `CAUSA_PUBLICA` y `PERFIL_JUDICIAL`. No es cierre de gate.
+## 2026-12-17 · Centralización PEP y matriz de endpoints
+
+**EN PROGRESO.** Se añadió `AuthorizationPep` con contrato sujeto/acción/recurso/contexto y decisión correlacionable; `ReservedCaseAuthorization` lo adapta para causas reservadas. Se publicó la matriz de autorización y se actualizó el Observatorio. La migración de `ModeloServicio` y las pruebas negativas parametrizadas siguen pendientes. La compilación y Oracle E2E no se ejecutaron porque el entorno actual no dispone de JDK/JAVA_HOME válido; además, los puertos locales 1521/11521 no fueron alcanzables y Docker quedó bloqueado por permisos. [Intento Oracle](../evidence/authorization/ORACLE-E2E-ATTEMPT-2026-12-17.md). Los privilegios DBA, retención institucional y custodia externa quedan fuera del alcance del área de desarrollo y requieren aceptación del equipo responsable.
+**Actualización:** las comprobaciones de permisos base de `ModeloServicio` ahora pasan por helpers PEP internos (`tienePermiso`/`tienePermisos`); se conservan separadas las reglas de objeto, tribunal, clasificación y DENY. La compilación y las pruebas Java siguen pendientes de un JDK disponible.
+

@@ -1,6 +1,8 @@
 # ADR-011 · Límites de módulos de la PoC
 
-11 de diciembre de 2026. Decisión de la PoC sobre el monolito que ya está en el código. No es una aprobación institucional ni cierra IdP, KMS ni la verificación E2E con Oracle.
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+11 de diciembre de 2026. Decisión de la PoC sobre el monolito que ya está en el código. No cierra IdP, KMS ni la verificación E2E con Oracle.
 
 ## Decisión
 

@@ -1,6 +1,8 @@
 # ADR-001 · Arranque local de la consulta pública
 
-10 de diciembre de 2026. Decisión aplicada en la estructura inicial, pendiente de validación del equipo.
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+10 de diciembre de 2026. Decisión aplicada en la estructura inicial.
 
 ## Contexto
 

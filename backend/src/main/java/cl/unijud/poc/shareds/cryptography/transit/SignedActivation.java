@@ -24,6 +24,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Verifica los bytes exactos de la aprobación. Su vigencia operativa requiere el fence de Oracle. */
+/** Valida la aprobación firmada que habilita una versión de KEK y la vincula al clúster observado. */
 public final class SignedActivation implements IntSupplier {
     private static final int MAX_MANIFEST_BYTES = 16_384;
     private static final int MAX_BUNDLE_BYTES = 24_576;
@@ -41,6 +42,7 @@ public final class SignedActivation implements IntSupplier {
     private final Clock clock;
     private final Supplier<String> observedCluster;
 
+    /** Identidad y evidencias que deben coincidir exactamente con el manifiesto firmado. */
     public record Expected(String environment, String managerId, String clusterId, String signerId,
             String sealGeneration, String snapshotId, String snapshotSha256) {
         public Expected {
@@ -54,13 +56,16 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
+    /** Resultado mínimo de una aprobación: digest, secuencia, versión y expiración operativa. */
     public record Approval(String digest, long sequence, int version, Instant expiresAt) {}
 
+    /** Carga el bundle firmado y usa el reloj UTC del proceso para evaluar su vigencia. */
     public SignedActivation(Path bundle, Path publicKeyDer, Expected expected, Supplier<String> observedCluster)
             throws IOException, GeneralSecurityException {
         this(bundle, publicKeyDer, expected, observedCluster, Clock.systemUTC());
     }
 
+    /** Constructor inyectable para pruebas deterministas de expiración y validación. */
     SignedActivation(Path bundle, Path publicKeyDer, Expected expected, Supplier<String> observedCluster, Clock clock)
             throws IOException, GeneralSecurityException {
         this.bundle = bundle;
@@ -127,6 +132,7 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
+    /** Revalida la aprobación y además comprueba que el clúster remoto siga siendo el esperado. */
     public Approval observedApproval() {
         Approval approval = approval();
         if (!expected.clusterId().equals(observedCluster.get()) || !approval.expiresAt().isAfter(clock.instant())) {
@@ -135,11 +141,13 @@ public final class SignedActivation implements IntSupplier {
         return approval;
     }
 
+    /** Expone la versión aprobada para integrarse con {@link IntSupplier}. */
     @Override
     public int getAsInt() {
         return observedApproval().version();
     }
 
+    /** Exige copias suficientes, únicas y con dominios y evidencias diferenciados. */
     private static void validateCopies(JsonNode copies) {
         if (!copies.isArray() || copies.size() < 2 || copies.size() > 8) throw invalid();
         var ids = new HashSet<String>();
@@ -152,6 +160,7 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
+    /** Exige un conjunto acotado de custodios únicos para la aprobación. */
     private static void validateCustodians(JsonNode custodians) {
         if (!custodians.isArray() || custodians.size() < 3 || custodians.size() > 5) throw invalid();
         var ids = new HashSet<String>();

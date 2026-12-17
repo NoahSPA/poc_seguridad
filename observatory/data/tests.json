@@ -22,7 +22,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec001RejectsPublicLookupWithoutSession"
       ],
@@ -54,7 +54,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec002ReturnsOnlyPublicFieldsForAuthenticatedRitLookup"
       ],
@@ -85,7 +85,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec003DeniesSameCourtWithoutRequiredRoleAndConcealsAbsence"
       ],
@@ -115,7 +115,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec004AuthorizesReadersInTheirCourtWithOnlyAConfirmation"
       ],
@@ -145,7 +145,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec005DeniesReadersInAnotherCourt"
       ],
@@ -176,9 +176,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec006DeniesDirectContentLinkWithoutPermission"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec006DeniesDirectContentLinkWithoutPermission"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -206,9 +206,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec007DeniesAdministrativeGrantWithoutAuthority"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec007DeniesAdministrativeGrantWithoutAuthority"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -236,9 +236,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec008DelegationEnablesOnlyTheGrantedCauseDuringAnExistingSession"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec008DelegationEnablesOnlyTheGrantedCauseDuringAnExistingSession"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -267,9 +267,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec009DelegationExpiresAtItsBoundaryWithoutChangingTheSession"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec009DelegationExpiresAtItsBoundaryWithoutChangingTheSession"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -298,9 +298,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec010ConcurrentRevocationsEmitOneEventAndBlockSubsequentRequests"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec010ConcurrentRevocationsEmitOneEventAndBlockSubsequentRequests"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -328,9 +328,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec011DeniesSelfGrant"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec011DeniesSelfGrant"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -358,9 +358,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec012DeniesDelegationOutsideScopeAndDuration"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec012DeniesDelegationOutsideScopeAndDuration"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -389,7 +389,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec013ExpiresIdleSessionsAndInvalidatesLogoutAndAdministrativeRevocation"
       ],
@@ -448,9 +448,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec015RejectsUnknownDelegationFields"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec015RejectsUnknownDelegationFields"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -478,7 +478,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec016IgnoresClientSuppliedIdentityRoleAndCourt"
       ],
@@ -508,7 +508,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec017ReadOnlyDatabaseAccountSeesOnlyEncryptedEnvelope"
       ],
@@ -538,7 +538,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec018AuthenticatedDecryptionRejectsAnAlteredTagWithoutContent"
       ],
@@ -569,7 +569,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec019UnavailableKekFailsClosedWithoutChangingTheStoredEnvelope"
       ],
@@ -599,9 +599,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec020SupportWithoutGrantGetsOnlyTheDefaultSyntheticFixture"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec020SupportWithoutGrantGetsOnlyTheDefaultSyntheticFixture"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -630,9 +630,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec021AdministrativeGrantUnlocksOnlyTheAuditedFixtureWithinItsWindow"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec021AdministrativeGrantUnlocksOnlyTheAuditedFixtureWithinItsWindow"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -660,9 +660,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec022DeniesSearchForUnauthenticatedAndNonAuditorSessions"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec022DeniesSearchForUnauthenticatedAndNonAuditorSessions"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -690,9 +690,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec023FiltersSearchAndCommitsItsOwnCorrelatedEventBeforeReply"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec023FiltersSearchAndCommitsItsOwnCorrelatedEventBeforeReply"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -722,9 +722,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec024WithholdsDocumentAndSearchResultsWhenAuditWriteIsUnavailable"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec024WithholdsDocumentAndSearchResultsWhenAuditWriteIsUnavailable(CapturedOutput)"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -753,9 +753,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec025CapsDeliveryAndChallengeRequestsAndResetsAfterTheWindow"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec025CapsDeliveryAndChallengeRequestsAndResetsAfterTheWindow"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -784,7 +784,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec026ReturnsUntrustedPublicTextAsJsonAndTheTemplateDoesNotInjectHtml"
       ],
@@ -815,9 +815,9 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec027RejectsProofReuseAndBindsItToSessionActionResourceAndExpiry"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec027RejectsProofReuseAndBindsItToSessionActionResourceAndExpiry"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -873,7 +873,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec029ReevaluatesRoleChangeOnTheSameSession"
       ],
@@ -904,7 +904,7 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
         "cl.unijud.poc.PublicCaseIntegrationTest#sec030DeniesAdminRoleWithoutReservedReadPermission"
       ],
@@ -1050,10 +1050,10 @@
     "provenance": "declarado",
     "source": "docs/IMPLEMENTATION-PLAN.md",
     "xml": {
-      "estado": "APROBADO",
+      "estado": "ERROR",
       "metodos": [
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec035WithholdsContentWhenAnActiveGrantCannotBeRead",
-        "cl.unijud.poc.audit.AuditIntegrationTest#sec035WithholdsContentWhenThePolicyRepositoryIsUnavailable"
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec035WithholdsContentWhenAnActiveGrantCannotBeRead",
+        "cl.unijud.poc.shareds.audit.AuditIntegrationTest#sec035WithholdsContentWhenThePolicyRepositoryIsUnavailable"
       ],
       "provenance": "extraido",
       "source": "backend/target/surefire-reports"
@@ -1066,7 +1066,9 @@
     "estado": "VERIFICADO",
     "tipo": "integracion",
     "clasificacion": "Captura de SEC-024 y revisión de marcadores en Oracle y los lanzadores. El XML del caso se vincula en SEC-024.",
-    "evidenceIds": ["EV-GAP-LOG-SECRETS"],
+    "evidenceIds": [
+      "EV-GAP-LOG-SECRETS"
+    ],
     "controlIds": [
       "T10"
     ],
@@ -1093,18 +1095,26 @@
     "estado": "VERIFICADO",
     "tipo": "integracion",
     "clasificacion": "ModeloCasosTest#altaHistoricaPublicaYReservada pasó en Oracle UNIJUDPDB el 2026-12-15T20:27:54Z. El 503 sin bitácora no se repitió en este PDB.",
-    "evidenceIds": ["EV-UC08"],
-    "controlIds": ["T04"],
-    "useCaseIds": ["UC-08"],
-    "pillarIds": ["D", "H", "G"],
+    "evidenceIds": [
+      "EV-UC08"
+    ],
+    "controlIds": [
+      "T04"
+    ],
+    "useCaseIds": [
+      "UC-08"
+    ],
+    "pillarIds": [
+      "D",
+      "H",
+      "G"
+    ],
     "provenance": "declarado",
     "source": "evidence/uc-08/SEC-036-037.md",
     "xml": {
-      "estado": "APROBADO",
-      "metodos": [
-        "cl.unijud.poc.features.modelo.ModeloCasosTest#altaHistoricaPublicaYReservada"
-      ],
-      "provenance": "declarado",
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
       "source": "backend/target/surefire-reports"
     }
   },
@@ -1115,18 +1125,26 @@
     "estado": "VERIFICADO",
     "tipo": "integracion",
     "clasificacion": "La misma corrida Oracle del 2026-12-15T20:27:54Z creó la reservada con 201 y la consulta pública respondió 404.",
-    "evidenceIds": ["EV-UC08"],
-    "controlIds": ["T05"],
-    "useCaseIds": ["UC-09"],
-    "pillarIds": ["B", "H", "G"],
+    "evidenceIds": [
+      "EV-UC08"
+    ],
+    "controlIds": [
+      "T05"
+    ],
+    "useCaseIds": [
+      "UC-09"
+    ],
+    "pillarIds": [
+      "B",
+      "H",
+      "G"
+    ],
     "provenance": "declarado",
     "source": "evidence/uc-08/SEC-036-037.md",
     "xml": {
-      "estado": "APROBADO",
-      "metodos": [
-        "cl.unijud.poc.features.modelo.ModeloCasosTest#altaHistoricaPublicaYReservada"
-      ],
-      "provenance": "declarado",
+      "estado": "SIN_CASO",
+      "metodos": [],
+      "provenance": "extraido",
       "source": "backend/target/surefire-reports"
     }
   }

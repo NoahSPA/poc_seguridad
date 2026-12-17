@@ -41,6 +41,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
+/** Cliente restringido de OpenBao Transit para generar, desenvolver y rotar DEK sin exponer la KEK. */
 public final class OpenBaoTransit implements TransitKeys {
     private static final int MAX_TOKEN = 8192;
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(4);
@@ -55,6 +56,7 @@ public final class OpenBaoTransit implements TransitKeys {
     private final Semaphore inFlight = new Semaphore(8);
     private final AtomicLong retryAfter = new AtomicLong(System.nanoTime());
 
+    /** Construye el cliente con TLS privado, CA explícita, sin redirecciones y límites de conexión. */
     public OpenBaoTransit(URI origin, Path caFile, Path tokenFile) throws GeneralSecurityException, IOException {
         requirePrivateHttp();
         if (!"https".equals(origin.getScheme()) || origin.getHost() == null || origin.getUserInfo() != null
@@ -79,6 +81,7 @@ public final class OpenBaoTransit implements TransitKeys {
                 .connectTimeout(Duration.ofSeconds(2)).build();
     }
 
+    /** Rechaza diagnósticos HTTP/TLS que podrían registrar tokens o respuestas criptográficas. */
     private static void requirePrivateHttp() {
         var arguments = ManagementFactory.getRuntimeMXBean().getInputArguments();
         for (String key : List.of("jdk.httpclient.HttpClient.log", "javax.net.debug")) {
@@ -90,10 +93,12 @@ public final class OpenBaoTransit implements TransitKeys {
         }
     }
 
+    /** Obtiene y valida la versión de KEK activa publicada por Transit. */
     @Override public int latest() {
         return observe(Operation.KEYS, () -> validateKey(transit(Operation.KEYS, null)));
     }
 
+    /** Verifica que la clave remota sea AES-GCM no exportable y tenga la política esperada. */
     private static int validateKey(JsonNode data) {
         if (!"aes256-gcm96".equals(text(data, "type"))
                 || !isFalse(data, "deletion_allowed") || !isFalse(data, "exportable")
@@ -106,10 +111,12 @@ public final class OpenBaoTransit implements TransitKeys {
         return version;
     }
 
+    /** Lee el identificador del clúster y confirma que OpenBao esté inicializado, abierto y activo. */
     public String clusterId() {
         return observe(Operation.HEALTH, () -> validateCluster(exchange(Operation.HEALTH, null)));
     }
 
+    /** Valida la respuesta de salud sin aceptar clústeres sellados, standby o ambiguos. */
     private static String validateCluster(JsonNode health) {
         String clusterId = text(health, "cluster_id");
         if (!health.path("initialized").isBoolean() || !health.path("initialized").asBoolean()
@@ -120,6 +127,7 @@ public final class OpenBaoTransit implements TransitKeys {
         return clusterId;
     }
 
+    /** Solicita una DEK de 256 bits bajo la versión de KEK aprobada y valida el envoltorio. */
     @Override public DataKey generate(int approvedVersion) {
         return observe(Operation.DATAKEY, () -> {
             if (approvedVersion <= 0) throw failure(Failure.KEY_POLICY);
@@ -128,12 +136,14 @@ public final class OpenBaoTransit implements TransitKeys {
         });
     }
 
+    /** Convierte la respuesta de generación en una DEK validada y un wrapper versionado. */
     static DataKey dataKey(JsonNode data, int approvedVersion) {
         // En el motor fijado a 2.7.3 el campo se verificó mediante una solicitud TLS real.
         String wrapper = checkedWrapper(data, approvedVersion, true);
         return new DataKey(decode(data), wrapper);
     }
 
+    /** Desenvuelve una DEK validada; el arreglo resultante pertenece al consumidor y debe limpiarse. */
     @Override public byte[] unwrap(String wrapped) {
         return observe(Operation.DECRYPT, () -> {
             if (TransitPayload.wrapperVersion(wrapped) == 0) throw failure(Failure.KEY_POLICY);
@@ -141,6 +151,7 @@ public final class OpenBaoTransit implements TransitKeys {
         });
     }
 
+    /** Reenvuelve una DEK hacia una versión objetivo sin devolver material de clave en claro. */
     @Override public String rewrap(String wrapped, int target) {
         return observe(Operation.REWRAP, () -> {
             if (target <= 0 || TransitPayload.wrapperVersion(wrapped) == 0) throw failure(Failure.KEY_POLICY);
@@ -179,6 +190,7 @@ public final class OpenBaoTransit implements TransitKeys {
         return value.isString() ? value.asString() : "";
     }
 
+    /** Decodifica exclusivamente una DEK Base64 de 32 bytes y limpia resultados inválidos. */
     private static byte[] decode(JsonNode data) {
         String encoded = text(data, "plaintext");
         if (encoded.length() != 44) throw failure(Failure.INCOMPATIBLE_RESPONSE);

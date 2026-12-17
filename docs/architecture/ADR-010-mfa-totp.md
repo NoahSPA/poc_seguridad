@@ -1,5 +1,7 @@
 # ADR-010 · Segundo factor TOTP en el login local
 
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
 11 de diciembre de 2026. Decisión de implementación de la PoC. No sustituye un IdP institucional.
 
 El formulario de `POST /api/v1/sesion` exige, junto con la clave, un código TOTP de 6 dígitos (RFC 6238, HMAC-SHA1, periodo de 30 segundos). Spring Security solo abre la sesión si ambos factores son válidos. Un fallo de clave o de código responde `401` vacío. La ventana admite el paso anterior y el siguiente para tolerar un reloj desfasado, y el servidor rechaza la reutilización de un paso ya aceptado para esa cuenta.

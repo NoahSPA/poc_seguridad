@@ -1,6 +1,8 @@
 # ADR-015 · Cortes verticales y Java 25
 
-14 de diciembre de 2026. Decisión de la PoC. Cierra DA-03 para este repositorio. No aprueba el arquetipo institucional ni cambia las prohibiciones de [ADR-011](ADR-011-limites-de-modulos.md).
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+14 de diciembre de 2026. Decisión de la PoC. Cierra DA-03 para este repositorio. No adopta el arquetipo institucional ni cambia las prohibiciones de [ADR-011](ADR-011-limites-de-modulos.md).
 
 ## Decisión
 

@@ -14,6 +14,11 @@ import org.springframework.context.event.EventListener;
 
 @SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 public class UnijudApplication {
+    /**
+     * Propósito: iniciar la aplicación o ejecutar el aprovisionamiento de auditoría solicitado.
+     * Detalle: interpreta el argumento operacional y, cuando no está presente, delega el arranque a Spring Boot.
+     * Observación: el modo de aprovisionamiento termina antes de iniciar el servidor web.
+     */
     public static void main(String[] args) throws SQLException {
         if (args.length == 1 && args[0].equals("--provision-audit")) {
             AuditProvisioning.run();

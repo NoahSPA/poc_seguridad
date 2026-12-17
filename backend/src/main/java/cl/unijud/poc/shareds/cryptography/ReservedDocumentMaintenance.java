@@ -24,6 +24,11 @@ final class ReservedDocumentMaintenance implements ApplicationRunner {
     private final boolean rotateKeys;
     private final boolean ephemeralKey;
 
+    /**
+     * Propósito: preparar las tareas de fixtures sintéticos y rotación de sobres reservados.
+     * Detalle: recibe proveedor de claves, cifrado, repositorio y configuración de operación Oracle.
+     * Observación: no permite combinar KEK efímera con el backend Oracle.
+     */
     ReservedDocumentMaintenance(KeyProvider keys, EnvelopeCrypto crypto, ReservedDocumentStore store, DataSource dataSource,
             @Value("${poc.crypto.seed-fixtures:false}") boolean seedFixtures,
             @Value("${poc.crypto.rotate-keys:false}") boolean rotateKeys,
@@ -38,6 +43,11 @@ final class ReservedDocumentMaintenance implements ApplicationRunner {
     }
 
     @Override
+    /**
+     * Propósito: ejecutar al arranque las tareas criptográficas opcionales configuradas.
+     * Detalle: rechaza modo efímero, crea fixtures sintéticos y/o reenvuelve sobres hacia la KEK activa.
+     * Observación: las tareas solo se ejecutan cuando las propiedades explícitas están habilitadas.
+     */
     public void run(ApplicationArguments arguments) throws GeneralSecurityException, SQLException {
         if ((seedFixtures || rotateKeys) && ephemeralKey) {
             throw new IllegalStateException("La KEK temporal y las fixtures efímeras no están soportadas: el backend usa Oracle.");
@@ -52,6 +62,11 @@ final class ReservedDocumentMaintenance implements ApplicationRunner {
         }
     }
 
+    /**
+     * Propósito: crear un documento sintético cifrado cuando aún no existe.
+     * Detalle: genera texto de prueba, lo cifra con el RIT y versión inicial, lo persiste y limpia los bytes en finally.
+     * Observación: nunca usa contenido judicial real.
+     */
     private void seed(String rit) throws GeneralSecurityException {
         if (store.latest(rit).isPresent()) {
             return;
@@ -64,6 +79,11 @@ final class ReservedDocumentMaintenance implements ApplicationRunner {
         }
     }
 
+    /**
+     * Propósito: migrar envolturas que usan una KEK antigua a la versión activa.
+     * Detalle: recorre sobres pendientes, reenvuelve la DEK y actualiza mediante compare-and-set.
+     * Observación: no cambia ciphertext, nonce, AAD ni versión de contenido; ante concurrencia exige reintento controlado.
+     */
     void rotateToActiveVersion() throws GeneralSecurityException {
         String targetVersion = keys.activeVersion();
         for (var document : store.wrappedWithOtherVersions(targetVersion)) {

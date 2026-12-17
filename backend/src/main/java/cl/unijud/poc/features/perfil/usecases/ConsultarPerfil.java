@@ -11,6 +11,11 @@ import org.springframework.stereotype.Service;
 public class ConsultarPerfil {
     private final PerfilRepository profiles;
 
+    /**
+     * Propósito: preparar la consulta de perfil con su repositorio.
+     * Detalle: recibe la dependencia de perfiles y la conserva para resolver el catálogo vigente por usuario.
+     * Observación: no ejecuta lecturas durante la construcción.
+     */
     public ConsultarPerfil(PerfilRepository profiles) {
         this.profiles = profiles;
     }
@@ -41,6 +46,11 @@ public class ConsultarPerfil {
                 purpose(judicial, simulation, auditor), permissions(judicial, simulation, auditor));
     }
 
+    /**
+     * Propósito: combinar los roles judicial, de simulación y auditor en una descripción visible.
+     * Detalle: agrega asignaciones presentes, incorpora AUDITOR cuando corresponde y usa CONSULTA como fallback.
+     * Observación: el texto es informativo y no constituye una decisión de autorización.
+     */
     private static String role(Assignment judicial, Assignment simulation, boolean auditor) {
         var roles = new ArrayList<String>();
         if (judicial != null) {
@@ -58,6 +68,11 @@ public class ConsultarPerfil {
         return String.join(" · ", roles);
     }
 
+    /**
+     * Propósito: explicar el propósito operativo de los perfiles vigentes.
+     * Detalle: traduce cada rol a una descripción y concatena las capacidades de los perfiles presentes.
+     * Observación: no incluye contenido de causas ni permite inferir permisos no asignados.
+     */
     private static String purpose(Assignment judicial, Assignment simulation, boolean auditor) {
         var parts = new ArrayList<String>();
         if (judicial != null) {
@@ -84,6 +99,11 @@ public class ConsultarPerfil {
         return String.join(" ", parts);
     }
 
+    /**
+     * Propósito: construir la lista visible de capacidades asociadas al perfil.
+     * Detalle: agrega permisos base y específicos según rol judicial, auditoría y simulación, y devuelve una lista inmutable.
+     * Observación: la lista sirve para presentación; la autorización efectiva se recalcula en cada endpoint.
+     */
     private static List<Permission> permissions(Assignment judicial, Assignment simulation, boolean auditor) {
         var rows = new ArrayList<Permission>();
         rows.add(new Permission("Consulta pública", "Catálogo sintético", "Vigente"));

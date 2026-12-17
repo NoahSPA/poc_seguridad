@@ -1,7 +1,7 @@
 # ADR-012 — Alcance de la evaluación de seguridad y de G5
 
 **Fecha:** 2026-12-11  
-**Estado:** decidido para la PoC por la reorientación de alcance solicitada. La aceptación institucional y de una publicación corresponde al equipo.
+**Estado:** Aprobado · 16 de diciembre de 2026. Decidido para la PoC por la reorientación de alcance solicitada.
 
 ## Contexto
 

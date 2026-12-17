@@ -1,7 +1,8 @@
 # ADR-009 — Runtime judicial y bitácora en Oracle 19c
 
 ## Estado
-Aprobado para el corte Docker de la PoC (2026-12-10).
+
+**Aprobado** · 16 de diciembre de 2026. Vigente para el runtime Oracle de la PoC desde el corte Docker del 10 de diciembre de 2026.
 
 ## Contexto
 La PoC usaba H2 en memoria para el catálogo judicial y H2 en archivo para auditoría y delegaciones. El plan prevé Oracle cuando el entorno lo requiere.

@@ -1,5 +1,7 @@
 # ADR-004 · Envelope AES-GCM para documentos reservados
 
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
 Decisión aplicada al corte criptográfico de UC-03 del 10 de diciembre de 2026. El alcance de ejecución es una PoC aislada con documentos sintéticos.
 
 ## Formato

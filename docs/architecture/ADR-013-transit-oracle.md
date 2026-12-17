@@ -1,6 +1,8 @@
 # ADR-013 · Cifrado selectivo con OpenBao Transit y Oracle
 
-Decisión de diseño para el laboratorio del 13 de diciembre de 2026. La activación de claves y la aceptación operativa requieren evidencia de custodia y restauración.
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+Decisión de diseño para el laboratorio del 13 de diciembre de 2026. La activación de claves sigue sujeta a evidencia de custodia y restauración.
 
 ## Inventario y alcance
 

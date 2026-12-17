@@ -29,12 +29,22 @@ public class CaseRegistration {
     private final AuditTrail audit;
     private final TransactionTemplate transactions;
 
+    /**
+     * Propósito: preparar el caso de uso de altas con persistencia, auditoría y transacciones.
+     * Detalle: recibe las dependencias y crea el adaptador transaccional que envolverá cada alta.
+     * Observación: las operaciones solo se consideran completadas cuando el evento de auditoría confirma.
+     */
     public CaseRegistration(CaseRegistrationRepository cases, AuditTrail audit, PlatformTransactionManager manager) {
         this.cases = cases;
         this.audit = audit;
         this.transactions = new TransactionTemplate(manager);
     }
 
+    /**
+     * Propósito: crear una causa pública sintética dentro del tribunal del actor.
+     * Detalle: verifica el rol y tribunal, ocupa el RIT, inserta la causa, confirma auditoría y devuelve el DTO creado.
+     * Observación: cualquier fallo de ocupación, autorización o auditoría revierte la transacción.
+     */
     public PublicCase createPublic(HttpServletRequest request, Authentication authentication, String rit, String estado) {
         return transactions.execute(status -> {
             Court court = courtOf(authentication.getName(), "CONSULTA");
@@ -45,6 +55,11 @@ public class CaseRegistration {
         });
     }
 
+    /**
+     * Propósito: crear una causa reservada sintética para el tribunal autorizado.
+     * Detalle: resuelve el perfil LECTOR_RESERVADO, ocupa el RIT, inserta la causa y confirma el evento antes de devolverla.
+     * Observación: no permite que el cliente elija tribunal o clasificación.
+     */
     public ReservedCase createReserved(HttpServletRequest request, Authentication authentication, String rit) {
         return transactions.execute(status -> {
             Court court = courtOf(authentication.getName(), "LECTOR_RESERVADO");
@@ -55,6 +70,11 @@ public class CaseRegistration {
         });
     }
 
+    /**
+     * Propósito: resolver el tribunal permitido para un alta según usuario y rol.
+     * Detalle: consulta la asignación judicial, exige el rol solicitado y traduce el código a un tribunal sintético conocido.
+     * Observación: una asignación sin catálogo se trata como indisponibilidad, no como tribunal por defecto.
+     */
     private Court courtOf(String username, String role) {
         Assignment assignment = cases.assignment(username).orElse(null);
         if (assignment == null || !role.equals(assignment.role())) {
@@ -67,6 +87,11 @@ public class CaseRegistration {
         return court;
     }
 
+    /**
+     * Propósito: reservar un RIT de forma segura frente a altas concurrentes.
+     * Detalle: consulta la ocupación, inserta la clave y convierte duplicados de base en RitOccupiedException.
+     * Observación: la restricción de base sigue siendo la autoridad final frente a carreras.
+     */
     private void occupy(String rit) {
         try {
             if (cases.countRit(rit) > 0) {
@@ -78,6 +103,11 @@ public class CaseRegistration {
         }
     }
 
+    /**
+     * Propósito: confirmar en la bitácora el alta de una causa antes de cerrar la transacción.
+     * Detalle: registra la acción con política y correlación; si no obtiene confirmación lanza una indisponibilidad.
+     * Observación: no registra contenido reservado ni credenciales.
+     */
     private void confirm(HttpServletRequest request, Authentication authentication, AuditTrail.Action action, String rit,
             String policy) {
         if (!audit.record(request, authentication, action, rit, AuditTrail.Outcome.COMPLETED, UUID.randomUUID(), policy)) {
@@ -85,6 +115,11 @@ public class CaseRegistration {
         }
     }
 
+    /**
+     * Propósito: construir la denegación uniforme para perfiles sin autoridad de alta.
+     * Detalle: crea una excepción Spring Security con mensaje mínimo para el controlador.
+     * Observación: el mensaje no incluye usuario, RIT ni tribunal.
+     */
     private static AccessDeniedException denied() {
         return new AccessDeniedException("Alta de causa denegada.");
     }

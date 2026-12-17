@@ -11,19 +11,29 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ReservedCaseAuthorization {
+public class ReservedCaseAuthorization implements AuthorizationPep {
     static final String POLICY_VERSION = "UC-06-v1";
     private final AuthenticationTrustResolver trustResolver = new AuthenticationTrustResolverImpl();
     private final JdbcClient jdbc;
     private final DelegationStore delegations;
     private final Clock clock;
 
+    /**
+     * Propósito: preparar el evaluador de autorización de causas reservadas.
+     * Detalle: recibe acceso SQL, grants y reloj UTC para reevaluar cada solicitud con contexto actual.
+     * Observación: no cachea decisiones ni perfiles.
+     */
     ReservedCaseAuthorization(JdbcClient jdbc, DelegationStore delegations, Clock clock) {
         this.jdbc = jdbc;
         this.delegations = delegations;
         this.clock = clock;
     }
 
+    /**
+     * Propósito: decidir si una identidad puede ejecutar una acción sobre un RIT reservado.
+     * Detalle: valida sesión, carga rol, tribunal y clasificación, evalúa denegaciones y grants vigentes y devuelve razón y decisión.
+     * Observación: una falla de base se convierte en POLICY_UNAVAILABLE y nunca en permiso.
+     */
     public Decision evaluate(Authentication context, Action action, String rit) {
         if (action == Action.SIMULATE_EXCEPTIONAL_CONTENT && trustResolver.isAuthenticated(context)) {
             try {
@@ -81,12 +91,44 @@ public class ReservedCaseAuthorization {
         }
     }
 
+    /**
+     * Adapta el PEP común al evaluador de causas reservadas.
+     *
+     * @param subject sujeto de la solicitud
+     * @param action código de acción del endpoint
+     * @param resource RIT normalizado por el controlador
+     * @param context contexto derivado; se conserva para trazabilidad futura
+     * @return decisión uniforme del evaluador reservado
+     */
+    @Override
+    public PepDecision decide(Authentication subject, String action, String resource,
+            java.util.Map<String, String> context) {
+        Action requested;
+        try {
+            requested = Action.valueOf(action);
+        } catch (IllegalArgumentException | NullPointerException invalidAction) {
+            return new PepDecision(false, Reason.INVALID_CONTEXT.name(), POLICY_VERSION, UUID.randomUUID());
+        }
+        Decision decision = evaluate(subject, requested, resource);
+        return new PepDecision(decision.allowed(), decision.reasonCode().name(), decision.policyVersion(), decision.decisionId());
+    }
+
+    /**
+     * Propósito: comprobar si una sesión puede usar la simulación sintética.
+     * Detalle: exige autenticación y consulta el rol SOPORTE del perfil de simulación.
+     * Observación: la simulación no concede lectura de contenido real.
+     */
     public boolean canSimulate(Authentication context) {
         return trustResolver.isAuthenticated(context) && jdbc.sql("""
                 SELECT EXISTS (SELECT 1 FROM perfil_simulacion WHERE usuario = :user AND rol = 'SOPORTE')
                 """).param("user", context.getName()).query(Boolean.class).single();
     }
 
+    /**
+     * Propósito: validar la autoridad administrativa para un acceso excepcional.
+     * Detalle: rechaza autoasignación y exige tribunal, clasificación, rol ADMIN_PERMISOS y beneficiario SOPORTE compatibles.
+     * Observación: la decisión se consulta nuevamente al crear el grant.
+     */
     boolean canGrantException(String actor, String beneficiary, String rit) {
         return !actor.equals(beneficiary) && jdbc.sql("""
                 SELECT EXISTS (SELECT 1 FROM causa_restringida c
@@ -98,6 +140,11 @@ public class ReservedCaseAuthorization {
                 """).param("rit", rit).param("actor", actor).param("beneficiary", beneficiary).query(Boolean.class).single();
     }
 
+    /**
+     * Propósito: validar una delegación ordinaria de lectura reservada.
+     * Detalle: rechaza autoasignación y exige lector reservado, beneficiario consulta y mismo tribunal para una causa protegida.
+     * Observación: no crea el grant ni sustituye la reevaluación durante la lectura.
+     */
     boolean canDelegate(String grantor, String beneficiary, String rit) {
         if (grantor.equals(beneficiary)) {
             return false;
@@ -113,6 +160,11 @@ public class ReservedCaseAuthorization {
                 .query(Boolean.class).single();
     }
 
+    /**
+     * Propósito: evaluar los atributos base de una causa y su actor.
+     * Detalle: valida clasificación, coincidencia de tribunal y rol, devolviendo la primera razón de denegación aplicable.
+     * Observación: no considera grants; estos se evalúan en el método principal.
+     */
     private static Reason evaluateAttributes(Attributes attributes) {
         if (!"RESERVADA".equals(attributes.classification()) && !"SENSIBLE".equals(attributes.classification())) {
             return Reason.SCOPE_UNRESOLVED;
@@ -126,6 +178,11 @@ public class ReservedCaseAuthorization {
         return Reason.ALLOWED;
     }
 
+    /**
+     * Propósito: construir una decisión uniforme a partir de su razón.
+     * Detalle: marca permitido solo ALLOWED o DELEGATED y genera versión de política e identificador único.
+     * Observación: cada evaluación recibe un decisionId nuevo para correlación forense.
+     */
     private static Decision decision(Reason reason) {
         return new Decision(reason == Reason.ALLOWED || reason == Reason.DELEGATED, reason, POLICY_VERSION, UUID.randomUUID());
     }

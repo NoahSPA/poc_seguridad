@@ -1,6 +1,8 @@
 # ADR-014 · Alta de causa pública y reservada
 
-Decisión de la PoC del 14 de diciembre de 2026. Amplía el catálogo sintético desde la interfaz. No sustituye UC-01 a UC-07 ni cierra el catálogo institucional de DA-04.
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+Decisión de la PoC del 14 de diciembre de 2026. Amplía el catálogo sintético desde la interfaz. No sustituye UC-01 a UC-07.
 
 ## Política
 

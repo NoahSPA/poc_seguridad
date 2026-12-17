@@ -24,6 +24,11 @@ public class ReservedDocumentVerification {
     private final EnvelopeCrypto crypto;
     private final AuditTrail audit;
 
+    /**
+     * Propósito: preparar la verificación y entrega de documentos reservados.
+     * Detalle: recibe autorización, persistencia, cifrado y auditoría para ordenar decisión, autenticación y liberación.
+     * Observación: el constructor no abre sobres ni consulta contenido.
+     */
     ReservedDocumentVerification(ReservedCaseAuthorization authorization, ReservedDocumentStore store, EnvelopeCrypto crypto,
             AuditTrail audit) {
         this.authorization = authorization;
@@ -32,6 +37,11 @@ public class ReservedDocumentVerification {
         this.audit = audit;
     }
 
+    /**
+     * Propósito: comprobar autorización e integridad de un documento sin entregar plaintext.
+     * Detalle: abre temporalmente el sobre tras la decisión, limpia los bytes y devuelve solo el resultado funcional.
+     * Observación: la verificación puede autenticar contenido, pero no sustituye la auditoría de una entrega.
+     */
     public Result verify(Authentication authentication, String rit) {
         var opened = open(authentication, VERIFY_RESTRICTED_DOCUMENT, rit);
         if (opened.plaintext() != null) {
@@ -40,6 +50,11 @@ public class ReservedDocumentVerification {
         return opened.result();
     }
 
+    /**
+     * Propósito: entregar contenido reservado o excepcional únicamente tras autorización y auditoría durable.
+     * Detalle: evalúa política, abre el documento, registra el evento antes de devolver bytes y limpia copias temporales.
+     * Observación: cualquier fallo de autorización, auditoría, clave o integridad devuelve entrega vacía.
+     */
     public Delivery deliver(HttpServletRequest request, Authentication authentication, String rit, boolean exceptional) {
         var opened = open(authentication, exceptional ? Action.SIMULATE_EXCEPTIONAL_CONTENT : READ_RESTRICTED_DOCUMENT, rit);
         var auditAction = exceptional ? AuditTrail.Action.SIMULATION_ACCESS : RESERVED_CONTENT_ACCESS;

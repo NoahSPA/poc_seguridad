@@ -32,6 +32,11 @@ public class DelegationService {
         this.clock = clock;
     }
 
+    /**
+     * Propósito: crear una delegación temporal o excepcional con auditoría atómica.
+     * Detalle: valida la autoridad del otorgante, crea el grant dentro de una transacción, registra el evento y devuelve su vigencia.
+     * Observación: la operación falla cerrada si no puede confirmar la bitácora.
+     */
     public Receipt create(HttpServletRequest request, Authentication authentication, String rit, String beneficiary,
             Duration duration, String reason, String ticket, boolean exceptional) {
         String actor = authentication.getName();
@@ -48,6 +53,11 @@ public class DelegationService {
         });
     }
 
+    /**
+     * Propósito: revocar una delegación propia de forma idempotente.
+     * Detalle: busca el grant del actor, inserta la revocación y registra el evento dentro de la misma transacción.
+     * Observación: una carrera ya confirmada se acepta solo si la revocación observable pertenece al mismo grant.
+     */
     public void revoke(HttpServletRequest request, Authentication authentication, UUID id) {
         String actor = authentication.getName();
         try {
@@ -66,6 +76,11 @@ public class DelegationService {
         }
     }
 
+    /**
+     * Propósito: confirmar el evento forense de una mutación de delegación.
+     * Detalle: registra la acción, política, decisión y grant relacionado, y lanza indisponibilidad si la escritura falla.
+     * Observación: no almacena el motivo ni el contenido reservado dentro del evento.
+     */
     private void record(HttpServletRequest request, Authentication authentication, DelegationStore.Grant grant, AuditTrail.Action action) {
         if (!audit.record(request, authentication, action, grant.rit(), AuditTrail.Outcome.COMPLETED, UUID.randomUUID(),
                 ReservedCaseAuthorization.POLICY_VERSION, grant.id())) {
@@ -73,6 +88,11 @@ public class DelegationService {
         }
     }
 
+    /**
+     * Propósito: construir una denegación uniforme para delegaciones no autorizadas.
+     * Detalle: crea la excepción de Spring Security con un mensaje mínimo y estable.
+     * Observación: no revela si el RIT o el beneficiario existen.
+     */
     private static AccessDeniedException denied() {
         return new AccessDeniedException("Operación de delegación denegada.");
     }

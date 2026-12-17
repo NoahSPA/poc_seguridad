@@ -27,11 +27,21 @@ class CaseRegistrationController {
     private static final Set<String> STATES = Set.of("En tramitación", "Terminada");
     private final CaseRegistration registration;
 
+    /**
+     * Propósito: conectar las rutas de alta con el caso de uso transaccional.
+     * Detalle: recibe el servicio de registro y lo conserva para validar cuerpos y delegar las mutaciones.
+     * Observación: el controlador no decide permisos ni escribe directamente en la base.
+     */
     CaseRegistrationController(CaseRegistration registration) {
         this.registration = registration;
     }
 
     @PostMapping("/api/v1/causas/publicas")
+    /**
+     * Propósito: exponer el alta pública con validación estricta del cuerpo.
+     * Detalle: exige exactamente RIT y estado, normaliza el RIT, delega el alta y traduce conflictos a HTTP vacío.
+     * Observación: las respuestas exitosas son no-cacheables y los fallos no revelan detalles internos.
+     */
     ResponseEntity<PublicCase> createPublic(@RequestBody Map<String, Object> body,
             Authentication authentication, HttpServletRequest request) {
         if (body == null || !PUBLIC_FIELDS.equals(body.keySet())) {
@@ -55,6 +65,11 @@ class CaseRegistrationController {
     }
 
     @PostMapping("/api/v1/causas/reservadas")
+    /**
+     * Propósito: exponer el alta reservada con un contrato mínimo.
+     * Detalle: exige solo el RIT, lo normaliza, delega la autorización y traduce el resultado a estados HTTP.
+     * Observación: tribunal y clasificación se fijan en servidor y los cuerpos de error quedan vacíos.
+     */
     ResponseEntity<CaseRegistration.ReservedCase> createReserved(@RequestBody Map<String, Object> body,
             Authentication authentication, HttpServletRequest request) {
         if (body == null || !RESERVED_FIELDS.equals(body.keySet())) {
@@ -76,6 +91,11 @@ class CaseRegistrationController {
         }
     }
 
+    /**
+     * Propósito: construir respuestas HTTP sin cuerpo para errores o denegaciones.
+     * Detalle: fija el estado recibido y la política no-cacheable del endpoint.
+     * Observación: evita devolver mensajes de validación o datos de persistencia.
+     */
     private static <T> ResponseEntity<T> empty(HttpStatus status) {
         return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).build();
     }

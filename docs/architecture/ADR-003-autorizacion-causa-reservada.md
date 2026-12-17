@@ -1,6 +1,8 @@
 # ADR-003 · Autorización de causas reservadas y sensibles
 
-Decisión aplicada al corte UC-02 de la PoC del 10 de diciembre de 2026. Los roles y tribunales corresponden a fixtures sintéticos. La aceptación de la política para un despliegue institucional corresponde al equipo responsable del dato.
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+Decisión aplicada al corte UC-02 de la PoC del 10 de diciembre de 2026. Los roles y tribunales corresponden a fixtures sintéticos.
 
 ## Política
 

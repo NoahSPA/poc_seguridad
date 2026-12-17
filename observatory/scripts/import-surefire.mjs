@@ -155,7 +155,8 @@ writeLines(testsPath, tests);
 const projectPath = path.join(root, "data", "project.json");
 const project = readJson(projectPath);
 const command = run?.command || "mvn test";
-project.note = `${command} se ejecutó el ${run?.finishedAt ? formatUtcMinus3(run.finishedAt) : "instante no registrado"} con perfil h2. Surefire XML importado: ${totals.tests} casos, ${byStatus.passed} aprobados, ${byStatus.failed} fallos, ${byStatus.error} errores, ${byStatus.skipped} omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.`;
+const profile = run?.profile || "no registrado";
+project.note = `${command} se ejecutó el ${run?.finishedAt ? formatUtcMinus3(run.finishedAt) : "instante no registrado"} con perfil ${profile}. Surefire XML importado: ${totals.tests} casos, ${byStatus.passed} aprobados, ${byStatus.failed} fallos, ${byStatus.error} errores, ${byStatus.skipped} omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.`;
 fs.writeFileSync(projectPath, `${JSON.stringify(project, null, 2)}\n`);
 
 console.log(JSON.stringify({

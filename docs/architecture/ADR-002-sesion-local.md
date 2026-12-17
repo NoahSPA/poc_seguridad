@@ -1,6 +1,8 @@
 # ADR-002 · Sesión opaca para la consulta por RIT
 
-10 de diciembre de 2026. Decisión de implementación de la PoC. Los parámetros de operación y el proveedor de identidad definitivo quedan pendientes de validación del equipo.
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
+10 de diciembre de 2026. Decisión de implementación de la PoC. El proveedor de identidad institucional sigue fuera de este corte.
 
 Angular y la API comparten origen HTTPS. Spring Security procesa un formulario, verifica la clave de la cuenta sintética y guarda la identidad en una sesión de servidor. `__Host-UNIJUD` es una cookie de referencia de sesión con `Secure`, `HttpOnly`, `SameSite=Strict`, `Path=/` y alcance de host. El identificador se renueva al autenticar. El servidor impide resolver sesiones fuera de plazo, incluso si el cliente conserva el identificador. Los criterios de denegación de la API se concentran en Spring Security. [Gestión de sesión de Spring Security](https://docs.spring.io/spring-security/reference/7.0/servlet/authentication/session-management.html)
 

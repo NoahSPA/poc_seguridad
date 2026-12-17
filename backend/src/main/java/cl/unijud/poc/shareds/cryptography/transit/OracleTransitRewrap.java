@@ -12,6 +12,7 @@ import java.util.UUID;
 public final class OracleTransitRewrap {
     private OracleTransitRewrap() {}
 
+    /** Ejecuta un rewrap unitario o por lote usando únicamente identidad y configuración sintéticas autorizadas. */
     public static void main(String[] args) {
         try {
             if (args.length != 2) throw new IllegalArgumentException();
@@ -43,6 +44,7 @@ public final class OracleTransitRewrap {
 
     private record Document(UUID id, int version) {}
 
+    /** Selecciona un lote acotado de documentos antiguos y procesa cada uno con fence. */
     private static void batch(Connection db, TransitRewrap keys, SignedActivation registry, int limit) throws Exception {
         if (limit < 1 || limit > 1000) throw new IllegalArgumentException();
         var approval = registry.observedApproval();
@@ -63,6 +65,7 @@ public final class OracleTransitRewrap {
         System.out.println("Filas procesadas: " + documents.size());
     }
 
+    /** Registra el resultado JFR del rewrap y diferencia idempotencia de denegación. */
     private static boolean rewrap(Connection db, TransitRewrap keys, SignedActivation registry,
             SignedActivation.Approval approval, UUID id, int version) throws Exception {
         var event = TransitOperationEvent.start(TransitOperationEvent.Operation.REWRAP);
@@ -79,6 +82,7 @@ public final class OracleTransitRewrap {
         }
     }
 
+    /** Actualiza la envoltura con control optimista de revisión y rollback ante cualquier fallo. */
     private static boolean updateWrapper(Connection db, TransitRewrap keys, SignedActivation registry,
             SignedActivation.Approval approval, UUID id, int version) throws Exception {
         if (version < 1) throw new IllegalArgumentException();
@@ -132,6 +136,7 @@ public final class OracleTransitRewrap {
         return true;
     }
 
+    /** Lee y valida el fence Oracle dentro de la conexión que protege la operación. */
     private static void requirePin(Connection db, SignedActivation.Approval approval) throws Exception {
         try (var select = db.prepareStatement(OracleActivationFence.READ); var row = select.executeQuery()) {
             if (!row.next()) throw new IllegalStateException("Activación de Oracle ausente.");
@@ -139,12 +144,14 @@ public final class OracleTransitRewrap {
         }
     }
 
+    /** Obtiene una variable de entorno obligatoria sin revelar su valor en errores. */
     private static String required(String name) {
         String value = System.getenv(name);
         if (value == null || value.isBlank()) throw new IllegalArgumentException();
         return value;
     }
 
+    /** Resuelve una ruta a partir de una variable obligatoria de entorno. */
     private static Path path(String name) {
         return Path.of(required(name));
     }

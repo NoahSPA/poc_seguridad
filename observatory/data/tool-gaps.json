@@ -11,7 +11,7 @@
     "id": "TOOL-SUREFIRE-XML",
     "tool": "Maven Surefire XML",
     "estado": "IMPORTADO",
-    "note": "74 casos en el XML: 73 aprobados, 0 fallos, 0 errores, 1 omitidos. El adaptador no copia mensajes ni propiedades.",
+    "note": "141 casos en el XML: 70 aprobados, 12 fallos, 59 errores, 0 omitidos. El adaptador no copia mensajes ni propiedades.",
     "provenance": "extraido",
     "source": "backend/target/surefire-reports"
   },

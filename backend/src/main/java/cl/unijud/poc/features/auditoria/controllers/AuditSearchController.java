@@ -70,6 +70,11 @@ class AuditSearchController {
         }
     }
 
+    /**
+     * Propósito: normalizar un filtro textual de la pesquisa.
+     * Detalle: acepta el valor ausente y rechaza valores vacíos o mayores que el límite del endpoint.
+     * Observación: no transforma el contenido ni consulta la bitácora.
+     */
     private static String checked(String value) {
         if (value != null && (value.isBlank() || value.length() > 64)) {
             throw new IllegalArgumentException("Filtro inválido");

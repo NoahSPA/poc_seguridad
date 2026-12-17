@@ -1,5 +1,7 @@
 # ADR-006 · Delegaciones temporales por causa
 
+**Estado:** Aprobado · 16 de diciembre de 2026.
+
 La PoC permite que un lector con permiso base vigente delegue lectura a un perfil `CONSULTA` de su mismo tribunal para un RIT restringido. El permiso cubre la consulta, la verificación y la entrega de esa causa. El inicio se fija con el reloj UTC del servidor. La vigencia es `[inicio, expira)` y la duración solicitada es de 1 a 30 minutos. Se exige motivo y se admite ticket. La API conserva el otorgante autenticado y rechaza el auto-otorgamiento y la subdelegación.
 
 La política reevalúa la clasificación, el tribunal, el perfil beneficiario y el permiso base del otorgante en cada solicitud. Después de leer los grants activos vuelve a comprobar en una consulta los perfiles actuales de ambas partes y su relación con la causa. La pérdida de autoridad suspende el uso del grant mientras dure esa condición. Si se restituye la autoridad, siguen aplicándose su vencimiento y cualquier revocación confirmada. La revocación por el otorgante es idempotente incluso si perdió el permiso base. Si concurren varios grants, cada uno conserva su propia vigencia. Una solicitud que ya leyó el grant activo puede completar su decisión en curso. Las solicitudes que consulten el estado después de confirmar la revocación ven el cambio. [Aislamiento de H2](https://h2database.com/html/advanced.html#transaction_isolation)

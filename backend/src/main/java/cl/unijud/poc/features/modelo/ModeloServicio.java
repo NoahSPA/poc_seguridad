@@ -102,7 +102,7 @@ public class ModeloServicio {
     public Salida listar(String usuario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_LISTAR") || actor.tribunales().isEmpty()) {
+            if (!tienePermiso(actor, "CAUSA_LISTAR") || actor.tribunales().isEmpty()) {
                 return Salida.vacio(403);
             }
             List<CausaVista> vistas = new ArrayList<>();
@@ -125,7 +125,7 @@ public class ModeloServicio {
     public Salida crearCausa(String usuario, String rit, String caratula) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_CREAR") || actor.tribunales().size() != 1) {
+            if (!tienePermiso(actor, "CAUSA_CREAR") || actor.tribunales().size() != 1) {
                 return Salida.vacio(403);
             }
             Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
@@ -167,7 +167,7 @@ public class ModeloServicio {
     public Salida modificarCausa(String usuario, String rit, String estado) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_MODIFICAR")) {
+            if (!tienePermiso(actor, "CAUSA_MODIFICAR")) {
                 return Salida.vacio(403);
             }
             if (!"EN_TRAMITE".equals(estado) && !"TERMINADA".equals(estado)) {
@@ -200,7 +200,7 @@ public class ModeloServicio {
     public Salida crearDocumento(String usuario, String rit, String nombre, String contenido) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("DOCUMENTO_CREAR")) {
+            if (!tienePermiso(actor, "DOCUMENTO_CREAR")) {
                 return Salida.vacio(403);
             }
             if (!texto(nombre, 120) || !texto(contenido, 4096)) {
@@ -250,7 +250,7 @@ public class ModeloServicio {
     public Salida listarDocumentos(String usuario, String rit) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("DOCUMENTO_LISTAR")) {
+            if (!tienePermiso(actor, "DOCUMENTO_LISTAR")) {
                 return Salida.vacio(403);
             }
             Optional<CausaAbierta> causa = causaVisible(actor, rit);
@@ -276,7 +276,7 @@ public class ModeloServicio {
     public Salida descargar(String usuario, String documentoId, HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("DOCUMENTO_DESCARGAR")) {
+            if (!tienePermiso(actor, "DOCUMENTO_DESCARGAR")) {
                 return Salida.vacio(403);
             }
             byte[] documento = hex(documentoId);
@@ -313,7 +313,7 @@ public class ModeloServicio {
     public Salida modificarDocumento(String usuario, String documentoId, String contenido) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("DOCUMENTO_MODIFICAR")) {
+            if (!tienePermiso(actor, "DOCUMENTO_MODIFICAR")) {
                 return Salida.vacio(403);
             }
             if (!texto(contenido, 4096)) {
@@ -371,7 +371,7 @@ public class ModeloServicio {
     public Salida autorizar(String usuario, String rit, String beneficiario, int minutos, String motivo) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_AUTORIZAR_ACCESO")) {
+            if (!tienePermiso(actor, "CAUSA_AUTORIZAR_ACCESO")) {
                 return Salida.vacio(403);
             }
             if (minutos < 1 || minutos > 1440 || !texto(motivo, 200) || beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
@@ -413,7 +413,7 @@ public class ModeloServicio {
     public Salida revocar(String usuario, String rit, String beneficiario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_REVOCAR_ACCESO")) {
+            if (!tienePermiso(actor, "CAUSA_REVOCAR_ACCESO")) {
                 return Salida.vacio(403);
             }
             if (beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
@@ -437,7 +437,7 @@ public class ModeloServicio {
     public Salida simular(String usuario, String rit, String beneficiario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_REGLAS_SIMULAR")) {
+            if (!tienePermiso(actor, "CAUSA_REGLAS_SIMULAR")) {
                 return Salida.vacio(403);
             }
             if (beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
@@ -465,7 +465,7 @@ public class ModeloServicio {
     public Salida reglas(String usuario, String rit) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("CAUSA_REGLAS_CONSULTAR")) {
+            if (!tienePermiso(actor, "CAUSA_REGLAS_CONSULTAR")) {
                 return Salida.vacio(403);
             }
             Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
@@ -492,7 +492,7 @@ public class ModeloServicio {
     public Salida asignarRol(String usuario, String destino, String rol) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("ROL_ASIGNAR")) {
+            if (!tienePermiso(actor, "ROL_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches() || rol == null || !CODIGO.matcher(rol).matches()) {
@@ -527,7 +527,7 @@ public class ModeloServicio {
     public Salida cerrarRol(String usuario, String destino, String rol) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("ROL_ASIGNAR")) {
+            if (!tienePermiso(actor, "ROL_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches() || rol == null || !CODIGO.matcher(rol).matches()) {
@@ -555,7 +555,7 @@ public class ModeloServicio {
     public Salida crearUsuario(String usuario, String destino) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("USUARIO_ADMINISTRAR")) {
+            if (!tienePermiso(actor, "USUARIO_ADMINISTRAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches()) {
@@ -589,7 +589,7 @@ public class ModeloServicio {
     public Salida cerrarUsuario(String usuario, String destino) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("USUARIO_ADMINISTRAR")) {
+            if (!tienePermiso(actor, "USUARIO_ADMINISTRAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches()) {
@@ -615,7 +615,7 @@ public class ModeloServicio {
     public Salida catalogoPermisos(String usuario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("ROL_ADMINISTRAR")) {
+            if (!tienePermiso(actor, "ROL_ADMINISTRAR")) {
                 return Salida.vacio(403);
             }
             return Salida.cuerpo(200, repositorio.permisosActivos());
@@ -631,7 +631,7 @@ public class ModeloServicio {
     public Salida crearRol(String usuario, String codigo, String nombre, List<String> permisos) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("ROL_ADMINISTRAR") || !actor.permisos().contains("PERMISO_ASIGNAR")) {
+            if (!tienePermisos(actor, "ROL_ADMINISTRAR", "PERMISO_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (codigo == null || !CODIGO.matcher(codigo).matches() || !texto(nombre, 200) || permisos == null || permisos.isEmpty() || permisos.size() > 39) {
@@ -673,7 +673,7 @@ public class ModeloServicio {
     public Salida asignarPermiso(String usuario, String rol, String permiso) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("PERMISO_ASIGNAR")) {
+            if (!tienePermiso(actor, "PERMISO_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (rol == null || !CODIGO.matcher(rol).matches() || permiso == null || !CODIGO.matcher(permiso).matches()) {
@@ -701,7 +701,7 @@ public class ModeloServicio {
     public Salida modificarPolitica(String usuario, String codigo, String proposito) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains("POLITICA_MODIFICAR")) {
+            if (!tienePermiso(actor, "POLITICA_MODIFICAR")) {
                 return Salida.vacio(403);
             }
             if (codigo == null || !CODIGO.matcher(codigo).matches() || !texto(proposito, 400)) {
@@ -726,7 +726,7 @@ public class ModeloServicio {
     private Salida cambiarClasificacion(String usuario, String rit, String permiso, String destino, boolean reservar) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (actor == null || !actor.permisos().contains(permiso)) {
+            if (!tienePermiso(actor, permiso)) {
                 return Salida.vacio(403);
             }
             Optional<CausaAbierta> causa = causaAdministrable(actor, rit);
@@ -844,6 +844,34 @@ public class ModeloServicio {
             return null;
         }
         return repositorio.identidad(usuario, ahora()).orElse(null);
+    }
+
+    /**
+     * Punto de aplicación del permiso base del modelo general.
+     *
+     * <p>La identidad se carga nuevamente por solicitud mediante
+     * {@link #exigir(String)}; por ello una modificación de rol o permiso en
+     * Oracle afecta la siguiente llamada. Las reglas de recurso, tribunal,
+     * clasificación y DENY permanecen en el método de negocio que las usa.</p>
+     *
+     * @param actor identidad actual de la solicitud
+     * @param permiso código requerido por el endpoint
+     * @return {@code true} solo con identidad vigente y permiso vigente
+     */
+    private static boolean tienePermiso(ModeloIdentidad actor, String permiso) {
+        return actor != null && actor.permisos().contains(permiso);
+    }
+
+    /**
+     * Comprueba todos los permisos base requeridos por una operación
+     * administrativa sin sustituir las validaciones de alcance del recurso.
+     *
+     * @param actor identidad actual de la solicitud
+     * @param permisos permisos que deben estar vigentes simultáneamente
+     * @return {@code true} si la identidad existe y contiene todos los códigos
+     */
+    private static boolean tienePermisos(ModeloIdentidad actor, String... permisos) {
+        return actor != null && Arrays.stream(permisos).allMatch(actor.permisos()::contains);
     }
 
     private ModeloIdentidad beneficiarioValido(String usuario) {

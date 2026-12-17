@@ -1,6 +1,6 @@
 # ADR-016 · Activación de escrituras coordinada en Oracle
 
-**Estado** · Implementado para evaluación en la PoC. Aceptación y activación operativa pendientes.
+**Estado:** Aprobado · 16 de diciembre de 2026. Implementado en la PoC. La activación operativa de escrituras sigue su protocolo propio.
 
 Se conserva el formato de sobre histórico de ADR-013 y se sustituye la aprobación v1 por v2. El servicio y el proceso de mantenimiento verifican la misma aprobación firmada. Oracle conserva el digest de los bytes aprobados, la versión KEK, el vencimiento y la secuencia monotónica bajo una fila singleton inicialmente cerrada.
 

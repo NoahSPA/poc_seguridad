@@ -11,6 +11,11 @@ import org.springframework.stereotype.Repository;
 public class PerfilRepository {
     private final JdbcClient jdbc;
 
+    /**
+     * Propósito: preparar las consultas de perfiles históricos y del modelo.
+     * Detalle: recibe el cliente SQL administrado por Spring y lo conserva para lecturas parametrizadas.
+     * Observación: no consulta ni cachea perfiles durante la construcción.
+     */
     public PerfilRepository(JdbcClient jdbc) {
         this.jdbc = jdbc;
     }
@@ -69,19 +74,39 @@ public class PerfilRepository {
                 """).param("usuario", username).query(String.class).list();
     }
 
+    /**
+     * Propósito: leer la asignación judicial histórica de una cuenta.
+     * Detalle: consulta rol y tribunal por usuario y devuelve la primera asignación encontrada.
+     * Observación: la ausencia de fila se representa como Optional vacío.
+     */
     public Optional<Assignment> judicial(String username) {
         return assignment("SELECT rol, tribunal_id FROM perfil_judicial WHERE usuario = :usuario", username);
     }
 
+    /**
+     * Propósito: leer la asignación de simulación histórica de una cuenta.
+     * Detalle: consulta rol y tribunal en perfil_simulacion y devuelve una asignación opcional.
+     * Observación: no concede permisos; solo expone el perfil vigente al caso de uso.
+     */
     public Optional<Assignment> simulation(String username) {
         return assignment("SELECT rol, tribunal_id FROM perfil_simulacion WHERE usuario = :usuario", username);
     }
 
+    /**
+     * Propósito: comprobar si la cuenta tiene perfil auditor histórico.
+     * Detalle: busca una fila por usuario y devuelve verdadero cuando existe.
+     * Observación: no sustituye la comprobación de permisos del modelo cuando ese catálogo está presente.
+     */
     public boolean auditor(String username) {
         return jdbc.sql("SELECT 1 FROM perfil_auditor WHERE usuario = :usuario")
                 .param("usuario", username).query(Integer.class).optional().isPresent();
     }
 
+    /**
+     * Propósito: ejecutar la consulta parametrizada común a perfiles históricos.
+     * Detalle: enlaza el usuario, transforma la fila en Assignment y devuelve como máximo una coincidencia.
+     * Observación: el SQL lo proporciona únicamente el código interno del repositorio.
+     */
     private Optional<Assignment> assignment(String sql, String username) {
         return jdbc.sql(sql).param("usuario", username)
                 .query((row, index) -> new Assignment(row.getString("rol"), row.getString("tribunal_id")))
