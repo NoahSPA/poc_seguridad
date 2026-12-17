@@ -35,6 +35,7 @@ export function buildObservatory() {
   fs.mkdirSync(dist, { recursive: true });
   compileTailwind(dist);
   copyVendors(dist);
+  copyFigures(dist);
   fs.copyFileSync(path.join(root, "src", "index.html"), path.join(dist, "index.html"));
   fs.copyFileSync(path.join(root, "src", "app.js"), path.join(dist, "app.js"));
   fs.copyFileSync(path.join(root, "src", "governance.js"), path.join(dist, "governance.js"));
@@ -55,6 +56,17 @@ function compileTailwind(dist) {
   ], { cwd: root, encoding: "utf8" });
   if (result.status !== 0) {
     throw new Error(result.stderr || result.stdout || "Tailwind no compiló");
+  }
+}
+
+function copyFigures(dist) {
+  const from = path.join(root, "..", "imagenes");
+  const to = path.join(dist, "imagenes");
+  if (!fs.existsSync(from)) return;
+  fs.mkdirSync(to, { recursive: true });
+  for (const name of fs.readdirSync(from)) {
+    if (!name.endsWith(".svg")) continue;
+    fs.copyFileSync(path.join(from, name), path.join(to, name));
   }
 }
 

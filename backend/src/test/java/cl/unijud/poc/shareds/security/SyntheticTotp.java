@@ -53,4 +53,26 @@ public final class SyntheticTotp {
         issued.put(encoded, step);
         return Totp.code(secret, now);
     }
+
+    /**
+     * Propósito: calcular un TOTP de prueba a partir de una semilla ya provisionada.
+     * Detalle: decodifica la semilla Base32, evita repetir el mismo paso y usa el reloj entregado.
+     * Observación: no imprime la semilla ni la persiste.
+     */
+    public String codeForSecret(String encoded, AtomicReference<Instant> clock) {
+        byte[] secret = Totp.decodeBase32(encoded);
+        if (secret == null) {
+            throw new IllegalStateException("El secreto TOTP de prueba no es válido.");
+        }
+        Instant now = clock.get();
+        long step = Math.floorDiv(now.getEpochSecond(), Totp.PERIOD_SECONDS);
+        long previous = issued.getOrDefault(encoded, Long.MIN_VALUE);
+        if (previous >= step) {
+            step = previous + 1;
+            now = Instant.ofEpochSecond(step * Totp.PERIOD_SECONDS);
+            clock.set(now);
+        }
+        issued.put(encoded, step);
+        return Totp.code(secret, now);
+    }
 }

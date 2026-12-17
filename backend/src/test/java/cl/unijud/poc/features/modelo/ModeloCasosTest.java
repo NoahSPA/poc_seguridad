@@ -23,8 +23,10 @@ import java.util.concurrent.atomic.AtomicReference;
 import cl.unijud.poc.shareds.security.SyntheticTotp;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -41,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"server.ssl.enabled=false", "poc.login.max-attempts=30", "poc.crypto.seed-fixtures=false",
                 "poc.crypto.rotate-keys=false", "poc.crypto.ephemeral-kek=false",
+                "poc.login.sync-startup-credentials=true",
                 "spring.profiles.active=oracle", "spring.flyway.enabled=false",
                 "spring.datasource.url=jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB",
                 "spring.datasource.username=UNIJUD_APP",
@@ -68,6 +71,12 @@ class ModeloCasosTest {
 
     @Autowired
     JdbcClient jdbc;
+
+    @Autowired
+    PasswordEncoder claves;
+
+    private static JdbcClient jdbcCierre;
+    private static PasswordEncoder clavesCierre;
 
     @Autowired
     AtomicReference<Instant> fixtureNow;
@@ -111,6 +120,8 @@ class ModeloCasosTest {
      */
     @BeforeEach
     void preparar() {
+        jdbcCierre = jdbc;
+        clavesCierre = claves;
         assertThat(jdbc.sql("SELECT COUNT(*) FROM usuario WHERE proveedor = 'POC' AND estado = 'ACTIVO'")
                 .query(Number.class).single().longValue()).isGreaterThanOrEqualTo(9);
         jdbc.sql("""
@@ -157,6 +168,43 @@ class ModeloCasosTest {
                 VALUES (:id, :politica, 1, :estado, :hash, :autor)
                 """).param("id", version).param("politica", politica).param("estado", estado)
                 .param("hash", hash).param("autor", autor).update();
+    }
+
+    /**
+     * Propósito: devolver a las diez cuentas de arranque la clave del laboratorio.
+     * Detalle: lee cada secreto de sistema, calcula el hash y lo escribe con su semilla.
+     * Observación: no imprime las claves. Si falta un archivo, corta y no sigue con las cuentas restantes.
+     */
+    @AfterAll
+    static void devolverCredencialesDeArranque() {
+        if (jdbcCierre == null || clavesCierre == null) {
+            return;
+        }
+        devolver("consulta-demo", "POC_LOGIN_PASSWORD", "POC_LOGIN_TOTP_SECRET");
+        devolver("lector-civil", "POC_RESERVED_CIVIL_PASSWORD", "POC_RESERVED_CIVIL_TOTP_SECRET");
+        devolver("lector-laboral", "POC_RESERVED_LABOR_PASSWORD", "POC_RESERVED_LABOR_TOTP_SECRET");
+        devolver("auditor-demo", "POC_AUDITOR_PASSWORD", "POC_AUDITOR_TOTP_SECRET");
+        devolver("admin-demo", "POC_ADMIN_PASSWORD", "POC_ADMIN_TOTP_SECRET");
+        devolver("soporte-demo", "POC_SOPORTE_PASSWORD", "POC_SOPORTE_TOTP_SECRET");
+        devolver("seguridad-demo", "POC_SEGURIDAD_PASSWORD", "POC_SEGURIDAD_TOTP_SECRET");
+        devolver("tribunal-demo", "POC_TRIBUNAL_PASSWORD", "POC_TRIBUNAL_TOTP_SECRET");
+        devolver("ingresador-demo", "POC_INGRESADOR_PASSWORD", "POC_INGRESADOR_TOTP_SECRET");
+        devolver("tramitador-demo", "POC_TRAMITADOR_PASSWORD", "POC_TRAMITADOR_TOTP_SECRET");
+    }
+
+    /**
+     * Propósito: reponer la credencial de una cuenta demo después de la prueba.
+     * Detalle: codifica la clave del archivo y actualiza la fila activa junto con la semilla.
+     * Observación: no abre una cuenta cerrada.
+     */
+    private static void devolver(String usuario, String clave, String semilla) {
+        jdbcCierre.sql("""
+                UPDATE usuario
+                   SET clave_hash = :hash, semilla_totp = :semilla
+                 WHERE proveedor = 'POC' AND subject = :usuario AND estado = 'ACTIVO'
+                """).param("hash", clavesCierre.encode(secreto("sistema/" + clave)))
+                .param("semilla", secreto("sistema/" + semilla))
+                .param("usuario", usuario).update();
     }
 
     private static String secreto(String relativo) {

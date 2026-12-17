@@ -67,6 +67,19 @@ public class CredencialRepositorio implements UserDetailsService {
                 """).param("hash", hash).param("semilla", semilla).param("usuario", username).update();
     }
 
+    /**
+     * Propósito: alinear la credencial de una cuenta de arranque con el secreto de esta ejecución.
+     * Detalle: escribe el hash y la semilla en la fila activa de ese subject.
+     * Observación: no abre una cuenta cerrada ni crea una fila nueva.
+     */
+    public void reemplazar(String username, String hash, String semilla) {
+        jdbc.sql("""
+                UPDATE usuario
+                   SET clave_hash = :hash, semilla_totp = :semilla
+                 WHERE proveedor = 'POC' AND subject = :usuario AND estado = 'ACTIVO'
+                """).param("hash", hash).param("semilla", semilla).param("usuario", username).update();
+    }
+
     private Optional<String> hashActivo(String username) {
         return jdbc.sql("""
                 SELECT clave_hash FROM usuario

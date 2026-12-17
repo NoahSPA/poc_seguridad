@@ -1,0 +1,14 @@
+{
+  "status": "NO_EVALUADO",
+  "utc": "2026-12-17T00:00:00Z",
+  "scopeEvidenceValid": false,
+  "blocking": [],
+  "pending": [
+    "Reejecutar G5 sobre el árbol y las imágenes actuales.",
+    "Vincular build, SBOM, escaneos, resolución de plugins, distribución Maven y manifiesto al mismo corte.",
+    "Repetir revisión independiente y, si corresponde, ejecución remota."
+  ],
+  "auxiliary": [],
+  "residual": [],
+  "errors": ["La evidencia G5 vigente pertenece a un corte histórico del 11/12/2026."]
+}

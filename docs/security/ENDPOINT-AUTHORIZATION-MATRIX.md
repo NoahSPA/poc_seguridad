@@ -1,5 +1,7 @@
 # Matriz de autorización de endpoints
 
+El verificador de contrato lee la columna de permiso desde [`../api/endpoints.approved.json`](../api/endpoints.approved.json) y exige que cada fila administrativa apunte a esta matriz. Esta tabla sigue siendo la revisión humana de la acción y del PEP. No sustituye la ejecución de las pruebas.
+
 **Estado:** En progreso · 17 de diciembre de 2026  
 **Alcance:** backend Spring Boot de la PoC, datos sintéticos y Oracle aislado.
 

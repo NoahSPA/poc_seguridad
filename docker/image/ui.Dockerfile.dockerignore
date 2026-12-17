@@ -22,3 +22,5 @@
 !docs/auditoria-seguridad/
 !docs/auditoria-seguridad/data/
 !docs/auditoria-seguridad/data/**
+!imagenes/
+!imagenes/**

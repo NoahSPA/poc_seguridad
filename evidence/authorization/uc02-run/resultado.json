@@ -1,0 +1,13 @@
+﻿{
+    "utc":  "2026-12-17T14:20:49Z",
+    "certificadoSha256":  "9CA4B32DA5CC65AAFB9B74DDCDE694B779215E76447B328451CC32D0258E69A3",
+    "loginCivil":  204,
+    "accesoPermitido":  200,
+    "cuerpoPermitido":  "{\"resultado\":\"AUTORIZADO\"}",
+    "loginLaboral":  204,
+    "denegacionTribunal":  403,
+    "cuerpoDenegado":  0,
+    "loginAdmin":  204,
+    "revocacion":  204,
+    "accesoTrasRevocacion":  401
+}

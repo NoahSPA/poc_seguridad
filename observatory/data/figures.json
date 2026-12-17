@@ -1,0 +1,26 @@
+[
+  {
+    "id": "FIG-PEP",
+    "title": "PEP y PDP",
+    "role": "Consulta del cliente, decisión del motor y lectura de políticas, atributos y auditoría.",
+    "file": "imagenes/PEP PDP.svg",
+    "provenance": "declarado",
+    "source": "imagenes/PEP PDP.svg"
+  },
+  {
+    "id": "FIG-OPENAPI",
+    "title": "Contraste OpenAPI",
+    "role": "Rutas reales frente al inventario aprobado y a las políticas.",
+    "file": "imagenes/openAPI.svg",
+    "provenance": "declarado",
+    "source": "imagenes/openAPI.svg"
+  },
+  {
+    "id": "FIG-CAPACIDAD",
+    "title": "25 y 50 sesiones",
+    "role": "Esquema de carga contra la aplicación, el PDP, Oracle y OpenBao.",
+    "file": "imagenes/25 y 50.svg",
+    "provenance": "declarado",
+    "source": "imagenes/25 y 50.svg"
+  }
+]

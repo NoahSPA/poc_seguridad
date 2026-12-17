@@ -1,5 +1,5 @@
 {
-  "report": "evidence/g5/alcance-2026-12-11/gate.json",
+  "report": "evidence/g5/CURRENT-NOT-EVALUATED.json",
   "domains": [
     {"id": "aplicacion", "name": "Seguridad funcional de la aplicación", "evidence": "UC-01 a UC-07, autorización por solicitud, protección de contenido y auditoría.", "href": "#/casos"},
     {"id": "arquitectura", "name": "Seguridad arquitectónica", "evidence": "Defensa en profundidad, Zero Trust, aislamiento, resiliencia y evaluación de madurez.", "href": "#/arquitectura"},

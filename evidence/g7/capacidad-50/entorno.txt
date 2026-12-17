@@ -1,0 +1,8 @@
+utc=2026-12-17T15:27:26.637366Z
+os=Windows 11 10.0 amd64
+java=25.0.5.1+2-LTS
+procesadores=16
+ram_bytes=16824262656
+heap_max_bytes=4206886912
+grant_alta=503
+reservada=bloqueada

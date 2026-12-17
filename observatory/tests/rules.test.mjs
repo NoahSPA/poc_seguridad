@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = loadCatalog(path.join(root, "data"));
 const snapshot = evaluate(catalog, { generatedAt: "2026-12-10T20:00:00Z", history: [] });
 
-assert.equal(snapshot.verdict.value, "APTO PARA PRUEBA");
+assert.equal(snapshot.verdict.value, "NO APTO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G8").calculatedStatus, "NO EVALUADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G8").criteria.find((item) => item.id === "G8-HUMAN").result, "MISSING");
 assert.equal(snapshot.maturity.average, null);
@@ -17,15 +17,10 @@ assert.equal(snapshot.issues.length, 0);
 assert.equal(snapshot.gates.find((gate) => gate.id === "G1").calculatedStatus, "APROBADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G3").calculatedStatus, "APROBADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G4").calculatedStatus, "APROBADO");
-assert.equal(catalog.controls.find((control) => control.id === "T11").estado, "VERIFICADO");
+assert.equal(catalog.controls.find((control) => control.id === "T11").estado, "NO EVALUADO");
 assert.equal(snapshot.tallies.vulnerabilities.alta, 2);
 const gate5 = snapshot.gates.find((gate) => gate.id === "G5");
-if (catalog.supplyScope.result) {
-  assert.equal(gate5.calculatedStatus, "APROBADO");
-  assert.equal(catalog.supplyScope.result.auxiliary.filter((item) => item.severity === "HIGH").length, 2);
-} else {
-  assert.equal(gate5.calculatedStatus, "NO EVALUADO");
-}
+assert.equal(gate5.calculatedStatus, "NO EVALUADO");
 const failedSupply = structuredClone(catalog);
 failedSupply.supplyScope.result = { status: "FALLIDO", errors: ["Falta evidencia de aislamiento."] };
 assert.equal(evaluate(failedSupply, { history: [] }).gates.find((gate) => gate.id === "G5").calculatedStatus, "FALLIDO");

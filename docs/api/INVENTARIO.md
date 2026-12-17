@@ -1,5 +1,7 @@
 # Inventario HTTP de la PoC
 
+La narración de este archivo se mantiene. La fuente normativa del contraste automático es [`endpoints.approved.json`](endpoints.approved.json). El comando `scripts/verify-api-contract.ps1` compara ese JSON con el registro real de `RequestMappingHandlerMapping` y con el OpenAPI 3.0.3 generado en `evidence/api-security/openapi.json`. Una ruta vigente que no esté en el JSON es bloqueante. `HISTORICO` y `CONDICIONAL` explican una ausencia. El estado de la última corrida no equivale a verificación de autorización.
+
 Todas las rutas se sirven únicamente en HTTPS de loopback con el arranque documentado. La política de Spring Security deniega por defecto. La pantalla usa `/api/v1/modelo`. El permiso judicial se lee de `USUARIO_ROL` y `ROL_PERMISO`.
 
 | Método y ruta | Permiso | Resultado |

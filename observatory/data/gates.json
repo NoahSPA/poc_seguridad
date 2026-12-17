@@ -14,7 +14,7 @@
   {
     "id": "G2",
     "name": "Arquitectura",
-    "planStatus": "VERIFICADO EN POC",
+    "planStatus": "NO EVALUADO",
     "planSource": "evidence/g2/ARQUITECTURA.md",
     "criteria": [
       {"id": "G2-DOCS", "mandatory": true, "kind": "evidencePresent", "ids": ["EV-ARCH"], "text": "Límites y decisiones documentados."},
@@ -51,7 +51,7 @@
       {"id": "G5-SBOM", "mandatory": true, "kind": "factPresent", "fact": "sbom", "text": "SBOM de front y back."},
       {"id": "G5-SCA", "mandatory": true, "kind": "factPresent", "fact": "scannerReports", "text": "SAST y SCA con resultados versionados."},
       {"id": "G5-SECRETS", "mandatory": true, "kind": "factPresent", "fact": "secretsScan", "text": "Escaneo de secretos con resultados versionados."},
-      {"id": "G5-ALCANCE", "mandatory": true, "kind": "supplyChainGate", "text": "Evaluador integral según ADR-012. Cero bloqueantes en alcance y cero pendientes de clasificación."},
+      {"id": "G5-ALCANCE", "mandatory": true, "kind": "supplyChainGate", "text": "Evaluador integral del corte actual según ADR-012. La evidencia histórica no satisface este criterio; se requieren artefacto, SBOM, escaneos, resolución de plugins y manifiesto vinculados al mismo estado."},
       {"id": "G5-CI", "mandatory": false, "kind": "fact", "fact": "supplyChainCiPassed", "expect": true, "text": "Ejecución remota con el criterio actualizado para aceptar la publicación."}
     ]
   },

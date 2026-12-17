@@ -1,5 +1,11 @@
 # Diagnóstico inicial de la PoC UNIJUD
 
+## Contraste de API · 17 de diciembre de 2026
+
+`git status --short` en `39addf5` mostró cambios locales previos en backend, compose, progreso, ADR-009, catálogo negativo, observatorio y evidencias de autorización. Esos archivos no se revirtieron. No había OpenAPI generado ni comparador. Los controladores viven bajo `backend/src/main/java` y la seguridad de borde está en `SecurityConfiguration`, con `denyAll` final. El inventario Markdown y `observatory/data/endpoints.json` son fuentes descriptivas; el JSON aprobado nuevo es la fuente del verificador. Las pruebas de autorización existentes siguen dependiendo de Oracle aislado y no se reejecutaron en este corte. Estado del contraste: **EN PROGRESO** hasta leer `evidence/api-security/run.json`.
+
+## Reevaluación de Transit · 14 de diciembre de 2026
+
 La demo está prevista para el viernes 18 de diciembre de 2026. El diagnóstico del estado actual está **VERIFICADO**. Las secciones de inspección inicial conservan la línea base histórica del 10 de diciembre.
 
 ## Reevaluación de Transit · 14 de diciembre de 2026

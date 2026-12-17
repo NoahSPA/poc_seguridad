@@ -5,11 +5,11 @@
 **Aprobado** · 16 de diciembre de 2026. Vigente para el runtime Oracle de la PoC desde el corte Docker del 10 de diciembre de 2026.
 
 ## Contexto
-La PoC usaba H2 en memoria para el catálogo judicial y H2 en archivo para auditoría y delegaciones. El plan prevé Oracle cuando el entorno lo requiere.
+La PoC debe operar con Oracle 19c en el runtime aislado. Las referencias históricas a H2 describen ejecuciones anteriores y no el runtime vigente.
 
 ## Decisión
 - **Runtime de la PoC:** solo Oracle 19c aislado (`UNIJUDPDB`) con `UNIJUD_APP` (Flyway en `db/migration-oracle`) y esquema `AUDIT_OWNER` con cuentas `AUDIT_WRITER` / `AUDIT_READER`.
-- **Docker y el JAR de Windows** usan ese mismo listener en `127.0.0.1:1521`. `scripts/start.ps1` fija el perfil `oracle` y lee los secretos de `.poc/docker-secrets`. No abre otra base.
+- **Docker:** el contenedor `app` usa el nombre de servicio `oracle:1521` dentro de la red Compose. **Cliente/JAR desde el host:** usa el listener publicado en `127.0.0.1:1521` o la IP de la máquina que exponga el puerto (por ejemplo `192.168.1.32:1521`). `scripts/start.ps1` fija el perfil `oracle` y lee los secretos de `.poc/docker-secrets`. No abre otra base.
 - **Pruebas automatizadas:** la suite Maven sigue ejecutándose con un motor embebido de alcance `test`. Ese motor no entra en el JAR ni en el arranque. Pasar la suite al Oracle aislado queda pendiente y no se declara hecho.
 
 ## Consecuencias

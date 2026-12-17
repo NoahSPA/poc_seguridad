@@ -49,3 +49,9 @@ La tabla usa el **mayor p95 de cualquier lote** por nivel y variante, en ms. Los
 El build completo a las 19:00 UTC aprobó 43 pruebas. El benchmark HTTPS optativo se ejecutó por separado. La suite incluye SEC-024 y SEC-035, revocación de permisos del usuario escritor y recuperación, revocación de grants y rollback atómico cuando la escritura del evento falla. También verifica que una entrega exitosa calienta el pool antes de retirar `INSERT` o configurar `WRITE_DELAY=500`, y que esos fallos bloquean la descarga sin registrar una liberación. Los privilegios de escritor y lector se verificaron contra los clientes reales de la aplicación. Una revisión independiente verificó el uso del mismo `DataSource` en JDBC y transacciones y el tamaño exacto del fixture. [Suite de resiliencia](../../backend/src/test/java/cl/unijud/poc/audit/AuditIntegrationTest.java)
 
 SHA-256 del JAR final `b2e88b85ee9110d51218b3c5fc16cd4a354015d09c5b677bb7956ecd8840c374`. SHA-256 del script del benchmark `761af47ab99bf04fc71da22ad42e89361b8a603f9e1b5ffa87ce4d42aab50ad7`. La última réplica incluye la verificación de acceso a la bitácora al arrancar. Esa verificación y el calentamiento quedan fuera de la ventana de medición.
+
+## Ampliación de capacidad · 17 de diciembre de 2026
+
+No forma parte del cierre publicado de G7. Ese cierre sigue siendo 1 y 10 sesiones con el adjunto de 1 MiB.
+
+El ensayo `measuresPublicAndDelegatedContentOverHttps` abrió 50 sesiones de `consulta-demo` contra Oracle aislado. La consulta pública respondió 200 en los cuatro niveles. A 50 sesiones hubo dos lotes de 50 operaciones, 0 errores y 113 bytes. El alta de grant respondió 503, así que la ruta reservada no se midió. La inactividad de esa JVM de ensayo fue PT3H para que el reloj de los TOTP no venciera las primeras sesiones. El límite de contenido siguió en 60. [CSV](capacidad-50/ejecuciones.csv)

@@ -1,0 +1,9 @@
+{
+  "algorithm": "AES-256-GCM",
+  "fixtureBytes": 1048576,
+  "warmup": 20,
+  "samples": 100,
+  "encrypt": {"p50Ns": 11219400, "p95Ns": 12635700, "p99Ns": 14617400},
+  "decrypt": {"p50Ns": 11094100, "p95Ns": 11742100, "p99Ns": 12353000},
+  "scope": "JCA local; no Oracle, OpenBao, HTTP or authorization"
+}

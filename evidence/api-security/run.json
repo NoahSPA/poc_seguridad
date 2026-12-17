@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-17T15:17:38Z",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+  "maven": "3.10.3",
+  "springBoot": "4.0.10",
+  "node": "no aplica en este comando",
+  "gitHead": "39addf532040612338ff51cf08d6302c85be70d4",
+  "gitStatus": "M backend/src/main/java/cl/unijud/poc/features/sesion/repositories/AdminPermisosRepository.java\r\n M docker/compose/compose.yaml\r\n M docs/IMPLEMENTATION-PLAN.md\r\n M docs/PROGRESS.md\r\n M docs/api/INVENTARIO.md\r\n M docs/architecture/ADR-009-oracle-runtime.md\r\n M docs/discovery/PROJECT-ASSESSMENT.md\r\n M docs/discovery/TECHNOLOGY-INVENTORY.md\r\n M docs/security/ENDPOINT-AUTHORIZATION-MATRIX.md\r\n M docs/security/NEGATIVE-TEST-CATALOG.md\r\n M observatory/data/evidence.json\r\n M observatory/src/app.js\r\n?? .agents/skills/unijud-tactics-techniques/\r\n?? backend/src/main/java/cl/unijud/poc/shareds/api/\r\n?? backend/src/test/java/cl/unijud/poc/features/documento/\r\n?? backend/src/test/java/cl/unijud/poc/shareds/api/\r\n?? docs/api/endpoints.approved.json\r\n?? docs/architecture/ADR-016-contrato-api.md\r\n?? docs/operations/VERIFICADOR-API.md\r\n?? evidence/api-security/\r\n?? evidence/authorization/DOCKER-ORACLE-READ-2026-12-17.md\r\n?? evidence/authorization/audit-run/\r\n?? evidence/authorization/negative-matrix/\r\n?? evidence/authorization/uc02-run/\r\n?? imagenes/\r\n?? scripts/negative-matrix.ps1\r\n?? scripts/uc02-docker-e2e.ps1\r\n?? scripts/verify-api-contract.ps1",
+  "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/verify-api-contract.ps1",
+  "exitCode": 0,
+  "openApi": 47,
+  "runtime": 47,
+  "approved": 47,
+  "error": 0,
+  "warning": 0,
+  "info": 0,
+  "pendiente": 0,
+  "bloqueado": 0,
+  "reports": [
+    "evidence/api-security/openapi.json",
+    "evidence/api-security/runtime.json",
+    "evidence/api-security/contract-report.json",
+    "evidence/api-security/run.json"
+  ]
+}

@@ -9,6 +9,7 @@ Línea base inspeccionada el 10 de diciembre de 2026. Versiones obtenidas de man
 | TypeScript y RxJS | 6.0.3 y 7.8.2 | Compilación estricta y llamadas HTTP de Angular. |
 | Node.js y npm | 24.24.0 y 11.21.3 | Solo build. ZIP fijado y verificado por bootstrap. [Compatibilidad de Angular](https://angular.dev/reference/versions) |
 | Spring Boot | 4.0.10 | BOM y starters MVC, Security, JDBC, Flyway y test. [Requisitos de Spring Boot 4.0](https://docs.spring.io/spring-boot/4.0/system-requirements.html) |
+| OpenAPI de la PoC | 3.0.3 generado en prueba | No se añadió `springdoc`. El documento sale de `RequestMappingHandlerMapping` y no abre una ruta pública. [ADR-016](../architecture/ADR-016-contrato-api.md) |
 | Spring MVC, Spring Security y Tomcat embebido | 7.0.11, 7.0.9 y 11.0.27 | API, protección HTTP y servidor TLS local. |
 | Flyway, HikariCP y Oracle JDBC | 13.13.0, 7.0.2 y ojdbc11 | El backend usa exclusivamente Oracle 19c aislado. Flyway aplica `db/migration-oracle`; H2 y sus migraciones fueron retirados. [ADR-009](../architecture/ADR-009-oracle-runtime.md) |
 | Jackson Databind y JUnit Jupiter | 3.1.8 y 6.0.3 | JSON para DTOs y pruebas de integración en puerto aleatorio. |

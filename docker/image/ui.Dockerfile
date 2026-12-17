@@ -19,6 +19,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY observatory/data/ data/
 COPY observatory/src/ src/
 COPY observatory/scripts/ scripts/
+COPY imagenes/ /imagenes/
 COPY docs/auditoria-seguridad/data/ /docs/auditoria-seguridad/data/
 RUN npm run validate && npm run build
 

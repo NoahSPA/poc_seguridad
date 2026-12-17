@@ -48,6 +48,8 @@ svg.arch rect.neighbor { stroke: var(--color-pine); stroke-width: 3; }
 
 body.presenting nav,
 body.presenting header { display: none; }
+body.presenting .app-shell { display: block; }
+body.presenting #contenido { max-width: 52rem; padding: 2.5rem 1.5rem 3rem; }
 body.executive .technical { display: none; }
 
 @media print {

@@ -114,12 +114,14 @@
     "id": "MEAS-ENCRYPT",
     "name": "Tiempo de cifrado",
     "metric": "p95_ms",
-    "value": null,
+    "value": 12.636,
     "unit": "ms",
     "threshold": null,
-    "sample": "percentiles.csv no trae una etapa de cifrado. La siembra del sobre queda fuera de la ventana medida.",
-    "provenance": "sin_evidencia",
-    "source": "evidence/g7/percentiles.csv",
+    "p50": 11.219,
+    "p99": 14.617,
+    "sample": "100 muestras de 1 MiB tras 20 calentamientos. AES-256-GCM local en EnvelopeCryptoMeasurementTest. No incluye Oracle, OpenBao, HTTP ni autorización. No sale de percentiles.csv ni del pool G7.",
+    "provenance": "extraido",
+    "source": "evidence/g7/envelope-aes-gcm.json",
     "conditionsId": "COND-G7"
   },
   {

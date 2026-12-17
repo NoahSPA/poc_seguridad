@@ -11,6 +11,7 @@
     ["", "Inicio", "layout-dashboard"],
     ["levantamiento", "Levantamiento", "list-ordered"],
     ["arquitectura", "Arquitectura", "boxes"],
+    ["figuras", "Figuras", "image"],
     ["flujos", "Flujos", "workflow"],
     ["casos", "Casos de uso", "list-checks"],
     ["pilares", "Pilares", "shield"],
@@ -349,9 +350,9 @@
     return h("ul", { class: "list-disc space-y-1 pl-5 text-sm" }, items.map(function (item) { return h("li", {}, item); }));
   }
 
-  function table(headers, rows) {
+  function table(headers, rows, tableClass) {
     return h("div", { class: "overflow-x-auto rounded-xl border border-line" },
-      h("table", { class: "w-full border-collapse bg-card text-left text-sm [&_tr:last-child_td]:border-b-0" },
+      h("table", { class: "w-full border-collapse bg-card text-left text-sm [&_tr:last-child_td]:border-b-0 " + (tableClass || "") },
         h("caption", { class: "sr-only" }, headers[0]),
         h("thead", {}, h("tr", {}, headers.map(function (header) { return h("th", { scope: "col", class: "border-b border-line bg-paper px-3 py-2.5 text-xs font-medium uppercase tracking-wide text-muted" }, header); }))),
         h("tbody", {}, rows.map(function (row) {
@@ -477,13 +478,58 @@
   }
 
   function cases() {
+    const params = new URLSearchParams(location.hash.split("?")[1] || "");
+    if (params.get("modo") === "presentacion") return presentacionCasos();
     return [
       h("h2", {}, "Casos de uso"),
       h("p", {}, "Un caso inferido no cierra el gate, aunque sus pruebas citadas estén narradas."),
+      h("p", {}, link("#/casos?modo=presentacion", "Abrir el recorrido de demostración")),
       table(["Caso", "Estado", "Procedencia", "Criterio"], catalog.useCases.map(function (item) {
         return [link("#/ficha/" + item.id, item.id + " " + item.nombre), pill(item.estado), pill(item.provenance), item.criterios];
       }))
     ];
+  }
+
+  function presentacionCasos() {
+    document.body.classList.add("presenting");
+    const obligatorios = catalog.useCases.filter(function (item) { return item.obligatorio; });
+    const resto = catalog.useCases.filter(function (item) { return !item.obligatorio; });
+    const slides = obligatorios.concat([{ id: "CIERRE", nombre: "Casos adicionales", estado: "VERIFICADO", objetivo: "Quedan fuera del recorrido obligatorio.", flujo: resto.map(function (item) { return item.id; }).join(", "), criterios: "No sustituyen a UC-01–UC-07." }]);
+    let index = 0;
+    const box = h("section", { class: cardClass });
+    function draw() {
+      const item = slides[index];
+      const cierre = item.id === "CIERRE";
+      box.replaceChildren(
+        h("p", { class: "m-0 text-xs uppercase tracking-wide text-muted" }, "Demostración · " + (index + 1) + " de " + slides.length),
+        h("h2", {}, cierre ? item.nombre : item.id + " " + item.nombre),
+        pill(item.estado),
+        h("p", {}, item.objetivo || ""),
+        h("p", {}, item.flujo || ""),
+        h("p", { class: "text-sm text-muted" }, item.criterios || ""),
+        h("div", { class: "mt-4 flex flex-wrap gap-2" },
+          h("button", { type: "button", class: buttonClass, onclick: function () { index = Math.max(0, index - 1); draw(); } }, "Anterior"),
+          h("button", { type: "button", class: buttonClass, onclick: function () { index = Math.min(slides.length - 1, index + 1); draw(); } }, "Siguiente"),
+          h("button", { type: "button", class: buttonClass, onclick: close }, "Cerrar")
+        )
+      );
+    }
+    function onKey(event) {
+      if (event.key === "ArrowRight") index = Math.min(slides.length - 1, index + 1);
+      if (event.key === "ArrowLeft") index = Math.max(0, index - 1);
+      if (event.key === "Escape") return close();
+      draw();
+    }
+    function close() {
+      document.body.classList.remove("presenting");
+      document.removeEventListener("keydown", onKey);
+      window.__casoKeys = null;
+      location.hash = "#/casos";
+    }
+    window.__casoKeys = onKey;
+    document.addEventListener("keydown", onKey);
+    draw();
+    return [box];
   }
 
   function levelCompare(level, target) {
@@ -504,6 +550,80 @@
   }
 
   function pillars() {
+    const detailByPillar = {
+      A: {
+        achieved: ["T01–T03: sesión de servidor, cookie restringida, CSRF, logout, expiración y revocación (VERIFICADO; evidencia EV-SEC-002)."],
+        outOfScope: ["IdP institucional real; la PoC usa identidad sintética local."],
+        remaining: ["Definir el contrato del IdP autorizado y repetir las pruebas de sesión, expiración y revocación en esa integración."],
+        minimum: ["TLS vigente", "Sesión opaca server-side", "Cookie HttpOnly, Secure y SameSite", "Expiración, logout y revocación probados"],
+        practices: ["No guardar credenciales, PII ni autoridad en el navegador", "Aplicar regeneración de sesión al autenticar", "Registrar intentos sin filtrar la existencia de usuarios"],
+        replication: ["Integrar el IdP mediante un adaptador reemplazable", "Definir secretos y configuración fuera del código", "Repetir pruebas 401, logout, expiración y fijación de sesión"]
+      },
+      B: {
+        achieved: ["T05–T06: autorización server-side por rol, tribunal, recurso y grants vigentes; delegación, expiración, revocación e IDOR (VERIFICADO; SEC-003–SEC-012, SEC-029–SEC-031)."],
+        outOfScope: ["Proyección de campos distinta por persona dentro del mismo DTO."],
+        remaining: ["Definir proyecciones por sujeto/campo y ampliar las pruebas BOLA/BFLA a todas las rutas y recursos."],
+        minimum: ["Decisión server-side por identidad, acción, recurso y contexto", "Deny by default", "Permisos efectivos reevaluados en cada solicitud", "Pruebas IDOR/BOLA/BFLA"],
+        practices: ["No confiar en rol, tribunal o ID enviados por el cliente", "Separar PEP, PDP y dominio", "Registrar denegaciones con razón técnica sin revelar datos sensibles"],
+        replication: ["Mantener un contrato único de autorización", "Versionar políticas y catálogo de permisos", "Usar fixtures sintéticos para probar grants, revocación y expiración"]
+      },
+      C: {
+        achieved: ["T09: validación de entradas, límites por ruta y desafío Ed25519 de un solo uso ligado a sesión/acción/recurso (VERIFICADO; SEC-015, SEC-025, SEC-027)."],
+        outOfScope: ["Prueba de posesión física mediante WebAuthn; se usa desafío sintético."],
+        remaining: ["Evaluar WebAuthn con registro, autenticador, recuperación y pruebas de replay en el flujo sensible."],
+        minimum: ["Validación estricta de entrada", "Protección CSRF en mutaciones", "Rate limit para login y contenido sensible", "Desafío de un solo uso con expiración y contexto"],
+        practices: ["Rechazar replay, payloads desconocidos y límites excedidos", "Fallos cerrados ante incertidumbre", "No implementar primitivas criptográficas propias"],
+        replication: ["Preferir WebAuthn o un estándar institucional", "Documentar límites por endpoint", "Probar abuso y recuperación, no solo el camino positivo"]
+      },
+      D: {
+        achieved: ["T02, T03, T04 y T10: CSP/configuración, CSRF, headers, DTO mínimo y renderizado sin inyección HTML (VERIFICADO; SEC-014, SEC-026)."],
+        outOfScope: ["Reporte operativo de CSP y señales Sec-Fetch para las lecturas GET."],
+        remaining: ["Capturar/revisar reportes CSP y decidir el tratamiento de Sec-Fetch sin romper clientes legítimos."],
+        minimum: ["CSP explícita", "Renderizado seguro sin innerHTML para datos no confiables", "Headers de seguridad", "Guards solo como UX; autorización en servidor"],
+        practices: ["DTOs mínimos y mensajes de error sin información interna", "No guardar tokens o credenciales en localStorage", "Probar XSS, deep links y manipulación del cliente"],
+        replication: ["Servir front y API con origen y política documentados", "Automatizar revisión de headers y CSP", "Mantener pruebas E2E de navegación no autorizada"]
+      },
+      E: {
+        achieved: ["T07: sobre AES-256-GCM, ciphertext en BD, integridad, fallo cerrado y reenvoltura de KEK (VERIFICADO en corte sintético; SEC-017–SEC-019, SEC-033)."],
+        outOfScope: ["Integración con KMS institucional administrado."],
+        remaining: ["Implementar el adaptador KMS autorizado, rotación operativa y publicar medición reproducible de cifrado/descifrado."],
+        minimum: ["AES-GCM mediante biblioteca estándar", "DEK por objeto/versión", "Nonce único por clave", "AAD estable, integridad y KEK fuera del código", "Descifrado solo después de autorizar"],
+        practices: ["Nunca persistir plaintext reservado", "Fallos de clave o integridad deben bloquear la entrega", "Separar custodios, rotación y permisos de lectura"],
+        replication: ["Usar un KeyProvider con contrato estable", "Registrar key version y metadatos sin secretos", "Probar lectura directa de BD, corrupción y rotación"]
+      },
+      F: {
+        achieved: ["T08/T10: request ID, separación de logs técnicos y auditoría, y ausencia de secretos en los escenarios muestreados (VERIFICADO; GAP-LOG-SECRETS)."],
+        outOfScope: ["Colectores externos y entrega reservada en Oracle fuera de la muestra."],
+        remaining: ["Repetir GAP-LOG-SECRETS con Oracle y colectores de demostración, incluyendo retención y alertas."],
+        minimum: ["Request ID generado server-side", "Logs operacionales separados de auditoría", "Exclusión de secretos y contenido reservado", "UTC y formato estructurado"],
+        practices: ["No usar logs técnicos como evidencia forense", "Redactar credenciales, tokens y datos sensibles", "Definir retención, acceso y monitoreo"],
+        replication: ["Probar el pipeline completo, no solo la aplicación", "Conservar muestras y hashes de evidencia", "Repetir la revisión al cambiar rutas o configuración"]
+      },
+      G: {
+        achieved: ["T08: eventos server-side, pesquisa restringida al auditor, consulta auditada, denegación ante falla crítica y separación de privilegios (VERIFICADO/narrado; SEC-022–SEC-024, SEC-032)."],
+        outOfScope: ["Política institucional de retención y control frente a un DBA privilegiado."],
+        remaining: ["Aprobar retención, probar restauración/consulta en Oracle y documentar separación y monitoreo del DBA."],
+        minimum: ["Eventos append-only", "Usuario, sesión, acción, recurso, resultado, UTC, IP y User-Agent", "Auditoría antes de entregar reservado", "Pesquisa restringida y auditada"],
+        practices: ["Separar escritura y lectura", "Registrar decisiones y resultados reales", "Bloquear entrega si falla la auditoría obligatoria"],
+        replication: ["Definir catálogo de eventos antes de implementar", "Probar persistencia, reinicio, pesquisa y retención", "Documentar límites frente a DBA y operadores de infraestructura"]
+      },
+      H: {
+        achieved: ["T01/T04/T05/T11: inventario API, deny default, DTO mínimo, rechazo de identidad/rol/tribunal del cliente y pruebas 401/403 (VERIFICADO; SEC-001, SEC-015, SEC-016, SEC-028)."],
+        outOfScope: ["OpenAPI generado y evaluación ítem a ítem de OWASP API Security Top 10."],
+        remaining: ["Generar OpenAPI desde código, contrastarlo con el inventario y automatizar BOLA/BFLA y 401/403."],
+        minimum: ["Inventario de endpoints", "DTO mínimo y validado", "Deny default", "Respuestas 401/403 consistentes", "Control de mass assignment"],
+        practices: ["Mantener contrato, código y pruebas sincronizados", "No aceptar autoridad desde el cliente", "Proteger endpoints operacionales"],
+        replication: ["Regenerar inventario en cada corte", "Incluir pruebas negativas en CI", "Usar OpenAPI como revisión, no como sustituto de autorización", "Ampliar G5 en una implementación institucional: dependencias, plugins, CI/CD, procedencia y firma de artefactos, repositorios centralizados y SBOM verificable"]
+      },
+      I: {
+        achieved: ["T09/T11: fallos cerrados de autorización, auditoría y claves, más mediciones publicadas para el alcance ejecutado (VERIFICADO/PARCIAL según métrica)."],
+        outOfScope: ["Carga de 25/50 sesiones y agregado oficial de CPU/memoria."],
+        remaining: ["Ejecutar esas cargas con controles activos y publicar p95, errores, CPU y memoria sin relajar seguridad."],
+        minimum: ["Medir con autenticación, autorización, cifrado y auditoría activos", "Definir p95, errores y umbrales", "Medir recuperación y fallos cerrados", "Publicar entorno y tamaño de muestra"],
+        practices: ["No convertir rendimiento en motivo para desactivar controles", "Separar mediciones declaradas de ejecutadas", "Comparar costo de seguridad con una línea base explícita"],
+        replication: ["Versionar scripts y datos sintéticos", "Repetir en el entorno objetivo", "Conservar resultados, configuración, fecha UTC y commit evaluado", "Definir evaluación continua de vulnerabilidades, aislamiento de builds, protección de secretos, responsables, plazos y aceptación institucional de excepciones"]
+      }
+    };
     const rows = catalog.pillars.map(function (item) {
       const dimension = snapshot.maturity.dimensions.find(function (entry) { return entry.id === item.dimensionId; });
       return { item: item, dimension: dimension };
@@ -533,6 +653,7 @@
       h("div", { class: "mt-4 grid gap-3" }, rows.map(function (row) {
         const item = row.item;
         const dimension = row.dimension;
+        const detail = detailByPillar[item.id] || { achieved: [], outOfScope: [], remaining: [], minimum: [], practices: [], replication: [] };
         const controls = (item.controlIds || []).map(function (id) {
           return catalog.controls.find(function (control) { return control.id === id; }) || { id: id, estado: "SIN FICHA" };
         });
@@ -545,6 +666,19 @@
           dimension ? h("div", { class: "mt-3" }, levelCompare(dimension.level, dimension.target)) : "",
           dimension ? h("p", { class: "mb-0 mt-2 text-sm text-muted" }, "Nivel ", String(dimension.level), " · meta ", String(dimension.target), ". ", dimension.limitation) : "",
           dimension && dimension.next ? h("p", { class: "mb-0 mt-2 text-sm" }, "Siguiente: ", linkedText(dimension.next.detail)) : "",
+          h("div", { class: "mt-4 grid gap-3 md:grid-cols-3" },
+            h("section", { class: "rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 dark:border-emerald-900 dark:bg-emerald-950/30" }, h("h4", { class: "m-0 text-sm font-semibold" }, "Logrado / verificado"), list(detail.achieved)),
+            h("section", { class: "rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700 dark:bg-slate-900/40" }, h("h4", { class: "m-0 text-sm font-semibold" }, "No considerado"), list(detail.outOfScope)),
+            h("section", { class: "rounded-lg border border-amber-200 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/30" }, h("h4", { class: "m-0 text-sm font-semibold" }, "Falta para objetivo total"), list(detail.remaining))
+          ),
+          h("details", { class: "mt-4 rounded-lg border border-line bg-paper p-3 text-sm" },
+            h("summary", { class: "cursor-pointer font-semibold" }, "Guía técnica para replicar"),
+            h("div", { class: "mt-3 grid gap-4 lg:grid-cols-3" },
+              h("section", {}, h("h4", { class: "m-0 text-sm font-semibold" }, "Requisitos mínimos"), list(detail.minimum)),
+              h("section", {}, h("h4", { class: "m-0 text-sm font-semibold" }, "Buenas prácticas"), list(detail.practices)),
+              h("section", {}, h("h4", { class: "m-0 text-sm font-semibold" }, "Consideraciones de réplica"), list(detail.replication))
+            )
+          ),
           h("ul", { class: "mb-0 mt-3 list-disc space-y-1 pl-5 text-sm" }, item.brechas.map(function (gap) { return h("li", {}, gap); })),
           h("div", { class: "mt-3 flex flex-wrap gap-2" }, controls.map(function (control) {
             return h("span", { class: "inline-flex items-center gap-2" }, link("#/ficha/" + control.id, control.id), pill(control.estado));
@@ -563,6 +697,17 @@
   }
 
   function maturity() {
+    const improvementByDimension = {
+      "DIM-AUTH": ["Integrar un IdP institucional mediante adaptador OIDC/SAML", "Ejecutar pruebas E2E de fijación, expiración, revocación y recuperación", "Evidencia requerida: corrida reproducible sobre el entorno objetivo y contrato de sesión aprobado."],
+      "DIM-AUTHZ": ["Completar proyecciones por sujeto/campo y catálogo de políticas", "Automatizar BOLA/BFLA, grants expirados, revocados y cambios durante la sesión", "Evidencia requerida: pruebas negativas server-side y decisión registrada por solicitud."],
+      "DIM-INT": ["Evaluar WebAuthn para operaciones sensibles", "Probar registro, desafío ligado a sesión/acción/recurso, replay y recuperación", "Evidencia requerida: prueba de posesión con autenticador permitido; Ed25519 actual no equivale a WebAuthn."],
+      "DIM-FE": ["Activar CSP report-only y luego enforcement con revisión de reportes", "Automatizar revisión de headers, XSS, deep links y ausencia de secretos en almacenamiento web", "Evidencia requerida: reportes de navegador y pruebas E2E en el artefacto servido."],
+      "DIM-CRYPTO": ["Implementar adaptador KMS institucional con rotación operativa", "Publicar mediciones reproducibles de cifrado, descifrado, rotación y fallos cerrados", "Evidencia requerida: ciphertext en BD, versión de clave, prueba de integridad y ejecución medida."],
+      "DIM-LOGS": ["Conectar colectores autorizados y política de retención", "Repetir revisión de secretos sobre aplicación, Oracle y pipeline de logs", "Evidencia requerida: captura firmada/hashada, configuración evaluada y prueba de redacción."],
+      "DIM-AUDIT": ["Aprobar retención, acceso y monitoreo de auditoría", "Probar restauración, pesquisa auditada, append-only y límites frente a DBA", "Evidencia requerida: corrida en Oracle con roles separados y fallo cerrado ante indisponibilidad."],
+      "DIM-API": ["Generar OpenAPI desde el código y contrastarlo con el inventario", "Incorporar pruebas automatizadas de BOLA/BFLA, mass assignment y 401/403 al CI", "Evidencia requerida: especificación versionada, diff contra endpoints y reporte de pruebas."],
+      "DIM-PERF": ["Completar mediciones con 25 y 50 sesiones manteniendo controles activos", "Agregar CPU, memoria, errores, recuperación y p95 por operación", "Evidencia requerida: script, entorno, muestra, commit, resultados y umbrales explícitos."]
+    };
     return [
       h("h2", {}, "Madurez interna"),
       h("p", {}, "Mínimo en dimensiones críticas: ", String(snapshot.maturity.criticalMinimum), " de 5. No se calcula promedio."),
@@ -575,6 +720,20 @@
           item.next ? item.next.detail : "Nivel objetivo alcanzado en la regla, sujeto a validación humana.",
           item.limitation
         ];
+      })),
+      h("h3", { class: "mt-6" }, "Implementaciones que pueden elevar el nivel"),
+      h("p", { class: "text-sm text-muted" }, "Son acciones técnicas sugeridas, no aumentos automáticos de madurez. El nivel solo cambia cuando se cumple la regla correspondiente y existe evidencia verificable."),
+      h("div", { class: "grid gap-3" }, snapshot.maturity.dimensions.filter(function (item) { return improvementByDimension[item.id]; }).map(function (item) {
+        const suggestion = improvementByDimension[item.id];
+        return h("article", { class: cardClass },
+          h("div", { class: "flex flex-wrap items-center justify-between gap-2" },
+            h("h3", { class: "m-0" }, link("#/ficha/" + item.id, item.name)),
+            levelCompare(item.level, item.target)
+          ),
+          h("p", { class: "mb-1 mt-3 text-sm font-semibold" }, "Implementación sugerida: ", suggestion[0]),
+          h("p", { class: "mb-1 text-sm" }, "Cómo demostrar el avance: ", suggestion[1]),
+          h("p", { class: "mb-0 text-sm text-muted" }, suggestion[2])
+        );
       }))
     ];
   }
@@ -734,7 +893,7 @@
           h("p", {}, "Estado escrito en el plan o informe: ", gate.planStatus),
           table(["Criterio", "Obligatorio", "Resultado", "Detalle"], gate.criteria.map(function (item) {
             return [item.text, item.mandatory ? "sí" : "no", pill(item.result), item.detail];
-          })),
+          }), "table-fixed min-w-[960px]"),
           gate.id === "G5" ? link("#/suministro", "Ver alcance, hallazgos y evidencia") : null
         );
       }))
@@ -931,6 +1090,25 @@
     ];
   }
 
+  function figuras() {
+    const items = catalog.figures || [];
+    return [
+      h("h2", {}, "Figuras"),
+      h("p", {}, "Dibujos de la carpeta imagenes. No son una medición ni una evidencia de ejecución."),
+      h("div", { class: "grid gap-6" }, items.map(function (item) {
+        return h("figure", { class: cardClass },
+          h("h3", {}, item.title),
+          h("p", { class: "text-sm text-muted" }, item.role),
+          h("img", {
+            src: item.file.split("/").map(encodeURIComponent).join("/"),
+            alt: item.title,
+            class: "mt-3 w-full rounded-lg bg-zinc-900 p-4"
+          })
+        );
+      }))
+    ];
+  }
+
   function sources() {
     return [
       h("h2", {}, "Fuentes"),
@@ -989,6 +1167,22 @@
   function presentation() {
     document.body.classList.add("presenting");
     const slides = catalog.presentation;
+    const guide = {
+      S01: ["Abrir Inicio y leer el veredicto del snapshot.", "Separar estado de la PoC, cumplimiento del concurso y aceptación humana.", "#/"],
+      S02: ["Abrir el recorrido de demostración en Casos de uso.", "UC-01 a UC-07 están verificados. Las flechas avanzan un caso.", "#/casos?modo=presentacion"],
+      S03: ["Abrir Arquitectura y seleccionar la vista de seguridad.", "PEP/PDP, frontera de datos reservados y dependencias externas propuestas.", "#/arquitectura?vista=security"],
+      S04: ["Abrir Pilares y seleccionar A–I.", "El cliente no es autoridad; la decisión se toma por solicitud en servidor.", "#/pilares"],
+      S05: ["Ejecutar o mostrar UC-06: grant temporal, expiración y revocación.", "Una decisión autorizada no queda cacheada para saltarse cambios posteriores.", "#/casos"],
+      S06: ["Mostrar UC-03 y la ficha de cifrado.", "BD observa ciphertext; integridad o clave indisponible bloquea entrega.", "#/criptografia"],
+      S07: ["Abrir Auditoría y mostrar pesquisa restringida.", "El evento crítico debe persistir antes de liberar contenido reservado.", "#/auditoria"],
+      S08: ["Abrir el recorrido de demostración en Casos de uso.", "Cada ficha muestra objetivo, flujo y criterio. El cierre lista UC-08 a UC-19.", "#/casos?modo=presentacion"],
+      S09: ["Abrir Evidencias y una ficha vinculada.", "La evidencia necesita comando, fecha, entorno, versión y alcance.", "#/evidencias"],
+      S10: ["Abrir Rendimiento y mostrar G7.", "El alcance publicado es 1 y 10 sesiones. El cifrado local tiene p95; no es la medición del pool.", "#/rendimiento"],
+      S11: ["Abrir Madurez y una dimensión crítica.", "Las acciones sugeridas no elevan el nivel sin prueba ejecutada.", "#/madurez"],
+      S12: ["Abrir Riesgos y revisar bloqueos abiertos.", "No ocultar fallos por ausencia de ejecución ni convertir un gate no evaluado en aprobación.", "#/amenazas"],
+      S13: ["Abrir Pilares o Suministro.", "IdP, KMS, G5 ampliado, CI/CD, SBOM verificable y mediciones faltantes son evolución.", "#/suministro"],
+      S14: ["Volver al Inicio y cerrar con el veredicto.", "La decisión de aceptación corresponde al equipo humano.", "#/dictamen"]
+    };
     let index = 0;
     const box = h("section", { class: cardClass });
     function draw() {
@@ -997,6 +1191,11 @@
         h("p", { class: "m-0 text-xs uppercase tracking-wide text-muted" }, "Diapositiva " + (index + 1) + " de " + slides.length + " · " + slide.minutes),
         h("h2", {}, slide.title),
         h("p", {}, slide.notes),
+        guide[slide.id] ? h("div", { class: "mt-4 grid gap-3 md:grid-cols-3" },
+          h("section", { class: "rounded-lg border border-line bg-paper p-3" }, h("h3", { class: "m-0 text-sm font-semibold" }, "Qué mostrar"), h("p", { class: "mb-0 mt-2 text-sm" }, guide[slide.id][0])),
+          h("section", { class: "rounded-lg border border-line bg-paper p-3" }, h("h3", { class: "m-0 text-sm font-semibold" }, "Qué observar"), h("p", { class: "mb-0 mt-2 text-sm" }, guide[slide.id][1])),
+          h("section", { class: "rounded-lg border border-line bg-paper p-3" }, h("h3", { class: "m-0 text-sm font-semibold" }, "Ruta en observatorio"), link(guide[slide.id][2], guide[slide.id][2]))
+        ) : "",
         slide.panels.indexOf("verdict") >= 0 ? h("p", {}, pill(snapshot.verdict.value)) : "",
         slide.panels.indexOf("risks") >= 0 ? list(catalog.risks.map(function (item) { return item.name + ": " + item.detail; })) : "",
         slide.panels.indexOf("usecases") >= 0 ? h("p", {}, catalog.useCases.map(function (item) { return item.id + " " + item.estado; }).join(" · ")) : "",
@@ -1152,6 +1351,7 @@
     "": dashboard,
     levantamiento: levantamiento,
     arquitectura: architecture,
+    figuras: figuras,
     flujos: flows,
     casos: cases,
     pilares: pillars,
@@ -1184,10 +1384,15 @@
 
   function render() {
     liveCharts.splice(0).forEach(function (chart) { chart.dispose(); });
+    if (window.__casoKeys) {
+      document.removeEventListener("keydown", window.__casoKeys);
+      window.__casoKeys = null;
+    }
+    document.body.classList.remove("presenting");
     const name = (location.hash.replace("#/", "").split(/[/?]/)[0]) || "";
     const view = views[name] || dashboard;
     const groups = [
-      ["Lectura", ["", "levantamiento", "arquitectura", "flujos", "casos"]],
+      ["Lectura", ["", "levantamiento", "arquitectura", "figuras", "flujos", "casos"]],
       ["Controles", ["pilares", "madurez", "pruebas", "asvs", "amenazas", "rendimiento", "gates"]],
       ["Superficie", ["apis", "auditoria", "criptografia", "suministro"]],
       ["Datos", ["gobierno"]],
@@ -1221,6 +1426,11 @@
     render();
   });
   document.querySelector("#presentar").addEventListener("click", function () {
+    const route = (location.hash.replace("#/", "").split(/[/?]/)[0]) || "";
+    if (route === "casos") {
+      location.hash = "#/casos?modo=presentacion";
+      return;
+    }
     main.replaceChildren.apply(main, presentation());
   });
   document.querySelector("#imprimir").addEventListener("click", function () { window.print(); });

@@ -5,7 +5,7 @@
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-002"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-IDENTITY"]},
       {"level": 3, "kind": "testsVerified", "ids": ["SEC-001", "SEC-002", "SEC-013"]},
-      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-CPU"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
     {"id": "DIM-AUTHZ", "name": "Autorización", "critical": true, "pillarId": "B", "target": 3, "limitation": "SEC-011 cubre el auto-otorgamiento y SEC-016 los atributos enviados por el cliente.", "rules": [
@@ -19,17 +19,17 @@
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-008"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-DEVICE"]},
       {"level": 3, "kind": "testsVerified", "ids": ["SEC-025", "SEC-027", "SEC-015"]},
-      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-CPU"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
     {"id": "DIM-FE", "name": "Seguridad frontend", "critical": true, "pillarId": "D", "target": 3, "limitation": "SEC-014 y SEC-026 están verificados. La CSP no tiene un reporte de navegador aparte de la configuración.", "rules": [
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-ASVS"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-ANGULAR"]},
       {"level": 3, "kind": "testsVerified", "ids": ["SEC-014", "SEC-026"]},
-      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-CPU"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
-    {"id": "DIM-CRYPTO", "name": "Criptografía", "critical": true, "pillarId": "E", "target": 4, "limitation": "El descifrado por lote existe en CSV, pero el agregado no lo publicó el informe y por eso no sube el nivel.", "rules": [
+    {"id": "DIM-CRYPTO", "name": "Criptografía", "critical": true, "pillarId": "E", "target": 4,     "limitation": "El p95 de cifrado es local: 12,636 ms en 1 MiB, sin Oracle, OpenBao, HTTP ni autorización. El descifrado de los lotes con pool sigue en otro agregado.", "rules": [
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-ADR-004"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-CRYPTO"]},
       {"level": 3, "kind": "testsVerified", "ids": ["SEC-017", "SEC-018", "SEC-019", "SEC-033"]},
@@ -40,7 +40,7 @@
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-AUDIT-CATALOG"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-LOGS"]},
       {"level": 3, "kind": "testsVerified", "ids": ["GAP-LOG-SECRETS"]},
-      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-CPU"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
     {"id": "DIM-AUDIT", "name": "Auditoría", "critical": true, "pillarId": "G", "target": 4, "limitation": "La retención sigue propuesta. El p95 de auditoría sí está publicado.", "rules": [
@@ -68,7 +68,7 @@
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-ARCH"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-SPRING", "CMP-ANGULAR"]},
       {"level": 3, "kind": "factPresent", "fact": "archTests"},
-      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-ENCRYPT"]},
+      {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-CPU"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
     {"id": "DIM-OPS", "name": "Operabilidad", "critical": false, "pillarId": null, "target": 5, "limitation": "El arranque Docker está narrado, incluida la falla si falta la bitácora. Falta aceptación humana.", "rules": [

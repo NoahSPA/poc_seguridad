@@ -124,11 +124,16 @@ class AuditIntegrationTest {
 
     @DynamicPropertySource
     static void isolatedAudit(DynamicPropertyRegistry properties) throws SQLException {
-        AuditProvisioning.provision("", databasePath(), OWNER_PASSWORD, WRITER_PASSWORD, READER_PASSWORD);
+        boolean benchmark = System.getenv("UNIJUD_B08_RESULTS") != null;
+        if (!benchmark) {
+            AuditProvisioning.provision("", databasePath(), OWNER_PASSWORD, WRITER_PASSWORD, READER_PASSWORD);
+        }
         properties.add("POC_AUDIT_DB_PATH", AuditIntegrationTest::databasePath);
         properties.add("POC_AUDIT_VERIFY_ON_STARTUP", () -> true);
-        properties.add("POC_AUDIT_DB_WRITER_PASSWORD", () -> WRITER_PASSWORD);
-        properties.add("POC_AUDIT_DB_READER_PASSWORD", () -> READER_PASSWORD);
+        properties.add("POC_AUDIT_DB_WRITER_PASSWORD", () -> benchmark
+                ? secretoLaboratorio("bd/POC_AUDIT_DB_WRITER_PASSWORD") : WRITER_PASSWORD);
+        properties.add("POC_AUDIT_DB_READER_PASSWORD", () -> benchmark
+                ? secretoLaboratorio("bd/POC_AUDIT_DB_READER_PASSWORD") : READER_PASSWORD);
         properties.add("POC_LOGIN_PASSWORD", () -> BASIC_PASSWORD);
         properties.add("POC_AUDITOR_PASSWORD", () -> AUDITOR_PASSWORD);
         properties.add("POC_ADMIN_PASSWORD", () -> ADMIN_PASSWORD);
@@ -158,6 +163,27 @@ class AuditIntegrationTest {
             properties.add("server.ssl.key-store", () -> Path.of(System.getenv("UNIJUD_B08_TLS_STORE")).toUri().toString());
             properties.add("server.ssl.key-store-password", () -> System.getenv("UNIJUD_B08_TLS_PASSWORD"));
             properties.add("poc.content.max-requests", () -> "60");
+            properties.add("poc.session.idle", () -> "PT3H");
+            properties.add("spring.profiles.active", () -> "oracle");
+            properties.add("spring.flyway.enabled", () -> "false");
+            properties.add("spring.datasource.url", () -> "jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB");
+            properties.add("spring.datasource.username", () -> "UNIJUD_APP");
+            properties.add("spring.datasource.password", () -> secretoLaboratorio("bd/ORACLE_JUDICIAL_PASSWORD"));
+            properties.add("POC_AUDIT_JDBC_URL", () -> "jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB");
+            properties.add("POC_AUDIT_DB_OWNER_PASSWORD", () -> secretoLaboratorio("bd/POC_AUDIT_DB_OWNER_PASSWORD"));
+        }
+    }
+
+    /**
+     * Propósito: leer una clave sintética del laboratorio aislado sin dejarla en el código.
+     * Detalle: toma el archivo bajo .poc/docker-secrets y recorta el texto.
+     * Observación: no escribe la clave en logs ni en el informe.
+     */
+    private static String secretoLaboratorio(String relativo) {
+        try {
+            return java.nio.file.Files.readString(Path.of("..", ".poc", "docker-secrets", relativo)).trim();
+        } catch (java.io.IOException fallo) {
+            throw new IllegalStateException("Falta el secreto de laboratorio " + relativo);
         }
     }
 
@@ -281,6 +307,11 @@ class AuditIntegrationTest {
         assertThat(response.headers().firstValue("Content-Disposition")).isEmpty();
     }
 
+    /**
+     * Propósito: medir 1, 10, 25 y 50 sesiones sin apagar autorización, posesión ni auditoría.
+     * Detalle: abre 50 sesiones sintéticas, separa el presupuesto de login y de contenido con el reloj de prueba, y escribe los CSV del ensayo.
+     * Observación: 25 y 50 no sustituyen el cierre publicado de G7, que sigue siendo 1 y 10. Con 25 y 50 cada sesión mide al menos una operación porque 40 no alcanza para repartir.
+     */
     @Test
     @EnabledIfEnvironmentVariable(named = "UNIJUD_B08_RESULTS", matches = ".+")
     void measuresPublicAndDelegatedContentOverHttps() throws Exception {
@@ -290,11 +321,19 @@ class AuditIntegrationTest {
             if (largeAttachment) {
                 LargeDocumentFixture.seed(application, CIVIL_CASE);
             }
-            String grantor = login("lector-civil", CIVIL_PASSWORD);
-            receipt(create(grantor, CIVIL_CASE, "consulta-demo", 30));
+            String civilPassword = secretoLaboratorio("sistema/POC_RESERVED_CIVIL_PASSWORD");
+            String civilTotp = secretoLaboratorio("sistema/POC_RESERVED_CIVIL_TOTP_SECRET");
+            String consultaPassword = secretoLaboratorio("sistema/POC_LOGIN_PASSWORD");
+            String consultaTotp = secretoLaboratorio("sistema/POC_LOGIN_TOTP_SECRET");
+            String grantor = loginConSemilla("lector-civil", civilPassword, civilTotp);
+            var alta = create(grantor, CIVIL_CASE, "consulta-demo", 30);
+            boolean reservada = alta.statusCode() == 201;
             var users = new ArrayList<String>();
-            for (int i = 0; i < 10; i++) {
-                users.add(login("consulta-demo", BASIC_PASSWORD));
+            for (int i = 0; i < 50; i++) {
+                if (i > 0 && i % 19 == 0) {
+                    fixtureNow.updateAndGet(now -> now.plusSeconds(60));
+                }
+                users.add(loginConSemilla("consulta-demo", consultaPassword, consultaTotp));
             }
             var output = Path.of(System.getenv("UNIJUD_B08_RESULTS"));
             Files.createDirectories(output);
@@ -302,13 +341,18 @@ class AuditIntegrationTest {
             var runs = new ArrayList<String>();
             samples.add("flujo,concurrencia,repeticion,etapa,latencia_ns");
             runs.add("flujo,concurrencia,repeticion,operaciones,errores,eventos_faltantes,duracion_ns,cpu_proceso_ns,heap_antes_bytes,heap_despues_bytes,warmup,respuesta_bytes");
-            for (int concurrency : List.of(1, 10)) {
+            for (int concurrency : List.of(1, 10, 25, 50)) {
                 for (String flow : List.of("publica", "reservada")) {
+                    if ("reservada".equals(flow) && !reservada) {
+                        runs.add(flow + "," + concurrency + ",0,0,1,0,0,0,0,0,0,0");
+                        continue;
+                    }
                     var active = users.subList(0, concurrency);
                     try (var workers = Executors.newFixedThreadPool(concurrency)) {
                         for (int repeat = 1; repeat <= 2; repeat++) {
                             fixtureNow.updateAndGet(now -> now.plusSeconds(60));
                             runWave(workers, active, flow, 10);
+                            fixtureNow.updateAndGet(now -> now.plusSeconds(60));
                             var runtime = Runtime.getRuntime();
                             long heap = runtime.totalMemory() - runtime.freeMemory();
                             long cpu = processCpu();
@@ -345,19 +389,27 @@ class AuditIntegrationTest {
             Files.write(output.resolve("entorno.txt"), List.of("utc=" + Instant.now(),
                     "os=" + os.getName() + " " + os.getVersion() + " " + os.getArch(),
                     "java=" + Runtime.version(), "procesadores=" + os.getAvailableProcessors(),
-                    "ram_bytes=" + os.getTotalMemorySize(), "heap_max_bytes=" + Runtime.getRuntime().maxMemory()));
+                    "ram_bytes=" + os.getTotalMemorySize(), "heap_max_bytes=" + Runtime.getRuntime().maxMemory(),
+                    "grant_alta=" + alta.statusCode(),
+                    "reservada=" + (reservada ? "ejecutada" : "bloqueada")));
         } finally {
             benchmarkClient = null;
         }
     }
 
+    /**
+     * Propósito: ejecutar una tanda concurrente sin bajar de una operación por sesión.
+     * Detalle: reparte las operaciones entre las sesiones y espera hasta 120 segundos.
+     * Observación: con 25 o 50 sesiones la división entera de 40 dejaría la tanda en cero, así que cada sesión hace al menos una.
+     */
     private List<Measurement> runWave(java.util.concurrent.ExecutorService workers, List<String> users, String flow,
             int operations) throws Exception {
         var jobs = new ArrayList<Callable<List<Measurement>>>();
         for (String user : users) {
             jobs.add(() -> {
                 var observations = new ArrayList<Measurement>();
-                for (int i = 0; i < operations / users.size(); i++) {
+                int perUser = Math.max(1, operations / users.size());
+                for (int i = 0; i < perUser; i++) {
                     long start = System.nanoTime();
                     boolean reserved = flow.equals("reservada");
                     String signature = reserved ? proof(CONTENT, user) : null;
@@ -382,7 +434,7 @@ class AuditIntegrationTest {
             });
         }
         var observations = new ArrayList<Measurement>();
-        for (var future : workers.invokeAll(jobs, 30, TimeUnit.SECONDS)) {
+        for (var future : workers.invokeAll(jobs, 120, TimeUnit.SECONDS)) {
             observations.addAll(future.get());
         }
         return observations;
@@ -846,7 +898,9 @@ class AuditIntegrationTest {
     }
 
     private long eventCount(String requestId, String action, String outcome) {
-        return database(AuditDatabase.READER, READER_PASSWORD).sql("""
+        String password = System.getenv("UNIJUD_B08_RESULTS") != null
+                ? secretoLaboratorio("bd/POC_AUDIT_DB_READER_PASSWORD") : READER_PASSWORD;
+        return database(AuditDatabase.READER, password).sql("""
                         SELECT COUNT(*) FROM auditoria_seguridad
                         WHERE correlacion = :request AND accion = :action AND motivo LIKE :outcome
                         """)
@@ -856,6 +910,27 @@ class AuditIntegrationTest {
 
     private String oneTimeCode(String user) {
         return totp.codeFor(user, fixtureNow);
+    }
+
+    /**
+     * Propósito: abrir una sesión del ensayo con la credencial que Oracle ya tiene.
+     * Detalle: envía usuario, clave de laboratorio y TOTP de esa semilla, y conserva la cookie.
+     * Observación: no registra la clave ni la semilla. Sirve solo al ensayo de capacidad.
+     */
+    private String loginConSemilla(String user, String password, String totpSecret) throws Exception {
+        var csrf = get("/api/v1/csrf", null);
+        var token = new JSONObject(csrf.body());
+        var response = send(request("/api/v1/sesion", sessionCookie(csrf))
+                .header(token.getString("headerName"), token.getString("token"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString("username=" + encode(user) + "&password=" + encode(password)
+                        + "&otp=" + totp.codeForSecret(totpSecret, fixtureNow))).build());
+        assertEmpty(response, 204);
+        String cookie = sessionCookie(response);
+        if (DEVICES.containsKey(user)) {
+            sessionDevices.put(cookie, DEVICES.get(user));
+        }
+        return cookie;
     }
 
     private String login(String user, String password) throws Exception {

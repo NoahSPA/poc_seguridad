@@ -11,5 +11,8 @@
   {"id": "SRC-G7", "path": "evidence/g7/PERFORMANCE-REPORT.md", "role": "Único cierre de rendimiento usado por G7", "trust": "informe", "provenance": "extraido", "source": "evidence/g7/PERFORMANCE-REPORT.md"},
   {"id": "SRC-CSV", "path": "evidence/g7/percentiles.csv", "role": "Muestras por lote. No se agregan como cifra oficial salvo el descifrado marcado inferido.", "trust": "datos", "provenance": "extraido", "source": "evidence/g7/percentiles.csv"},
   {"id": "SRC-CODE", "path": "backend/src/main/java", "role": "Anotaciones de API contrastadas de forma puntual", "trust": "código", "provenance": "extraido", "source": "backend/src/main/java"},
-  {"id": "SRC-GUIA", "path": "docs/operations/GUIA-RAPIDA.md", "role": "Pasos de Docker, front, back y carga de tablas.", "trust": "documento del equipo", "provenance": "declarado", "source": "docs/operations/GUIA-RAPIDA.md"}
+  {"id": "SRC-GUIA", "path": "docs/operations/GUIA-RAPIDA.md", "role": "Pasos de Docker, front, back y carga de tablas.", "trust": "documento del equipo", "provenance": "declarado", "source": "docs/operations/GUIA-RAPIDA.md"},
+  {"id": "SRC-FIG-PEP", "path": "imagenes/PEP PDP.svg", "role": "Figura de PEP y PDP para la demostración.", "trust": "figura", "provenance": "declarado", "source": "imagenes/PEP PDP.svg"},
+  {"id": "SRC-FIG-OPENAPI", "path": "imagenes/openAPI.svg", "role": "Figura del contraste OpenAPI para la demostración.", "trust": "figura", "provenance": "declarado", "source": "imagenes/openAPI.svg"},
+  {"id": "SRC-FIG-CAPACIDAD", "path": "imagenes/25 y 50.svg", "role": "Figura de 25 y 50 sesiones para la demostración.", "trust": "figura", "provenance": "declarado", "source": "imagenes/25 y 50.svg"}
 ]

@@ -11,9 +11,15 @@ public class AdminPermisosRepository {
         this.jdbc = jdbc;
     }
 
+    /**
+     * Propósito: saber si la cuenta puede revocar sesiones.
+     * Detalle: cuenta filas de perfil_simulacion con rol ADMIN_PERMISOS para el usuario indicado.
+     * Observación: Oracle no acepta SELECT EXISTS en la lista de proyección; un fallo de consulta no concede el permiso.
+     */
     public boolean isAdmin(String username) {
-        return jdbc.sql("""
-                SELECT EXISTS (SELECT 1 FROM perfil_simulacion WHERE usuario = :usuario AND rol = 'ADMIN_PERMISOS')
-                """).param("usuario", username).query(Boolean.class).single();
+        Long matches = jdbc.sql("""
+                SELECT COUNT(*) FROM perfil_simulacion WHERE usuario = :usuario AND rol = 'ADMIN_PERMISOS'
+                """).param("usuario", username).query(Long.class).single();
+        return matches != null && matches > 0;
     }
 }

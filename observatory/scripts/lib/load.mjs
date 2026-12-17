@@ -34,7 +34,8 @@ const FILES = {
   guides: "guides.json",
   agents: "agents.json",
   inconsistencies: "inconsistencies.json",
-  sources: "sources.json"
+  sources: "sources.json",
+  figures: "figures.json"
 };
 
 function readEvidence(file) {

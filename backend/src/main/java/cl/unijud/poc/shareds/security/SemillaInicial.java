@@ -42,8 +42,8 @@ class SemillaInicial implements ApplicationRunner {
     }
 
     /**
-     * Propósito: copiar a la base la clave y la semilla que aún no están guardadas.
-     * Detalle: recorre las diez cuentas de arranque y actualiza solo la fila sin hash.
+     * Propósito: copiar a la base la clave y la semilla de las cuentas de arranque.
+     * Detalle: recorre las diez cuentas y completa la fila sin hash, o la reemplaza si el laboratorio pide sincronizar.
      * Observación: una cuenta creada después conserva su propia credencial.
      */
     @Override
@@ -54,7 +54,12 @@ class SemillaInicial implements ApplicationRunner {
             if (password.isBlank() || Totp.decodeBase32(semilla) == null) {
                 throw new IllegalStateException("Falta la credencial de arranque de " + account.username() + ".");
             }
-            credenciales.completarSiFalta(account.username(), passwordEncoder.encode(password), semilla.trim());
+            String hash = passwordEncoder.encode(password);
+            if (environment.getProperty("poc.login.sync-startup-credentials", Boolean.class, false)) {
+                credenciales.reemplazar(account.username(), hash, semilla.trim());
+            } else {
+                credenciales.completarSiFalta(account.username(), hash, semilla.trim());
+            }
         }
     }
 }
