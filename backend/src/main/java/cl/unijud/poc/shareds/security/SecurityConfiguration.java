@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.Duration;
 
 import cl.unijud.poc.shareds.audit.AuditSession;
+import cl.unijud.poc.shareds.audit.AuditTrail;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -34,7 +35,7 @@ public class SecurityConfiguration {
     private static final String SESSION_COOKIE = "__Host-UNIJUD";
     private static final String CONTENT_SECURITY_POLICY = "default-src 'none'; "
             + "script-src 'self'; style-src 'self'; connect-src 'self'; "
-            + "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
+            + "base-uri 'self'; form-action 'self'; frame-src 'self' blob:; object-src 'self' blob:; frame-ancestors 'none'; "
             + "require-trusted-types-for 'script'; trusted-types angular angular#bundler";
 
     @Bean
@@ -96,12 +97,13 @@ public class SecurityConfiguration {
      * Observación: el permiso judicial del modelo no se decide aquí; cada request lo vuelve a leer de la base.
      */
     @Bean
-    SecurityFilterChain publicLookupSecurity(HttpSecurity http, Clock clock, AccountSessions accounts,
+    SecurityFilterChain publicLookupSecurity(HttpSecurity http, Clock clock, AccountSessions accounts, AuditTrail audit,
             @Value("${poc.session.max-age:PT8H}") Duration maxAge,
             @Value("${poc.session.idle:PT15M}") Duration idle,
             @Value("${poc.login.max-attempts:20}") int maxAttempts,
             @Value("${unijud.transit.enabled:false}") boolean transitEnabled,
-            @Value("${poc.content.max-requests:60}") int maxContentRequests) throws Exception {
+            @Value("${poc.content.max-requests:60}") int maxContentRequests,
+            @Value("${poc.csp.report-only:false}") boolean cspReportOnly) throws Exception {
         var lifetime = new SessionLifetime(clock, maxAge, idle);
         return http
                 .authorizeHttpRequests(requests -> requests
@@ -132,15 +134,35 @@ public class SecurityConfiguration {
                         }))
                 .requestCache(cache -> cache.disable())
                 .exceptionHandling(errors -> errors
-                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
-                        .accessDeniedHandler((request, response, denied) -> response.setStatus(HttpStatus.FORBIDDEN.value())))
+                        .authenticationEntryPoint((request, response, denied) -> {
+                            audit.record(request, null, AuditTrail.Action.ACCESS_DENIED,
+                                    request.getRequestURI(), AuditTrail.Outcome.DENIED, null, "authentication-filter");
+                            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                        })
+                        .accessDeniedHandler((request, response, denied) -> {
+                            var authentication = org.springframework.security.core.context.SecurityContextHolder
+                                    .getContext().getAuthentication();
+                            if (authentication != null && authentication.isAuthenticated()) {
+                                audit.record(request, authentication, AuditTrail.Action.ACCESS_DENIED,
+                                        request.getRequestURI(), AuditTrail.Outcome.DENIED, null, "security-filter");
+                            }
+                            response.setStatus(HttpStatus.FORBIDDEN.value());
+                        }))
                 .formLogin(login -> login.loginPage("/").loginProcessingUrl(SESSION)
                         .authenticationDetailsSource(TotpDetails::new)
                         .successHandler((request, response, authentication) -> response.setStatus(HttpStatus.NO_CONTENT.value()))
                         .failureHandler((request, response, error) -> response.setStatus(HttpStatus.UNAUTHORIZED.value())))
                 .logout(logout -> logout.logoutUrl(SESSION + "/logout").deleteCookies(SESSION_COOKIE)
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
-                .headers(headers -> headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY)))
+                .headers(headers -> {
+                    if (cspReportOnly) {
+                        headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY + " report-uri /api/v1/security/csp-report"));
+                    } else {
+                        headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY));
+                    }
+                    headers.referrerPolicy(referrer -> referrer.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER));
+                    headers.permissionsPolicy(permissions -> permissions.policy("camera=(), microphone=(), geolocation=(), payment=()"));
+                })
                 .addFilterAfter(lifetime, SecurityContextHolderFilter.class)
                 .addFilterBefore(new RequestRateLimit(clock, maxAttempts, "POST", SESSION), UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "GET", RESERVED_CONTENT), AuthorizationFilter.class)

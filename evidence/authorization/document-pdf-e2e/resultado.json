@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-18T01:31:31.4136324Z",
+  "pdf": "documento de prueba.pdf",
+  "pdfSha256": "8F5D54835D611966BE8E61FD7FC3214FF90FF15CA22DA9CCA547C284BB3A4E67",
+  "documentId": "2087880310d54c618baefec2ad922b2b",
+  "uploadAuthorized": 201,
+  "listAuthorized": 200,
+  "downloadAuthorized": 200,
+  "visualizeAuthorized": 200,
+  "downloadedSha256": "8f5d54835d611966be8e61fd7fc3214ff90ff15ca22da9cca547c284bb3a4e67",
+  "bytesMatch": true,
+  "uploadDenied": 403,
+  "listDenied": 403,
+  "downloadDenied": 403,
+  "visualizeDenied": 403,
+  "deniedBodies": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "oracleContainer": "unijud-app"
+}

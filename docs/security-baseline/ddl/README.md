@@ -1,16 +1,16 @@
 # DDL del modelo 1.0 — aplicado en UNIJUDPDB
 
-Oracle 19c. Estos scripts no están en el classpath de Flyway (`classpath:db/migration-oracle` sigue siendo V1–V6). El 15-12-2026 se aplicaron en el PDB `UNIJUDPDB` del contenedor `unijud-oracle`, de forma aditiva y sin vaciar el esquema. No se ejecutaron contra `CRYPTOPDB`. No contienen `DROP` ni `TRUNCATE`. Esta corrida no declara cumplimiento del concurso.
+Oracle 19c. El classpath vigente de Flyway conserva únicamente V7–V8, que mantienen cambios compatibles sobre el modelo actual. El 18-12-2026 se retiró el legado V1–V6 del Oracle aislado: se eliminaron sus ocho tablas `OLD_*`, los sinónimos históricos y sus seis filas del historial Flyway. No se ejecutaron contra `CRYPTOPDB`. Esta limpieza no declara cumplimiento del concurso.
 
 ## Dónde vive cada tabla
 
 `UNIJUD_APP` es la base central: dominios 1 a 6, `SECURITY_REVISION`, `HISTORIAL_SEGURIDAD` y las dos candidatas `OPERACION_CRIPTOGRAFICA` y `RESPALDO_RECUPERACION`. La revisión global y el historial de seguridad quedan en la misma transacción que el cambio de reglas (D153).
 
-`AUDIT_OWNER` guarda `AUDITORIA_SEGURIDAD` y `AUDITORIA_DECISION_REGLA`. Los identificadores de causa y regla son opacos, sin clave foránea hacia `UNIJUD_APP`, para que la cuenta de auditoría no lea el expediente. `AUDIT_WRITER` solo inserta. `AUDIT_READER` solo lee. Esas cuentas ya existen en el legado; este DDL no las crea y no trae contraseñas.
+Las referencias a `AUDIT_OWNER`, `AUDIT_WRITER` y `AUDIT_READER` en este directorio describen un diseño histórico/productivo propuesto. En el runtime vigente de la PoC, `AUDITORIA_SEGURIDAD` pertenece a `UNIJUD_APP` y la aplicación usa exclusivamente ese modelo centralizado. La segregación de cuentas queda pendiente para producción y no debe confundirse con una verificación de la PoC.
 
 ## Orden, cuando haya respaldo verificable
 
-Ese vaciado no se hizo. La corrida del 15-12-2026 completó el modelo encima del legado. Después, las ocho tablas Flyway V1–V6 de `UNIJUD_APP` pasaron a prefijo `OLD_` (`04-renombrar-legado.sql`). Un sinónimo de `UNIJUD_APP` conserva el nombre anterior para la aplicación. `flyway_schema_history` y la bitácora de `AUDIT_OWNER` conservan su nombre.
+La corrida del 18-12-2026 completó la limpieza del legado en el Oracle aislado. Ya no existen las ocho tablas `OLD_*` ni los sinónimos que conservaban sus nombres antiguos. El historial Flyway conserva V7–V8, que son las migraciones vigentes; la bitácora de auditoría continúa centralizada en `UNIJUD_APP`.
 
 1. Vaciar `UNIJUD_APP` solo si esa instancia se puede borrar. Si no, crear un PDB nuevo y un `UNIJUD_APP` vacío. Ese paso no está en estos archivos.
 2. `01-unijud-app.sql` con `CURRENT_SCHEMA = UNIJUD_APP`.

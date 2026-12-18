@@ -213,11 +213,6 @@
                         <version>${build.httpcore5.version}</version>
                     </dependency>
                     <dependency>
-                        <groupId>org.apache.httpcomponents.core5</groupId>
-                        <artifactId>httpcore5-h2</artifactId>
-                        <version>${build.httpcore5.version}</version>
-                    </dependency>
-                    <dependency>
                         <groupId>org.codehaus.plexus</groupId>
                         <artifactId>plexus-utils</artifactId>
                         <version>${build.plexus-utils-3.version}</version>

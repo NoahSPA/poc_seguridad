@@ -25,7 +25,7 @@
   {
     "id": "G3",
     "name": "Funcionalidad",
-    "planStatus": "VERIFICADO EN POC",
+    "planStatus": "NO EVALUADO",
     "planSource": "docs/IMPLEMENTATION-PLAN.md",
     "criteria": [
       {"id": "G3-UC", "mandatory": true, "kind": "everyUseCaseVerified", "text": "Cada caso del catálogo, en su propia fila. Uno nuevo aparece al entrar al catálogo. Solo los obligatorios cierran el gate."}
@@ -45,7 +45,7 @@
   {
     "id": "G5",
     "name": "Cadena de suministro",
-    "planStatus": "VERIFICADO EN POC",
+    "planStatus": "NO EVALUADO",
     "planSource": "docs/IMPLEMENTATION-PLAN.md",
     "criteria": [
       {"id": "G5-SBOM", "mandatory": true, "kind": "factPresent", "fact": "sbom", "text": "SBOM de front y back."},

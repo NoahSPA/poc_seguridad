@@ -243,3 +243,10 @@ dd { margin: .2rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 40rem) {
   .filters { grid-template-columns: 1fr; }
 }
+.pdf-viewer {
+  border: 1px solid #b9c7d6;
+  border-radius: 8px;
+  height: 70vh;
+  margin-top: 1rem;
+  width: 100%;
+}

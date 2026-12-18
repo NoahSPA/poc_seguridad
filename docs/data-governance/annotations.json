@@ -20,5 +20,19 @@
     "sensitivity": "INTERNO",
     "decisions": ["D139"],
     "emptyJustification": "El manifiesto real permanece en evidencia externa. La tabla puede existir vacía."
+  },
+  "usuario": {
+    "columns": {
+      "clave_hash": {
+        "description": "Representación derivada de la clave sintética de ingreso; nunca se entrega a la API ni se usa como secreto reversible.",
+        "sensitivity": "RESERVADO",
+        "decisions": ["D139"]
+      },
+      "semilla_totp": {
+        "description": "Semilla sintética para generar el segundo factor de la cuenta de prueba; no se expone fuera del proceso de autenticación.",
+        "sensitivity": "RESERVADO",
+        "decisions": ["D139"]
+      }
+    }
   }
 }

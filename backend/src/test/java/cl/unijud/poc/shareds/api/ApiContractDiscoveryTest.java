@@ -15,12 +15,7 @@ import tools.jackson.databind.json.JsonMapper;
 class ApiContractDiscoveryTest {
     private static final List<String> CONTROLLERS = List.of(
             "cl.unijud.poc.features.modelo.ModeloController",
-            "cl.unijud.poc.features.causa.registro.controllers.CaseRegistrationController",
             "cl.unijud.poc.features.auditoria.controllers.AuditSearchController",
-            "cl.unijud.poc.features.documento.controllers.TransitDocumentController",
-            "cl.unijud.poc.features.causa.publica.controllers.PublicCaseController",
-            "cl.unijud.poc.features.delegacion.controllers.DelegationController",
-            "cl.unijud.poc.features.causa.reservada.controllers.ReservedCaseController",
             "cl.unijud.poc.features.perfil.controllers.ProfileController",
             "cl.unijud.poc.features.sesion.controllers.SessionController");
 

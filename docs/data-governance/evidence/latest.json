@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-18T01:29:47.397Z",
+  "revision": "c4ebf8b",
+  "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
+  "ok": true,
+  "failures": [],
+  "deployed": "NO_VERIFICADO",
+  "limitation": "Esta verificación no abrió una sesión Oracle. El modelo desplegado queda no verificado."
+}

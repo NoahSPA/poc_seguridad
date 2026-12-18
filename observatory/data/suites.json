@@ -1,4 +1,19 @@
-[
+[{
+    "id": "SUITE-ORACLE-AUDIT-20261218",
+    "tool": "Maven Surefire en Docker contra Oracle aislado",
+    "xmlImported": false,
+    "executedAt": "2026-12-18T04:09:00Z",
+    "passed": 70,
+    "failed": 0,
+    "errors": 0,
+    "omitted": 1,
+    "tests": 71,
+    "mavenExit": 0,
+    "environment": "Docker Desktop, Oracle 19c aislado, UNIJUD_APP",
+    "revision": "árbol local con cambios sin commit",
+    "provenance": "ejecutado",
+    "source": "evidence/audit/AUDIT-E2E-MATRIX-2026-12-18.md"
+  },
   {
     "id": "SUITE-G7",
     "tool": "Maven Surefire, narrado",

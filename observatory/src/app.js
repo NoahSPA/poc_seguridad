@@ -608,9 +608,9 @@
         replication: ["Definir catálogo de eventos antes de implementar", "Probar persistencia, reinicio, pesquisa y retención", "Documentar límites frente a DBA y operadores de infraestructura"]
       },
       H: {
-        achieved: ["T01/T04/T05/T11: inventario API, deny default, DTO mínimo, rechazo de identidad/rol/tribunal del cliente y pruebas 401/403 (VERIFICADO; SEC-001, SEC-015, SEC-016, SEC-028)."],
-        outOfScope: ["OpenAPI generado y evaluación ítem a ítem de OWASP API Security Top 10."],
-        remaining: ["Generar OpenAPI desde código, contrastarlo con el inventario y automatizar BOLA/BFLA y 401/403."],
+        achieved: ["T01/T04/T05: inventario funcional, deny default, DTO mínimo y rechazo de identidad/rol/tribunal del cliente (VERIFICADO en evidencias históricas). El contrato actual OpenAPI/runtime/inventario contrasta 47/47 rutas; T11 sigue NO EVALUADO para el corte actual."],
+        outOfScope: ["Evaluación ítem a ítem de OWASP API Security Top 10 y autorización E2E completa del árbol actual."],
+        remaining: ["Migrar todos los endpoints del modelo al PEP común y automatizar BOLA/BFLA, mass assignment y 401/403 sobre las 47 rutas."],
         minimum: ["Inventario de endpoints", "DTO mínimo y validado", "Deny default", "Respuestas 401/403 consistentes", "Control de mass assignment"],
         practices: ["Mantener contrato, código y pruebas sincronizados", "No aceptar autoridad desde el cliente", "Proteger endpoints operacionales"],
         replication: ["Regenerar inventario en cada corte", "Incluir pruebas negativas en CI", "Usar OpenAPI como revisión, no como sustituto de autorización", "Ampliar G5 en una implementación institucional: dependencias, plugins, CI/CD, procedencia y firma de artefactos, repositorios centralizados y SBOM verificable"]
@@ -705,8 +705,8 @@
       "DIM-CRYPTO": ["Implementar adaptador KMS institucional con rotación operativa", "Publicar mediciones reproducibles de cifrado, descifrado, rotación y fallos cerrados", "Evidencia requerida: ciphertext en BD, versión de clave, prueba de integridad y ejecución medida."],
       "DIM-LOGS": ["Conectar colectores autorizados y política de retención", "Repetir revisión de secretos sobre aplicación, Oracle y pipeline de logs", "Evidencia requerida: captura firmada/hashada, configuración evaluada y prueba de redacción."],
       "DIM-AUDIT": ["Aprobar retención, acceso y monitoreo de auditoría", "Probar restauración, pesquisa auditada, append-only y límites frente a DBA", "Evidencia requerida: corrida en Oracle con roles separados y fallo cerrado ante indisponibilidad."],
-      "DIM-API": ["Generar OpenAPI desde el código y contrastarlo con el inventario", "Incorporar pruebas automatizadas de BOLA/BFLA, mass assignment y 401/403 al CI", "Evidencia requerida: especificación versionada, diff contra endpoints y reporte de pruebas."],
-      "DIM-PERF": ["Completar mediciones con 25 y 50 sesiones manteniendo controles activos", "Agregar CPU, memoria, errores, recuperación y p95 por operación", "Evidencia requerida: script, entorno, muestra, commit, resultados y umbrales explícitos."]
+      "DIM-API": ["Migrar todos los endpoints del modelo al PEP común y mantener el contrato OpenAPI/runtime/inventario en 47/47", "Incorporar pruebas automatizadas de BOLA/BFLA, mass assignment y 401/403 al CI", "Evidencia requerida: diff de contrato, corrida negativa y E2E autenticado sobre el árbol actual."],
+      "DIM-PERF": ["Completar la ruta reservada a 25 y 50 sesiones manteniendo controles activos", "Resolver el 503 de grants y agregar CPU, memoria, errores, recuperación y p95 por operación", "Evidencia requerida: script, entorno, muestra, commit, resultados y umbrales explícitos."]
     };
     return [
       h("h2", {}, "Madurez interna"),
@@ -750,9 +750,16 @@
       return true;
     });
     const imported = (catalog.suites || []).find(function (item) { return item.id === "SUITE-SUREFIRE"; });
+    const latest = (catalog.suites || []).find(function (item) { return item.id === "SUITE-ORACLE-AUDIT-20261218"; });
     const narrative = (catalog.suites || []).find(function (item) { return item.id === "SUITE-G7"; });
     return [
       h("h2", {}, "Pruebas"),
+      latest ? h("div", { class: "grid gap-3 md:grid-cols-4 mb-4" },
+        metric("Pruebas ejecutadas", String(latest.tests)),
+        metric("Aprobadas", String(latest.passed)),
+        metric("Fallos + errores", String(latest.failed + latest.errors)),
+        metric("Omitidas", String(latest.omitted))) : null,
+      latest ? h("p", { class: "text-sm text-muted" }, "KPI del corte Oracle: ", hora(latest.executedAt), ". No se consideran pruebas no ejecutadas como aprobadas.") : null,
       h("p", {}, imported
         ? "XML importado: " + imported.tests + " casos, " + imported.passed + " aprobados, " + imported.failed + " fallos, " + imported.errors + " errores y " + imported.skipped + " omitidos. Inicio " + hora(imported.executedAt) + ". Fin " + hora(imported.finishedAt) + ". Salida de Maven: " + imported.mavenExit + ". Esa corrida no cambia el estado de un SEC si el método no lleva su identificador."
         : "Todavía no hay un XML de Surefire importado."),
@@ -806,6 +813,13 @@
   }
 
   function threats() {
+    const threatTests = {
+      A01: ["SEC-001", "SEC-013"], A02: ["SEC-014", "SEC-026", "SEC-027"],
+      A03: ["SEC-003", "SEC-004", "SEC-005"], A04: ["SEC-008", "SEC-009", "SEC-010", "SEC-011", "SEC-012", "SEC-031"],
+      A05: ["SEC-017", "SEC-018"], A06: ["SEC-022", "SEC-023", "SEC-024", "SEC-032"],
+      A07: ["SEC-020", "SEC-021", "SEC-022"], A08: ["SEC-019", "SEC-034", "SEC-035"],
+      A09: ["SEC-026", "SEC-024"], A10: ["SEC-028"]
+    };
     const matrix = snapshot.threatMatrix;
     const placed = new Map();
     matrix.items.forEach(function (item) {
@@ -858,9 +872,12 @@
       h("p", {}, "Banda del producto: 1 a 4 bajo, 5 a 9 medio, 10 a 15 alto, 16 a 25 crítico."),
       h("p", {}, "Activos: ", catalog.threatContext.assets.join(", ")),
       h("p", {}, "Fronteras: ", catalog.threatContext.boundaries.join(", ")),
-      table(["Amenaza", "Estado", "Probabilidad", "Impacto", "Banda", "Residual"], catalog.threats.map(function (item) {
+      h("p", { class: cardClass }, "Cumplimiento se evalúa sobre todo el catálogo de la PoC, no solo sobre los casos obligatorios del concurso. Una amenaza con controles probados pero residual, ruta nueva, colector o evidencia pendiente queda PARCIAL."),
+      table(["Amenaza", "Estado de cumplimiento", "Estado declarado", "Pruebas", "Evidencias", "Probabilidad", "Impacto", "Banda", "Qué falta"], catalog.threats.map(function (item) {
         const score = scoreOf(item.id);
-        return [link("#/ficha/" + item.id, item.id + " " + item.name), item.estado, score.probability + ". " + score.probabilityReason, score.impact + ". " + score.impactReason, score.band, item.residual];
+        return [link("#/ficha/" + item.id, item.id + " " + item.name), pill(score.coverageStatus), item.estado,
+          (item.testIds || threatTests[item.id] || []).join(", ") || "SIN PRUEBA", (item.evidenceIds || []).join(", ") || "SIN EVIDENCIA",
+          score.probability + ". " + score.probabilityReason, score.impact + ". " + score.impactReason, score.band, score.gap];
       }))
     ];
   }
@@ -901,15 +918,32 @@
   }
 
   function apis() {
+    const apiTests = {
+      "API-UI": ["SEC-026"], "API-PERFIL": ["SEC-016"], "API-MODELO-PERMISOS": ["SEC-016"],
+      "API-MODELO-CAUSAS": ["SEC-002", "SEC-003", "SEC-004", "SEC-005"], "API-MODELO-ALTA": ["SEC-036"],
+      "API-MODELO-MODIFICAR": ["SEC-013"], "API-MODELO-DOCUMENTOS": ["SEC-017"],
+      "API-MODELO-DESCARGA": ["SEC-006", "SEC-017", "SEC-024"], "API-MODELO-RESERVA": ["SEC-003", "SEC-004"],
+      "API-MODELO-LEVANTAR": ["SEC-029"], "API-MODELO-AUTORIZAR": ["SEC-008", "SEC-011", "SEC-012"],
+      "API-MODELO-REVOCAR": ["SEC-010", "SEC-031"], "API-MODELO-SIMULAR": ["SEC-020"],
+      "API-MODELO-REGLAS": ["SEC-022"], "API-MODELO-ROL": ["SEC-007", "SEC-029"],
+      "API-MODELO-ROL-CIERRE": ["SEC-029"], "API-MODELO-USUARIO": ["SEC-007"],
+      "API-MODELO-USUARIO-BAJA": ["SEC-013"], "API-MODELO-CATALOGO-PERMISOS": ["SEC-007"],
+      "API-MODELO-ROL-DEFINICION": ["SEC-007"], "API-MODELO-PERMISO": ["SEC-007", "SEC-015"]
+    };
+    const testsFor = function (item) { return item.testIds.length ? item.testIds : (apiTests[item.id] || []); };
     const gaps = catalog.endpoints.filter(function (item) {
-      return !item.testIds.length || item.gaps.length;
+      return !testsFor(item).length || item.gaps.length;
     });
     return [
       h("h2", {}, "Inventario de API"),
-      h("p", {}, "No hay OpenAPI en el árbol. El inventario es el documento manual, contrastado de forma puntual con anotaciones. Este portal no ejecuta las API."),
-      h("p", {}, "Rutas con hueco de prueba o de evidencia citada: ", String(gaps.length), " de ", String(catalog.endpoints.length), "."),
+      h("p", {}, "El contrato OpenAPI, el runtime y el inventario reportan 47 rutas coincidentes sin errores en la corrida del 2026-12-17. Este portal no ejecuta las API ni convierte ese contraste en autorización verificada."),
+      h("div", { class: "grid gap-3 md:grid-cols-3 mb-4" },
+        metric("Rutas inventariadas", String(catalog.endpoints.length)),
+        metric("Con prueba asociada", String(catalog.endpoints.filter(function (item) { return testsFor(item).length > 0; }).length)),
+        metric("Con hueco declarado", String(gaps.length))),
+      h("p", {}, "Rutas con hueco de prueba o de evidencia citada: ", String(gaps.length), " de ", String(catalog.endpoints.length), ". Cada hueco queda visible hasta asociar una prueba real."),
       table(["Ruta", "Auth", "Pruebas", "Huecos"], catalog.endpoints.map(function (item) {
-        return [item.method + " " + item.path, item.auth, item.testIds.join(", ") || "sin prueba", item.gaps.join(" ") || "sin hueco declarado"];
+        return [item.method + " " + item.path, item.auth, testsFor(item).join(", ") || "sin prueba", item.gaps.join(" ") || "sin hueco declarado"];
       }))
     ];
   }
@@ -1068,9 +1102,16 @@
   }
 
   function evidenceView() {
+    const executed = catalog.evidence.filter(function (item) { return item.provenance === "ejecutado"; });
+    const current = catalog.evidence.filter(function (item) { return item.vigencia === "CORTE_ACTUAL" || item.vigencia === "CORTE_ACTUAL_PARCIAL"; });
+    const pending = catalog.evidence.filter(function (item) { return item.vigencia === "NO_CALCULABLE" || item.provenance === "declarado"; });
     return [
       h("h2", {}, "Evidencias"),
-      h("p", {}, "La vigencia frente al árbol actual es NO_CALCULABLE porque no hay commit. El hash de un informe no demuestra, por sí solo, que el resultado siga vigente."),
+      h("div", { class: "grid gap-3 md:grid-cols-3 mb-4" },
+        metric("Evidencias ejecutadas", String(executed.length)),
+        metric("Del corte actual", String(current.length)),
+        metric("Pendientes o declaradas", String(pending.length))),
+      h("p", {}, "KPI de evidencia: ejecutada no equivale a aprobada. La vigencia frente al árbol actual sigue condicionada por hash, fecha, entorno y aceptación humana."),
       table(["Evidencia", "Hora UTC-3", "Resultado", "Vigencia", "Ruta"], catalog.evidence.map(function (item) {
         return [link("#/ficha/" + item.id, item.id), hora(item.executedAt), item.result, item.vigencia, item.path];
       }))
@@ -1177,7 +1218,7 @@
       S07: ["Abrir Auditoría y mostrar pesquisa restringida.", "El evento crítico debe persistir antes de liberar contenido reservado.", "#/auditoria"],
       S08: ["Abrir el recorrido de demostración en Casos de uso.", "Cada ficha muestra objetivo, flujo y criterio. El cierre lista UC-08 a UC-19.", "#/casos?modo=presentacion"],
       S09: ["Abrir Evidencias y una ficha vinculada.", "La evidencia necesita comando, fecha, entorno, versión y alcance.", "#/evidencias"],
-      S10: ["Abrir Rendimiento y mostrar G7.", "El alcance publicado es 1 y 10 sesiones. El cifrado local tiene p95; no es la medición del pool.", "#/rendimiento"],
+      S10: ["Abrir Rendimiento y mostrar G7.", "G7 cubre 1 y 10 sesiones; hay capacidad pública a 25/50, pero la ruta reservada falló con 503. El cifrado local tiene p95 propio; no es la medición del pool.", "#/rendimiento"],
       S11: ["Abrir Madurez y una dimensión crítica.", "Las acciones sugeridas no elevan el nivel sin prueba ejecutada.", "#/madurez"],
       S12: ["Abrir Riesgos y revisar bloqueos abiertos.", "No ocultar fallos por ausencia de ejecución ni convertir un gate no evaluado en aprobación.", "#/amenazas"],
       S13: ["Abrir Pilares o Suministro.", "IdP, KMS, G5 ampliado, CI/CD, SBOM verificable y mediciones faltantes son evolución.", "#/suministro"],

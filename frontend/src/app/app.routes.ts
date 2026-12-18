@@ -10,6 +10,7 @@ export const routes: Routes = [
   { path: 'levantar', loadComponent: () => import('./features/documento/verificacion.page').then((m) => m.VerificacionPage) },
   { path: 'documentos', loadComponent: () => import('./features/documento/descarga.page').then((m) => m.DescargaPage) },
   { path: 'descargar', loadComponent: () => import('./features/documento/documento-contenido.page').then((m) => m.DocumentoContenidoPage) },
+  { path: 'visualizar', loadComponent: () => import('./features/documento/visualizar.page').then((m) => m.VisualizarPage) },
   { path: 'autorizar', loadComponent: () => import('./features/delegacion/delegacion.page').then((m) => m.DelegacionPage) },
   { path: 'revocar', loadComponent: () => import('./features/delegacion/revocacion.page').then((m) => m.RevocacionPage) },
   { path: 'simular', loadComponent: () => import('./features/delegacion/simulacion.page').then((m) => m.SimulacionPage) },

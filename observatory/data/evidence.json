@@ -11,7 +11,9 @@
     "environment": "Windows, repositorio PoC, sin Oracle ni OpenBao",
     "toolVersion": "Java 25.0.5.1, Maven 3.9.16",
     "owner": "equipo de la PoC",
-    "controlIds": ["T08"],
+    "controlIds": [
+      "T08"
+    ],
     "sha256": null,
     "validation": "percentiles_locales_aes_gcm",
     "vigencia": "MEDICION_LOCAL",
@@ -30,7 +32,10 @@
     "environment": "Windows + Cursor terminal + Docker Compose aislado",
     "toolVersion": "Oracle 19c, Spring Boot 4.0.10, Docker Compose",
     "owner": "equipo de la PoC",
-    "controlIds": ["T05", "T08"],
+    "controlIds": [
+      "T05",
+      "T08"
+    ],
     "sha256": null,
     "validation": "docker_oracle_read_and_anonymous_negative",
     "vigencia": "PENDIENTE_E2E_AUTENTICADO",
@@ -49,7 +54,10 @@
     "environment": "Windows x64, sandbox restringido",
     "toolVersion": "PowerShell 7.4",
     "owner": "equipo de la PoC",
-    "controlIds": ["T05", "T08"],
+    "controlIds": [
+      "T05",
+      "T08"
+    ],
     "sha256": null,
     "validation": "conectividad_no_disponible",
     "vigencia": "NO_APLICA",
@@ -68,7 +76,9 @@
     "environment": "Windows x64, sandbox restringido, perfil oracle",
     "toolVersion": "Java 25.0.5.1+2, Maven 3.9.16, Spring Boot 4.0.10",
     "owner": "equipo de la PoC",
-    "controlIds": ["T05"],
+    "controlIds": [
+      "T05"
+    ],
     "sha256": null,
     "validation": "salida_maven_1_bloqueo_loopback",
     "vigencia": "NO_APLICA",
@@ -87,7 +97,9 @@
     "environment": "Windows x64, Temurin 25.0.5.1, Maven 3.10.3",
     "toolVersion": "Surefire 3.5.6",
     "owner": "equipo de la PoC",
-    "controlIds": ["T05"],
+    "controlIds": [
+      "T05"
+    ],
     "sha256": null,
     "validation": "surefire_modelo_casos_401",
     "vigencia": "NO_APLICA",
@@ -106,7 +118,9 @@
     "environment": "Windows 11 x64 y Docker Desktop linux/amd64",
     "toolVersion": "Maven 3.10.3, Semgrep 1.188.0, Gitleaks 8.30.1 y Trivy 0.77.0",
     "owner": "equipo de la PoC",
-    "controlIds": ["T11"],
+    "controlIds": [
+      "T11"
+    ],
     "sha256": "648bb9461e8947a009259ca4678cb5374625d93785bf01318a24eb39a2c803ed",
     "validation": "gate_local_ejecutado_salida_0_y_casos_negativos",
     "vigencia": "NO_CALCULABLE",
@@ -125,7 +139,9 @@
     "environment": "Windows 11 x64, Docker Desktop Linux amd64 y PDB Oracle 19c sintético",
     "toolVersion": "Maven 3.10.3, Semgrep 1.188.0 y Gitleaks 8.30.1",
     "owner": "equipo de la PoC",
-    "controlIds": ["T11"],
+    "controlIds": [
+      "T11"
+    ],
     "sha256": "648bb9461e8947a009259ca4678cb5374625d93785bf01318a24eb39a2c803ed",
     "validation": "gate_local_ejecutado_salida_1_por_jetty",
     "vigencia": "NO_CALCULABLE",
@@ -144,7 +160,9 @@
     "environment": "Spring y H2 en Windows, Oracle 19c en Linux Docker y PowerShell aislado",
     "toolVersion": "Temurin 21.0.13.1+2, Maven 3.10.3 y PowerShell 7.7.0",
     "owner": "equipo de la PoC",
-    "controlIds": ["T10"],
+    "controlIds": [
+      "T10"
+    ],
     "sha256": null,
     "validation": "salida_maven_0_y_capturas_sin_marcadores",
     "vigencia": "NO_CALCULABLE",
@@ -163,7 +181,12 @@
     "environment": "Build en Windows 11 x64. Runtime Linux amd64, PDB Oracle 19c y TLS local.",
     "toolVersion": "Node.js 24.24.0, Temurin 21.0.13.1+2, Maven 3.10.3 y Compose v5.5.0",
     "owner": "equipo de la PoC",
-    "controlIds": ["T01", "T02", "T04", "T11"],
+    "controlIds": [
+      "T01",
+      "T02",
+      "T04",
+      "T11"
+    ],
     "sha256": "3aa57c2c953804f629abd6471ae7cc3a559a5f460cfadb13734efe3c798b332b",
     "validation": "dos_builds_limpios_y_uc01_oracle_https",
     "vigencia": "NO_CALCULABLE",
@@ -182,7 +205,9 @@
     "environment": "Windows x64, Tomcat 11.0.27 y H2 de alcance test",
     "toolVersion": "Temurin 21.0.13.1+2 y Maven 3.10.3",
     "owner": "equipo de la PoC",
-    "controlIds": ["T02"],
+    "controlIds": [
+      "T02"
+    ],
     "sha256": null,
     "validation": "salida_maven_0_y_revision_asvs",
     "vigencia": "NO_CALCULABLE",
@@ -201,7 +226,11 @@
     "environment": "Windows 11 x64, H2 2.4.240, Tomcat HTTPS en loopback",
     "toolVersion": "PowerShell 7.7.0, Node.js 24.24.0, Temurin 21.0.13.1+2 y Maven 3.10.3",
     "owner": "equipo de la PoC",
-    "controlIds": ["T01", "T04", "T11"],
+    "controlIds": [
+      "T01",
+      "T04",
+      "T11"
+    ],
     "sha256": "559d53b44cef9950b2e6adaf91e78f211ce5e4e0416ea685b9068ae05bc0a893",
     "validation": "dos_builds_limpios_y_arranque_https",
     "vigencia": "NO_CALCULABLE",
@@ -658,22 +687,23 @@
   },
   {
     "id": "EV-API",
-    "type": "inventario",
-    "tool": "documento",
-    "command": null,
-    "path": "docs/api/INVENTARIO.md",
-    "result": "Inventario HTTP manual. No hay OpenAPI en el árbol.",
-    "executedAt": null,
-    "revision": null,
-    "environment": null,
-    "toolVersion": null,
+    "type": "contrato_api",
+    "tool": "PowerShell, RequestMappingHandlerMapping y OpenAPI 3.0.3",
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/verify-api-contract.ps1",
+    "path": "evidence/api-security/contract-report.json",
+    "result": "47 rutas en OpenAPI, runtime y contrato aprobado; 0 errores, 0 advertencias, 0 pendientes y 0 bloqueos. Esto no sustituye pruebas de autorización E2E.",
+    "executedAt": "2026-12-17T15:17:38Z",
+    "revision": "39addf5 con cambios locales; el reporte identifica gitHead y estado del árbol",
+    "environment": "Windows 10.0.26300, Spring Boot 4.0.10, Java 25.0.5.1",
+    "toolVersion": "Maven 3.10.3",
     "owner": null,
     "controlIds": [
-      "T04"
+      "T04",
+      "T11"
     ],
     "sha256": null,
-    "validation": "documento",
-    "vigencia": "NO_CALCULABLE",
+    "validation": "openapi_runtime_approved_contract_47_of_47",
+    "vigencia": "CORTE_ACTUAL_CON_AUTORIZACION_E2E_PENDIENTE",
     "provenance": "extraido",
     "source": "docs/api/INVENTARIO.md"
   },
@@ -790,7 +820,9 @@
     "environment": "Docker Desktop Linux amd64 y GitHub Actions",
     "toolVersion": "Maven 3.10.3",
     "owner": null,
-    "controlIds": ["T10"],
+    "controlIds": [
+      "T10"
+    ],
     "sha256": "eec3b4755e0572aa8db5783264d59cfedd5f68f0e588a9b8b3ce1a1150a3b22a",
     "validation": "salida_maven_0",
     "vigencia": "NO_CALCULABLE",
@@ -809,7 +841,9 @@
     "environment": "Windows y Docker Desktop, contenedor sin red",
     "toolVersion": "8.30.1",
     "owner": null,
-    "controlIds": ["T11"],
+    "controlIds": [
+      "T11"
+    ],
     "sha256": null,
     "validation": "salida_gitleaks_0",
     "vigencia": "NO_CALCULABLE",
@@ -828,7 +862,9 @@
     "environment": null,
     "toolVersion": null,
     "owner": null,
-    "controlIds": ["T11"],
+    "controlIds": [
+      "T11"
+    ],
     "sha256": null,
     "validation": "documento",
     "vigencia": "NO_CALCULABLE",
@@ -872,7 +908,16 @@
     "environment": "Windows 11 x64, Temurin 21.0.13.1, Maven 3.10.3, perfil h2",
     "toolVersion": "Spring Boot 4.0.10, Tomcat 11.0.27, ASVS 5.0.0",
     "owner": "equipo de la PoC",
-    "controlIds": ["T01", "T02", "T03", "T04", "T05", "T06", "T09", "T10"],
+    "controlIds": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T09",
+      "T10"
+    ],
     "sha256": null,
     "validation": "salida_maven_0",
     "vigencia": "NO_CALCULABLE",
@@ -891,12 +936,39 @@
     "environment": "Windows x64, Temurin 21.0.13.1, Maven 3.10.3, H2 2.4",
     "toolVersion": "Spring Boot 4.0.10, Node 24.24.0",
     "owner": "equipo de la PoC",
-    "controlIds": ["T04", "T05"],
+    "controlIds": [
+      "T04",
+      "T05"
+    ],
     "sha256": null,
     "validation": "salida_maven_0_en_la_repeticion",
     "vigencia": "NO_CALCULABLE",
     "provenance": "declarado",
     "source": "evidence/uc-08/SEC-036-037.md"
+  },
+  {
+    "id": "EV-PDF-ACL-20261218",
+    "type": "e2e_autorizacion",
+    "tool": "PowerShell, Docker, Oracle y navegador Chromium",
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/e2e-documento-pdf.ps1; prueba visual con lector-civil",
+    "path": "evidence/authorization/document-pdf-e2e/resultado.json",
+    "result": "Oracle aislado: lector-civil carga 201, lista 200, descarga 200 y visualiza 200; auditor-demo recibe 403 y cuerpo vacío en las cuatro operaciones. La repetición visual manual con auditor-demo respondió 403 y no construyó object ni iframe. El visor autorizado usa blob local y no expone PDF crudo.",
+    "executedAt": "2026-12-18T01:13:01Z",
+    "revision": "árbol local con imagen unijud-poc:local y unijud-frontend:local reconstruidas",
+    "environment": "Docker Desktop, Spring Boot, Angular, Oracle aislado, HTTPS loopback",
+    "toolVersion": "PowerShell, Docker Compose, Chromium",
+    "owner": "equipo de la PoC",
+    "controlIds": [
+      "T04",
+      "T05",
+      "T07",
+      "T10"
+    ],
+    "sha256": null,
+    "validation": "cuatro_operaciones_autorizadas_y_denegadas_con_cuerpo_vacio",
+    "vigencia": "CORTE_ACTUAL",
+    "provenance": "extraido",
+    "source": "evidence/authorization/document-pdf-e2e/README.md"
   },
   {
     "id": "EV-ARQUETIPOS",
@@ -910,11 +982,56 @@
     "environment": "Windows x64, Temurin 25.0.5.1, Maven 3.10.3, perfil h2",
     "toolVersion": "Spring Boot 4.0.10, Node 24.24.0, Angular 22.3.0",
     "owner": "equipo de la PoC",
-    "controlIds": ["T11"],
+    "controlIds": [
+      "T11"
+    ],
     "sha256": "e7c060d27e6e4f671bbd756b2b67e7a7979aebbf2b78b176ecf761fff9f9985e",
     "validation": "salida_maven_0_y_build_angular_0",
     "vigencia": "NO_CALCULABLE",
     "provenance": "declarado",
     "source": "evidence/discovery/ARQUETIPOS-2026-12-14.md"
+  },
+  {
+    "id": "EV-ORACLE-CURRENT-CUT-20261218",
+    "type": "inventario_y_prueba",
+    "tool": "Docker, sqlplus y Maven Surefire",
+    "command": "scripts/data-governance/oracle-inventory.sql; docker build --network host ... --build-arg RUN_ORACLE_TESTS=1 -t unijud-poc:verify -f docker/image/Dockerfile .",
+    "path": "evidence/database/ORACLE-CURRENT-CUT-2026-12-18.md",
+    "result": "CONTRATO API ACTUALIZADO: runtime y OpenAPI tienen 35 rutas; inventario aprobado sincronizado a 35. Se retiraron las rutas antiguas y se agregaron visualización y carga PDF. La última ejecución reportó solo dos hallazgos de BFLA en esas rutas, corregidos en el inventario con evidencia E2E PDF.",
+    "executedAt": "2026-12-18T01:59:43Z",
+    "revision": "árbol local con cambios sin commit",
+    "environment": "Docker Desktop, Oracle 19c aislado, esquema UNIJUD_APP, imagen unijud-poc:verify",
+    "toolVersion": "Java 25.0.5.1, Spring Boot 4.0.10, Maven Surefire 3.5.6",
+    "owner": "equipo de la PoC",
+    "controlIds": [
+      "T05",
+      "T08",
+      "T10",
+      "T11"
+    ],
+    "sha256": null,
+    "validation": "inventario_oracle_cifrado_directo_y_suite_oracle",
+    "vigencia": "CORTE_ACTUAL_PARCIAL",
+    "provenance": "extraido",
+    "source": "evidence/database/ORACLE-CURRENT-CUT-2026-12-18.md"
+  },
+  {
+    "id": "EV-AUDIT-CLOSURE-20261218",
+    "type": "e2e_auditoria_oracle",
+    "tool": "Docker, Maven, Oracle 19c",
+    "command": "docker build --build-arg RUN_ORACLE_TESTS=1 --build-arg POC_TEST_ORACLE_HOST=host.docker.internal -f docker/image/Dockerfile -t unijud-poc:audit-e2e-final .",
+    "path": "evidence/audit/AUDIT-CLOSURE-2026-12-18.md",
+    "result": "Matriz E2E por evento publicada. 71 tests ejecutados, 0 fallos, 0 errores, 1 omitido. Verificados evento persistido con contexto, denegación anónima y rollback de grant con fallo forzado. Eventos excepcionales e históricos permanecen parciales o pendientes.",
+    "executedAt": "2026-12-18T04:09:00Z",
+    "revision": "árbol local con cambios sin commit",
+    "environment": "Docker Desktop, Oracle 19c aislado, esquema UNIJUD_APP",
+    "toolVersion": "Java 25.0.5.1, Spring Boot 4.0.10, Maven Surefire 3.5.6",
+    "owner": "equipo de la PoC",
+    "controlIds": ["T08", "T10"],
+    "sha256": null,
+    "validation": "suite_oracle_e2e_auditoria_y_flyway_v10_runtime",
+    "vigencia": "CORTE_ACTUAL_PARCIAL",
+    "provenance": "extraido",
+    "source": "evidence/audit/AUDIT-E2E-MATRIX-2026-12-18.md"
   }
 ]

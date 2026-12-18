@@ -8,4 +8,10 @@
 !backend/pom.xml
 !backend/src/
 !backend/src/**
+!docs/
+!docs/api/
+!docs/api/endpoints.approved.json
+!evidence/
+!evidence/api-security/
+!evidence/api-security/**
 !docker/image/entrypoint.sh

@@ -1,30 +1,30 @@
 {
   "meta": {
     "kind": "instantanea",
-    "generatedAt": "2026-12-16T13:01:19.906Z",
-    "fingerprint": "d2e4b0310ed0153435bb74acbaf653a859642c4d5f7aa17533a8811a16f3fe20",
-    "revision": "aafc199",
+    "generatedAt": "2026-12-18T01:29:47.473Z",
+    "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
+    "revision": "c4ebf8b",
     "oracleConsulted": false,
     "note": "Instantánea publicada. No es una consulta en tiempo real a Oracle."
   },
   "indicators": {
     "tables": 43,
-    "columns": 338,
+    "columns": 340,
     "domains": 7,
     "physicalRelations": 90,
     "logicalRelations": 0,
     "integrityConstraints": 216,
     "syntheticRows": 172,
     "documentationCoverage": 100,
-    "columnDocumentationCoverage": 0,
+    "columnDocumentationCoverage": 0.6,
     "syntheticCoverage": 39.5,
     "testCoverage": 0,
     "sync": "SINCRONIZADO",
-    "schemaRevision": "2026-12-15T16:14:45.417Z",
-    "lastVerification": null,
-    "fingerprint": "d2e4b0310ed0153435bb74acbaf653a859642c4d5f7aa17533a8811a16f3fe20",
+    "schemaRevision": "2026-12-16T19:53:20.023Z",
+    "lastVerification": "2026-12-18T01:29:47.397Z",
+    "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
     "deployedFingerprint": null,
-    "publishedFingerprint": "d2e4b0310ed0153435bb74acbaf653a859642c4d5f7aa17533a8811a16f3fe20",
+    "publishedFingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
     "maturity": {
       "level": 2,
       "name": "Inventariado",
@@ -9638,6 +9638,40 @@
       "structuralProvenance": "extraido"
     },
     {
+      "table": "usuario",
+      "column": "clave_hash",
+      "type": "VARCHAR2",
+      "length": 500,
+      "precision": null,
+      "scale": null,
+      "nullable": true,
+      "defaultValue": null,
+      "keys": [],
+      "description": "Representación derivada de la clave sintética de ingreso; nunca se entrega a la API ni se usa como secreto reversible.",
+      "descriptionProvenance": "declarado",
+      "sensitivity": "RESERVADO",
+      "encryption": null,
+      "example": null,
+      "structuralProvenance": "extraido"
+    },
+    {
+      "table": "usuario",
+      "column": "semilla_totp",
+      "type": "VARCHAR2",
+      "length": 128,
+      "precision": null,
+      "scale": null,
+      "nullable": true,
+      "defaultValue": null,
+      "keys": [],
+      "description": "Semilla sintética para generar el segundo factor de la cuenta de prueba; no se expone fuera del proceso de autenticación.",
+      "descriptionProvenance": "declarado",
+      "sensitivity": "RESERVADO",
+      "encryption": null,
+      "example": null,
+      "structuralProvenance": "extraido"
+    },
+    {
       "table": "usuario_rol",
       "column": "id_usuario_rol",
       "type": "RAW",
@@ -11518,6 +11552,26 @@
         {
           "kind": "tabla_creada",
           "table": "usuario"
+        }
+      ]
+    },
+    {
+      "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
+      "previousFingerprint": "d2e4b0310ed0153435bb74acbaf653a859642c4d5f7aa17533a8811a16f3fe20",
+      "recordedAt": "2026-12-17T23:44:32.323Z",
+      "revision": "c4ebf8b",
+      "author": null,
+      "justification": "Diferencia estructural entre el modelo publicado y el DDL versionado.",
+      "events": [
+        {
+          "kind": "columna_agregada",
+          "table": "usuario",
+          "column": "clave_hash"
+        },
+        {
+          "kind": "columna_agregada",
+          "table": "usuario",
+          "column": "semilla_totp"
         }
       ]
     }

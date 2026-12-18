@@ -50,14 +50,14 @@
       {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-AUDIT-P95"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
-    {"id": "DIM-API", "name": "Seguridad de APIs", "critical": true, "pillarId": "H", "target": 3, "limitation": "Inventario, SEC-015 y SEC-016 están verificados. No hay OpenAPI generado.", "rules": [
+    {"id": "DIM-API", "name": "Seguridad de APIs", "critical": true, "pillarId": "H", "target": 3, "limitation": "El contrato OpenAPI/runtime/inventario reportó 47/47 rutas sin errores el 2026-12-17. La autorización E2E del árbol actual y la cobertura negativa parametrizada siguen pendientes.", "rules": [
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-API"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-SPRING"]},
       {"level": 3, "kind": "testsVerified", "ids": ["SEC-001", "SEC-003", "SEC-015", "SEC-016", "SEC-028"]},
       {"level": 4, "kind": "measurementPresent", "ids": ["MEAS-PUBLIC-P95"]},
       {"level": 5, "kind": "humanAcceptance"}
     ]},
-    {"id": "DIM-PERF", "name": "Rendimiento y resiliencia", "critical": false, "pillarId": "I", "target": 4, "limitation": "El cierre publicado cubre 1 y 10 sesiones. 25 y 50 no se midieron.", "rules": [
+    {"id": "DIM-PERF", "name": "Rendimiento y resiliencia", "critical": false, "pillarId": "I", "target": 4, "limitation": "G7 está cerrado históricamente para 1 y 10 sesiones. Existe una ampliación de consulta pública a 25 y 50, pero la ruta reservada falló al crear el grant y no se midió; CPU y memoria siguen sin agregado oficial.", "rules": [
       {"level": 1, "kind": "evidencePresent", "ids": ["EV-PLAN"]},
       {"level": 2, "kind": "componentsImplemented", "ids": ["CMP-SPRING"]},
       {"level": 3, "kind": "testsVerified", "ids": ["SEC-024", "SEC-035"]},

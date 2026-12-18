@@ -13,31 +13,13 @@ load_secrets() {
     done
 }
 
-if [ "${1:-}" = --provision-audit ]; then
-    load_secrets POC_AUDIT_DB_OWNER_PASSWORD POC_AUDIT_DB_WRITER_PASSWORD POC_AUDIT_DB_READER_PASSWORD
-    if [ -n "${POC_AUDIT_JDBC_URL:-}" ]; then
-        java -jar /app/app.jar --provision-audit
-        exit 0
-    fi
-    if [ -f "$POC_AUDIT_DB_PATH.initialized" ]; then
-        if [ ! -f "$POC_AUDIT_DB_PATH.mv.db" ]; then
-            printf 'Falta el archivo de una bitácora ya inicializada. Restaura el volumen antes de iniciar.\n' >&2
-            exit 1
-        fi
-        exit 0
-    fi
-    java -jar /app/app.jar --provision-audit
-    touch "$POC_AUDIT_DB_PATH.initialized"
-    exit 0
-fi
-
 load_secrets POC_LOGIN_PASSWORD POC_RESERVED_CIVIL_PASSWORD POC_RESERVED_LABOR_PASSWORD \
     POC_AUDITOR_PASSWORD POC_ADMIN_PASSWORD POC_SOPORTE_PASSWORD \
     POC_SEGURIDAD_PASSWORD POC_TRIBUNAL_PASSWORD POC_INGRESADOR_PASSWORD POC_TRAMITADOR_PASSWORD \
     POC_LOGIN_TOTP_SECRET POC_RESERVED_CIVIL_TOTP_SECRET POC_RESERVED_LABOR_TOTP_SECRET \
     POC_AUDITOR_TOTP_SECRET POC_ADMIN_TOTP_SECRET POC_SOPORTE_TOTP_SECRET \
     POC_SEGURIDAD_TOTP_SECRET POC_TRIBUNAL_TOTP_SECRET POC_INGRESADOR_TOTP_SECRET POC_TRAMITADOR_TOTP_SECRET \
-    POC_AUDIT_DB_WRITER_PASSWORD POC_AUDIT_DB_READER_PASSWORD ORACLE_JUDICIAL_PASSWORD POC_KEK_V1
+    ORACLE_JUDICIAL_PASSWORD POC_KEK_V1
 
 export SPRING_DATASOURCE_PASSWORD="$ORACLE_JUDICIAL_PASSWORD"
 

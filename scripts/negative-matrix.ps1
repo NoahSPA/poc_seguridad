@@ -105,10 +105,10 @@ $rutas = @(
     @{ Id = 'posesion'; Method = 'POST'; Path = '/api/v1/posesion/desafio?rit=C-310-2026&operacion=RESERVADO'; Actor = $consulta; Esperado = 403 }
     @{ Id = 'verificacion'; Method = 'GET'; Path = '/api/v1/causas/reservadas/contenido/verificacion?rit=C-310-2026'; Actor = $labor; Esperado = 403 }
     @{ Id = 'contenido'; Method = 'GET'; Path = '/api/v1/causas/reservadas/contenido?rit=C-310-2026'; Actor = $labor; Esperado = 403 }
-    @{ Id = 'simulacion'; Method = 'GET'; Path = '/api/v1/simulacion?rit=C-310-2026'; Actor = $consulta; Esperado = 503 }
+    @{ Id = 'simulacion'; Method = 'GET'; Path = '/api/v1/simulacion?rit=C-310-2026'; Actor = $consulta; Esperado = 403 }
     @{ Id = 'excepcional'; Method = 'GET'; Path = '/api/v1/simulacion/excepcional/contenido?rit=C-310-2026'; Actor = $consulta; Esperado = 403 }
     @{ Id = 'grant-excepcional'; Method = 'POST'; Path = '/api/v1/simulacion/grants'; Body = $excepcional; Actor = $consulta; Esperado = 403 }
-    @{ Id = 'revocar-delegacion'; Method = 'POST'; Path = '/api/v1/delegaciones/00000000-0000-0000-0000-000000000001/revocacion'; Actor = $consulta; Esperado = 503 }
+    @{ Id = 'revocar-delegacion'; Method = 'POST'; Path = '/api/v1/delegaciones/00000000-0000-0000-0000-000000000001/revocacion'; Actor = $consulta; Esperado = 403 }
     @{ Id = 'transit-lectura'; Method = 'GET'; Path = '/api/v1/causas/reservadas/version-documental?rit=C-310-2026'; Actor = $labor; Esperado = 403 }
     @{ Id = 'transit-escritura'; Method = 'POST'; Path = '/api/v1/causas/reservadas/version-documental?rit=C-310-2026'; Body = 'x'; Type = 'application/octet-stream'; Actor = $labor; Esperado = 403 }
     @{ Id = 'perfil'; Method = 'GET'; Path = '/api/v1/perfil'; Actor = $null; Esperado = 401 }
@@ -160,7 +160,7 @@ if ($alta.Status -eq 201) {
     $sql = Join-Path $dir 'expira.sql'
     [System.IO.File]::WriteAllText($sql, "UPDATE delegacion_causa SET expira = inicio + INTERVAL '1' SECOND WHERE beneficiario = 'consulta-demo' AND rit = 'C-310-2026';`nCOMMIT;`nEXIT`n")
     docker cp $sql unijud-oracle:/tmp/expira.sql | Out-Null
-    docker exec unijud-oracle bash -lc 'sqlplus -L -s "audit_writer/$(cat /opt/unijud/secrets/bd/POC_AUDIT_DB_WRITER_PASSWORD)@//localhost:1521/UNIJUDPDB" @/tmp/expira.sql' | Out-Null
+    docker exec unijud-oracle bash -lc 'sqlplus -L -s "UNIJUD_APP/$(cat /opt/unijud/secrets/bd/ORACLE_JUDICIAL_PASSWORD)@//localhost:1521/UNIJUDPDB" @/tmp/expira.sql' | Out-Null
     Start-Sleep -Seconds 2
     $expirado = Invoke-Api GET '/api/v1/causas/reservadas?rit=C-310-2026' $consulta
     Add-Row 'grant-expirado' '403' 403 $expirado

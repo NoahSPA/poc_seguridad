@@ -3,7 +3,7 @@ name: unijud-poc
 # Dos contenedores del arranque completo:
 #   unijud-oracle      base Oracle 19c
 #   unijud-app         pantalla y API, mismo origen HTTPS
-# La bitácora del modelo 1.0 ya vive en AUDIT_OWNER (02-audit-owner.sql).
+# La bitácora del modelo 1.0 vive en UNIJUD_APP; la segregación productiva de cuentas queda fuera de esta PoC.
 
 x-runtime: &runtime
   image: unijud-poc:local
@@ -31,7 +31,6 @@ services:
       - '127.0.0.1:${UNIJUD_PORT:-8443}:8443'
     volumes:
       - ../image/entrypoint.sh:/app/entrypoint.sh:ro
-      - ../../backend/target/unijud-poc-0.1.0-SNAPSHOT.jar:/app/app.jar:ro
     networks:
       - database
       - default
@@ -39,12 +38,13 @@ services:
       SPRING_PROFILES_ACTIVE: oracle
       SPRING_DATASOURCE_URL: *oracle-jdbc
       SPRING_DATASOURCE_USERNAME: UNIJUD_APP
-      POC_AUDIT_JDBC_URL: *oracle-jdbc
-      POC_AUDIT_VERIFY_ON_STARTUP: 'true'
       POC_READY_FILE: /tmp/unijud-tls/ready
-      POC_CRYPTO_SEED_FIXTURES: 'true'
+      # Las fixtures de ReservedDocumentStore pertenecen al modelo retirado
+      # documento_reservado; el runtime vigente usa documento_version.
+      POC_CRYPTO_SEED_FIXTURES: 'false'
       POC_CRYPTO_EPHEMERAL_KEK: 'false'
       POC_ACTIVE_KEK_VERSION: V1
+      POC_LOGIN_SYNC_STARTUP_CREDENTIALS: 'true'
       SERVER_ADDRESS: 0.0.0.0
       POC_POSSESSION_CONSULTA_DEMO:
       POC_POSSESSION_LECTOR_CIVIL: ${POC_POSSESSION_LECTOR_CIVIL:-}
@@ -73,8 +73,6 @@ services:
       - POC_TRAMITADOR_TOTP_SECRET
       - ORACLE_JUDICIAL_PASSWORD
       - POC_KEK_V1
-      - POC_AUDIT_DB_WRITER_PASSWORD
-      - POC_AUDIT_DB_READER_PASSWORD
     healthcheck:
       test:
         - CMD-SHELL
@@ -167,10 +165,6 @@ secrets:
     file: ../../.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD
   POC_KEK_V1:
     file: ../../.poc/docker-secrets/crypto/POC_KEK_V1
-  POC_AUDIT_DB_WRITER_PASSWORD:
-    file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_WRITER_PASSWORD
-  POC_AUDIT_DB_READER_PASSWORD:
-    file: ../../.poc/docker-secrets/bd/POC_AUDIT_DB_READER_PASSWORD
 
 volumes:
   oracle_data:

@@ -21,6 +21,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.core.env.Environment;
 
 @Service
 public class AuditTrail {
@@ -28,11 +29,13 @@ public class AuditTrail {
     private final AuditStorage storage;
     private final JdbcClient judicial;
     private final Clock clock;
+    private final Environment environment;
 
-    AuditTrail(JdbcClient judicial, Clock clock, AuditStorage storage) {
+    AuditTrail(JdbcClient judicial, Clock clock, AuditStorage storage, Environment environment) {
         this.judicial = judicial;
         this.clock = clock;
         this.storage = storage;
+        this.environment = environment;
     }
 
     public boolean record(HttpServletRequest request, Authentication authentication, Action action, String resource,
@@ -47,11 +50,12 @@ public class AuditTrail {
      */
     public boolean record(HttpServletRequest request, Authentication authentication, Action action, String resource,
             Outcome outcome, UUID decisionId, String policyVersion, UUID delegationId) {
-        if (!storage.writableConfigured()) {
+        if (!storage.writableConfigured() || Boolean.parseBoolean(environment.getProperty("poc.audit.force-failure", "false"))) {
             return false;
         }
         UUID sessionReference = sessionReference(request);
-        if (sessionReference == null || !(request.getAttribute(RequestCorrelation.REQUEST_ID) instanceof UUID requestId)) {
+        if ((sessionReference == null && action != Action.ACCESS_DENIED)
+                || !(request.getAttribute(RequestCorrelation.REQUEST_ID) instanceof UUID requestId)) {
             return false;
         }
         try {
@@ -61,31 +65,27 @@ public class AuditTrail {
             String motivo = motivo(outcome, policyVersion);
             OffsetDateTime when = clock.instant().atOffset(ZoneOffset.UTC);
             byte[] hash = hash(eventId, requestId, action.name(), storedOutcome, when.toInstant());
-            String table = storage.usesOracle() ? "AUDIT_OWNER.auditoria_seguridad" : "auditoria_seguridad";
-            String insert = storage.usesOracle() ? """
-                            INSERT INTO %s
-                                (id_evento, correlacion, decision_id, actor, id_recurso, accion, resultado, motivo, ocurrido_en, hash_propio)
-                            VALUES (:id,:request,:decision,:actor,:resource,:action,:outcome,:motivo,:time,:hash)
-                            """.formatted(table) : """
+            String insert = """
                             INSERT INTO auditoria_seguridad
-                                (id_evento, correlacion, decision_id, actor, id_recurso, accion, resultado, motivo, ocurrido_en, hash_propio)
-                            SELECT :id, :request, :decision, :actor, :resource, :action, :outcome, :motivo, :time, :hash
-                            WHERE EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.SETTINGS
-                                WHERE SETTING_NAME = 'WRITE_DELAY' AND SETTING_VALUE = '0')
-                              AND NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.SETTINGS
-                                WHERE SETTING_NAME = 'WRITE_DELAY' AND SETTING_VALUE <> '0')
+                                (id_evento, correlacion, decision_id, actor, id_recurso, accion, resultado, motivo,
+                                 ocurrido_en, hash_propio, ip_origen, agente, dispositivo_ref)
+                            VALUES (:id,:request,:decision,:actor,:resource,:action,:outcome,:motivo,
+                                    :time,:hash,:ip,:agent,:device)
                             """;
             return storage.writer().sql(insert)
                     .param("id", databaseId(eventId))
                     .param("request", databaseId(requestId))
                     .param("decision", databaseId(linked))
-                    .param("actor", databaseId(actorId(authentication.getName())))
+                    .param("actor", databaseId(authentication == null ? null : actorId(authentication.getName())))
                     .param("resource", databaseId(resourceId(resource)))
                     .param("action", action.name())
                     .param("outcome", storedOutcome)
                     .param("motivo", motivo)
                     .param("time", when)
                     .param("hash", hash)
+                    .param("ip", safe(request.getRemoteAddr(), 45))
+                    .param("agent", safe(request.getHeader("User-Agent"), 256))
+                    .param("device", safe(request.getHeader("X-Device-Reference"), 128))
                     .update() == 1;
         } catch (DataAccessException unavailable) {
             LOG.warn("No se pudo confirmar el registro de auditoría.");
@@ -121,12 +121,7 @@ public class AuditTrail {
                     """).param("user", username).query(Number.class).single();
             return asignados != null && asignados.longValue() > 0;
         } catch (DataAccessException ausente) {
-            try {
-                return Boolean.TRUE.equals(judicial.sql("SELECT EXISTS (SELECT 1 FROM perfil_auditor WHERE usuario = :user)")
-                        .param("user", username).query(Boolean.class).single());
-            } catch (DataAccessException historico) {
-                return false;
-            }
+            return false;
         }
     }
 
@@ -136,12 +131,10 @@ public class AuditTrail {
      * Observación: un filtro de IP o dispositivo responde vacío porque esas columnas ya no existen. El usuario visible sale del actor cuando el directorio responde.
      */
     public List<Event> search(Filter filter) {
-        if (filter.ip() != null || filter.device() != null) {
-            return List.of();
-        }
-        String table = storage.usesOracle() ? "AUDIT_OWNER.auditoria_seguridad" : "auditoria_seguridad";
+        String table = "auditoria_seguridad";
         StringBuilder sql = new StringBuilder("""
-                SELECT id_evento, ocurrido_en, correlacion, actor, accion, id_recurso, resultado, decision_id, motivo
+                SELECT id_evento, ocurrido_en, correlacion, actor, accion, id_recurso, resultado, decision_id, motivo,
+                       ip_origen, agente, dispositivo_ref
                 FROM %s WHERE 1=1
                 """.formatted(table));
         Map<String, Object> parameters = new LinkedHashMap<>();
@@ -149,6 +142,8 @@ public class AuditTrail {
         addFilter(sql, parameters, "ocurrido_en >= :from", "from", toOffset(filter.from()));
         addFilter(sql, parameters, "ocurrido_en < :until", "until", toOffset(filter.until()));
         addFilter(sql, parameters, "accion = :action", "action", filter.action());
+        addFilter(sql, parameters, "ip_origen = :ip", "ip", safe(filter.ip(), 45));
+        addFilter(sql, parameters, "dispositivo_ref = :device", "device", safe(filter.device(), 128));
         if (filter.outcome() != null) {
             addFilter(sql, parameters, "resultado = :outcome", "outcome", storedOutcome(Outcome.valueOf(filter.outcome())));
         }
@@ -163,7 +158,8 @@ public class AuditTrail {
                             subjectOf(actor), null, row.getString("accion"),
                             resource == null ? null : resource.toString(),
                             visibleOutcome(row.getString("resultado"), motivo), readId(row, "decision_id"),
-                            policyOf(motivo), null, null, null, null);
+                            policyOf(motivo), row.getString("ip_origen"), row.getString("agente"),
+                            row.getString("dispositivo_ref"), null);
                 })
                 .list();
     }
@@ -220,6 +216,12 @@ public class AuditTrail {
         return space < 0 ? null : motivo.substring(space + 1);
     }
 
+    private static String safe(String value, int max) {
+        if (value == null || value.isBlank()) return null;
+        String normalized = value.replaceAll("[\\r\\n\\t]", " ").trim();
+        return normalized.length() <= max ? normalized : normalized.substring(0, max);
+    }
+
     /**
      * Propósito: identificar al actor sin copiar el nombre a la bitácora.
      * Detalle: busca el id del usuario activo en el directorio y, si no está, deriva un UUID del nombre.
@@ -233,7 +235,8 @@ public class AuditTrail {
             return judicial.sql("""
                     SELECT id_usuario FROM usuario
                     WHERE proveedor = 'POC' AND subject = :user AND estado = 'ACTIVO'
-                    """).param("user", username).query(UUID.class).optional().orElse(UUID.nameUUIDFromBytes(username.getBytes()));
+                    """).param("user", username).query(String.class).optional()
+                    .map(UUID::fromString).orElse(UUID.nameUUIDFromBytes(username.getBytes()));
         } catch (DataAccessException ausente) {
             return UUID.nameUUIDFromBytes(username.getBytes());
         }
@@ -250,7 +253,7 @@ public class AuditTrail {
         }
         try {
             return judicial.sql("SELECT subject FROM usuario WHERE id_usuario = :id")
-                    .param("id", actor).query(String.class).optional().orElse(null);
+                    .param("id", actor.toString()).query(String.class).optional().orElse(null);
         } catch (DataAccessException ausente) {
             return null;
         }
@@ -292,10 +295,7 @@ public class AuditTrail {
     }
 
     private Object databaseId(UUID value) {
-        if (value == null) {
-            return null;
-        }
-        return storage.usesOracle() ? uuidBytes(value) : value;
+        return value == null ? null : value.toString();
     }
 
     private static byte[] uuidBytes(UUID value) {
@@ -336,7 +336,17 @@ public class AuditTrail {
         }
     }
 
-    public enum Action { RESERVED_CONTENT_ACCESS, RESERVED_CONTENT_WRITE, AUDIT_QUERY_EXECUTED, GRANT_CREATED, GRANT_REVOKED, EXCEPTIONAL_ACCESS_GRANTED, SIMULATION_ACCESS, PUBLIC_CASE_CREATED, RESERVED_CASE_CREATED }
+    public enum Action {
+        RESERVED_CONTENT_ACCESS, RESERVED_CONTENT_WRITE, AUDIT_QUERY_EXECUTED,
+        GRANT_CREATED, GRANT_REVOKED, EXCEPTIONAL_ACCESS_GRANTED, SIMULATION_ACCESS,
+        PUBLIC_CASE_CREATED, RESERVED_CASE_CREATED,
+        MODEL_CAUSA_CONSULTADA, MODEL_CAUSA_LISTADA, MODEL_CAUSA_CREADA, MODEL_CAUSA_MODIFICADA,
+        MODEL_DOCUMENTO_CREADO, MODEL_DOCUMENTO_LISTADO, MODEL_DOCUMENTO_MODIFICADO,
+        MODEL_RESERVA_CREADA, MODEL_RESERVA_LEVANTADA,
+        MODEL_USUARIO_CREADO, MODEL_USUARIO_CERRADO, MODEL_ROL_ASIGNADO, MODEL_ROL_CERRADO,
+        MODEL_ROL_CREADO, MODEL_PERMISO_ASIGNADO, MODEL_POLITICA_MODIFICADA,
+        MODEL_REGLAS_CONSULTADAS, MODEL_SESION_REVOCADA, ACCESS_DENIED
+    }
 
     public enum Outcome { RELEASE_AUTHORIZED, WRITE_AUTHORIZED, COMPLETED, DENIED, UNAVAILABLE }
 

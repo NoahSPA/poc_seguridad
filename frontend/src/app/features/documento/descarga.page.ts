@@ -13,6 +13,7 @@ export class DescargaPage {
   private readonly modelo = inject(ModeloCliente);
   protected readonly activity = inject(Activity);
   protected readonly documents = signal<DocumentoModelo[]>([]);
+  protected readonly selectedFile = signal<File | null>(null);
   protected readonly rit = new FormControl('', {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^[A-Z]-[1-9][0-9]{0,8}-[0-9]{4}$/i)],
@@ -36,6 +37,24 @@ export class DescargaPage {
       'No hay una causa para ese RIT.',
       () => this.documents.set([]),
     );
+  }
+
+  protected chooseFile(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.selectedFile.set(input.files?.[0] ?? null);
+  }
+
+  protected upload(): void {
+    const rit = this.prepared();
+    const archivo = this.selectedFile();
+    if (!rit || !archivo) {
+      this.activity.message.set('Selecciona un PDF y un RIT válido.');
+      return;
+    }
+    this.activity.run(this.modelo.crearArchivo(rit, archivo),
+      () => this.activity.done(201, 'PDF cifrado incorporado.'),
+      'Esta sesión no puede incorporar documentos.',
+      'No hay una causa para ese RIT.');
   }
 
   private prepared(): string | null {

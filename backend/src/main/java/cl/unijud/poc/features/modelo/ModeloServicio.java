@@ -1,6 +1,6 @@
 package cl.unijud.poc.features.modelo;
 
-import java.nio.ByteBuffer;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
@@ -9,6 +9,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -22,11 +23,16 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class ModeloServicio {
+    private static final Logger LOG = LoggerFactory.getLogger(ModeloServicio.class);
     private static final Pattern USUARIO = Pattern.compile("[a-z0-9-]{3,64}");
     private static final Pattern CODIGO = Pattern.compile("[A-Z][A-Z0-9_]{1,39}");
     private static final String CONTEXTO_RIT = "rit";
@@ -37,6 +43,7 @@ public class ModeloServicio {
     private final Clock reloj;
     private final PasswordEncoder claves;
     private final AuditTrail auditoria;
+    private final ModeloAuthorizationPep pep;
 
     /**
      * Propósito: ejecutar los casos del modelo 1.0 con el permiso vigente de cada request.
@@ -44,12 +51,13 @@ public class ModeloServicio {
      * Observación: no recuerda la decisión anterior. Cada método vuelve a leer rol y permiso.
      */
     public ModeloServicio(ModeloRepositorio repositorio, ReservadoOperativo reservado, Clock reloj, PasswordEncoder claves,
-            AuditTrail auditoria) {
+            AuditTrail auditoria, ModeloAuthorizationPep pep) {
         this.repositorio = repositorio;
         this.reservado = reservado;
         this.reloj = reloj;
         this.claves = claves;
         this.auditoria = auditoria;
+        this.pep = pep;
     }
 
     /**
@@ -102,7 +110,7 @@ public class ModeloServicio {
     public Salida listar(String usuario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_LISTAR") || actor.tribunales().isEmpty()) {
+            if (!permitido(actor, "CAUSA_LISTAR") || actor.tribunales().isEmpty()) {
                 return Salida.vacio(403);
             }
             List<CausaVista> vistas = new ArrayList<>();
@@ -125,7 +133,7 @@ public class ModeloServicio {
     public Salida crearCausa(String usuario, String rit, String caratula) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_CREAR") || actor.tribunales().size() != 1) {
+            if (!permitido(actor, "CAUSA_CREAR") || actor.tribunales().size() != 1) {
                 return Salida.vacio(403);
             }
             Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
@@ -136,9 +144,9 @@ public class ModeloServicio {
                 return Salida.vacio(409);
             }
             ModeloRepositorio.Ubicacion ubicacion = repositorio.ubicacion(actor.tribunales().get(0)).orElse(null);
-            byte[] estado = id("estado_causa", "INGRESADA");
-            byte[] clasificacion = id("clasificacion_seguridad", "RESTRINGIDO");
-            byte[] clave = id("clave_referencia", "unijud-causa-enc");
+            String estado = id("estado_causa", "INGRESADA");
+            String clasificacion = id("clasificacion_seguridad", "RESTRINGIDO");
+            String clave = id("clave_referencia", "unijud-causa-enc");
             if (ubicacion == null || estado == null || clasificacion == null || clave == null) {
                 return Salida.vacio(503);
             }
@@ -167,7 +175,7 @@ public class ModeloServicio {
     public Salida modificarCausa(String usuario, String rit, String estado) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_MODIFICAR")) {
+            if (!permitido(actor, "CAUSA_MODIFICAR")) {
                 return Salida.vacio(403);
             }
             if (!"EN_TRAMITE".equals(estado) && !"TERMINADA".equals(estado)) {
@@ -181,7 +189,7 @@ public class ModeloServicio {
                 return Salida.vacio(403);
             }
             ModeloRepositorio.VersionCausa actual = repositorio.versionVigente(causa.get().id()).orElse(null);
-            byte[] estadoId = id("estado_causa", estado);
+            String estadoId = id("estado_causa", estado);
             if (actual == null || estadoId == null) {
                 return Salida.vacio(503);
             }
@@ -200,7 +208,7 @@ public class ModeloServicio {
     public Salida crearDocumento(String usuario, String rit, String nombre, String contenido) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "DOCUMENTO_CREAR")) {
+            if (!permitido(actor, "DOCUMENTO_CREAR")) {
                 return Salida.vacio(403);
             }
             if (!texto(nombre, 120) || !texto(contenido, 4096)) {
@@ -218,17 +226,17 @@ public class ModeloServicio {
                     || repositorio.reglaVigente(causa.get().id(), actor.id(), "DENY", ahora())) {
                 return Salida.vacio(403);
             }
-            byte[] raiz = repositorio.raiz(causa.get().id()).orElse(null);
-            byte[] clasificacion = id("clasificacion_seguridad", "RESTRINGIDO");
-            byte[] clave = id("clave_referencia", "unijud-reservados");
+            String raiz = repositorio.raiz(causa.get().id()).orElse(null);
+            String clasificacion = id("clasificacion_seguridad", "RESTRINGIDO");
+            String clave = id("clave_referencia", "unijud-reservados");
             if (raiz == null || clasificacion == null || clave == null) {
                 return Salida.vacio(503);
             }
             byte[] nombreClaro = nombre.strip().getBytes(StandardCharsets.UTF_8);
             byte[] contenidoClaro = contenido.getBytes(StandardCharsets.UTF_8);
-            byte[] documento = nuevo();
+            String documento = nuevo();
             try {
-                String documentoRef = hex(documento);
+                String documentoRef = documento;
                 ReservadoOperativo.Campo nombreCampo = reservado.cifrar("documento:" + documentoRef + ":v1:nombre", nombreClaro);
                 ReservadoOperativo.Campo contenidoCampo = reservado.cifrar("documento:" + documentoRef + ":v1:contenido", contenidoClaro);
                 repositorio.crearDocumento(documento, nuevo(), nuevo(), causa.get().id(), raiz, actor.id(), ahora(),
@@ -238,7 +246,60 @@ public class ModeloServicio {
                 Arrays.fill(nombreClaro, (byte) 0);
                 Arrays.fill(contenidoClaro, (byte) 0);
             }
-            return Salida.cuerpo(201, new DocumentoVista(hex(documento), 1, "RESTRINGIDO"));
+            return Salida.cuerpo(201, new DocumentoVista(documento, 1, "RESTRINGIDO"));
+        });
+    }
+
+    /**
+     * Propósito: incorporar un PDF protegido sin convertir sus bytes a texto.
+     * Límite: 10 MiB; solo PDF; el archivo nunca se registra ni se devuelve en claro durante el alta.
+     */
+    @Transactional
+    public Salida crearArchivo(String usuario, String rit, MultipartFile archivo) {
+        return seguro(() -> {
+            if (archivo == null || archivo.isEmpty() || archivo.getSize() > 10L * 1024 * 1024
+                    || !"application/pdf".equalsIgnoreCase(archivo.getContentType())) {
+                return Salida.vacio(400);
+            }
+            String nombre = archivo.getOriginalFilename();
+            if (!texto(nombre, 120) || nombre.contains("/") || nombre.contains("\\")) {
+                return Salida.vacio(400);
+            }
+            try {
+                byte[] contenido = archivo.getBytes();
+                if (contenido.length < 5 || contenido[0] != '%' || contenido[1] != 'P'
+                        || contenido[2] != 'D' || contenido[3] != 'F' || contenido[4] != '-') {
+                    return Salida.vacio(400);
+                }
+                ModeloIdentidad actor = exigir(usuario);
+                if (!permitido(actor, "DOCUMENTO_CREAR")) return Salida.vacio(403);
+                Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
+                if (normalizado.isEmpty()) return Salida.vacio(400);
+                Optional<CausaAbierta> causa = buscar(normalizado.get());
+                if (causa.isEmpty()) return Salida.vacio(404);
+                if (!cubreTribunal(actor, causa.get().tribunal())
+                        || repositorio.reglaVigente(causa.get().id(), actor.id(), "DENY", ahora())) return Salida.vacio(403);
+                String raiz = repositorio.raiz(causa.get().id()).orElse(null);
+                String clasificacion = id("clasificacion_seguridad", "RESTRINGIDO");
+                String clave = id("clave_referencia", "unijud-reservados");
+                if (raiz == null || clasificacion == null || clave == null) return Salida.vacio(503);
+                String documento = nuevo();
+                byte[] nombreClaro = nombre.strip().getBytes(StandardCharsets.UTF_8);
+                try {
+                    String ref = documento;
+                    ReservadoOperativo.Campo nombreCampo = reservado.cifrar("documento:" + ref + ":v1:nombre", nombreClaro);
+                    ReservadoOperativo.Campo contenidoCampo = reservado.cifrar("documento:" + ref + ":v1:contenido", contenido);
+                    repositorio.crearDocumento(documento, nuevo(), nuevo(), causa.get().id(), raiz, actor.id(), ahora(),
+                            clasificacion, clave, nombreCampo.nonce(), nombreCampo.blob(), contenidoCampo.nonce(),
+                            contenidoCampo.blob(), "V" + contenidoCampo.versionClave(), contenidoCampo.versionClave());
+                } finally {
+                    Arrays.fill(nombreClaro, (byte) 0);
+                    Arrays.fill(contenido, (byte) 0);
+                }
+                return Salida.cuerpo(201, new DocumentoVista(documento, 1, "RESTRINGIDO"));
+            } catch (IOException ex) {
+                return Salida.vacio(400);
+            }
         });
     }
 
@@ -250,7 +311,7 @@ public class ModeloServicio {
     public Salida listarDocumentos(String usuario, String rit) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "DOCUMENTO_LISTAR")) {
+            if (!permitido(actor, "DOCUMENTO_LISTAR")) {
                 return Salida.vacio(403);
             }
             Optional<CausaAbierta> causa = causaVisible(actor, rit);
@@ -258,7 +319,7 @@ public class ModeloServicio {
                 return Salida.vacio(causaAusente(actor, rit));
             }
             List<DocumentoVista> documentos = repositorio.documentos(causa.get().id()).stream()
-                    .map(fila -> new DocumentoVista(hex(fila.id()), fila.version(), fila.clasificacion())).toList();
+                    .map(fila -> new DocumentoVista(fila.id(), fila.version(), fila.clasificacion())).toList();
             return Salida.cuerpo(200, documentos);
         });
     }
@@ -276,10 +337,10 @@ public class ModeloServicio {
     public Salida descargar(String usuario, String documentoId, HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "DOCUMENTO_DESCARGAR")) {
+            if (!permitido(actor, "DOCUMENTO_DESCARGAR")) {
                 return Salida.vacio(403);
             }
-            byte[] documento = hex(documentoId);
+            String documento = uuid(documentoId);
             ModeloRepositorio.DocumentoVigente vigente = documento == null ? null : repositorio.documento(documento).orElse(null);
             if (vigente == null) {
                 return Salida.vacio(404);
@@ -293,11 +354,38 @@ public class ModeloServicio {
                     recurso.toString(), AuditTrail.Outcome.RELEASE_AUTHORIZED, recurso, "modelo-1.0")) {
                 return Salida.vacio(503);
             }
-            String contexto = "documento:" + hex(vigente.documento()) + ":v" + vigente.numero() + ":contenido";
+            String contexto = "documento:" + vigente.documento() + ":v" + vigente.numero() + ":contenido";
             byte[] claro = reservado.abrir(contexto, vigente.contenidoNonce(), vigente.contenido(),
                     vigente.versionClave());
             try {
-                return Salida.cuerpo(200, new ContenidoVista(new String(claro, StandardCharsets.UTF_8)));
+                return Salida.cuerpo(200, new ContenidoVista(new String(claro, StandardCharsets.UTF_8),
+                        Base64.getEncoder().encodeToString(claro)));
+            } finally {
+                Arrays.fill(claro, (byte) 0);
+            }
+        });
+    }
+
+    /** Visualiza dentro del navegador; no sustituye al permiso de descarga. */
+    public Salida visualizar(String usuario, String documentoId, HttpServletRequest request, Authentication authentication) {
+        return seguro(() -> {
+            ModeloIdentidad actor = exigir(usuario);
+            if (!permitido(actor, "DOCUMENTO_VISUALIZAR")) return Salida.vacio(403);
+            String documento = uuid(documentoId);
+            ModeloRepositorio.DocumentoVigente vigente = documento == null ? null : repositorio.documento(documento).orElse(null);
+            if (vigente == null) return Salida.vacio(404);
+            Optional<CausaAbierta> causa = abrirCausa(vigente.causa());
+            if (causa.isEmpty() || !puedeVer(actor, causa.get())) return Salida.vacio(403);
+            UUID recurso = UUID.nameUUIDFromBytes(("modelo-documento-visualizacion:" + documentoId).getBytes(StandardCharsets.UTF_8));
+            if (!auditoria.record(request, authentication, AuditTrail.Action.RESERVED_CONTENT_ACCESS,
+                    recurso.toString(), AuditTrail.Outcome.RELEASE_AUTHORIZED, recurso, "modelo-1.0-visualizacion")) {
+                return Salida.vacio(503);
+            }
+            String contexto = "documento:" + vigente.documento() + ":v" + vigente.numero() + ":contenido";
+            byte[] claro = reservado.abrir(contexto, vigente.contenidoNonce(), vigente.contenido(), vigente.versionClave());
+            try {
+                return Salida.cuerpo(200, new ContenidoVista(new String(claro, StandardCharsets.UTF_8),
+                        Base64.getEncoder().encodeToString(claro)));
             } finally {
                 Arrays.fill(claro, (byte) 0);
             }
@@ -313,13 +401,13 @@ public class ModeloServicio {
     public Salida modificarDocumento(String usuario, String documentoId, String contenido) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "DOCUMENTO_MODIFICAR")) {
+            if (!permitido(actor, "DOCUMENTO_MODIFICAR")) {
                 return Salida.vacio(403);
             }
             if (!texto(contenido, 4096)) {
                 return Salida.vacio(400);
             }
-            byte[] documento = hex(documentoId);
+            String documento = uuid(documentoId);
             ModeloRepositorio.DocumentoVigente vigente = documento == null ? null : repositorio.documento(documento).orElse(null);
             if (vigente == null) {
                 return Salida.vacio(404);
@@ -330,14 +418,14 @@ public class ModeloServicio {
             }
             byte[] claro = contenido.getBytes(StandardCharsets.UTF_8);
             try {
-                String contexto = "documento:" + hex(vigente.documento()) + ":v" + (vigente.numero() + 1) + ":contenido";
+                String contexto = "documento:" + vigente.documento() + ":v" + (vigente.numero() + 1) + ":contenido";
                 ReservadoOperativo.Campo campo = reservado.cifrar(contexto, claro);
                 repositorio.nuevaVersionDocumento(nuevo(), vigente, actor.id(), ahora(), vigente.nombreNonce(),
                         vigente.nombreBlob(), campo.nonce(), campo.blob(), "V" + campo.versionClave());
             } finally {
                 Arrays.fill(claro, (byte) 0);
             }
-            return Salida.cuerpo(200, new DocumentoVista(hex(vigente.documento()), vigente.numero() + 1,
+            return Salida.cuerpo(200, new DocumentoVista(vigente.documento(), vigente.numero() + 1,
                     repositorio.codigo("clasificacion_seguridad", vigente.clasificacion()).orElse("")));
         });
     }
@@ -369,9 +457,15 @@ public class ModeloServicio {
      */
     @Transactional
     public Salida autorizar(String usuario, String rit, String beneficiario, int minutos, String motivo) {
+        return autorizar(usuario, rit, beneficiario, minutos, motivo, null, null);
+    }
+
+    @Transactional
+    public Salida autorizar(String usuario, String rit, String beneficiario, int minutos, String motivo,
+            HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_AUTORIZAR_ACCESO")) {
+            if (!permitido(actor, "CAUSA_AUTORIZAR_ACCESO")) {
                 return Salida.vacio(403);
             }
             if (minutos < 1 || minutos > 1440 || !texto(motivo, 200) || beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
@@ -381,13 +475,13 @@ public class ModeloServicio {
                 return Salida.vacio(403);
             }
             Optional<CausaAbierta> causa = causaAdministrable(actor, rit);
-            byte[] destino = repositorio.usuarioActivo(beneficiario).orElse(null);
+            String destino = repositorio.usuarioActivo(beneficiario).orElse(null);
             if (causa.isEmpty() || destino == null) {
                 return Salida.vacio(404);
             }
-            byte[] raiz = repositorio.raiz(causa.get().id()).orElse(null);
-            byte[] ambito = repositorio.ambito(causa.get().tribunal()).orElse(null);
-            byte[] clave = id("clave_referencia", "unijud-politica-enc");
+            String raiz = repositorio.raiz(causa.get().id()).orElse(null);
+            String ambito = repositorio.ambito(causa.get().tribunal()).orElse(null);
+            String clave = id("clave_referencia", "unijud-politica-enc");
             if (raiz == null || ambito == null || clave == null) {
                 return Salida.vacio(503);
             }
@@ -397,6 +491,10 @@ public class ModeloServicio {
                 OffsetDateTime inicio = ahora();
                 repositorio.autorizar(nuevo(), causa.get().id(), raiz, destino, ambito, actor.id(), inicio,
                         inicio.plusMinutes(minutos), campo.blob(), campo.nonce(), clave);
+                if (request != null && !auditoria.record(request, authentication, AuditTrail.Action.GRANT_CREATED,
+                        causa.get().id(), AuditTrail.Outcome.COMPLETED, null, "modelo-1.0-grant")) {
+                    throw new DataAccessResourceFailureException("La auditoría del grant no pudo confirmarse.");
+                }
             } finally {
                 Arrays.fill(motivoClaro, (byte) 0);
             }
@@ -411,20 +509,30 @@ public class ModeloServicio {
      */
     @Transactional
     public Salida revocar(String usuario, String rit, String beneficiario) {
+        return revocar(usuario, rit, beneficiario, null, null);
+    }
+
+    @Transactional
+    public Salida revocar(String usuario, String rit, String beneficiario,
+            HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_REVOCAR_ACCESO")) {
+            if (!permitido(actor, "CAUSA_REVOCAR_ACCESO")) {
                 return Salida.vacio(403);
             }
             if (beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
                 return Salida.vacio(400);
             }
             Optional<CausaAbierta> causa = causaAdministrable(actor, rit);
-            byte[] destino = repositorio.usuarioActivo(beneficiario).orElse(null);
+            String destino = repositorio.usuarioActivo(beneficiario).orElse(null);
             if (causa.isEmpty() || destino == null) {
                 return Salida.vacio(404);
             }
             int cerradas = repositorio.revocar(causa.get().id(), destino, actor.id(), ahora());
+            if (cerradas > 0 && request != null && !auditoria.record(request, authentication, AuditTrail.Action.GRANT_REVOKED,
+                    causa.get().id(), AuditTrail.Outcome.COMPLETED, null, "modelo-1.0-revocacion")) {
+                throw new DataAccessResourceFailureException("La auditoría de la revocación no pudo confirmarse.");
+            }
             return Salida.vacio(cerradas > 0 ? 204 : 409);
         });
     }
@@ -437,7 +545,7 @@ public class ModeloServicio {
     public Salida simular(String usuario, String rit, String beneficiario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_REGLAS_SIMULAR")) {
+            if (!permitido(actor, "CAUSA_REGLAS_SIMULAR")) {
                 return Salida.vacio(403);
             }
             if (beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
@@ -465,7 +573,7 @@ public class ModeloServicio {
     public Salida reglas(String usuario, String rit) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "CAUSA_REGLAS_CONSULTAR")) {
+            if (!permitido(actor, "CAUSA_REGLAS_CONSULTAR")) {
                 return Salida.vacio(403);
             }
             Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
@@ -492,7 +600,7 @@ public class ModeloServicio {
     public Salida asignarRol(String usuario, String destino, String rol) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "ROL_ASIGNAR")) {
+            if (!permitido(actor, "ROL_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches() || rol == null || !CODIGO.matcher(rol).matches()) {
@@ -501,15 +609,15 @@ public class ModeloServicio {
             if (actor.usuario().equals(destino)) {
                 return Salida.vacio(403);
             }
-            byte[] destinoId = repositorio.usuarioActivo(destino).orElse(null);
-            byte[] rolId = id("rol", rol);
+            String destinoId = repositorio.usuarioActivo(destino).orElse(null);
+            String rolId = id("rol", rol);
             if (destinoId == null || rolId == null) {
                 return Salida.vacio(404);
             }
             ModeloIdentidad destinatario = repositorio.identidad(destino, ahora()).orElse(null);
-            byte[] tribunal = destinatario != null && !destinatario.tribunales().isEmpty()
+            String tribunal = destinatario != null && !destinatario.tribunales().isEmpty()
                     ? destinatario.tribunales().get(0) : null;
-            byte[] ambito = repositorio.ambito(tribunal).orElse(null);
+            String ambito = repositorio.ambito(tribunal).orElse(null);
             if (ambito == null) {
                 return Salida.vacio(503);
             }
@@ -527,14 +635,14 @@ public class ModeloServicio {
     public Salida cerrarRol(String usuario, String destino, String rol) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "ROL_ASIGNAR")) {
+            if (!permitido(actor, "ROL_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches() || rol == null || !CODIGO.matcher(rol).matches()) {
                 return Salida.vacio(400);
             }
-            byte[] destinoId = repositorio.usuarioActivo(destino).orElse(null);
-            byte[] rolId = id("rol", rol);
+            String destinoId = repositorio.usuarioActivo(destino).orElse(null);
+            String rolId = id("rol", rol);
             if (destinoId == null || rolId == null) {
                 return Salida.vacio(404);
             }
@@ -555,7 +663,7 @@ public class ModeloServicio {
     public Salida crearUsuario(String usuario, String destino) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "USUARIO_ADMINISTRAR")) {
+            if (!permitido(actor, "USUARIO_ADMINISTRAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches()) {
@@ -589,7 +697,7 @@ public class ModeloServicio {
     public Salida cerrarUsuario(String usuario, String destino) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "USUARIO_ADMINISTRAR")) {
+            if (!permitido(actor, "USUARIO_ADMINISTRAR")) {
                 return Salida.vacio(403);
             }
             if (destino == null || !USUARIO.matcher(destino).matches()) {
@@ -598,7 +706,7 @@ public class ModeloServicio {
             if (actor.usuario().equals(destino)) {
                 return Salida.vacio(403);
             }
-            byte[] destinoId = repositorio.usuarioActivo(destino).orElse(null);
+            String destinoId = repositorio.usuarioActivo(destino).orElse(null);
             if (destinoId == null) {
                 return Salida.vacio(404);
             }
@@ -615,7 +723,7 @@ public class ModeloServicio {
     public Salida catalogoPermisos(String usuario) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "ROL_ADMINISTRAR")) {
+            if (!permitido(actor, "ROL_ADMINISTRAR")) {
                 return Salida.vacio(403);
             }
             return Salida.cuerpo(200, repositorio.permisosActivos());
@@ -655,7 +763,7 @@ public class ModeloServicio {
             if (id("rol", codigo) != null) {
                 return Salida.vacio(409);
             }
-            byte[] rolId = nuevo();
+            String rolId = nuevo();
             repositorio.crearRol(rolId, codigo, nombre.trim());
             for (String permiso : elegidos) {
                 repositorio.asignarPermiso(nuevo(), rolId, id("permiso", permiso), actor.id(), ahora());
@@ -673,7 +781,7 @@ public class ModeloServicio {
     public Salida asignarPermiso(String usuario, String rol, String permiso) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "PERMISO_ASIGNAR")) {
+            if (!permitido(actor, "PERMISO_ASIGNAR")) {
                 return Salida.vacio(403);
             }
             if (rol == null || !CODIGO.matcher(rol).matches() || permiso == null || !CODIGO.matcher(permiso).matches()) {
@@ -682,8 +790,8 @@ public class ModeloServicio {
             if ("DOCUMENTO_EXPORTAR".equals(permiso)) {
                 return Salida.vacio(409);
             }
-            byte[] rolId = id("rol", rol);
-            byte[] permisoId = id("permiso", permiso);
+            String rolId = id("rol", rol);
+            String permisoId = id("permiso", permiso);
             if (rolId == null || permisoId == null) {
                 return Salida.vacio(404);
             }
@@ -701,7 +809,7 @@ public class ModeloServicio {
     public Salida modificarPolitica(String usuario, String codigo, String proposito) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, "POLITICA_MODIFICAR")) {
+            if (!permitido(actor, "POLITICA_MODIFICAR")) {
                 return Salida.vacio(403);
             }
             if (codigo == null || !CODIGO.matcher(codigo).matches() || !texto(proposito, 400)) {
@@ -726,7 +834,7 @@ public class ModeloServicio {
     private Salida cambiarClasificacion(String usuario, String rit, String permiso, String destino, boolean reservar) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
-            if (!tienePermiso(actor, permiso)) {
+            if (!permitido(actor, permiso)) {
                 return Salida.vacio(403);
             }
             Optional<CausaAbierta> causa = causaAdministrable(actor, rit);
@@ -738,7 +846,7 @@ public class ModeloServicio {
                 return Salida.vacio(409);
             }
             ModeloRepositorio.VersionCausa actual = repositorio.versionVigente(causa.get().id()).orElse(null);
-            byte[] clasificacion = id("clasificacion_seguridad", destino);
+            String clasificacion = id("clasificacion_seguridad", destino);
             if (actual == null || clasificacion == null) {
                 return Salida.vacio(503);
             }
@@ -787,16 +895,16 @@ public class ModeloServicio {
                 || actor.permisos().contains("CAUSA_LISTAR");
     }
 
-    private boolean cubreTribunal(ModeloIdentidad actor, byte[] tribunal) {
-        for (byte[] propio : actor.tribunales()) {
-            if (Arrays.equals(propio, tribunal)) {
+    private boolean cubreTribunal(ModeloIdentidad actor, String tribunal) {
+        for (String propio : actor.tribunales()) {
+            if (java.util.Objects.equals(propio, tribunal)) {
                 return true;
             }
         }
         return false;
     }
 
-    private boolean cubreAdministracion(ModeloIdentidad actor, byte[] tribunal) {
+    private boolean cubreAdministracion(ModeloIdentidad actor, String tribunal) {
         return actor.tribunales().isEmpty() || cubreTribunal(actor, tribunal);
     }
 
@@ -809,9 +917,9 @@ public class ModeloServicio {
         return Optional.empty();
     }
 
-    private Optional<CausaAbierta> abrirCausa(byte[] id) throws GeneralSecurityException {
+    private Optional<CausaAbierta> abrirCausa(String id) throws GeneralSecurityException {
         for (CausaAbierta causa : todas()) {
-            if (Arrays.equals(causa.id(), id)) {
+            if (java.util.Objects.equals(causa.id(), id)) {
                 return Optional.of(causa);
             }
         }
@@ -858,8 +966,13 @@ public class ModeloServicio {
      * @param permiso código requerido por el endpoint
      * @return {@code true} solo con identidad vigente y permiso vigente
      */
-    private static boolean tienePermiso(ModeloIdentidad actor, String permiso) {
-        return actor != null && actor.permisos().contains(permiso);
+    private boolean permitido(ModeloIdentidad actor, String permiso) {
+        if (actor == null) {
+            return false;
+        }
+        var subject = new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(
+                actor.usuario(), null, java.util.List.of());
+        return pep.decide(subject, permiso, "modelo", java.util.Map.of()).allowed();
     }
 
     /**
@@ -878,8 +991,26 @@ public class ModeloServicio {
         return repositorio.identidad(usuario, ahora()).orElse(null);
     }
 
-    private byte[] id(String tabla, String codigo) {
+    private String id(String tabla, String codigo) {
         return repositorio.idPorCodigo(tabla, codigo).orElse(null);
+    }
+
+    /**
+     * Valida un identificador textual recibido desde la API y lo normaliza al
+     * UUID canónico. No acepta el formato hexadecimal histórico de 32
+     * caracteres: después de la migración, las PK/FK son VARCHAR2(36).
+     */
+    private static String uuid(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+        try {
+            UUID parsed = UUID.fromString(texto);
+            String canonical = parsed.toString();
+            return canonical.equalsIgnoreCase(texto) ? canonical : null;
+        } catch (IllegalArgumentException invalid) {
+            return null;
+        }
     }
 
     private OffsetDateTime ahora() {
@@ -894,37 +1025,25 @@ public class ModeloServicio {
         return !limpio.isEmpty() && limpio.length() <= maximo && limpio.codePoints().allMatch(punto -> punto >= 32 && punto != 127);
     }
 
-    private static byte[] nuevo() {
-        UUID id = UUID.randomUUID();
-        ByteBuffer buffer = ByteBuffer.allocate(16);
-        buffer.putLong(id.getMostSignificantBits());
-        buffer.putLong(id.getLeastSignificantBits());
-        return buffer.array();
-    }
-
-    private static String hex(byte[] id) {
-        StringBuilder texto = new StringBuilder(id.length * 2);
-        for (byte parte : id) {
-            texto.append("%02x".formatted(parte));
-        }
-        return texto.toString();
-    }
-
-    private static byte[] hex(String texto) {
-        if (texto == null || !texto.matches("[0-9a-fA-F]{32}")) {
-            return null;
-        }
-        byte[] id = new byte[16];
-        for (int indice = 0; indice < 16; indice++) {
-            id[indice] = (byte) Integer.parseInt(texto.substring(indice * 2, indice * 2 + 2), 16);
-        }
-        return id;
+    /**
+     * Genera identificadores en el formato textual que usará Oracle VARCHAR2(36).
+     *
+     * <p>El JDK utilizado por la PoC no ofrece un generador UUIDv7 estándar;
+     * por eso este corte conserva UUID aleatorio RFC 4122 (v4) canónico. La
+     * migración no reescribe IDs existentes: solo los nuevos registros pasan
+     * por este generador, y la adopción de UUIDv7 queda como decisión posterior.</p>
+     */
+    private static String nuevo() {
+        return UUID.randomUUID().toString();
     }
 
     private Salida seguro(Accion accion) {
         try {
             return accion.obtener();
         } catch (DataAccessException | GeneralSecurityException fallo) {
+            LOG.warn("Operación del modelo no disponible; operación cerrada. tipo={} causa={}",
+                    fallo.getClass().getSimpleName(),
+                    fallo.getCause() == null ? "sin-detalle" : fallo.getCause().getMessage());
             return Salida.vacio(503);
         } catch (RuntimeException fallo) {
             throw fallo;
@@ -938,7 +1057,7 @@ public class ModeloServicio {
         Salida obtener() throws Exception;
     }
 
-    private record CausaAbierta(byte[] id, byte[] tribunal, String rit, String tribunalCodigo, String estado,
+    private record CausaAbierta(String id, String tribunal, String rit, String tribunalCodigo, String estado,
             String clasificacion) {}
 
     public record Salida(int status, Object body) {
@@ -971,7 +1090,7 @@ public class ModeloServicio {
 
     public record DocumentoVista(String id, long version, String clasificacion) {}
 
-    public record ContenidoVista(String contenido) {}
+    public record ContenidoVista(String contenido, String contenidoBase64) {}
 
     public record SimulacionVista(String efecto) {}
 

@@ -44,6 +44,13 @@ export class ModeloCliente {
     return this.activity.csrfPost<DocumentoModelo>('/api/v1/modelo/documentos', { rit, nombre, contenido });
   }
 
+  crearArchivo(rit: string, archivo: File) {
+    const form = new FormData();
+    form.append('rit', rit);
+    form.append('archivo', archivo, archivo.name);
+    return this.activity.csrfUpload<DocumentoModelo>('/api/v1/modelo/documentos/archivo', form);
+  }
+
   /**
    * Propósito: listar los documentos de una causa sin abrirlos.
    * Detalle: consulta por RIT y devuelve identificador, versión y clasificación.
@@ -60,6 +67,10 @@ export class ModeloCliente {
    */
   descargar(id: string) {
     return this.http.get<{ contenido: string }>(`/api/v1/modelo/documentos/${id}/contenido`);
+  }
+
+  visualizar(id: string) {
+    return this.http.get<{ contenido: string; contenidoBase64: string }>(`/api/v1/modelo/documentos/${id}/visualizacion`);
   }
 
   /**

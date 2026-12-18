@@ -21,6 +21,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
 import cl.unijud.poc.shareds.security.SyntheticTotp;
+import cl.unijud.poc.shareds.cryptography.ReservadoOperativo;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.AfterAll;
@@ -60,9 +61,11 @@ class ModeloCasosTest {
     private static final String TRIBUNAL_PASSWORD = UUID.randomUUID().toString();
     private static final String INGRESADOR_PASSWORD = UUID.randomUUID().toString();
     private static final String TRAMITADOR_PASSWORD = UUID.randomUUID().toString();
-    private static final AtomicReference<String> KEK = new AtomicReference<>(llaveEstable());
+    /** Usa la KEK sintética persistente del Oracle aislado; nunca genera otra para leer el corpus existente. */
+    private static final AtomicReference<String> KEK = new AtomicReference<>(secreto("crypto/POC_KEK_V1"));
     private static final String CARATULA = "CARATULA-SECRETA-MODELO";
-    private static final String CONTENIDO = "CONTENIDO-SECRETO-MODELO";
+    private static final String CONTENIDO = fixture("fixtures/comprobante-transaccion-sintetico.txt");
+    private static final String CONTENIDO_TEXTO_API = CONTENIDO.replaceAll("\\R", " ");
     private static final int LOTE = 100000 + (int) (System.currentTimeMillis() % 800000);
     private static final String CERRADO = "TO_TIMESTAMP_TZ('2026-05-01 00:00:00 +00:00', 'YYYY-MM-DD HH24:MI:SS TZH:TZM')";
 
@@ -71,6 +74,9 @@ class ModeloCasosTest {
 
     @Autowired
     JdbcClient jdbc;
+
+    @Autowired
+    ReservadoOperativo reservado;
 
     @Autowired
     PasswordEncoder claves;
@@ -85,6 +91,10 @@ class ModeloCasosTest {
 
     @DynamicPropertySource
     static void cuentas(DynamicPropertyRegistry registry) {
+        String oracleHost = System.getenv().getOrDefault("POC_TEST_ORACLE_HOST", "127.0.0.1");
+        String oracleUrl = "jdbc:oracle:thin:@//" + oracleHost + ":1521/UNIJUDPDB";
+        registry.add("spring.datasource.url", () -> oracleUrl);
+        registry.add("POC_AUDIT_JDBC_URL", () -> oracleUrl);
         registry.add("POC_LOGIN_PASSWORD", () -> PASSWORD);
         registry.add("POC_RESERVED_CIVIL_PASSWORD", () -> CIVIL_PASSWORD);
         registry.add("POC_RESERVED_LABOR_PASSWORD", () -> LABOR_PASSWORD);
@@ -146,15 +156,15 @@ class ModeloCasosTest {
      * Observación: no reescribe una versión publicada.
      */
     private void asegurarPoliticas() {
-        byte[] autor = jdbc.sql("SELECT id_usuario FROM usuario WHERE subject = 'semilla-modelo'")
-                .query(byte[].class).single();
+        String autor = jdbc.sql("SELECT id_usuario FROM usuario WHERE subject = 'semilla-modelo'")
+                .query(String.class).single();
         byte[] hash = new byte[32];
         politica("POLITICA_BORRADOR", "Texto inicial", "BORRADOR", fijo(220), fijo(221), autor, hash);
         politica("POLITICA_PUBLICADA", "Texto cerrado", "PUBLICADA", fijo(222), fijo(223), autor, hash);
     }
 
-    private void politica(String codigo, String proposito, String estado, byte[] politica, byte[] version,
-            byte[] autor, byte[] hash) {
+    private void politica(String codigo, String proposito, String estado, String politica, String version,
+            String autor, byte[] hash) {
         Integer ya = jdbc.sql("SELECT COUNT(*) FROM politica_reserva WHERE codigo = :codigo")
                 .param("codigo", codigo).query(Integer.class).single();
         if (ya != null && ya > 0) {
@@ -212,6 +222,15 @@ class ModeloCasosTest {
             return Files.readString(Path.of("..", ".poc", "docker-secrets", relativo)).trim();
         } catch (IOException fallo) {
             throw new IllegalStateException("Falta el secreto de laboratorio " + relativo);
+        }
+    }
+
+    private static String fixture(String relativo) {
+        try (var stream = ModeloCasosTest.class.getClassLoader().getResourceAsStream(relativo)) {
+            if (stream == null) throw new IllegalStateException("Fixture no encontrado: " + relativo);
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8).strip();
+        } catch (IOException ex) {
+            throw new IllegalStateException("No se pudo leer fixture: " + relativo, ex);
         }
     }
 
@@ -295,7 +314,7 @@ class ModeloCasosTest {
         String rit = rit(13);
         crear(rit);
         var alta = json(jsonPost("/api/v1/modelo/documentos",
-                "{\"rit\":\"" + rit + "\",\"nombre\":\"oficio\",\"contenido\":\"" + CONTENIDO + "\"}",
+                new JSONObject().put("rit", rit).put("nombre", "oficio").put("contenido", CONTENIDO_TEXTO_API).toString(),
                 entrar("ingresador-demo", INGRESADOR_PASSWORD)));
         String id = alta.getString("id");
         var lista = new JSONArray(jsonGet("/api/v1/modelo/documentos?rit=" + rit,
@@ -304,11 +323,11 @@ class ModeloCasosTest {
         assertEmpty(jsonGet("/api/v1/modelo/documentos/" + id + "/contenido", entrar("consulta-demo", PASSWORD)), 403);
         assertEmpty(jsonGet("/api/v1/modelo/documentos/" + id + "/contenido", entrar("ingresador-demo", INGRESADOR_PASSWORD)), 403);
         var descarga = json(jsonGet("/api/v1/modelo/documentos/" + id + "/contenido", entrar("lector-civil", CIVIL_PASSWORD)));
-        assertThat(descarga.getString("contenido")).isEqualTo(CONTENIDO);
+        assertThat(descarga.getString("contenido")).isEqualTo(CONTENIDO_TEXTO_API);
         byte[] guardado = jdbc.sql("""
                 SELECT dv.contenido FROM documento d
                 JOIN documento_version dv ON dv.id_documento_version = d.id_version_vigente
-                WHERE d.id_documento = HEXTORAW(:id)
+                WHERE d.id_documento = :id
                 """).param("id", id).query(byte[].class).single();
         assertThat(new String(guardado, StandardCharsets.UTF_8)).doesNotContain(CONTENIDO);
         assertEmpty(jsonPost("/api/v1/modelo/documentos/" + id + "/modificacion",
@@ -353,18 +372,17 @@ class ModeloCasosTest {
         var reglas = new JSONArray(jsonGet("/api/v1/modelo/reglas?rit=" + rit + "", entrar("lector-civil", CIVIL_PASSWORD)).body());
         assertThat(reglas.toString()).contains("lector-laboral").doesNotContain("cobertura");
         assertEmpty(jsonGet("/api/v1/modelo/reglas?rit=" + rit + "", entrar("ingresador-demo", INGRESADOR_PASSWORD)), 403);
-        byte[] causaId = jdbc.sql("SELECT id_causa FROM causa ORDER BY creado_en DESC FETCH FIRST 1 ROW ONLY")
-                .query(byte[].class).single();
-        byte[] recursoId = jdbc.sql("""
+        String causaId = causaIdPorRit(rit);
+        String recursoId = jdbc.sql("""
                 SELECT id_recurso FROM recurso_protegido
                 WHERE id_causa = :causa AND codigo_tipo = 'CAUSA' AND ROWNUM = 1
-                """).param("causa", causaId).query(byte[].class).single();
-        byte[] lectorId = jdbc.sql("SELECT id_usuario FROM usuario WHERE subject = 'lector-civil' AND ROWNUM = 1")
-                .query(byte[].class).single();
-        byte[] ambitoId = jdbc.sql("SELECT id_ambito FROM ambito WHERE tipo = 'GLOBAL' AND fin IS NULL AND ROWNUM = 1")
-                .query(byte[].class).single();
-        byte[] claveId = jdbc.sql("SELECT id_clave FROM clave_referencia WHERE codigo = 'unijud-politica-enc' AND ROWNUM = 1")
-                .query(byte[].class).single();
+                """).param("causa", causaId).query(String.class).single();
+        String lectorId = jdbc.sql("SELECT id_usuario FROM usuario WHERE subject = 'lector-civil' AND ROWNUM = 1")
+                .query(String.class).single();
+        String ambitoId = jdbc.sql("SELECT id_ambito FROM ambito WHERE tipo = 'GLOBAL' AND fin IS NULL AND ROWNUM = 1")
+                .query(String.class).single();
+        String claveId = jdbc.sql("SELECT id_clave FROM clave_referencia WHERE codigo = 'unijud-politica-enc' AND ROWNUM = 1")
+                .query(String.class).single();
         int denegaciones = jdbc.sql("""
                 INSERT INTO regla_acceso (
                     id_regla, id_recurso, id_causa, tipo_destinatario, id_usuario, id_ambito, efecto, heredable,
@@ -485,40 +503,6 @@ class ModeloCasosTest {
                 entrar("admin-demo", ADMIN_PASSWORD)), 404);
     }
 
-    @Test
-    void altaHistoricaPublicaYReservada() throws Exception {
-        String publica = rit(80);
-        String reservada = rit(90);
-        assertEmpty(jsonPost("/api/v1/causas/publicas",
-                "{\"rit\":\"" + publica + "\",\"estado\":\"En tramitación\"}", null), 403);
-        assertEmpty(jsonPost("/api/v1/causas/publicas",
-                "{\"rit\":\"" + publica + "\",\"estado\":\"En tramitación\"}", entrar("lector-civil", CIVIL_PASSWORD)), 403);
-        assertEmpty(jsonPost("/api/v1/causas/publicas",
-                "{\"rit\":\"" + publica + "\",\"estado\":\"En tramitación\",\"tribunal\":\"Otro\"}",
-                entrar("consulta-demo", PASSWORD)), 400);
-        var creadaHttp = jsonPost("/api/v1/causas/publicas",
-                "{\"rit\":\"" + publica + "\",\"estado\":\"En tramitación\"}", entrar("consulta-demo", PASSWORD));
-        assertThat(creadaHttp.statusCode()).isEqualTo(201);
-        var creada = json(creadaHttp);
-        assertThat(creada.getString("rit")).isEqualTo(publica);
-        assertThat(creada.getString("tribunal")).isEqualTo("Tribunal civil de prueba");
-        assertThat(creada.toString()).doesNotContain("Otro");
-        assertEmpty(jsonPost("/api/v1/causas/publicas",
-                "{\"rit\":\"" + publica + "\",\"estado\":\"Terminada\"}", entrar("consulta-demo", PASSWORD)), 409);
-        assertEmpty(jsonPost("/api/v1/causas/reservadas", "{\"rit\":\"" + reservada + "\"}",
-                entrar("consulta-demo", PASSWORD)), 403);
-        assertEmpty(jsonPost("/api/v1/causas/reservadas",
-                "{\"rit\":\"" + reservada + "\",\"clasificacion\":\"SENSIBLE\"}", entrar("lector-civil", CIVIL_PASSWORD)), 400);
-        var reservadaHttp = jsonPost("/api/v1/causas/reservadas", "{\"rit\":\"" + reservada + "\"}",
-                entrar("lector-civil", CIVIL_PASSWORD));
-        assertThat(reservadaHttp.statusCode()).isEqualTo(201);
-        var reservadaAlta = json(reservadaHttp);
-        assertThat(reservadaAlta.getString("clasificacion")).isEqualTo("RESERVADA");
-        assertEmpty(get("/api/v1/causas/publicas?rit=" + reservada, entrar("consulta-demo", PASSWORD)), 404);
-        assertEmpty(jsonPost("/api/v1/causas/reservadas", "{\"rit\":\"" + reservada + "\"}",
-                entrar("lector-civil", CIVIL_PASSWORD)), 409);
-    }
-
     /**
      * Propósito: negar una mutación que no trae el token CSRF de la sesión.
      * Detalle: el login, el logout y el alta pública sin token responden 403 y la sesión autenticada sigue vigente.
@@ -532,9 +516,9 @@ class ModeloCasosTest {
         assertEmpty(post("/api/v1/sesion/logout", "", sesion, null), 403);
         assertEmpty(get("/api/v1/sesion", sesion), 204);
         String publica = rit(81);
-        assertEmpty(send(request("/api/v1/causas/publicas", sesion)
+        assertEmpty(send(request("/api/v1/modelo/causas", sesion)
                 .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString("{\"rit\":\"" + publica + "\",\"estado\":\"En tramitación\"}"))
+                .POST(HttpRequest.BodyPublishers.ofString("{\"rit\":\"" + publica + "\",\"caratula\":\"CSRF\"}"))
                 .build()), 403);
     }
 
@@ -542,6 +526,56 @@ class ModeloCasosTest {
     void pesquisaSoloDelAuditor() throws Exception {
         assertEmpty(auditoria(entrar("consulta-demo", PASSWORD)), 403);
         assertThat(auditoria(entrar("auditor-demo", AUDITOR_PASSWORD)).statusCode()).isNotEqualTo(403);
+    }
+
+    @Test
+    void auditoriaPersistidaIncluyeOperacionYContexto() throws Exception {
+        String rit = rit(95);
+        crear(rit);
+        var respuesta = jsonGet("/api/v1/modelo/causas?rit=" + rit, entrar("consulta-demo", PASSWORD));
+        assertThat(respuesta.statusCode()).isEqualTo(200);
+        Number eventos = jdbc.sql("""
+                SELECT COUNT(*) FROM auditoria_seguridad
+                WHERE accion = 'MODEL_CAUSA_CONSULTADA'
+                  AND resultado = 'PERMIT'
+                  AND ip_origen IS NOT NULL
+                  AND agente IS NOT NULL
+                """).query(Number.class).single();
+        assertThat(eventos.longValue()).isGreaterThan(0);
+    }
+
+    @Test
+    void denegacionAnonimaQuedaEnLaBitacora() throws Exception {
+        assertEmpty(get("/api/v1/modelo/permisos", null), 401);
+        Number eventos = jdbc.sql("""
+                SELECT COUNT(*) FROM auditoria_seguridad
+                WHERE accion = 'ACCESS_DENIED' AND resultado = 'DENY'
+                  AND ocurrido_en IS NOT NULL
+                """).query(Number.class).single();
+        assertThat(eventos.longValue()).isGreaterThan(0);
+    }
+
+    @Test
+    void falloForzadoDeAuditoriaRevierteGrant() throws Exception {
+        String rit = rit(96);
+        crear(rit);
+        assertThat(json(jsonPost("/api/v1/modelo/reservas", "{\"rit\":\"" + rit + "\"}",
+                entrar("tribunal-demo", TRIBUNAL_PASSWORD))).getString("clasificacion")).isEqualTo("RESERVADO");
+        String destino = "lector-laboral";
+        Number antes = jdbc.sql("SELECT COUNT(*) FROM delegacion_causa WHERE rit = :rit AND beneficiario = :usuario")
+                .param("rit", rit).param("usuario", destino).query(Number.class).single();
+        System.setProperty("poc.audit.force-failure", "true");
+        try {
+            assertThat(jsonPost("/api/v1/modelo/autorizaciones",
+                    "{\"rit\":\"" + rit + "\",\"beneficiario\":\"" + destino
+                            + "\",\"minutos\":30,\"motivo\":\"rollback\"}",
+                    entrar("seguridad-demo", SEGURIDAD_PASSWORD)).statusCode()).isEqualTo(503);
+        } finally {
+            System.clearProperty("poc.audit.force-failure");
+        }
+        Number despues = jdbc.sql("SELECT COUNT(*) FROM delegacion_causa WHERE rit = :rit AND beneficiario = :usuario")
+                .param("rit", rit).param("usuario", destino).query(Number.class).single();
+        assertThat(despues).isEqualTo(antes);
     }
 
     /**
@@ -554,6 +588,26 @@ class ModeloCasosTest {
                 "{\"rit\":\"" + rit + "\",\"caratula\":\"" + CARATULA + "\"}",
                 entrar("ingresador-demo", INGRESADOR_PASSWORD));
         assertThat(alta.statusCode()).isEqualTo(201);
+    }
+
+    private String causaIdPorRit(String esperado) throws Exception {
+        var filas = jdbc.sql("""
+                SELECT cv.id_causa, cv.rit_cifrado, cv.rit_nonce, cv.version_clave
+                FROM causa_version cv JOIN causa c ON c.id_causa = cv.id_causa
+                WHERE c.id_version_vigente = cv.id_causa_version
+                """).query((row, index) -> new Object[] {row.getString("id_causa"), row.getBytes("rit_cifrado"),
+                        row.getBytes("rit_nonce"), row.getInt("version_clave")}).list();
+        for (Object[] fila : filas) {
+            byte[] claro = reservado.abrir("rit", (byte[]) fila[2], (byte[]) fila[1], (int) fila[3]);
+            try {
+                if (esperado.equals(new String(claro, StandardCharsets.UTF_8))) {
+                    return (String) fila[0];
+                }
+            } finally {
+                java.util.Arrays.fill(claro, (byte) 0);
+            }
+        }
+        throw new AssertionError("No se encontró la causa sintética " + esperado);
     }
 
     private int secuenciaPermiso = 600;
@@ -570,8 +624,8 @@ class ModeloCasosTest {
         }
     }
 
-    private void cuenta(int id, String usuario, int rol, int ambito, Integer tribunal, byte[] semilla, OffsetDateTime inicio) {
-        byte[] usuarioId = fijo(id);
+    private void cuenta(int id, String usuario, int rol, int ambito, Integer tribunal, String semilla, OffsetDateTime inicio) {
+        String usuarioId = fijo(id);
         insertarUsuario(usuarioId, usuario, "ACTIVO", inicio);
         jdbc.sql("""
                 INSERT INTO usuario_rol (id_usuario_rol, id_usuario, id_rol, id_ambito, inicio, asignador)
@@ -587,14 +641,14 @@ class ModeloCasosTest {
         }
     }
 
-    private void insertarUsuario(byte[] id, String subject, String estado, OffsetDateTime inicio) {
+    private void insertarUsuario(String id, String subject, String estado, OffsetDateTime inicio) {
         jdbc.sql("""
                 INSERT INTO usuario (id_usuario, proveedor, subject, estado, creado_en)
                 VALUES (:id, 'POC', :subject, :estado, :inicio)
                 """).param("id", id).param("subject", subject).param("estado", estado).param("inicio", inicio).update();
     }
 
-    private void pareja(int id, int tribunal, int competencia, byte[] semilla, OffsetDateTime inicio) {
+    private void pareja(int id, int tribunal, int competencia, String semilla, OffsetDateTime inicio) {
         jdbc.sql("""
                 INSERT INTO tribunal_competencia (id_tribunal_competencia, id_tribunal, id_competencia, inicio, asignador)
                 VALUES (:id, :tribunal, :competencia, :inicio, :asignador)
@@ -627,11 +681,9 @@ class ModeloCasosTest {
                 """).param("id", fijo(id)).param("codigo", codigo).update();
     }
 
-    private static byte[] fijo(int valor) {
-        byte[] id = new byte[16];
-        id[14] = (byte) ((valor >> 8) & 0xff);
-        id[15] = (byte) (valor & 0xff);
-        return id;
+    /** IDs sintéticos estables para pruebas del modelo textual UUID. */
+    private static String fijo(int valor) {
+        return "00000000-0000-0000-0000-%012d".formatted(valor);
     }
 
     private String entrar(String usuario, String clave) throws Exception {
@@ -691,7 +743,9 @@ class ModeloCasosTest {
     }
 
     private HttpRequest.Builder request(String path, String sesion) {
-        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).timeout(Duration.ofSeconds(15));
+        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).timeout(Duration.ofSeconds(15))
+                .header("User-Agent", "unijud-test/1.0")
+                .header("X-Device-Reference", "device-fixture-modelo");
         if (sesion != null) {
             request.header("Cookie", sesion);
         }

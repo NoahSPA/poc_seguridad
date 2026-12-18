@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -77,6 +80,12 @@ class ModeloController {
         return responder(modelo.crearDocumento(autenticacion.getName(), cuerpo.rit(), cuerpo.nombre(), cuerpo.contenido()));
     }
 
+    @PostMapping(value = "/api/v1/modelo/documentos/archivo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    ResponseEntity<Object> crearArchivo(Authentication autenticacion,
+            @RequestParam("rit") String rit, @RequestPart("archivo") MultipartFile archivo) {
+        return responder(modelo.crearArchivo(autenticacion.getName(), rit, archivo));
+    }
+
     /**
      * Propósito: listar documentos sin abrirlos.
      * Detalle: pide al servicio el resumen de la causa indicada.
@@ -95,6 +104,11 @@ class ModeloController {
     @GetMapping("/api/v1/modelo/documentos/{id}/contenido")
     ResponseEntity<Object> descargar(Authentication autenticacion, HttpServletRequest request, @PathVariable("id") String id) {
         return responder(modelo.descargar(autenticacion.getName(), id, request, autenticacion));
+    }
+
+    @GetMapping("/api/v1/modelo/documentos/{id}/visualizacion")
+    ResponseEntity<Object> visualizar(Authentication autenticacion, HttpServletRequest request, @PathVariable("id") String id) {
+        return responder(modelo.visualizar(autenticacion.getName(), id, request, autenticacion));
     }
 
     /**
@@ -134,9 +148,9 @@ class ModeloController {
      * Observación: el motivo no se devuelve en la respuesta vacía.
      */
     @PostMapping("/api/v1/modelo/autorizaciones")
-    ResponseEntity<Object> autorizar(Authentication autenticacion, @RequestBody Autorizacion cuerpo) {
+    ResponseEntity<Object> autorizar(Authentication autenticacion, HttpServletRequest request, @RequestBody Autorizacion cuerpo) {
         return responder(modelo.autorizar(autenticacion.getName(), cuerpo.rit(), cuerpo.beneficiario(),
-                cuerpo.minutos(), cuerpo.motivo()));
+                cuerpo.minutos(), cuerpo.motivo(), request, autenticacion));
     }
 
     /**
@@ -145,8 +159,8 @@ class ModeloController {
      * Observación: no recibe un motivo nuevo.
      */
     @PostMapping("/api/v1/modelo/autorizaciones/revocacion")
-    ResponseEntity<Object> revocar(Authentication autenticacion, @RequestBody Revocacion cuerpo) {
-        return responder(modelo.revocar(autenticacion.getName(), cuerpo.rit(), cuerpo.beneficiario()));
+    ResponseEntity<Object> revocar(Authentication autenticacion, HttpServletRequest request, @RequestBody Revocacion cuerpo) {
+        return responder(modelo.revocar(autenticacion.getName(), cuerpo.rit(), cuerpo.beneficiario(), request, autenticacion));
     }
 
     /**

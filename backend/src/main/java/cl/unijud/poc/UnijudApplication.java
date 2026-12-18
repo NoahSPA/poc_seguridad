@@ -3,9 +3,7 @@ package cl.unijud.poc;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.SQLException;
 
-import cl.unijud.poc.shareds.audit.AuditProvisioning;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -19,11 +17,7 @@ public class UnijudApplication {
      * Detalle: interpreta el argumento operacional y, cuando no está presente, delega el arranque a Spring Boot.
      * Observación: el modo de aprovisionamiento termina antes de iniciar el servidor web.
      */
-    public static void main(String[] args) throws SQLException {
-        if (args.length == 1 && args[0].equals("--provision-audit")) {
-            AuditProvisioning.run();
-            return;
-        }
+    public static void main(String[] args) {
         SpringApplication.run(UnijudApplication.class, args);
     }
 

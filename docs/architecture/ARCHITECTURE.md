@@ -32,5 +32,6 @@ La línea base es un monolito modular. Angular y clases de Spring se empaquetan 
 | ADR-014 | **APROBADO** · 16 de diciembre de 2026 | Alta de causa pública y reservada en el catálogo sintético. [ADR-014](ADR-014-alta-causas.md) |
 | ADR-015 | **APROBADO** · 16 de diciembre de 2026 | Java 25 y cortes `features`/`shareds` dentro del monolito. El arquetipo es referencia de carpetas. [ADR-015](ADR-015-cortes-verticales.md) |
 | ADR-016 | **APROBADO** · 16 de diciembre de 2026 | Activación de escrituras coordinada en Oracle. [ADR-016](ADR-016-activacion-oracle.md) |
+| ADR-017 | **APROBADO PARA LA PoC** · 17 de diciembre de 2026 | Cadena de suministro técnica dentro del laboratorio; aceptación institucional fuera de alcance. [ADR-017](ADR-017-alcance-cadena-suministro-poc.md) |
 
 Las decisiones de este registro quedan aprobadas para la PoC. Las propuestas posteriores al corte usan los skills especializados según las [fases del plan](../IMPLEMENTATION-PLAN.md).

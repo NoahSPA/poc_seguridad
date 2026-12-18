@@ -5361,6 +5361,24 @@
           "scale": null,
           "nullable": true,
           "defaultValue": null
+        },
+        {
+          "name": "clave_hash",
+          "type": "VARCHAR2",
+          "length": 500,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "semilla_totp",
+          "type": "VARCHAR2",
+          "length": 128,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "defaultValue": null
         }
       ],
       "constraints": [

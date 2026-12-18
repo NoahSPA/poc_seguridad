@@ -51,6 +51,12 @@ export class Activity {
     );
   }
 
+  csrfUpload<T>(path: string, form: FormData) {
+    return this.http.get<CsrfToken>('/api/v1/csrf').pipe(
+      switchMap(({ headerName, token }) => this.http.post<T>(path, form, { headers: { [headerName]: token } })),
+    );
+  }
+
   /**
    * Propósito: ejecutar una prueba y mostrar el resultado en la pantalla.
    * Detalle: espera la respuesta y elige el texto según 403, 404 o 409.
@@ -108,7 +114,10 @@ export class Activity {
     const at = new Intl.DateTimeFormat('es-CL', {
       hour: '2-digit', minute: '2-digit', second: '2-digit',
     }).format(new Date());
-    const entry: Attempt = { id: ++this.attemptSeq, label: this.label, status, text, at };
+    const outcome = status === 0 ? 'NO EVALUADO'
+      : status === 503 ? 'BLOQUEADO'
+        : status >= 400 ? 'NO CUMPLE' : 'VERIFICADO';
+    const entry: Attempt = { id: ++this.attemptSeq, label: this.label, status, text, at, outcome };
     this.evidence.update((items) => [entry, ...items].slice(0, 20));
   }
 

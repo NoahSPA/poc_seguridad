@@ -12,6 +12,8 @@ Todas las rutas se sirven únicamente en HTTPS de loopback con el arranque docum
 | `POST /api/v1/modelo/causas/modificacion` | `CAUSA_MODIFICAR` | Cambia el estado. No escribe carátula. |
 | `GET /api/v1/modelo/documentos` | `DOCUMENTO_LISTAR` | Lista sin contenido. |
 | `GET /api/v1/modelo/documentos/{id}/contenido` | `DOCUMENTO_DESCARGAR` | Entrega el contenido autorizado. |
+| `GET /api/v1/modelo/documentos/{id}/visualizacion` | `DOCUMENTO_VISUALIZAR` | Entrega una representación Base64 para el visor PDF local; no sustituye ni habilita la descarga. |
+| `POST /api/v1/modelo/documentos/archivo` | `DOCUMENTO_CREAR` | Recibe un PDF `multipart/form-data`, valida firma `%PDF-` y tamaño máximo de 10 MiB; persiste solo cifrado. |
 | `POST /api/v1/modelo/reservas` | `CAUSA_RESERVAR` | Pasa la causa a `RESERVADO`. |
 | `POST /api/v1/modelo/reservas/levantamiento` | `CAUSA_LEVANTAR_RESERVA` | Vuelve a `RESTRINGIDO`. `409` si no hay reserva. |
 | `POST /api/v1/modelo/autorizaciones` | `CAUSA_AUTORIZAR_ACCESO` | `204`. El otorgante no se aprueba a sí mismo. |
@@ -22,7 +24,7 @@ Todas las rutas se sirven únicamente en HTTPS de loopback con el arranque docum
 | `POST /api/v1/modelo/permisos` | `PERMISO_ASIGNAR` | `204`. `DOCUMENTO_EXPORTAR` responde `409`. |
 | `POST /api/v1/modelo/politicas/borrador` | `POLITICA_MODIFICAR` | Solo un borrador. Una política publicada responde `409`. |
 
-Las rutas anteriores de causa pública, causa reservada, delegación y simulación siguen montadas para la suite histórica. La pantalla ya no las llama. La sesión, el CSRF y la pesquisa conservan su ruta.
+Las rutas históricas de causa pública, causa reservada, delegación y simulación fueron retiradas. La API vigente expone únicamente el modelo `/api/v1/modelo`, sesión, auditoría y carga/visualización/descarga de documentos.
 
 Todas las rutas se sirven únicamente en HTTPS de loopback con el arranque documentado. La política de Spring Security deniega por defecto. La UI puede decidir qué mostrar y la API comprueba el permiso en el servidor.
 

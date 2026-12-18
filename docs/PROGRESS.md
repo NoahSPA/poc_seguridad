@@ -1,5 +1,7 @@
 # Registro de progreso de UNIJUD
 
+| 2026-12-17 15:57 | **VERIFICADO** | Revisión de vigencia del Observatorio: se corrigieron referencias a OpenAPI, capacidad 25/50, MEAS-ENCRYPT, vínculo de artefacto, estado G1/G3/G5 y notas de presentación. El árbol actual no está vinculado a un JAR único; se conserva el estado NO APTO. Tests del Observatorio: 5 aprobados; validate y build exitosos. | Repetir suite Maven completa y G5 sobre un corte congelado; revisión independiente y aceptación humana pendientes. |
+
 | 2026-12-17 15:27 | **PARCIAL** | Ensayo de capacidad, fuera del cierre de G7. Consulta pública con 1, 10, 25 y 50 sesiones: la de 50 hizo dos lotes de 50 operaciones y 0 errores. El alta de grant respondió 503 y la reservada no se midió. [CSV](../evidence/g7/capacidad-50/ejecuciones.csv) | Repetir la reservada cuando el alta responda 201. |
 
 | Fecha UTC | Estado | Trabajo y evidencia | Dependencia y siguiente acción |
@@ -367,3 +369,42 @@ Siguen `USUARIO`, `ROL`, `PERMISO`, `ROL_PERMISO`, `CAUSA_PUBLICA` y `PERFIL_JUD
 
 **G5 NO EVALUADO para el corte actual.** El plan y el Observatorio conservaban la etiqueta **VERIFICADO EN POC**, pero la evidencia enlazada corresponde a ejecuciones del 11/12/2026. No demuestra el estado posterior del árbol, Java 25.0.5.1+2, las imágenes actuales ni los cambios de API/autorización. Se corrigió la etiqueta para evitar trasladar evidencia histórica a un artefacto distinto. Los criterios vigentes requieren repetir build reproducible, SBOM CycloneDX, SCA/OSV, SAST, Gitleaks, Trivy, resolución de plugins y distribución Maven, con manifiesto, hash de artefacto, clasificación completa y revisión independiente. Hasta esa ejecución, G5 permanece **PENDIENTE** y no debe presentarse como aprobado.
 
+## 2026-12-17 — Backend 01: PEP común para el modelo general
+
+- Estado: **IMPLEMENTADO; VERIFICACIÓN E2E BLOQUEADA**.
+- Se agregó `ModeloAuthorizationPep`, conectado a `ModeloServicio`, para que
+  las operaciones del modelo vuelvan a evaluar el permiso base por solicitud
+  mediante el contrato común `AuthorizationPep`.
+- Se conservaron en el servicio las decisiones de objeto: tribunal,
+  clasificación, reglas `ALLOW`/`DENY`, propiedad, vigencia y auditoría durable.
+- La política usa el `Clock` de la aplicación; no introduce una fuente de
+  tiempo independiente y no cachea decisiones.
+- Compilación ejecutada con Java 25.0.5.1 y Maven 3.9.16: **BUILD SUCCESS**.
+- `ModeloCasosTest`: no verificable en este corte porque Oracle no tiene
+  listener en `127.0.0.1:1521` (`ORA-12541`). También quedan pruebas aisladas
+  con configuración H2/driver incompatible, registradas en sus reportes.
+- Pendiente: levantar Oracle aislado autorizado, ejecutar pruebas positivas y
+  negativas del modelo, comprobar auditoría de decisiones y producir evidencia
+  ligada al commit/árbol evaluado.
+
+## 2026-12-17 — Alcance institucional y preparación E2E
+
+- ADR-017 aprobado: la PoC demuestra controles técnicos de cadena de
+  suministro en laboratorio; aceptación institucional, DBA, continuidad,
+  custodias y políticas productivas quedan fuera de alcance y se conservan
+  como ruta posterior.
+- Preparación E2E: secretos sintéticos requeridos existen en `.poc/`, pero el
+  listener Oracle `127.0.0.1:1521` no está disponible y
+  `ORACLE_19C_IMAGE` no está configurada. No se inició Docker ni se tocaron
+  volúmenes.
+- Próximo paso operativo: configurar la imagen Oracle autorizada en la sesión,
+  levantar el Compose aislado y ejecutar `scripts/uc02-docker-e2e.ps1`; luego
+  ampliar a los escenarios positivos/negativos del modelo y generar el bundle
+  de evidencia del corte.
+
+| 2026-12-17 19:31 | **VERIFICADO** | Reejecución de `scripts/negative-matrix.ps1` contra `unijud-app`: 81 filas, 0 fallos, certificado SHA-256 `877482DDC7853E779A2784D6F492C2C0F4CAB7449B0E2362A3A08BFD5679B397`. Se conserva el resultado en `evidence/authorization/negative-matrix/resultado.json`. | La primera tentativa tuvo un 401 de login antes de recorrer la matriz; la repetición completa pasó. Grant y algunos escenarios de estado siguen limitados por el comportamiento 503 ya documentado. Falta revisión independiente. |
+| 2026-12-17 19:30 | **VERIFICADO** | E2E UC-02 reejecutado contra Docker/Oracle: login civil/laboral/admin `204`, acceso autorizado `200`, tribunal incorrecto `403` vacío, revocación `204` y sesión revocada `401`. Certificado SHA-256 `877482DDC7853E779A2784D6F492C2C0F4CAB7449B0E2362A3A08BFD5679B397`. | Falta revisión independiente, repetir el flujo de grant cuando la bitácora confirme el alta y aceptación humana. |
+| 2026-12-17 19:37 | **PARCIAL** | B08 ejecutado contra Oracle aislado: BUILD SUCCESS, 1 prueba sin fallos; flujo público sin errores en concurrencia 1/10/25/50 y datos de CPU/heap/latencia generados. SBOM de cadena de suministro generado para 557 coordenadas únicas. | La ruta reservada no se midió: alta del grant respondió `503`. El cierre de rendimiento/resiliencia y de criptografía E2E requiere resolver ese bloqueo. [Evidencia B08](../evidence/g7/B08-EXECUTION-2026-12-17.md) |
+| 2026-12-17 16:47 | **EN PROGRESO** | El `503` de grants no se explica por catálogo ausente: Oracle contiene las 11 claves requeridas, 3 ámbitos abiertos, 6 raíces de causa y 10 usuarios activos. El controlador ocultaba la causa de persistencia al traducir cualquier error a `503`; se agregó logging seguro de tipo de excepción y causa técnica, sin secretos ni contenido. Compilación Java 25: BUILD SUCCESS. | Falta reconstruir/reiniciar `unijud-app` con este cambio, repetir el grant autorizado y leer el diagnóstico. El contenedor actual aún ejecuta la imagen anterior. |
+| 2026-12-17 19:59 | **PARCIAL** | Reejecución contra `unijud-poc:local` reconstruida: UC-02 pasó (`204/200/403/204/401`) y matriz negativa pasó `81/81`, 0 fallos. Certificado SHA-256 `A124397AB3F52AAFB668DE2C88A72421D7389F2B63BC2AC069454CC7560474CC`. | El grant autorizado continúa en `503`; la imagen no emitió el diagnóstico agregado al controlador. Hay que confirmar que el JAR desplegado contiene ese cambio y aislar la excepción en `DelegationService/AuditStorage` o en la transacción Oracle. |
+| 2026-12-17 20:25 | **PARCIAL** | Se eliminó la suite H2 autorizada y se dejó la suite ejecutable contra Oracle aislado. `mvn clean verify` terminó con 87 pruebas, 0 fallos, 0 errores y 1 omitida (benchmark B08 opcional). La imagen `unijud-poc:local` fue reconstruida y `unijud-app` quedó saludable. | La matriz posterior no pudo cerrar el grant: una primera ejecución encontró el certificado TLS antes de su generación y la siguiente recibió `401` para `lector-civil`; por tanto no hay nueva evidencia funcional. El controlador ahora registra la primera causa técnica no sensible para aislar el `503`. El build Docker empaqueta sin pruebas porque el builder no tiene acceso al Oracle del host; la verificación Oracle queda respaldada por Maven en el host. |

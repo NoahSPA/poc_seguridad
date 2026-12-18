@@ -101,7 +101,7 @@
           <ol class="attempts">
             @for (item of activity.evidence(); track item.id) {
               <li class="attempt" [class.denied]="item.status >= 400 || item.status === 0">
-                <p><strong>{{ item.label }}</strong> · {{ item.status > 0 ? item.status : 'Error' }}</p>
+                <p><strong>{{ item.label }}</strong> · {{ item.status > 0 ? item.status : 'Error' }} · {{ item.outcome }}</p>
                 <p>{{ item.text }}</p>
                 <p class="meta">{{ item.at }}</p>
               </li>

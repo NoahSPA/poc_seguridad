@@ -79,6 +79,12 @@ function threatProbability(threat, controls, tests) {
   return { value: 2, reason: "Controles y pruebas verificados. Queda el residual declarado." };
 }
 
+function threatCoverageStatus(threat, probability) {
+  if (probability.value === 5) return "NO CUMPLE";
+  if (threat.estado === "mitigada en el corte" && probability.value === 1) return "CUMPLE EN POC";
+  return "PARCIAL";
+}
+
 export function scoreThreats(catalog) {
   const controls = byId(catalog.controls, "control");
   const tests = byId(catalog.tests, "prueba");
@@ -86,6 +92,7 @@ export function scoreThreats(catalog) {
     const impact = THREAT_IMPACT[threat.asset];
     if (!impact) throw new Error(`Activo sin impacto en la regla: ${threat.id} ${threat.asset}`);
     const probability = threatProbability(threat, controls, tests);
+    const coverageStatus = threatCoverageStatus(threat, probability);
     const product = probability.value * impact.value;
     const band = THREAT_BANDS.find((item) => product <= item.max);
     if (!band) throw new Error(`Producto fuera de banda: ${threat.id} ${product}`);
@@ -97,6 +104,8 @@ export function scoreThreats(catalog) {
       impactReason: impact.reason,
       product,
       band: band.name
+      ,coverageStatus
+      ,gap: threat.nextAction ? `${threat.residual || "Brecha declarada."} Acción: ${threat.nextAction}` : (threat.residual || "Sin brecha declarada; requiere revisión humana y evidencia del corte.")
     };
   });
   return {
@@ -282,6 +291,10 @@ function expandCriterion(criterion, catalog, indexes) {
 }
 
 function gateStatus(results) {
+  const fullCatalog = results.some((item) => item.kind === "everyUseCaseVerified");
+  if (fullCatalog && results.some((item) => item.result === "FAIL")) return "FALLIDO";
+  if (fullCatalog && results.some((item) => item.result === "BLOCKED")) return "BLOQUEADO";
+  if (fullCatalog && results.some((item) => item.result === "MISSING")) return "NO EVALUADO";
   const mandatory = results.filter((item) => item.mandatory);
   if (mandatory.some((item) => item.result === "FAIL")) return "FALLIDO";
   if (mandatory.some((item) => item.result === "BLOCKED")) return "BLOQUEADO";

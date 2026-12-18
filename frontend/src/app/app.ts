@@ -19,7 +19,7 @@ export class App {
     { title: 'Cuenta', ids: ['inicio'] },
     { title: 'Causas', ids: ['consulta', 'alta', 'modificar'] },
     { title: 'Reserva', ids: ['reservar', 'levantar', 'autorizar', 'revocar', 'simular', 'reglas'] },
-    { title: 'Documentos', ids: ['documentos', 'descargar'] },
+    { title: 'Documentos', ids: ['documentos', 'visualizar', 'descargar'] },
     { title: 'Administración', ids: ['definir-rol', 'roles', 'cierre', 'permisos', 'cuentas', 'baja'] },
     { title: 'Auditoría', ids: ['auditoria'] },
   ].map((group) => ({

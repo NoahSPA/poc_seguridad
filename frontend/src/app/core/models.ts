@@ -106,6 +106,7 @@ export interface Attempt {
   status: number;
   text: string;
   at: string;
+  outcome: 'VERIFICADO' | 'PARCIAL' | 'NO EVALUADO' | 'BLOQUEADO' | 'NO CUMPLE';
 }
 
 export interface TaskView {

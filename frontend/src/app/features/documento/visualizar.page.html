@@ -1,0 +1,17 @@
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); view()">
+  <div>
+    <label for="id-documento-visualizar">Identificador</label>
+    <input id="id-documento-visualizar" type="text" [formControl]="id" [readOnly]="activity.pending()" maxlength="32"
+      autocomplete="off" spellcheck="false" required>
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending()">Visualizar PDF</button>
+</form>
+<div class="results" role="status">
+  @if (activity.pending()) { <p class="notice">Ejecutando…</p> }
+  @if (activity.message()) { <p class="notice">{{ activity.message() }}</p> }
+  @if (pdfUrl()) {
+    <object class="pdf-viewer" [data]="pdfUrl()" type="application/pdf" aria-label="Documento PDF protegido">
+      <p>El navegador no pudo renderizar el PDF. Usa la acción de descarga autorizada.</p>
+    </object>
+  }
+</div>

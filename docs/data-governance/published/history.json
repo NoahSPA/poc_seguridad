@@ -180,5 +180,25 @@
         "table": "usuario"
       }
     ]
+  },
+  {
+    "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
+    "previousFingerprint": "d2e4b0310ed0153435bb74acbaf653a859642c4d5f7aa17533a8811a16f3fe20",
+    "recordedAt": "2026-12-17T23:44:32.323Z",
+    "revision": "c4ebf8b",
+    "author": null,
+    "justification": "Diferencia estructural entre el modelo publicado y el DDL versionado.",
+    "events": [
+      {
+        "kind": "columna_agregada",
+        "table": "usuario",
+        "column": "clave_hash"
+      },
+      {
+        "kind": "columna_agregada",
+        "table": "usuario",
+        "column": "semilla_totp"
+      }
+    ]
   }
 ]

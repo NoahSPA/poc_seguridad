@@ -6,6 +6,14 @@
   </div>
   <button type="submit" [disabled]="activity.pending() || activity.authPending()">Listar documentos</button>
 </form>
+<form class="form-grid" novalidate (submit)="$event.preventDefault(); upload()">
+  <div>
+    <label for="pdf-documento">PDF de prueba</label>
+    <input id="pdf-documento" type="file" accept="application/pdf" (change)="chooseFile($event)"
+      [disabled]="activity.pending() || activity.authPending()">
+  </div>
+  <button type="submit" [disabled]="activity.pending() || activity.authPending() || !selectedFile()">Incorporar PDF cifrado</button>
+</form>
 <div class="results" role="status">
   @if (activity.pending()) {
     <p class="notice">Ejecutando…</p>

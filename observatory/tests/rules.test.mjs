@@ -14,7 +14,7 @@ assert.equal(snapshot.gates.find((gate) => gate.id === "G8").calculatedStatus, "
 assert.equal(snapshot.gates.find((gate) => gate.id === "G8").criteria.find((item) => item.id === "G8-HUMAN").result, "MISSING");
 assert.equal(snapshot.maturity.average, null);
 assert.equal(snapshot.issues.length, 0);
-assert.equal(snapshot.gates.find((gate) => gate.id === "G1").calculatedStatus, "APROBADO");
+assert.equal(snapshot.gates.find((gate) => gate.id === "G1").calculatedStatus, "NO EVALUADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G3").calculatedStatus, "APROBADO");
 assert.equal(snapshot.gates.find((gate) => gate.id === "G4").calculatedStatus, "APROBADO");
 assert.equal(catalog.controls.find((control) => control.id === "T11").estado, "NO EVALUADO");
@@ -37,6 +37,8 @@ assert.equal(threatById.A04.impact, 5);
 assert.equal(threatById.A09.probability, 2);
 assert.equal(threatById.A09.product, 8);
 assert.equal(threatById.A09.band, "medio");
+assert.equal(threatById.A09.coverageStatus, "PARCIAL");
+assert.match(threatById.A09.gap, /Telemetría|colectores/);
 assert.equal(threatById.A10.probability, 4);
 assert.ok(snapshot.threatMatrix.items.every((item) => item.product === item.probability * item.impact));
 assert.equal(catalog.tests.find((test) => test.id === "GAP-LOG-SECRETS").estado, "VERIFICADO");

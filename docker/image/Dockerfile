@@ -23,10 +23,42 @@ COPY backend/src/ src/
 COPY --from=frontend /build/frontend/dist/ /build/frontend/dist/
 # SEC-026 inspecciona la plantilla Angular y su componente durante Maven verify.
 COPY --from=frontend /build/frontend/src/app/ /build/frontend/src/app/
+# El contrato aprobado es parte del contexto reproducible de las pruebas, no de la imagen final.
+COPY docs/api/endpoints.approved.json /build/docs/api/endpoints.approved.json
+# Los artefactos de contrato extraídos se incluyen en la imagen final para que
+# el runtime exponga el corte exacto que fue empaquetado.
+COPY evidence/api-security/ /build/evidence/api-security/
 ARG G5_MAVEN_TRACE=0
+ARG RUN_ORACLE_TESTS=0
+ARG POC_TEST_ORACLE_HOST=127.0.0.1
+ENV POC_TEST_ORACLE_HOST=$POC_TEST_ORACLE_HOST
 RUN --mount=type=cache,target=/root/.m2/repository,sharing=locked \
+    --mount=type=secret,id=poc_kek,target=/build/.poc/docker-secrets/crypto/POC_KEK_V1,required=false \
+    --mount=type=secret,id=oracle_judicial,target=/build/.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD,required=false \
+    --mount=type=secret,id=audit_writer,target=/build/.poc/docker-secrets/bd/POC_AUDIT_DB_WRITER_PASSWORD,required=false \
+    --mount=type=secret,id=audit_reader,target=/build/.poc/docker-secrets/bd/POC_AUDIT_DB_READER_PASSWORD,required=false \
+    --mount=type=secret,id=login_password,target=/build/.poc/docker-secrets/sistema/POC_LOGIN_PASSWORD,required=false \
+    --mount=type=secret,id=login_totp,target=/build/.poc/docker-secrets/sistema/POC_LOGIN_TOTP_SECRET,required=false \
+    --mount=type=secret,id=civil_password,target=/build/.poc/docker-secrets/sistema/POC_RESERVED_CIVIL_PASSWORD,required=false \
+    --mount=type=secret,id=civil_totp,target=/build/.poc/docker-secrets/sistema/POC_RESERVED_CIVIL_TOTP_SECRET,required=false \
+    --mount=type=secret,id=labor_password,target=/build/.poc/docker-secrets/sistema/POC_RESERVED_LABOR_PASSWORD,required=false \
+    --mount=type=secret,id=labor_totp,target=/build/.poc/docker-secrets/sistema/POC_RESERVED_LABOR_TOTP_SECRET,required=false \
+    --mount=type=secret,id=auditor_password,target=/build/.poc/docker-secrets/sistema/POC_AUDITOR_PASSWORD,required=false \
+    --mount=type=secret,id=auditor_totp,target=/build/.poc/docker-secrets/sistema/POC_AUDITOR_TOTP_SECRET,required=false \
+    --mount=type=secret,id=admin_password,target=/build/.poc/docker-secrets/sistema/POC_ADMIN_PASSWORD,required=false \
+    --mount=type=secret,id=admin_totp,target=/build/.poc/docker-secrets/sistema/POC_ADMIN_TOTP_SECRET,required=false \
+    --mount=type=secret,id=support_password,target=/build/.poc/docker-secrets/sistema/POC_SOPORTE_PASSWORD,required=false \
+    --mount=type=secret,id=support_totp,target=/build/.poc/docker-secrets/sistema/POC_SOPORTE_TOTP_SECRET,required=false \
+    --mount=type=secret,id=security_password,target=/build/.poc/docker-secrets/sistema/POC_SEGURIDAD_PASSWORD,required=false \
+    --mount=type=secret,id=security_totp,target=/build/.poc/docker-secrets/sistema/POC_SEGURIDAD_TOTP_SECRET,required=false \
+    --mount=type=secret,id=tribunal_password,target=/build/.poc/docker-secrets/sistema/POC_TRIBUNAL_PASSWORD,required=false \
+    --mount=type=secret,id=tribunal_totp,target=/build/.poc/docker-secrets/sistema/POC_TRIBUNAL_TOTP_SECRET,required=false \
+    --mount=type=secret,id=ingresador_password,target=/build/.poc/docker-secrets/sistema/POC_INGRESADOR_PASSWORD,required=false \
+    --mount=type=secret,id=ingresador_totp,target=/build/.poc/docker-secrets/sistema/POC_INGRESADOR_TOTP_SECRET,required=false \
+    --mount=type=secret,id=tramitador_password,target=/build/.poc/docker-secrets/sistema/POC_TRAMITADOR_PASSWORD,required=false \
+    --mount=type=secret,id=tramitador_totp,target=/build/.poc/docker-secrets/sistema/POC_TRAMITADOR_TOTP_SECRET,required=false \
     if [ "$G5_MAVEN_TRACE" = 1 ]; then set -- -X; else set --; fi \
-    && mvn -B -ntp "$@" clean verify
+    && if [ "$RUN_ORACLE_TESTS" = 1 ]; then mvn -B -ntp "$@" clean verify; else mvn -B -ntp "$@" -DskipTests clean package; fi
 
 FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:5136db48248b6159e43f6f1ce535fa5d06eb8848f1afbb13d31f4ac1c7f8cc66
 # USN-9730-1: fijar la misma versión corregida en los paquetes de glibc presentes.
@@ -42,6 +74,7 @@ RUN apt-get update \
     && install -d -m 0700 -o unijud -g unijud /var/lib/unijud/audit
 WORKDIR /app
 COPY --from=backend /build/backend/target/unijud-poc-0.1.0-SNAPSHOT.jar app.jar
+COPY --from=backend /build/evidence/api-security/ /app/contract/
 COPY docker/image/entrypoint.sh /app/entrypoint.sh
 USER 10001:10001
 ENTRYPOINT ["/bin/sh", "/app/entrypoint.sh"]

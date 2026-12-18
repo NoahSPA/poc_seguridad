@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Activity } from '../../../core/activity';
-import { CausaModelo } from '../../../core/models';
-import { ModeloCliente } from '../../../core/modelo.client';
+import { PublicCase } from '../../../core/models';
+import { CausaPublicaUseCase } from './causa-publica.use-case';
 
 @Component({
   selector: 'causa-publica-page',
@@ -10,13 +10,13 @@ import { ModeloCliente } from '../../../core/modelo.client';
   templateUrl: './publica.page.html',
 })
 export class PublicaPage {
-  private readonly modelo = inject(ModeloCliente);
+  private readonly publica = inject(CausaPublicaUseCase);
   protected readonly activity = inject(Activity);
   protected readonly rit = new FormControl('', {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^[A-Z]-[1-9][0-9]{0,8}-[0-9]{4}$/i)],
   });
-  protected readonly result = signal<CausaModelo | null>(null);
+  protected readonly result = signal<PublicCase | null>(null);
 
   /**
    * Propósito: consultar una causa del modelo desde esta pantalla.
@@ -26,16 +26,11 @@ export class PublicaPage {
   protected search(): void {
     const rit = this.prepared();
     if (!rit) return;
-    this.activity.run(
-      this.modelo.consultar(rit),
+    this.publica.search(rit,
       (cause) => {
         this.result.set(cause);
-        this.activity.done(200, 'Causa encontrada.');
       },
-      'Esta sesión no puede consultar esa causa.',
-      'No hay una causa para ese RIT.',
-      () => this.result.set(null),
-    );
+      () => this.result.set(null));
   }
 
   private prepared(): string | null {

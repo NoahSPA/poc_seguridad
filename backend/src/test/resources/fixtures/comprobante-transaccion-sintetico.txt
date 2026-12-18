@@ -1,0 +1,9 @@
+FIXTURE SINTETICA UNIJUD
+Tipo: comprobante de transacción
+Identificador: TX-SINT-0001
+Fecha: 2026-09-16
+Titular: PERSONA DE PRUEBA
+Origen: TERMINAL-SINTETICA
+Destino: DESTINO-SINTETICO
+Monto: CLP 4500
+Nota: contenido generado para validar cifrado, listado, descarga, modificación y denegación. No contiene datos del comprobante original.

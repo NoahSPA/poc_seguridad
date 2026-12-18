@@ -4,15 +4,15 @@
   "provenance": "declarado",
   "source": "docs/IMPLEMENTATION-PLAN.md",
   "phase": "En la PoC se verificaron UC-01 a UC-07, SEC-001 a SEC-035, 21 requisitos ASVS exactos y GAP-LOG-SECRETS. G1 verificó dos builds limpios y UC-01 por HTTPS contra un PDB Oracle nuevo.",
-  "note": "mvn -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-16T23:48:42-03:00 con perfil test. Surefire XML importado: 141 casos, 70 aprobados, 12 fallos, 59 errores, 0 omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.",
+  "note": "El corte actual incluye cambios posteriores al último build completo. La suite Maven importada del 2026-12-16T23:48:42-03:00 registró 141 casos, 70 aprobados, 12 fallos, 59 errores y 0 omitidos. El contrato API del 2026-12-17 reportó 47/47 rutas, pero la autorización E2E y G5 aún no están cerradas para este árbol.",
   "revision": {
-    "label": "43c74b8 · G1 con Oracle",
-    "detail": "El manifiesto de G1 identifica los 102 archivos congelados del corte. El JAR de ambos builds coincide con el ejecutado contra el PDB. G5 conserva la evidencia de su propia revisión.",
+    "label": "c4ebf8b · árbol actual con cambios locales",
+    "detail": "El HEAD actual es posterior a los manifiestos históricos de G1/G5 y el árbol tiene cambios locales. No existe un artefacto único cuyo hash vincule todo este corte; las evidencias históricas no prueban por sí solas el árbol actual.",
     "artifact": {
       "name": "JAR de G1 ejecutado contra Oracle",
       "sha256": "3aa57c2c953804f629abd6471ae7cc3a559a5f460cfadb13734efe3c798b332b",
       "source": "evidence/g1/ORACLE.md",
-      "bindsCurrentTree": true
+      "bindsCurrentTree": false
     }
   },
   "strengths": [

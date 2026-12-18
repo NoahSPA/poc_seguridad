@@ -51,6 +51,13 @@ export const TASKS: readonly TaskView[] = [
     negative: 'El contenido no sale en la lista. Sin permiso la lista se rechaza.',
   },
   {
+    id: 'visualizar', path: 'visualizar', label: 'Visualizar', title: 'Visualizar documento', hint: 'Visor PDF protegido; no descarga el archivo.',
+    explanation: 'DOCUMENTO_VISUALIZAR. La API vuelve a evaluar el permiso.', useCase: 'UC-03',
+    pillars: ['B Autorización', 'E Cifrado'],
+    positive: 'Quien tiene DOCUMENTO_VISUALIZAR ve el PDF dentro del visor.',
+    negative: 'Sin el permiso, la respuesta es 403 y no se construye ningún visor.',
+  },
+  {
     id: 'descargar', path: 'descargar', label: 'Descargar', title: 'Descargar documento', hint: 'Identificador de la lista. Ingresador no descarga.',
     explanation: 'DOCUMENTO_DESCARGAR. Nadie exporta.', useCase: 'UC-03',
     pillars: ['B Autorización', 'E Cifrado'],

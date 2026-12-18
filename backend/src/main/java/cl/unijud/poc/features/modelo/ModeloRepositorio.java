@@ -27,10 +27,10 @@ class ModeloRepositorio {
      * Observación: un rol o un permiso con fin ya vencido no entra. No cachea el resultado.
      */
     Optional<ModeloIdentidad> identidad(String usuario, OffsetDateTime ahora) {
-        Optional<byte[]> id = jdbc.sql("""
+        Optional<String> id = jdbc.sql("""
                 SELECT id_usuario FROM usuario
                 WHERE proveedor = 'POC' AND subject = :usuario AND estado = 'ACTIVO'
-                """).param("usuario", usuario).query(byte[].class).optional();
+                """).param("usuario", usuario).query(String.class).optional();
         if (id.isEmpty()) {
             return Optional.empty();
         }
@@ -45,10 +45,10 @@ class ModeloRepositorio {
                   AND rp.inicio <= :ahora AND rp.fin IS NULL
                   AND r.estado = 'ACTIVO' AND p.estado = 'ACTIVO'
                 """).param("id", id.get()).param("ahora", ahora).query(String.class).list();
-        List<byte[]> tribunales = jdbc.sql("""
+        List<String> tribunales = jdbc.sql("""
                 SELECT id_tribunal FROM usuario_tribunal
                 WHERE id_usuario = :id AND inicio <= :ahora AND fin IS NULL
-                """).param("id", id.get()).param("ahora", ahora).query(byte[].class).list();
+                """).param("id", id.get()).param("ahora", ahora).query(String.class).list();
         return Optional.of(new ModeloIdentidad(id.get(), usuario, List.copyOf(tribunales), Set.copyOf(permisos)));
     }
 
@@ -57,11 +57,11 @@ class ModeloRepositorio {
      * Detalle: devuelve el identificador si el subject existe y está activo.
      * Observación: no revisa permisos; eso lo decide el servicio.
      */
-    Optional<byte[]> usuarioActivo(String usuario) {
+    Optional<String> usuarioActivo(String usuario) {
         return jdbc.sql("""
                 SELECT id_usuario FROM usuario
                 WHERE proveedor = 'POC' AND subject = :usuario AND estado = 'ACTIVO'
-                """).param("usuario", usuario).query(byte[].class).optional();
+                """).param("usuario", usuario).query(String.class).optional();
     }
 
     /**
@@ -77,8 +77,8 @@ class ModeloRepositorio {
                 JOIN causa_version cv
                   ON cv.id_causa = c.id_causa AND cv.id_causa_version = c.id_version_vigente
                 """).query((row, index) -> new CausaVigente(
-                row.getBytes("id_causa"), row.getBytes("id_tribunal"), row.getBytes("id_clasificacion"),
-                row.getBytes("id_estado_causa"), row.getBytes("rit_cifrado"), row.getBytes("rit_nonce"),
+                row.getString("id_causa"), row.getString("id_tribunal"), row.getString("id_clasificacion"),
+                row.getString("id_estado_causa"), row.getBytes("rit_cifrado"), row.getBytes("rit_nonce"),
                 row.getInt("version_clave"))).list();
     }
 
@@ -87,7 +87,7 @@ class ModeloRepositorio {
      * Detalle: trae tribunal, competencia, tipo, sobres y número de versión.
      * Observación: si no hay versión vigente devuelve vacío y el servicio no inventa una causa.
      */
-    Optional<VersionCausa> versionVigente(byte[] causa) {
+    Optional<VersionCausa> versionVigente(String causa) {
         return jdbc.sql("""
                 SELECT cv.id_causa, cv.num_version, cv.id_tribunal, cv.id_competencia, cv.id_tipo_causa,
                        cv.id_estado_causa, cv.id_clasificacion, cv.rit_cifrado, cv.rit_nonce,
@@ -97,11 +97,11 @@ class ModeloRepositorio {
                   ON cv.id_causa = c.id_causa AND cv.id_causa_version = c.id_version_vigente
                 WHERE c.id_causa = :causa
                 """).param("causa", causa).query((row, index) -> new VersionCausa(
-                row.getBytes("id_causa"), row.getLong("num_version"), row.getBytes("id_tribunal"),
-                row.getBytes("id_competencia"), row.getBytes("id_tipo_causa"), row.getBytes("id_estado_causa"),
-                row.getBytes("id_clasificacion"), row.getBytes("rit_cifrado"), row.getBytes("rit_nonce"),
+                row.getString("id_causa"), row.getLong("num_version"), row.getString("id_tribunal"),
+                row.getString("id_competencia"), row.getString("id_tipo_causa"), row.getString("id_estado_causa"),
+                row.getString("id_clasificacion"), row.getBytes("rit_cifrado"), row.getBytes("rit_nonce"),
                 row.getBytes("caratula_cifrada"), row.getBytes("caratula_nonce"), row.getInt("version_clave"),
-                row.getBytes("id_clave"))).optional();
+                row.getString("id_clave"))).optional();
     }
 
     /**
@@ -109,7 +109,7 @@ class ModeloRepositorio {
      * Detalle: usa la pareja tribunal-competencia abierta y el tipo de esa competencia.
      * Observación: si falta el catálogo devuelve vacío; no elige un tribunal por defecto.
      */
-    Optional<Ubicacion> ubicacion(byte[] tribunal) {
+    Optional<Ubicacion> ubicacion(String tribunal) {
         return jdbc.sql("""
                 SELECT t.id_tribunal, t.codigo, tc.id_competencia, tipo.id_tipo_causa
                 FROM tribunal t
@@ -117,8 +117,8 @@ class ModeloRepositorio {
                 JOIN tipo_causa tipo ON tipo.id_competencia = tc.id_competencia
                 WHERE t.id_tribunal = :tribunal AND t.estado = 'ACTIVO'
                 """).param("tribunal", tribunal).query((row, index) -> new Ubicacion(
-                row.getBytes("id_tribunal"), row.getString("codigo"), row.getBytes("id_competencia"),
-                row.getBytes("id_tipo_causa"))).optional();
+                row.getString("id_tribunal"), row.getString("codigo"), row.getString("id_competencia"),
+                row.getString("id_tipo_causa"))).optional();
     }
 
     /**
@@ -126,7 +126,7 @@ class ModeloRepositorio {
      * Detalle: lee la columna codigo de la tabla indicada, que el servicio ya limitó a cuatro catálogos.
      * Observación: el nombre de tabla no viene del cliente; si no hay fila devuelve vacío.
      */
-    Optional<String> codigo(String tabla, byte[] id) {
+    Optional<String> codigo(String tabla, String id) {
         String columna = columna(tabla);
         return jdbc.sql("SELECT codigo FROM " + tabla + " WHERE " + columna + " = :id")
                 .param("id", id).query(String.class).optional();
@@ -137,10 +137,10 @@ class ModeloRepositorio {
      * Detalle: busca por codigo en la tabla fija que elige el servicio.
      * Observación: no interpola el código del usuario, solo el nombre de tabla ya cerrado.
      */
-    Optional<byte[]> idPorCodigo(String tabla, String codigo) {
+    Optional<String> idPorCodigo(String tabla, String codigo) {
         String columna = columna(tabla);
         return jdbc.sql("SELECT " + columna + " FROM " + tabla + " WHERE codigo = :codigo")
-                .param("codigo", codigo).query(byte[].class).optional();
+                .param("codigo", codigo).query(String.class).optional();
     }
 
     /**
@@ -165,8 +165,8 @@ class ModeloRepositorio {
      * Detalle: inserta la causa, la versión cifrada, apunta la vigente y crea el recurso CAUSA.
      * Observación: la carátula y el RIT ya vienen cifrados. El cliente no elige tribunal ni clasificación.
      */
-    void crearCausa(byte[] causa, byte[] version, byte[] recurso, byte[] actor, OffsetDateTime ahora,
-            Ubicacion ubicacion, byte[] estado, byte[] clasificacion, byte[] clave,
+    void crearCausa(String causa, String version, String recurso, String actor, OffsetDateTime ahora,
+            Ubicacion ubicacion, String estado, String clasificacion, String clave,
             byte[] ritNonce, byte[] ritBlob, byte[] caratulaNonce, byte[] caratulaBlob, int versionClave) {
         jdbc.sql("""
                 INSERT INTO causa (id_causa, id_creador, creado_en, version_registro)
@@ -203,7 +203,7 @@ class ModeloRepositorio {
      * Detalle: inserta la versión con el número siguiente y la deja como vigente.
      * Observación: copia los sobres que el servicio no quiso cambiar. No borra la versión previa.
      */
-    void nuevaVersion(byte[] version, VersionCausa actual, byte[] estado, byte[] clasificacion, byte[] actor,
+    void nuevaVersion(String version, VersionCausa actual, String estado, String clasificacion, String actor,
             OffsetDateTime ahora, byte[] caratulaNonce, byte[] caratulaBlob) {
         jdbc.sql("""
                 INSERT INTO causa_version (
@@ -232,8 +232,8 @@ class ModeloRepositorio {
      * Detalle: crea el documento, su primera versión y el recurso DOCUMENTO colgando de la raíz.
      * Observación: el contenido ya está cifrado. La raíz de la causa debe existir.
      */
-    void crearDocumento(byte[] documento, byte[] version, byte[] recurso, byte[] causa, byte[] raiz,
-            byte[] actor, OffsetDateTime ahora, byte[] clasificacion, byte[] clave,
+    void crearDocumento(String documento, String version, String recurso, String causa, String raiz,
+            String actor, OffsetDateTime ahora, String clasificacion, String clave,
             byte[] nombreNonce, byte[] nombreBlob, byte[] contenidoNonce, byte[] contenidoBlob,
             String dek, int versionClave) {
         jdbc.sql("""
@@ -269,7 +269,7 @@ class ModeloRepositorio {
      * Detalle: inserta la versión siguiente y la marca vigente.
      * Observación: el nombre cifrado se copia si el servicio no manda uno nuevo.
      */
-    void nuevaVersionDocumento(byte[] version, DocumentoVigente actual, byte[] actor, OffsetDateTime ahora,
+    void nuevaVersionDocumento(String version, DocumentoVigente actual, String actor, OffsetDateTime ahora,
             byte[] nombreNonce, byte[] nombreBlob, byte[] contenidoNonce, byte[] contenidoBlob, String dek) {
         jdbc.sql("""
                 INSERT INTO documento_version (
@@ -294,7 +294,7 @@ class ModeloRepositorio {
      * Detalle: devuelve identificador, número de versión y código de clasificación.
      * Observación: no selecciona el blob del contenido.
      */
-    List<DocumentoResumen> documentos(byte[] causa) {
+    List<DocumentoResumen> documentos(String causa) {
         return jdbc.sql("""
                 SELECT d.id_documento, dv.num_version, c.codigo
                 FROM documento d
@@ -302,7 +302,7 @@ class ModeloRepositorio {
                 JOIN clasificacion_seguridad c ON c.id_clasificacion = dv.id_clasificacion
                 WHERE d.id_causa = :causa
                 """).param("causa", causa).query((row, index) -> new DocumentoResumen(
-                row.getBytes("id_documento"), row.getLong("num_version"), row.getString("codigo"))).list();
+                row.getString("id_documento"), row.getLong("num_version"), row.getString("codigo"))).list();
     }
 
     /**
@@ -310,7 +310,7 @@ class ModeloRepositorio {
      * Detalle: une documento y versión vigente.
      * Observación: el contenido sigue cifrado en el resultado.
      */
-    Optional<DocumentoVigente> documento(byte[] documento) {
+    Optional<DocumentoVigente> documento(String documento) {
         return jdbc.sql("""
                 SELECT d.id_documento, d.id_causa, dv.num_version, dv.nombre_cifrado, dv.nombre_nonce,
                        dv.contenido, dv.nonce, dv.dek_envuelta, dv.id_clasificacion, dv.id_clave, dv.version_kek
@@ -318,10 +318,10 @@ class ModeloRepositorio {
                 JOIN documento_version dv ON dv.id_documento_version = d.id_version_vigente
                 WHERE d.id_documento = :documento
                 """).param("documento", documento).query((row, index) -> new DocumentoVigente(
-                row.getBytes("id_documento"), row.getBytes("id_causa"), row.getLong("num_version"),
+                row.getString("id_documento"), row.getString("id_causa"), row.getLong("num_version"),
                 row.getBytes("nombre_cifrado"), row.getBytes("nombre_nonce"), row.getBytes("contenido"),
-                row.getBytes("nonce"), row.getString("dek_envuelta"), row.getBytes("id_clasificacion"),
-                row.getBytes("id_clave"), row.getInt("version_kek"))).optional();
+                row.getBytes("nonce"), row.getString("dek_envuelta"), row.getString("id_clasificacion"),
+                row.getString("id_clave"), row.getInt("version_kek"))).optional();
     }
 
     /**
@@ -329,7 +329,7 @@ class ModeloRepositorio {
      * Detalle: cuenta reglas abiertas del efecto pedido, dentro de la vigencia.
      * Observación: una regla revocada o vencida no cuenta.
      */
-    boolean reglaVigente(byte[] causa, byte[] usuario, String efecto, OffsetDateTime ahora) {
+    boolean reglaVigente(String causa, String usuario, String efecto, OffsetDateTime ahora) {
         Number conteo = jdbc.sql("""
                 SELECT COUNT(*) FROM regla_acceso
                 WHERE id_causa = :causa AND id_usuario = :usuario AND efecto = :efecto
@@ -344,8 +344,8 @@ class ModeloRepositorio {
      * Detalle: inserta la regla sobre el recurso raíz de la causa, con motivo ya cifrado.
      * Observación: el servicio ya impidió que el otorgante sea el beneficiario.
      */
-    void autorizar(byte[] regla, byte[] causa, byte[] recurso, byte[] beneficiario, byte[] ambito, byte[] otorgante,
-            OffsetDateTime inicio, OffsetDateTime fin, byte[] motivoBlob, byte[] motivoNonce, byte[] clave) {
+    void autorizar(String regla, String causa, String recurso, String beneficiario, String ambito, String otorgante,
+            OffsetDateTime inicio, OffsetDateTime fin, byte[] motivoBlob, byte[] motivoNonce, String clave) {
         jdbc.sql("""
                 INSERT INTO regla_acceso (
                     id_regla, id_recurso, id_causa, tipo_destinatario, id_usuario, id_ambito, efecto, heredable,
@@ -364,7 +364,7 @@ class ModeloRepositorio {
      * Detalle: marca revocado_en y revocante en las reglas abiertas.
      * Observación: no borra la fila. Devuelve cuántas reglas cerró.
      */
-    int revocar(byte[] causa, byte[] beneficiario, byte[] revocante, OffsetDateTime ahora) {
+    int revocar(String causa, String beneficiario, String revocante, OffsetDateTime ahora) {
         return jdbc.sql("""
                 UPDATE regla_acceso
                 SET revocado_en = :ahora, revocante = :revocante
@@ -379,7 +379,7 @@ class ModeloRepositorio {
      * Detalle: lista efecto, subject y fin. El motivo cifrado no se selecciona.
      * Observación: incluye reglas revocadas para que el consultor vea que existieron.
      */
-    List<ReglaVista> reglas(byte[] causa) {
+    List<ReglaVista> reglas(String causa) {
         return jdbc.sql("""
                 SELECT ra.efecto, u.subject, ra.fin, ra.revocado_en
                 FROM regla_acceso ra
@@ -397,11 +397,11 @@ class ModeloRepositorio {
      * Detalle: busca el recurso CAUSA sin padre.
      * Observación: si no hay raíz, el servicio no crea la regla.
      */
-    Optional<byte[]> raiz(byte[] causa) {
+    Optional<String> raiz(String causa) {
         return jdbc.sql("""
                 SELECT id_recurso FROM recurso_protegido
                 WHERE id_causa = :causa AND codigo_tipo = 'CAUSA' AND id_recurso_padre IS NULL
-                """).param("causa", causa).query(byte[].class).optional();
+                """).param("causa", causa).query(String.class).optional();
     }
 
     /**
@@ -409,17 +409,17 @@ class ModeloRepositorio {
      * Detalle: prefiere el ámbito de tribunal abierto y, si no hay, el global abierto.
      * Observación: no crea ámbitos nuevos.
      */
-    Optional<byte[]> ambito(byte[] tribunal) {
-        Optional<byte[]> propio = tribunal == null ? Optional.empty() : jdbc.sql("""
+    Optional<String> ambito(String tribunal) {
+        Optional<String> propio = tribunal == null ? Optional.empty() : jdbc.sql("""
                 SELECT id_ambito FROM ambito
                 WHERE tipo = 'TRIBUNAL' AND id_tribunal = :tribunal AND fin IS NULL
-                """).param("tribunal", tribunal).query(byte[].class).optional();
+                """).param("tribunal", tribunal).query(String.class).optional();
         if (propio.isPresent()) {
             return propio;
         }
         return jdbc.sql("""
                 SELECT id_ambito FROM ambito WHERE tipo = 'GLOBAL' AND fin IS NULL
-                """).query(byte[].class).optional();
+                """).query(String.class).optional();
     }
 
     /**
@@ -427,7 +427,7 @@ class ModeloRepositorio {
      * Detalle: cuenta filas de usuario_rol sin fin ni revocación.
      * Observación: no distingue el rol; el servicio decide si el cierre deja la cuenta en cero.
      */
-    long rolesAbiertos(byte[] usuario) {
+    long rolesAbiertos(String usuario) {
         return jdbc.sql("""
                 SELECT COUNT(*) FROM usuario_rol
                 WHERE id_usuario = :usuario AND fin IS NULL AND revocado_en IS NULL
@@ -439,7 +439,7 @@ class ModeloRepositorio {
      * Detalle: cierra la fila abierta del mismo usuario, rol y ámbito, e inserta otra.
      * Observación: el asignador queda en la fila. No cambia la matriz de permisos del rol.
      */
-    void asignarRol(byte[] fila, byte[] usuario, byte[] rol, byte[] ambito, byte[] asignador, OffsetDateTime ahora) {
+    void asignarRol(String fila, String usuario, String rol, String ambito, String asignador, OffsetDateTime ahora) {
         jdbc.sql("""
                 UPDATE usuario_rol SET fin = :ahora, revocado_en = :ahora
                 WHERE id_usuario = :usuario AND id_rol = :rol AND id_ambito = :ambito
@@ -474,7 +474,7 @@ class ModeloRepositorio {
      * Detalle: inserta el subject activo junto con el hash de la clave y la semilla TOTP.
      * Observación: no guarda la clave en claro. La semilla queda solo en esta fila.
      */
-    void crearUsuario(byte[] id, String usuario, String claveHash, String semilla, OffsetDateTime ahora) {
+    void crearUsuario(String id, String usuario, String claveHash, String semilla, OffsetDateTime ahora) {
         jdbc.sql("""
                 INSERT INTO usuario (id_usuario, proveedor, subject, estado, creado_en, clave_hash, semilla_totp)
                 VALUES (:id, 'POC', :usuario, 'ACTIVO', :ahora, :clave, :semilla)
@@ -487,7 +487,7 @@ class ModeloRepositorio {
      * Detalle: marca CERRADO, guarda el cierre y cierra los roles abiertos de esa cuenta.
      * Observación: no borra la fila. Devuelve cuántas cuentas pasaron de ACTIVO a CERRADO.
      */
-    int cerrarUsuario(byte[] usuario, OffsetDateTime ahora) {
+    int cerrarUsuario(String usuario, OffsetDateTime ahora) {
         int cerrados = jdbc.sql("""
                 UPDATE usuario SET estado = 'CERRADO', cerrado_en = :ahora
                 WHERE id_usuario = :usuario AND estado = 'ACTIVO'
@@ -531,7 +531,7 @@ class ModeloRepositorio {
      * Detalle: pone fin y revocación en la fila abierta de ese rol, en cualquier ámbito.
      * Observación: devuelve cuántas filas cerró. Cero significa que el rol no estaba vigente.
      */
-    int cerrarRol(byte[] usuario, byte[] rol, OffsetDateTime ahora) {
+    int cerrarRol(String usuario, String rol, OffsetDateTime ahora) {
         return jdbc.sql("""
                 UPDATE usuario_rol SET fin = :ahora, revocado_en = :ahora
                 WHERE id_usuario = :usuario AND id_rol = :rol AND fin IS NULL AND revocado_en IS NULL
@@ -561,14 +561,14 @@ class ModeloRepositorio {
      * Detalle: inserta código, nombre, descripción y estado ACTIVO.
      * Observación: no asigna el rol a ninguna cuenta.
      */
-    void crearRol(byte[] id, String codigo, String nombre) {
+    void crearRol(String id, String codigo, String nombre) {
         jdbc.sql("""
                 INSERT INTO rol (id_rol, codigo, nombre, descripcion, estado)
                 VALUES (:id, :codigo, :nombre, :nombre, 'ACTIVO')
                 """).param("id", id).param("codigo", codigo).param("nombre", nombre).update();
     }
 
-    void asignarPermiso(byte[] fila, byte[] rol, byte[] permiso, byte[] asignador, OffsetDateTime ahora) {
+    void asignarPermiso(String fila, String rol, String permiso, String asignador, OffsetDateTime ahora) {
         jdbc.sql("""
                 UPDATE rol_permiso
                    SET fin = CASE WHEN :ahora > inicio THEN :ahora ELSE inicio + INTERVAL '1' SECOND END
@@ -595,7 +595,7 @@ class ModeloRepositorio {
                 ORDER BY v.num_version DESC
                 FETCH FIRST 1 ROW ONLY
                 """).param("codigo", codigo).query((row, index) -> new PoliticaVista(
-                row.getBytes("id_politica"), row.getBytes("id_politica_version"),
+                row.getString("id_politica"), row.getString("id_politica_version"),
                 row.getString("estado"), row.getString("proposito"))).optional();
     }
 
@@ -604,7 +604,7 @@ class ModeloRepositorio {
      * Detalle: actualiza el propósito y el hash solo si la versión sigue en BORRADOR.
      * Observación: si otra transacción la publicó, el update no toca filas y el servicio responde conflicto.
      */
-    int modificarBorrador(byte[] politica, byte[] version, String proposito, byte[] hash) {
+    int modificarBorrador(String politica, String version, String proposito, byte[] hash) {
         int politicaFilas = jdbc.sql("""
                 UPDATE politica_reserva SET proposito = :proposito WHERE id_politica = :politica
                 """).param("proposito", proposito).param("politica", politica).update();
@@ -615,23 +615,23 @@ class ModeloRepositorio {
         return politicaFilas == 1 && versionFilas == 1 ? 1 : 0;
     }
 
-    record CausaVigente(byte[] id, byte[] tribunal, byte[] clasificacion, byte[] estado, byte[] ritBlob,
+    record CausaVigente(String id, String tribunal, String clasificacion, String estado, byte[] ritBlob,
             byte[] ritNonce, int versionClave) {}
 
-    record VersionCausa(byte[] causa, long numero, byte[] tribunal, byte[] competencia, byte[] tipo, byte[] estado,
-            byte[] clasificacion, byte[] ritBlob, byte[] ritNonce, byte[] caratulaBlob, byte[] caratulaNonce,
-            int versionClave, byte[] clave) {}
+    record VersionCausa(String causa, long numero, String tribunal, String competencia, String tipo, String estado,
+            String clasificacion, byte[] ritBlob, byte[] ritNonce, byte[] caratulaBlob, byte[] caratulaNonce,
+            int versionClave, String clave) {}
 
-    record Ubicacion(byte[] tribunal, String codigoTribunal, byte[] competencia, byte[] tipo) {}
+    record Ubicacion(String tribunal, String codigoTribunal, String competencia, String tipo) {}
 
-    record DocumentoResumen(byte[] id, long version, String clasificacion) {}
+    record DocumentoResumen(String id, long version, String clasificacion) {}
 
-    record DocumentoVigente(byte[] documento, byte[] causa, long numero, byte[] nombreBlob, byte[] nombreNonce,
-            byte[] contenido, byte[] contenidoNonce, String dek, byte[] clasificacion, byte[] clave, int versionClave) {}
+    record DocumentoVigente(String documento, String causa, long numero, byte[] nombreBlob, byte[] nombreNonce,
+            byte[] contenido, byte[] contenidoNonce, String dek, String clasificacion, String clave, int versionClave) {}
 
     record ReglaVista(String efecto, String beneficiario, OffsetDateTime fin, boolean revocada) {}
 
     record PermisoCatalogo(String codigo, String operacion) {}
 
-    record PoliticaVista(byte[] politica, byte[] version, String estado, String proposito) {}
+    record PoliticaVista(String politica, String version, String estado, String proposito) {}
 }

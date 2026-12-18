@@ -1,6 +1,6 @@
 # Catálogo de eventos de auditoría
 
-La bitácora de B05 se guarda en un archivo H2 separado del almacén judicial. El escritor agrega filas mediante `INSERT`, el lector pesquisa mediante `SELECT` y el aprovisionador custodia la cuenta propietaria. Los logs operacionales conservan el identificador de solicitud y mensajes de disponibilidad. Los datos forenses se escriben en el almacén de auditoría. [H2: privilegios y confirmación](https://h2database.com/html/commands.html#grant_right) · [OWASP ASVS 5.0.0, V16](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
+La bitácora de B05 se guarda en `UNIJUD_APP.auditoria_seguridad` dentro del Oracle aislado. El escritor y el lector usan el mismo modelo centralizado de la PoC; no se utiliza H2. Los logs operacionales conservan el identificador de solicitud y mensajes de disponibilidad. Los datos forenses se escriben en el almacén de auditoría. [OWASP ASVS 5.0.0, V16](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
 
 | Acción | Resultado | Generación y garantía |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ La bitácora de B05 se guarda en un archivo H2 separado del almacén judicial. E
 `EXCEPTIONAL_ACCESS_GRANTED` identifica el alta administrativa y comparte la transacción del grant. La revocación usa `GRANT_REVOKED` con el mismo identificador. `SIMULATION_ACCESS` registra autorización de envío, denegación o indisponibilidad del modo excepcional. Motivo y ticket quedan en el grant, fuera del evento pesquisable.
 
 Cada fila tiene ID y UTC de servidor, identificador de solicitud generado por el servidor, usuario, referencia aleatoria de sesión exclusiva de auditoría, acción, recurso cuando aplica, resultado, decisión de política y versión cuando corresponde, IP de la conexión y referencia de dispositivo si existe. La referencia de auditoría se genera al autenticar y nunca actúa como credencial. La IP proviene de la conexión de Tomcat. `X-Forwarded-For` y otras cabeceras de proxy carecen de autoridad en la PoC.
+
+El modelo Oracle vigente persiste además `IP_ORIGEN`, `AGENTE` y `DISPOSITIVO_REF`. Estos campos se normalizan y recortan; no contienen credenciales, cookies ni contenido reservado. Las denegaciones anónimas solo conservan el request ID, acción, resultado y contexto de red disponible.
 
 El agente se reduce a un token de familia y versión reconocidas o a `otro`. La referencia de dispositivo se obtiene de un fixture de servidor asociado a la identidad sintética. Permite demostrar el filtro, pero necesita una asociación verificada con el dispositivo antes de usarse como señal. La bitácora excluye credenciales, cookies, claves, contenido reservado y valores de filtros de pesquisa. Los IDs de decisión y solicitud permiten correlacionar un caso sin exponer los bytes del documento.
 
