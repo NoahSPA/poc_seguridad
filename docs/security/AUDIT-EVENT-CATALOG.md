@@ -8,6 +8,9 @@ La bitácora de B05 se guarda en `UNIJUD_APP.auditoria_seguridad` dentro del Ora
 | `RESERVED_CONTENT_ACCESS` | `DENIED`, `UNAVAILABLE` | La política denegó la solicitud o el documento, las claves o su integridad impidieron preparar la respuesta. El registro se intenta con una sesión válida. La denegación o el fallo siguen bloqueando el contenido si la bitácora está indisponible. |
 | `AUDIT_QUERY_EXECUTED` | `COMPLETED` | La base judicial confirmó al auditor y se consultó la página acotada. La fila de pesquisa se confirma antes de liberar resultados. |
 | `AUDIT_QUERY_EXECUTED` | `DENIED`, `UNAVAILABLE` | La sesión carece del perfil auditor vigente o falló la lectura de la bitácora. La denegación devuelve `403` y el fallo de lectura devuelve `503`. La escritura se intenta si la cuenta escritora permanece disponible. |
+| `SESSION_LOGIN_SUCCEEDED` | `COMPLETED` | El autenticador confirmó credencial y TOTP; se registra antes de devolver `204` y después de inicializar la sesión de auditoría. |
+| `SESSION_LOGIN_FAILED` | `DENIED` | Credencial o TOTP inválidos; se registra sin actor autenticado y no expone el motivo detallado. |
+| `SESSION_LOGOUT` | `COMPLETED` | La sesión autenticada fue invalidada; se registra antes de devolver `204`. |
 
 ## Campos y confianza
 

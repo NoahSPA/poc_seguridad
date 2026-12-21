@@ -98,7 +98,7 @@
       {
         "n": 4,
         "title": "Cuentas del modelo",
-        "action": "Las diez cuentas exigen clave y semilla TOTP. Si falta una, el proceso no arranca. La tabla está en Cuentas de prueba.",
+      "action": "Las once cuentas exigen clave y semilla TOTP. Si falta una, el proceso no arranca. La tabla está en Cuentas de prueba; incluye multi-tribunal-demo con acceso a CIVIL-01 y LABORAL-01.",
         "done": "No queda ninguna cuenta sin segundo factor."
       }
     ]
@@ -220,7 +220,7 @@
     "id": "CUENTAS",
     "order": 7,
     "title": "Cuentas de prueba",
-    "summary": "Usuarios sintéticos de esta PoC. El código de 6 dígitos cambia cada 30 segundos; en el autenticador se carga la semilla.",
+    "summary": "Usuarios sintéticos de esta PoC. El código de 6 dígitos cambia cada 30 segundos; en el autenticador se carga la semilla. multi-tribunal-demo es la cuenta de prueba con acceso a CIVIL-01 y LABORAL-01.",
     "provenance": "declarado",
     "source": "docs/operations/GUIA-RAPIDA.md",
     "columns": [
@@ -300,14 +300,58 @@
         "CIVIL-01",
         "981934BC5CD1838C02626E259AEC35EC76AAA2903981D2DE7A663879EE26F021",
         "S77CFTJ3FT4DOHVY7PYFW7YAPXY3I3MK"
+      ],
+      [
+        "multi-tribunal-demo",
+        "INGRESADOR / CONSULTOR",
+        "CIVIL-01 (crear) · LABORAL-01 (solo lectura)",
+        "981934BC5CD1838C02626E259AEC35EC76BBB2903981D2DE7A663879EE26F021",
+        "JA6NM5C24WZMY3IKP5INLPNGX5GMZU57"
       ]
     ]
   },
   {
-    "id": "MATRIZ",
+    "id": "SESION-PERFIL",
     "order": 8,
+    "title": "Sesión, perfil y tribunal activo",
+    "summary": "El perfil y el tribunal activo se resuelven server-side; el navegador no almacena esos datos en localStorage ni sessionStorage.",
+    "provenance": "extraido",
+    "source": "backend/src/main/java/cl/unijud/poc/features/perfil/controllers/TribunalController.java",
+    "before": [
+      "Backend levantado y usuario autenticado."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Identificador de sesión",
+        "action": "El servidor entrega una cookie de sesión opaca con atributos HttpOnly, Secure y SameSite.",
+        "done": "La cookie no contiene nombre, nacionalidad, rol, permisos ni tribunal."
+      },
+      {
+        "n": 2,
+        "title": "Perfil",
+        "action": "La interfaz consulta GET /api/v1/perfil y el backend resuelve los datos desde Oracle usando la sesión autenticada.",
+        "done": "El perfil se muestra en pantalla sin persistirse en localStorage ni sessionStorage."
+      },
+      {
+        "n": 3,
+        "title": "Tribunal activo",
+        "action": "GET /api/v1/tribunal lista los tribunales asignados. POST /api/v1/tribunal valida la asignación y guarda el tribunal activo en HttpSession.",
+        "done": "Al cambiar de tribunal se vuelven a consultar perfil y permisos; la autorización permanece en el servidor."
+      },
+      {
+        "n": 4,
+        "title": "Cierre y refresco",
+        "action": "F5 conserva la sesión mientras la cookie siga vigente; cerrar sesión invalida la sesión en servidor y limpia los almacenes del navegador.",
+        "done": "Sin sesión válida, el backend responde 401 y no entrega el perfil."
+      }
+    ]
+  },
+  {
+    "id": "MATRIZ",
+    "order": 9,
     "title": "Usuarios y permisos",
-    "summary": "Matriz aprobada de docs/security-baseline/docs/04-ROLES-PERMISSIONS.md aplicada a cada cuenta de prueba. El visto es el permiso del rol. La celda vacía es ausencia de esa capacidad. lector-civil y lector-laboral comparten el rol Juez y se distinguen por tribunal. soporte-demo queda vacío: no está en la semilla de aceptación.",
+    "summary": "Matriz aprobada de docs/security-baseline/docs/04-ROLES-PERMISSIONS.md aplicada a cada cuenta de prueba. El visto es el permiso del rol. La celda vacía es ausencia de esa capacidad. multi-tribunal-demo combina INGRESADOR en CIVIL-01 y CONSULTOR en LABORAL-01; la restricción por tribunal requiere la implementación del selector y autorización contextual en backend.",
     "provenance": "declarado",
     "source": "docs/security-baseline/docs/04-ROLES-PERMISSIONS.md",
     "columns": [

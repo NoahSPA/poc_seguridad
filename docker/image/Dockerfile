@@ -5,6 +5,7 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY frontend/angular.json frontend/tsconfig.json ./
 COPY frontend/src/ src/
+COPY frontend/scripts/ scripts/
 RUN npm run build
 
 FROM eclipse-temurin:25.0.5.1_2-jdk-noble@sha256:acc4d8b32758e9f7d0b00de5ac67a44d84681a4e771f2e7b4519f6d35446614d AS maven-toolchain
@@ -34,6 +35,8 @@ ARG POC_TEST_ORACLE_HOST=127.0.0.1
 ENV POC_TEST_ORACLE_HOST=$POC_TEST_ORACLE_HOST
 RUN --mount=type=cache,target=/root/.m2/repository,sharing=locked \
     --mount=type=secret,id=poc_kek,target=/build/.poc/docker-secrets/crypto/POC_KEK_V1,required=false \
+    --mount=type=secret,id=multi_password,target=/build/.poc/docker-secrets/sistema/POC_MULTI_TRIBUNAL_PASSWORD,required=false \
+    --mount=type=secret,id=multi_totp,target=/build/.poc/docker-secrets/sistema/POC_MULTI_TRIBUNAL_TOTP_SECRET,required=false \
     --mount=type=secret,id=oracle_judicial,target=/build/.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD,required=false \
     --mount=type=secret,id=audit_writer,target=/build/.poc/docker-secrets/bd/POC_AUDIT_DB_WRITER_PASSWORD,required=false \
     --mount=type=secret,id=audit_reader,target=/build/.poc/docker-secrets/bd/POC_AUDIT_DB_READER_PASSWORD,required=false \
@@ -57,7 +60,9 @@ RUN --mount=type=cache,target=/root/.m2/repository,sharing=locked \
     --mount=type=secret,id=ingresador_totp,target=/build/.poc/docker-secrets/sistema/POC_INGRESADOR_TOTP_SECRET,required=false \
     --mount=type=secret,id=tramitador_password,target=/build/.poc/docker-secrets/sistema/POC_TRAMITADOR_PASSWORD,required=false \
     --mount=type=secret,id=tramitador_totp,target=/build/.poc/docker-secrets/sistema/POC_TRAMITADOR_TOTP_SECRET,required=false \
-    if [ "$G5_MAVEN_TRACE" = 1 ]; then set -- -X; else set --; fi \
+    export POC_MULTI_TRIBUNAL_PASSWORD="$(cat /build/.poc/docker-secrets/sistema/POC_MULTI_TRIBUNAL_PASSWORD 2>/dev/null || true)" \
+    && export POC_MULTI_TRIBUNAL_TOTP_SECRET="$(cat /build/.poc/docker-secrets/sistema/POC_MULTI_TRIBUNAL_TOTP_SECRET 2>/dev/null || true)" \
+    && if [ "$G5_MAVEN_TRACE" = 1 ]; then set -- -X; else set --; fi \
     && if [ "$RUN_ORACLE_TESTS" = 1 ]; then mvn -B -ntp "$@" clean verify; else mvn -B -ntp "$@" -DskipTests clean package; fi
 
 FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:5136db48248b6159e43f6f1ce535fa5d06eb8848f1afbb13d31f4ac1c7f8cc66

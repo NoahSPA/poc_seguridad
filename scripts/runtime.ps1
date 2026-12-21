@@ -61,7 +61,7 @@ function Get-LocalRun([string]$part) {
 }
 
 function Assert-Oracle {
-    $jdbc = $env:SPRING_DATASOURCE_URL ?? 'jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB'
+    $jdbc = $env:SPRING_DATASOURCE_URL ?? 'jdbc:oracle:thin:@//127.0.0.1:11521/UNIJUDPDB'
     foreach ($url in @($jdbc, ($env:POC_AUDIT_JDBC_URL ?? $jdbc)) | Select-Object -Unique) {
         if ($url -notmatch '^jdbc:oracle:thin:@(?<target>//(?:\[[0-9a-f:]+\]|[a-z0-9.-]+):[0-9]+/[a-z0-9_.-]+)$') {
             throw 'Configura Oracle aislado con jdbc:oracle:thin:@//host:puerto/servicio en las URL JDBC.'
@@ -213,7 +213,7 @@ function Invoke-Docker([string]$operation) {
         return
     }
     $ports = @()
-    $oraclePort = if ('Backend' -in $parts) { Get-Port UNIJUD_ORACLE_PORT 1521 }
+    $oraclePort = if ('Backend' -in $parts) { Get-Port UNIJUD_ORACLE_PORT 11521 }
     foreach ($part in $parts) {
         $port = ([uri](Get-Endpoint $part)).Port
         if ($port -in $ports -or ($port -eq $oraclePort -and 'Backend' -in $parts)) { throw "Dos servicios solicitan el puerto $port." }

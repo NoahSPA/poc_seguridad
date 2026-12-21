@@ -60,6 +60,7 @@ class DemoIdentityTest {
         environment.setProperty("POC_TRIBUNAL_PASSWORD", "clave-sintetica-tribunal-08");
         environment.setProperty("POC_INGRESADOR_PASSWORD", "clave-sintetica-ingreso-09");
         environment.setProperty("POC_TRAMITADOR_PASSWORD", "clave-sintetica-tramite-10");
+        environment.setProperty("POC_MULTI_TRIBUNAL_PASSWORD", "clave-sintetica-multi-tribunal-11");
         environment.setProperty("POC_LOGIN_TOTP_SECRET", SyntheticTotp.LOGIN);
         environment.setProperty("POC_RESERVED_CIVIL_TOTP_SECRET", SyntheticTotp.CIVIL);
         environment.setProperty("POC_RESERVED_LABOR_TOTP_SECRET", SyntheticTotp.LABOR);
@@ -70,6 +71,7 @@ class DemoIdentityTest {
         environment.setProperty("POC_TRIBUNAL_TOTP_SECRET", SyntheticTotp.TRIBUNAL);
         environment.setProperty("POC_INGRESADOR_TOTP_SECRET", SyntheticTotp.INGRESADOR);
         environment.setProperty("POC_TRAMITADOR_TOTP_SECRET", SyntheticTotp.TRAMITADOR);
+        environment.setProperty("POC_MULTI_TRIBUNAL_TOTP_SECRET", SyntheticTotp.MULTI_TRIBUNAL);
         return environment;
     }
 

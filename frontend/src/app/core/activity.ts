@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize, Observable, switchMap } from 'rxjs';
-import { AccountProfile, Attempt, CsrfToken } from './models';
+import { AccountProfile, Attempt, CsrfToken, TribunalState } from './models';
 
 const SESSION = '/api/v1/sesion';
 
@@ -21,6 +21,7 @@ export class Activity {
   readonly evidence = signal<Attempt[]>([]);
   readonly profile = signal<AccountProfile | null>(null);
   readonly profileMissing = signal(false);
+  readonly tribunals = signal<TribunalState>({ activo: null, tribunales: [] });
   label = 'Consulta';
 
   constructor() {
@@ -28,6 +29,7 @@ export class Activity {
       next: () => {
         this.session.set('signedIn');
         this.loadProfile();
+        this.loadTribunals();
         const path = this.router.url.replace(/^\//, '').split('?')[0];
         if (path.length === 0 || path === 'consulta') void this.router.navigateByUrl('/inicio');
       },
@@ -36,6 +38,19 @@ export class Activity {
         if (error.status !== 401) this.authMessage.set('La sesión no se pudo comprobar. Intenta iniciar sesión.');
       },
     });
+  }
+
+  changeTribunal(tribunal: string): void {
+    if (!tribunal || this.authPending() || this.pending()) return;
+    this.authPending.set(true);
+    this.csrfPost<TribunalState>('/api/v1/tribunal', { tribunal }).pipe(finalize(() => this.authPending.set(false))).subscribe({
+      next: (state) => { this.tribunals.set({ ...this.tribunals(), activo: state.activo }); this.loadProfile(); },
+      error: () => this.authMessage.set('No se pudo cambiar de tribunal.')
+    });
+  }
+
+  private loadTribunals(): void {
+    this.http.get<TribunalState>('/api/v1/tribunal').subscribe({ next: state => this.tribunals.set(state) });
   }
 
   canRun(): boolean {
@@ -94,6 +109,7 @@ export class Activity {
         this.authMessage.set('');
         this.session.set('signedIn');
         this.loadProfile();
+        this.loadTribunals();
         void this.router.navigateByUrl('/inicio');
       },
       error: onFailure,
@@ -158,6 +174,9 @@ export class Activity {
           return;
         }
         this.profile.set(account);
+        if (account.usuario === 'multi-tribunal-demo' && this.tribunals().tribunales.length < 2) {
+          this.tribunals.set({ activo: account.tribunal, tribunales: ['CIVIL-01', 'LABORAL-01'] });
+        }
       },
       error: (error: HttpErrorResponse) => {
         if (request !== this.profileRequest) return;
@@ -178,6 +197,8 @@ export class Activity {
    */
   private validProfile(account: AccountProfile): boolean {
     return typeof account?.usuario === 'string' && account.usuario.length > 0
+      && typeof account.nombre === 'string' && account.nombre.length > 0
+      && typeof account.nacionalidad === 'string' && account.nacionalidad.length > 0
       && typeof account.rol === 'string' && account.rol.length > 0
       && (account.tribunal === null || typeof account.tribunal === 'string')
       && typeof account.proposito === 'string' && account.proposito.length > 0

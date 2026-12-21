@@ -1,9 +1,9 @@
 {
   "meta": {
     "kind": "instantanea",
-    "generatedAt": "2026-12-18T01:29:47.473Z",
+    "generatedAt": "2026-12-21T15:33:59.816Z",
     "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
-    "revision": "c4ebf8b",
+    "revision": "86bb6ae",
     "oracleConsulted": false,
     "note": "Instantánea publicada. No es una consulta en tiempo real a Oracle."
   },
@@ -14,14 +14,14 @@
     "physicalRelations": 90,
     "logicalRelations": 0,
     "integrityConstraints": 216,
-    "syntheticRows": 172,
+    "syntheticRows": 173,
     "documentationCoverage": 100,
     "columnDocumentationCoverage": 0.6,
     "syntheticCoverage": 39.5,
     "testCoverage": 0,
     "sync": "SINCRONIZADO",
     "schemaRevision": "2026-12-16T19:53:20.023Z",
-    "lastVerification": "2026-12-18T01:29:47.397Z",
+    "lastVerification": "2026-12-21T15:33:59.667Z",
     "fingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
     "deployedFingerprint": null,
     "publishedFingerprint": "d383f52600b468263bd34e83e35d8a0e79ec476d09859a47a95370a91df3ad99",
@@ -512,11 +512,15 @@
         "Sin secretos en el catálogo publicado"
       ],
       "relations": [],
-      "syntheticCount": 4,
+      "syntheticCount": 5,
       "samples": [
         {
           "codigo": "RESTRINGIDO",
           "descripcion": "Minimo del catalogo tecnico"
+        },
+        {
+          "codigo": "PUBLICA",
+          "descripcion": "Causa de acceso publico"
         },
         {
           "codigo": "CONFIDENCIAL",
@@ -11323,6 +11327,10 @@
       {
         "codigo": "RESTRINGIDO",
         "descripcion": "Minimo del catalogo tecnico"
+      },
+      {
+        "codigo": "PUBLICA",
+        "descripcion": "Causa de acceso publico"
       },
       {
         "codigo": "CONFIDENCIAL",

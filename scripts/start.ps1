@@ -128,7 +128,7 @@ $secretLayout = Initialize-UnijudSecretLayout -ProjectRoot $projectRoot
 try {
     $env:SPRING_PROFILES_ACTIVE = 'oracle'
     if ([string]::IsNullOrWhiteSpace($env:SPRING_DATASOURCE_URL)) {
-        $env:SPRING_DATASOURCE_URL = 'jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB'
+        $env:SPRING_DATASOURCE_URL = 'jdbc:oracle:thin:@//127.0.0.1:11521/UNIJUDPDB'
     }
     if ([string]::IsNullOrWhiteSpace($env:SPRING_DATASOURCE_USERNAME)) {
         $env:SPRING_DATASOURCE_USERNAME = 'UNIJUD_APP'

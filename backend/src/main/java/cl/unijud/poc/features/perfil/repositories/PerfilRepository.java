@@ -6,18 +6,21 @@ import java.util.Optional;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import jakarta.servlet.http.HttpServletRequest;
 
 @Repository
 public class PerfilRepository {
     private final JdbcClient jdbc;
+    private final HttpServletRequest request;
 
     /**
      * Propósito: preparar las consultas de perfiles históricos y del modelo.
      * Detalle: recibe el cliente SQL administrado por Spring y lo conserva para lecturas parametrizadas.
      * Observación: no consulta ni cachea perfiles durante la construcción.
      */
-    public PerfilRepository(JdbcClient jdbc) {
+    public PerfilRepository(JdbcClient jdbc, HttpServletRequest request) {
         this.jdbc = jdbc;
+        this.request = request;
     }
 
     /**
@@ -49,8 +52,10 @@ public class PerfilRepository {
                 LEFT JOIN tribunal t ON t.id_tribunal = ut.id_tribunal
                 WHERE u.proveedor = 'POC' AND u.subject = :usuario AND u.estado = 'ACTIVO'
                   AND ur.fin IS NULL AND ur.revocado_en IS NULL AND r.estado = 'ACTIVO'
+                  AND (:tribunal IS NULL OR t.codigo = :tribunal)
                 FETCH FIRST 1 ROW ONLY
                 """).param("usuario", username)
+                .param("tribunal", selectedTribunal())
                 .query((row, index) -> new Assignment(row.getString("rol"), row.getString("tribunal_id")))
                 .optional();
     }
@@ -70,8 +75,18 @@ public class PerfilRepository {
                 WHERE u.proveedor = 'POC' AND u.subject = :usuario AND u.estado = 'ACTIVO'
                   AND ur.fin IS NULL AND ur.revocado_en IS NULL
                   AND rp.fin IS NULL AND p.estado = 'ACTIVO'
+                  AND (:tribunal IS NULL OR EXISTS (
+                    SELECT 1 FROM ambito a JOIN tribunal t ON t.id_tribunal = a.id_tribunal
+                    WHERE a.id_ambito = ur.id_ambito AND t.codigo = :tribunal
+                  ))
                 ORDER BY p.codigo
-                """).param("usuario", username).query(String.class).list();
+                """).param("usuario", username).param("tribunal", selectedTribunal()).query(String.class).list();
+    }
+
+    private String selectedTribunal() {
+        var session = request.getSession(false);
+        Object selected = session == null ? null : session.getAttribute("UNIJUD_TRIBUNAL_ACTIVO");
+        return selected instanceof String value && !value.isBlank() ? value : null;
     }
 
     /**

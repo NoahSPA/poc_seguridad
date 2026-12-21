@@ -4,7 +4,7 @@
   "provenance": "declarado",
   "source": "docs/IMPLEMENTATION-PLAN.md",
   "phase": "En la PoC se verificaron UC-01 a UC-07, SEC-001 a SEC-035, 21 requisitos ASVS exactos y GAP-LOG-SECRETS. G1 verificó dos builds limpios y UC-01 por HTTPS contra un PDB Oracle nuevo.",
-  "note": "El corte actual incluye cambios posteriores al último build completo. La suite Maven importada del 2026-12-16T23:48:42-03:00 registró 141 casos, 70 aprobados, 12 fallos, 59 errores y 0 omitidos. El contrato API del 2026-12-17 reportó 47/47 rutas, pero la autorización E2E y G5 aún no están cerradas para este árbol.",
+  "note": "MAVEN_ARGS='-Dmaven.repo.local=.tools/cache/maven' .tools/apache-maven-3.10.3/bin/mvn.cmd -B -ntp -f backend/pom.xml test se ejecutó el 2026-12-21T12:36:00-03:00 con perfil oracle (ModeloCasosTest); pruebas restantes sin perfil de aplicación. Surefire XML importado: 77 casos, 61 aprobados, 0 fallos, 15 errores, 1 omitidos. El estado de cada SEC se deriva del XML solo cuando existe un método cuyo nombre lleva ese identificador; sin caso queda NO_EJECUTADO.",
   "revision": {
     "label": "c4ebf8b · árbol actual con cambios locales",
     "detail": "El HEAD actual es posterior a los manifiestos históricos de G1/G5 y el árbol tiene cambios locales. No existe un artefacto único cuyo hash vincule todo este corte; las evidencias históricas no prueban por sí solas el árbol actual.",

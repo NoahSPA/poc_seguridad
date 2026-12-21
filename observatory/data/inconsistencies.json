@@ -9,14 +9,7 @@
   {
     "id": "INC-XML",
     "title": "43 pruebas no salen de un XML",
-    "detail": "Los informes narran 43 pruebas. El XML importado de esta ejecución cuenta 141 casos, 70 aprobados, 12 fallos, 59 errores y 0 omitidos. La cifra narrativa se conserva.",
-    "provenance": "extraido",
-    "source": "backend/target/surefire-reports"
-  },
-  {
-    "id": "INC-SEC-XML",
-    "title": "Controles verificados en la matriz sin caso Surefire homónimo",
-    "detail": "SEC-014, SEC-028, SEC-031, SEC-032, SEC-033, SEC-034, SEC-036, SEC-037 siguen VERIFICADO por los documentos. Esta ejecución no tiene un método cuyo nombre empiece por su identificador, así que el XML no los confirma ni los rebaja.",
+    "detail": "Los informes narran 43 pruebas. El XML importado de esta ejecución cuenta 77 casos, 61 aprobados, 0 fallos, 15 errores y 1 omitidos. La cifra narrativa se conserva.",
     "provenance": "extraido",
     "source": "backend/target/surefire-reports"
   },
@@ -33,5 +26,12 @@
     "detail": "Oracle aislado está disponible para E2E, pero cuentas DBA, grants institucionales, retención y custodia externa no son administrables por el área de desarrollo. Quedan pendientes de equipo responsable y aceptación humana.",
     "provenance": "declarado",
     "source": "docs/architecture/ADR-005-bitacora-durable.md"
+  },
+  {
+    "id": "INC-SEC-XML",
+    "title": "Controles verificados en la matriz sin caso Surefire homónimo",
+    "detail": "SEC-001, SEC-002, SEC-003, SEC-004, SEC-005, SEC-006, SEC-007, SEC-008, SEC-009, SEC-010, SEC-011, SEC-012, SEC-013, SEC-014, SEC-015, SEC-016, SEC-017, SEC-018, SEC-019, SEC-020, SEC-021, SEC-022, SEC-023, SEC-024, SEC-025, SEC-026, SEC-027, SEC-028, SEC-029, SEC-030, SEC-031, SEC-032, SEC-033, SEC-034, SEC-035, SEC-036, SEC-037 quedan NO_EJECUTADO. Esta ejecución no tiene un método cuyo nombre empiece por su identificador, así que el XML no los confirma.",
+    "provenance": "extraido",
+    "source": "backend/target/surefire-reports"
   }
 ]

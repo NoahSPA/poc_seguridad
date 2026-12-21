@@ -59,6 +59,14 @@ function xmlEstado(entries) {
   return "APROBADO";
 }
 
+function estadoDesdeXml(estado) {
+  if (estado === "APROBADO") return "VERIFICADO";
+  if (estado === "FALLIDO" || estado === "ERROR") return "FALLIDO";
+  if (estado === "OMITIDO") return "OMITIDO";
+  if (estado === "PARCIAL") return "PARCIAL";
+  return "NO_EJECUTADO";
+}
+
 const testsPath = path.join(root, "data", "tests.json");
 const tests = readJson(testsPath);
 const known = new Set(tests.map((item) => item.id));
@@ -70,6 +78,13 @@ for (const test of tests) {
     provenance: "extraido",
     source: "backend/target/surefire-reports"
   };
+  // El estado publicado debe derivarse de una ejecución identificable.
+  // Una narrativa o un XML sin caso homónimo no puede cerrar la prueba.
+  if (test.id.startsWith("SEC-") || test.id === "GAP-LOG-SECRETS") {
+    test.estado = estadoDesdeXml(test.xml.estado);
+    if (test.xml.estado === "SIN_CASO") test.provenance = "sin_evidencia";
+    else test.provenance = "extraido";
+  }
 }
 const unknown = [...grouped.keys()].filter((id) => !known.has(id));
 if (unknown.length) throw new Error(`El XML nombra controles que no están en el catálogo: ${unknown.join(", ")}`);
@@ -130,7 +145,7 @@ for (const gap of gaps) {
 writeLines(gapsPath, gaps);
 
 const withoutCase = tests
-  .filter((item) => item.id.startsWith("SEC-") && item.estado === "VERIFICADO" && item.xml.estado === "SIN_CASO")
+  .filter((item) => item.id.startsWith("SEC-") && item.xml.estado === "SIN_CASO")
   .map((item) => item.id);
 const inconsistenciesPath = path.join(root, "data", "inconsistencies.json");
 const inconsistencies = readJson(inconsistenciesPath).filter((item) => item.id !== "INC-SEC-XML");
@@ -144,7 +159,7 @@ if (withoutCase.length) {
   inconsistencies.push({
     id: "INC-SEC-XML",
     title: "Controles verificados en la matriz sin caso Surefire homónimo",
-    detail: `${withoutCase.join(", ")} siguen VERIFICADO por los documentos. Esta ejecución no tiene un método cuyo nombre empiece por su identificador, así que el XML no los confirma ni los rebaja.`,
+    detail: `${withoutCase.join(", ")} quedan NO_EJECUTADO. Esta ejecución no tiene un método cuyo nombre empiece por su identificador, así que el XML no los confirma.`,
     provenance: "extraido",
     source: "backend/target/surefire-reports"
   });
@@ -156,7 +171,7 @@ const projectPath = path.join(root, "data", "project.json");
 const project = readJson(projectPath);
 const command = run?.command || "mvn test";
 const profile = run?.profile || "no registrado";
-project.note = `${command} se ejecutó el ${run?.finishedAt ? formatUtcMinus3(run.finishedAt) : "instante no registrado"} con perfil ${profile}. Surefire XML importado: ${totals.tests} casos, ${byStatus.passed} aprobados, ${byStatus.failed} fallos, ${byStatus.error} errores, ${byStatus.skipped} omitidos. El estado de cada SEC sigue siendo el de la matriz; el XML solo se ata cuando el método lleva ese identificador.`;
+project.note = `${command} se ejecutó el ${run?.finishedAt ? formatUtcMinus3(run.finishedAt) : "instante no registrado"} con perfil ${profile}. Surefire XML importado: ${totals.tests} casos, ${byStatus.passed} aprobados, ${byStatus.failed} fallos, ${byStatus.error} errores, ${byStatus.skipped} omitidos. El estado de cada SEC se deriva del XML solo cuando existe un método cuyo nombre lleva ese identificador; sin caso queda NO_EJECUTADO.`;
 fs.writeFileSync(projectPath, `${JSON.stringify(project, null, 2)}\n`);
 
 console.log(JSON.stringify({

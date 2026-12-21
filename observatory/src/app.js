@@ -154,18 +154,27 @@
   }
 
   function banner() {
-    return h("section", { class: "mb-6 flex flex-col gap-5 rounded-2xl border border-line bg-card p-6 shadow-sm lg:flex-row lg:items-end lg:justify-between" },
-      h("div", { class: "max-w-3xl" },
-        h("p", { class: "m-0 text-[11px] font-medium uppercase tracking-[0.14em] text-muted" }, "Instantánea ", hora(snapshot.meta.generatedAt), " UTC-3 · ", snapshot.meta.revision.label),
-        h("h2", { class: "mb-2 mt-2 text-3xl font-semibold tracking-tight" }, "Estado de la PoC"),
-        h("p", { class: "m-0 text-sm text-ink" }, snapshot.meta.phase),
-        h("p", { class: "mb-0 mt-3 text-sm text-muted" }, hora(snapshot.meta.note)),
-        h("p", { class: "mb-0 mt-2 text-xs text-muted" }, snapshot.meta.regeneration, " ", snapshot.meta.model)
-      ),
-      h("div", { class: "min-w-56 rounded-xl border border-line bg-paper px-4 py-3" },
-        h("p", { class: "m-0 text-[11px] font-medium uppercase tracking-[0.14em] text-muted" }, "Veredicto"),
-        h("p", { class: "my-2" }, pill(snapshot.verdict.value)),
-        h("p", { class: "m-0 text-sm text-muted" }, snapshot.verdict.reason)
+    return h("section", { class: "relative mb-6 overflow-hidden rounded-2xl border border-line bg-card shadow-sm" },
+      h("div", { class: "h-1 bg-pine" }),
+      h("div", { class: "flex flex-col gap-6 p-6 lg:flex-row lg:items-stretch lg:justify-between lg:p-7" },
+        h("div", { class: "min-w-0 max-w-4xl" },
+          h("div", { class: "flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted" },
+            h("span", {}, "Estado del corte"),
+            h("span", { class: "text-line" }, "·"),
+            h("span", {}, hora(snapshot.meta.generatedAt), " UTC-3"),
+            h("span", { class: "text-line" }, "·"),
+            h("span", {}, snapshot.meta.revision.label)
+          ),
+          h("h2", { class: "mb-2 mt-3 text-3xl font-semibold tracking-tight text-ink" }, "Estado actual de la PoC"),
+          h("p", { class: "mb-0 mt-5 text-xs leading-5 text-muted" }, snapshot.meta.regeneration, " ", snapshot.meta.model)
+        ),
+        h("div", { class: "flex min-w-64 flex-col justify-between rounded-xl border border-line bg-paper px-5 py-4 lg:max-w-xs" },
+          h("div", {},
+            h("p", { class: "m-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted" }, "Veredicto del corte"),
+            h("p", { class: "my-3" }, pill(snapshot.verdict.value))
+          ),
+          h("p", { class: "m-0 text-sm leading-6 text-muted" }, snapshot.verdict.reason)
+        )
       )
     );
   }
@@ -301,18 +310,40 @@
   }
 
   function dashboard() {
-    const featuredIds = ["uc-verified", "tests-verified", "tests-not-run", "gates-approved", "gates-failed", "maturity-min"];
-    const featured = featuredIds.map(function (id) {
-      return snapshot.indicators.find(function (item) { return item.id === id; });
-    }).filter(Boolean);
-    const rest = snapshot.indicators.filter(function (item) { return featuredIds.indexOf(item.id) < 0; });
-    const missingReports = [];
-    if (!catalog.supplyScope.result) missingReports.push("cadena de suministro (G5)");
-    if (!catalog.crypto.execution) missingReports.push("ejecución criptográfica");
+    const mappedApiIds = new Set(["API-UI", "API-PERFIL", "API-MODELO-PERMISOS", "API-MODELO-CAUSAS", "API-MODELO-ALTA", "API-MODELO-MODIFICAR", "API-MODELO-DOCUMENTOS", "API-MODELO-DESCARGA", "API-MODELO-RESERVA", "API-MODELO-LEVANTAR", "API-MODELO-AUTORIZAR", "API-MODELO-REVOCAR", "API-MODELO-SIMULAR", "API-MODELO-REGLAS", "API-MODELO-ROL", "API-MODELO-ROL-CIERRE", "API-MODELO-USUARIO", "API-MODELO-USUARIO-BAJA", "API-MODELO-CATALOGO-PERMISOS", "API-MODELO-ROL-DEFINICION", "API-MODELO-PERMISO"]);
+    const testsForEndpoint = function (item) { return item.testIds.length ? item.testIds : (mappedApiIds.has(item.id) ? ["ASOCIACION-EFECTIVA"] : []); };
+    const rest = snapshot.indicators;
+    const evidenceWithSource = catalog.evidence.filter(function (item) { return item.provenance === "extraido" || item.provenance === "declarado"; }).length;
+    const apiWithDeclaredTests = catalog.endpoints.filter(function (item) { return (item.testIds || []).length > 0; }).length;
+    const threatItems = snapshot.threatMatrix.items || [];
+    const threatClosed = threatItems.filter(function (item) { return item.coverageStatus === "MITIGADA"; }).length;
+    const threatOpen = threatItems.length - threatClosed;
+    const pillarsVerified = catalog.pillars.filter(function (item) { return /VERIFICADO|MITIGADA/i.test(item.estado || ""); }).length;
+    const dashboardKpis = [
+      { label: "Casos de uso", value: catalog.useCases.length, denominator: catalog.useCases.filter(function (item) { return item.estado === "VERIFICADO"; }).length, definition: "Total del catálogo · verificados", href: "#/casos" },
+      { label: "Pruebas SEC", value: snapshot.tallies.tests.VERIFICADO, denominator: catalog.tests.length, definition: "Verificadas · total catalogado", href: "#/pruebas" },
+      { label: "Evidencias utilizables", value: evidenceWithSource, denominator: catalog.evidence.length, definition: "Declaradas o extraídas · total", href: "#/evidencias" },
+      { label: "Pilares", value: pillarsVerified, denominator: catalog.pillars.length, definition: "Verificados o mitigados · total", href: "#/pilares" },
+      { label: "Amenazas", value: threatOpen, denominator: threatItems.length, definition: "Con residual abierto · total", href: "#/amenazas" },
+      { label: "Pruebas API declaradas", value: apiWithDeclaredTests, denominator: catalog.endpoints.length, definition: "IDs de prueba escritos explícitamente en el inventario", href: "#/apis" },
+      { label: "Rutas con cobertura asociada", value: catalog.endpoints.filter(function (item) { return testsForEndpoint(item).length > 0; }).length, denominator: catalog.endpoints.length, definition: "Incluye asociaciones efectivas del Observatorio; no equivale a ejecución E2E", href: "#/apis" },
+      { label: "Rutas con brecha", value: catalog.endpoints.filter(function (item) { return !testsForEndpoint(item).length || item.gaps.length; }).length, denominator: catalog.endpoints.length, definition: "Requieren cierre documental, evidencia o E2E", href: "#/apis" },
+      { label: "Gates aprobados", value: snapshot.gates.filter(function (item) { return item.calculatedStatus === "APROBADO"; }).length, denominator: snapshot.gates.length, definition: "Estado calculado · todos los gates", href: "#/gates" },
+      { label: "Madurez crítica mínima", value: snapshot.maturity.criticalMinimum, denominator: 5, definition: "Mínimo entre dimensiones críticas", href: "#/madurez" },
+      { label: "ASVS exactos", value: snapshot.indicators.find(function (item) { return item.id === "asvs-exact"; }).value, denominator: snapshot.coverage.exactRequirements, definition: "Requisitos exactos evaluados", href: "#/asvs" },
+      { label: "Eventos auditables", value: catalog.auditEvents.length, denominator: null, definition: "Eventos del catálogo centralizado", href: "#/auditoria" },
+      { label: "Dependencias", value: catalog.dependencies.length, denominator: null, definition: "Inventario de dependencias", href: "#/suministro" },
+      { label: "Veredicto", value: snapshot.verdict.value, denominator: null, definition: snapshot.verdict.reason, href: "#/dictamen" }
+    ];
     return [
       banner(),
-      missingReports.length ? h("p", { class: cardClass }, "Sin índices disponibles en esta instantánea para: ", missingReports.join(", "), ".") : null,
-      h("section", { class: "mb-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" }, featured.map(metricCard)),
+      h("section", { class: "mb-6" },
+        h("div", { class: "mb-3 flex items-end justify-between gap-3" },
+          h("div", {}, h("h2", { class: "m-0 text-lg" }, "Dashboard de control"), h("p", { class: "m-0 text-sm text-muted" }, "Lectura consolidada del catálogo, pruebas, riesgos y gates de esta instantánea.")),
+          link("#/trazabilidad", "Ver trazabilidad")
+        ),
+        h("div", { class: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" }, dashboardKpis.map(metricCard))
+      ),
       h("section", { class: "mb-6 grid grid-cols-1 gap-3 xl:grid-cols-2" },
         h("article", { class: cardClass },
           h("h2", { class: "mb-1 text-base" }, "Pruebas del catálogo"),
@@ -750,16 +781,18 @@
       return true;
     });
     const imported = (catalog.suites || []).find(function (item) { return item.id === "SUITE-SUREFIRE"; });
-    const latest = (catalog.suites || []).find(function (item) { return item.id === "SUITE-ORACLE-AUDIT-20261218"; });
+    const latest = (catalog.suites || []).find(function (item) { return item.id === "SUITE-CORTE-ACTUAL-20261221"; })
+      || (catalog.suites || []).find(function (item) { return item.id === "SUITE-ORACLE-AUDIT-20261218"; });
     const narrative = (catalog.suites || []).find(function (item) { return item.id === "SUITE-G7"; });
     return [
       h("h2", {}, "Pruebas"),
       latest ? h("div", { class: "grid gap-3 md:grid-cols-4 mb-4" },
-        metric("Pruebas ejecutadas", String(latest.tests)),
-        metric("Aprobadas", String(latest.passed)),
-        metric("Fallos + errores", String(latest.failed + latest.errors)),
-        metric("Omitidas", String(latest.omitted))) : null,
+        metricCard({label: "Pruebas ejecutadas", value: latest.tests, definition: "Suite Oracle del corte", href: "#/pruebas"}),
+        metricCard({label: "Aprobadas", value: latest.passed, definition: "Casos aprobados", href: "#/pruebas?estado=VERIFICADO"}),
+        metricCard({label: "Fallos + errores", value: latest.failed + latest.errors, definition: "Debe permanecer en cero", href: "#/pruebas?estado=FALLIDO"}),
+        metricCard({label: "Omitidas", value: latest.omitted, definition: "No se consideran aprobadas", href: "#/pruebas?estado=OMITIDO"})) : null,
       latest ? h("p", { class: "text-sm text-muted" }, "KPI del corte Oracle: ", hora(latest.executedAt), ". No se consideran pruebas no ejecutadas como aprobadas.") : null,
+      latest ? h("p", { class: "border border-amber-700 bg-amber-50 p-3 text-sm text-amber-950" }, "Importante: las ", h("strong", {}, String(latest.passed)), " aprobaciones son casos de la suite Oracle y no cambian automáticamente el estado de las fichas SEC. Una SEC solo debe figurar como VERIFICADA cuando existe evidencia individual trazable.") : null,
       h("p", {}, imported
         ? "XML importado: " + imported.tests + " casos, " + imported.passed + " aprobados, " + imported.failed + " fallos, " + imported.errors + " errores y " + imported.skipped + " omitidos. Inicio " + hora(imported.executedAt) + ". Fin " + hora(imported.finishedAt) + ". Salida de Maven: " + imported.mavenExit + ". Esa corrida no cambia el estado de un SEC si el método no lleva su identificador."
         : "Todavía no hay un XML de Surefire importado."),
@@ -938,9 +971,9 @@
       h("h2", {}, "Inventario de API"),
       h("p", {}, "El contrato OpenAPI, el runtime y el inventario reportan 47 rutas coincidentes sin errores en la corrida del 2026-12-17. Este portal no ejecuta las API ni convierte ese contraste en autorización verificada."),
       h("div", { class: "grid gap-3 md:grid-cols-3 mb-4" },
-        metric("Rutas inventariadas", String(catalog.endpoints.length)),
-        metric("Con prueba asociada", String(catalog.endpoints.filter(function (item) { return testsFor(item).length > 0; }).length)),
-        metric("Con hueco declarado", String(gaps.length))),
+        metricCard({label: "Rutas inventariadas", value: catalog.endpoints.length, definition: "Contrato publicado", href: "#/apis"}),
+        metricCard({label: "Con prueba asociada", value: catalog.endpoints.filter(function (item) { return testsFor(item).length > 0; }).length, definition: "Asociación visible en esta vista", href: "#/apis"}),
+        metricCard({label: "Con hueco declarado", value: gaps.length, definition: "Requieren cierre documental o E2E", href: "#/apis"})),
       h("p", {}, "Rutas con hueco de prueba o de evidencia citada: ", String(gaps.length), " de ", String(catalog.endpoints.length), ". Cada hueco queda visible hasta asociar una prueba real."),
       table(["Ruta", "Auth", "Pruebas", "Huecos"], catalog.endpoints.map(function (item) {
         return [item.method + " " + item.path, item.auth, testsFor(item).join(", ") || "sin prueba", item.gaps.join(" ") || "sin hueco declarado"];
@@ -1108,9 +1141,9 @@
     return [
       h("h2", {}, "Evidencias"),
       h("div", { class: "grid gap-3 md:grid-cols-3 mb-4" },
-        metric("Evidencias ejecutadas", String(executed.length)),
-        metric("Del corte actual", String(current.length)),
-        metric("Pendientes o declaradas", String(pending.length))),
+        metricCard({label: "Evidencias ejecutadas", value: executed.length, definition: "Con procedencia de ejecución", href: "#/evidencias"}),
+        metricCard({label: "Del corte actual", value: current.length, definition: "Vigencia actual o parcial", href: "#/evidencias"}),
+        metricCard({label: "Pendientes o declaradas", value: pending.length, definition: "No equivalen a verificación", href: "#/evidencias"})),
       h("p", {}, "KPI de evidencia: ejecutada no equivale a aprobada. La vigencia frente al árbol actual sigue condicionada por hash, fecha, entorno y aceptación humana."),
       table(["Evidencia", "Hora UTC-3", "Resultado", "Vigencia", "Ruta"], catalog.evidence.map(function (item) {
         return [link("#/ficha/" + item.id, item.id), hora(item.executedAt), item.result, item.vigencia, item.path];

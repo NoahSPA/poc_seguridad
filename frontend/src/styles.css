@@ -37,6 +37,54 @@ unijud-app:has(.workspace) { height: 100dvh; overflow: hidden; }
 
 .brand { letter-spacing: .08em; font-weight: 750; }
 .environment { color: #d2e0ec; font-size: .875rem; }
+.masthead-actions { display: flex; align-items: center; gap: .65rem; }
+.profile-menu { position: relative; }
+.tribunal-switcher { display: grid; gap: .15rem; font-size: .72rem; color: #d9e8f0; }
+.tribunal-switcher select { border: 1px solid #6b8794; border-radius: .35rem; padding: .28rem .4rem; background: #fff; color: #15384b; }
+.profile-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.875rem;
+  padding: .35rem .7rem .35rem .4rem;
+  border: 1px solid #9cb5c9;
+  border-radius: .375rem;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.profile-menu summary::-webkit-details-marker { display: none; }
+.profile-menu summary::after { content: '▾'; color: #d2e0ec; font-size: .8rem; }
+.profile-menu summary:hover { background: #1b3d58; }
+.profile-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #112a40;
+  background: #d2e0ec;
+  font-weight: 800;
+}
+.profile-card {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + .5rem);
+  right: 0;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid #cdd8e2;
+  border-radius: .5rem;
+  color: #13283a;
+  background: #fff;
+  box-shadow: 0 .6rem 1.5rem rgb(0 0 0 / 18%);
+}
+.profile-card > strong { display: block; margin-bottom: .75rem; }
+.profile-card dl { gap: .5rem; margin: 0; }
+.profile-card dl div { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; }
+.profile-card dt { color: #42586b; font-size: .8rem; }
+.profile-card dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .sign-out { border: 1px solid #9cb5c9; background: transparent; }
 
 main.wrap { padding-block: clamp(2.5rem, 8vw, 6rem); }
@@ -242,6 +290,8 @@ dd { margin: .2rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
 
 @media (max-width: 40rem) {
   .filters { grid-template-columns: 1fr; }
+  .masthead-actions { gap: .35rem; }
+  .profile-menu summary > span:not(.profile-icon) { display: none; }
 }
 .pdf-viewer {
   border: 1px solid #b9c7d6;

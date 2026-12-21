@@ -5,6 +5,8 @@
 !frontend/tsconfig.json
 !frontend/src/
 !frontend/src/**
+!frontend/scripts/
+!frontend/scripts/**
 !backend/pom.xml
 !backend/src/
 !backend/src/**

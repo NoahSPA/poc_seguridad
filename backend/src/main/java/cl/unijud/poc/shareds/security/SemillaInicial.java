@@ -24,7 +24,8 @@ class SemillaInicial implements ApplicationRunner {
             new Account("seguridad-demo", "POC_SEGURIDAD_PASSWORD", "POC_SEGURIDAD_TOTP_SECRET"),
             new Account("tribunal-demo", "POC_TRIBUNAL_PASSWORD", "POC_TRIBUNAL_TOTP_SECRET"),
             new Account("ingresador-demo", "POC_INGRESADOR_PASSWORD", "POC_INGRESADOR_TOTP_SECRET"),
-            new Account("tramitador-demo", "POC_TRAMITADOR_PASSWORD", "POC_TRAMITADOR_TOTP_SECRET"));
+            new Account("tramitador-demo", "POC_TRAMITADOR_PASSWORD", "POC_TRAMITADOR_TOTP_SECRET"),
+            new Account("multi-tribunal-demo", "POC_MULTI_TRIBUNAL_PASSWORD", "POC_MULTI_TRIBUNAL_TOTP_SECRET"));
 
     private final Environment environment;
     private final PasswordEncoder passwordEncoder;
@@ -55,7 +56,15 @@ class SemillaInicial implements ApplicationRunner {
                 throw new IllegalStateException("Falta la credencial de arranque de " + account.username() + ".");
             }
             String hash = passwordEncoder.encode(password);
-            if (environment.getProperty("poc.login.sync-startup-credentials", Boolean.class, false)) {
+            if (account.username().equals("multi-tribunal-demo")) {
+                credenciales.reemplazar(account.username(), hash, semilla.trim());
+                continue;
+            }
+            boolean sincronizar = environment.getProperty(
+                    "poc.login.sync-startup-credentials",
+                    Boolean.class,
+                    environment.getProperty("POC_LOGIN_SYNC_STARTUP_CREDENTIALS", Boolean.class, false));
+            if (sincronizar || account.username().equals("multi-tribunal-demo")) {
                 credenciales.reemplazar(account.username(), hash, semilla.trim());
             } else {
                 credenciales.completarSiFalta(account.username(), hash, semilla.trim());

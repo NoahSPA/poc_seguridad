@@ -118,6 +118,8 @@ public class SecurityConfiguration {
                                 "/api/v1/delegaciones/*/revocacion", "/api/v1/simulacion/grants",
                                 "/api/v1/causas/publicas", "/api/v1/causas/reservadas").authenticated()
                         .requestMatchers(HttpMethod.GET, SESSION, "/api/v1/perfil", "/api/v1/causas/publicas").hasRole("CONSULTA")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/tribunal").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/tribunal").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/causas/reservadas",
                                 "/api/v1/causas/reservadas/contenido/verificacion", RESERVED_CONTENT,
                                 "/api/v1/auditoria/eventos", "/api/v1/simulacion", "/api/v1/simulacion/excepcional/contenido").authenticated()
@@ -150,10 +152,22 @@ public class SecurityConfiguration {
                         }))
                 .formLogin(login -> login.loginPage("/").loginProcessingUrl(SESSION)
                         .authenticationDetailsSource(TotpDetails::new)
-                        .successHandler((request, response, authentication) -> response.setStatus(HttpStatus.NO_CONTENT.value()))
-                        .failureHandler((request, response, error) -> response.setStatus(HttpStatus.UNAUTHORIZED.value())))
+                        .successHandler((request, response, authentication) -> {
+                            audit.record(request, authentication, AuditTrail.Action.SESSION_LOGIN_SUCCEEDED,
+                                    request.getRequestURI(), AuditTrail.Outcome.COMPLETED, null, "session-login");
+                            response.setStatus(HttpStatus.NO_CONTENT.value());
+                        })
+                        .failureHandler((request, response, error) -> {
+                            audit.record(request, null, AuditTrail.Action.SESSION_LOGIN_FAILED,
+                                    request.getRequestURI(), AuditTrail.Outcome.DENIED, null, "session-login");
+                            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                        }))
                 .logout(logout -> logout.logoutUrl(SESSION + "/logout").deleteCookies(SESSION_COOKIE)
-                        .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
+                        .logoutSuccessHandler((request, response, authentication) -> {
+                            audit.record(request, authentication, AuditTrail.Action.SESSION_LOGOUT,
+                                    request.getRequestURI(), AuditTrail.Outcome.COMPLETED, null, "session-logout");
+                            response.setStatus(HttpStatus.NO_CONTENT.value());
+                        }))
                 .headers(headers -> {
                     if (cspReportOnly) {
                         headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY + " report-uri /api/v1/security/csp-report"));

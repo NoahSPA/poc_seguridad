@@ -148,6 +148,14 @@ class ModeloCasosTest {
                   AND id_permiso = (SELECT id_permiso FROM permiso WHERE codigo = 'CAUSA_LISTAR')
                 """).update();
         asegurarPoliticas();
+        jdbc.sql("""
+                MERGE INTO clasificacion_seguridad destino
+                USING (SELECT '00000000-0000-0000-0000-0000000000f5' AS id_clasificacion,
+                              'PUBLICA' AS codigo, 'Causa de acceso publico' AS descripcion FROM dual) origen
+                   ON (destino.codigo = origen.codigo)
+                 WHEN NOT MATCHED THEN INSERT (id_clasificacion, codigo, descripcion)
+                 VALUES (origen.id_clasificacion, origen.codigo, origen.descripcion)
+                """).update();
     }
 
     /**
@@ -267,6 +275,28 @@ class ModeloCasosTest {
         assertEmpty(jsonGet("/api/v1/modelo/causas?rit=no-es-rit", entrar("consulta-demo", PASSWORD)), 400);
         assertEmpty(jsonGet("/api/v1/modelo/causas?rit=" + rit, entrar("ingresador-demo", INGRESADOR_PASSWORD)), 403);
         assertEmpty(jsonGet("/api/v1/modelo/causas?rit=" + rit, entrar("auditor-demo", AUDITOR_PASSWORD)), 403);
+    }
+
+    @Test
+    void altaPermiteElegirPublicaOReservadaYElServidorConservaLaClasificacion() throws Exception {
+        String publica = rit(90);
+        var altaPublica = json(jsonPost("/api/v1/modelo/causas",
+                "{\"rit\":\"" + publica + "\",\"caratula\":\"PUBLICA E2E\",\"clasificacion\":\"PUBLICA\"}",
+                entrar("ingresador-demo", INGRESADOR_PASSWORD)));
+        assertThat(altaPublica.getString("clasificacion")).isEqualTo("PUBLICA");
+        var consultaPublica = json(jsonGet("/api/v1/modelo/causas?rit=" + publica,
+                entrar("consulta-demo", PASSWORD)));
+        assertThat(consultaPublica.getString("clasificacion")).isEqualTo("PUBLICA");
+
+        String reservada = rit(91);
+        var altaReservada = json(jsonPost("/api/v1/modelo/causas",
+                "{\"rit\":\"" + reservada + "\",\"caratula\":\"RESERVADA E2E\",\"clasificacion\":\"RESERVADO\"}",
+                entrar("ingresador-demo", INGRESADOR_PASSWORD)));
+        assertThat(altaReservada.getString("clasificacion")).isEqualTo("RESERVADO");
+        assertThat(json(jsonGet("/api/v1/modelo/causas?rit=" + reservada,
+                entrar("consulta-demo", PASSWORD))).getString("clasificacion")).isEqualTo("RESERVADO");
+        assertEmpty(jsonGet("/api/v1/modelo/causas?rit=" + reservada,
+                entrar("lector-laboral", LABOR_PASSWORD)), 403);
     }
 
     @Test
@@ -542,6 +572,21 @@ class ModeloCasosTest {
                   AND agente IS NOT NULL
                 """).query(Number.class).single();
         assertThat(eventos.longValue()).isGreaterThan(0);
+    }
+
+    @Test
+    void auditoriaPersistidaIncluyeLoginFallidoExitosoYLogout() throws Exception {
+        Csrf token = csrf(null);
+        assertEmpty(post("/api/v1/sesion", form("consulta-demo", "clave-incorrecta") + "&otp=000000",
+                token.cookie(), token), 401);
+        String sesion = entrar("consulta-demo", PASSWORD);
+        assertEmpty(jsonPost("/api/v1/sesion/logout", "", sesion), 204);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM auditoria_seguridad WHERE accion = 'SESSION_LOGIN_FAILED' AND resultado = 'DENY'")
+                .query(Number.class).single().longValue()).isGreaterThan(0);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM auditoria_seguridad WHERE accion = 'SESSION_LOGIN_SUCCEEDED' AND resultado = 'PERMIT'")
+                .query(Number.class).single().longValue()).isGreaterThan(0);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM auditoria_seguridad WHERE accion = 'SESSION_LOGOUT' AND resultado = 'PERMIT'")
+                .query(Number.class).single().longValue()).isGreaterThan(0);
     }
 
     @Test

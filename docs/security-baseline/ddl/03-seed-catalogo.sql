@@ -168,6 +168,7 @@ INSERT INTO tipo_participacion (id_tipo_participacion, codigo, descripcion) VALU
 INSERT INTO tipo_participacion (id_tipo_participacion, codigo, descripcion) VALUES (HEXTORAW('000000000000000000000000000000E9'), 'TERCERO', 'Calidad procesal sintetica');
 
 INSERT INTO clasificacion_seguridad (id_clasificacion, codigo, descripcion) VALUES (HEXTORAW('000000000000000000000000000000F1'), 'RESTRINGIDO', 'Minimo del catalogo tecnico');
+INSERT INTO clasificacion_seguridad (id_clasificacion, codigo, descripcion) VALUES (HEXTORAW('000000000000000000000000000000F5'), 'PUBLICA', 'Causa de acceso publico');
 INSERT INTO clasificacion_seguridad (id_clasificacion, codigo, descripcion) VALUES (HEXTORAW('000000000000000000000000000000F2'), 'CONFIDENCIAL', 'Catalogo tecnico candidato');
 INSERT INTO clasificacion_seguridad (id_clasificacion, codigo, descripcion) VALUES (HEXTORAW('000000000000000000000000000000F3'), 'RESERVADO', 'Catalogo tecnico candidato');
 INSERT INTO clasificacion_seguridad (id_clasificacion, codigo, descripcion) VALUES (HEXTORAW('000000000000000000000000000000F4'), 'ALTAMENTE_SENSIBLE', 'Catalogo tecnico candidato');

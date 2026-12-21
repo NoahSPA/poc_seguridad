@@ -12,7 +12,7 @@ export const TASKS: readonly TaskView[] = [
     id: 'consulta', path: 'consulta', label: 'Consulta', title: 'Consultar causa', hint: 'RIT del modelo. Sin carátula.',
     explanation: 'Proyección autorizada de la causa.', useCase: 'UC-01',
     pillars: ['A Autenticación', 'H APIs'],
-    positive: 'Con consulta-demo pide C-100-2026. Ves tribunal, estado y clasificación.',
+    positive: 'Usa un RIT creado en el corte vigente por ingresador-demo. C-100-2026 pertenece a evidencia histórica y no se siembra en el runtime actual.',
     negative: 'Pide una causa reservada o un RIT que no existe. No ves la carátula.',
   },
   {

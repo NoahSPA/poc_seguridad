@@ -24,9 +24,19 @@ services:
     build:
       context: ../..
       dockerfile: docker/image/Dockerfile
+      secrets:
+        - source: POC_KEK_V1
+          target: poc_kek
+        - source: POC_MULTI_TRIBUNAL_PASSWORD
+          target: multi_password
+        - source: POC_MULTI_TRIBUNAL_TOTP_SECRET
+          target: multi_totp
     depends_on:
       oracle:
-        condition: service_healthy
+        # Oracle puede estar operativo aunque el healthcheck SYS falle por
+        # una contraseña de bootstrap distinta; la aplicación valida su
+        # propia conexión JDBC al iniciar.
+        condition: service_started
     ports:
       - '127.0.0.1:${UNIJUD_PORT:-8443}:8443'
     volumes:
@@ -61,6 +71,7 @@ services:
       - POC_TRIBUNAL_PASSWORD
       - POC_INGRESADOR_PASSWORD
       - POC_TRAMITADOR_PASSWORD
+      - POC_MULTI_TRIBUNAL_PASSWORD
       - POC_LOGIN_TOTP_SECRET
       - POC_RESERVED_CIVIL_TOTP_SECRET
       - POC_RESERVED_LABOR_TOTP_SECRET
@@ -71,6 +82,7 @@ services:
       - POC_TRIBUNAL_TOTP_SECRET
       - POC_INGRESADOR_TOTP_SECRET
       - POC_TRAMITADOR_TOTP_SECRET
+      - POC_MULTI_TRIBUNAL_TOTP_SECRET
       - ORACLE_JUDICIAL_PASSWORD
       - POC_KEK_V1
     healthcheck:
@@ -101,7 +113,7 @@ services:
       INIT_SGA_SIZE: 1024
       INIT_PGA_SIZE: 512
     ports:
-      - '${UNIJUD_ORACLE_PORT:-1521}:1521'
+      - '${UNIJUD_ORACLE_PORT:-11521}:1521'
     volumes:
       - oracle_data:/opt/oracle/oradata
       - ../oracle/setup:/opt/oracle/scripts/setup:ro
@@ -141,6 +153,8 @@ secrets:
     file: ../../.poc/docker-secrets/sistema/POC_INGRESADOR_PASSWORD
   POC_TRAMITADOR_PASSWORD:
     file: ../../.poc/docker-secrets/sistema/POC_TRAMITADOR_PASSWORD
+  POC_MULTI_TRIBUNAL_PASSWORD:
+    file: ../../.poc/docker-secrets/sistema/POC_MULTI_TRIBUNAL_PASSWORD
   POC_LOGIN_TOTP_SECRET:
     file: ../../.poc/docker-secrets/sistema/POC_LOGIN_TOTP_SECRET
   POC_RESERVED_CIVIL_TOTP_SECRET:
@@ -161,6 +175,8 @@ secrets:
     file: ../../.poc/docker-secrets/sistema/POC_INGRESADOR_TOTP_SECRET
   POC_TRAMITADOR_TOTP_SECRET:
     file: ../../.poc/docker-secrets/sistema/POC_TRAMITADOR_TOTP_SECRET
+  POC_MULTI_TRIBUNAL_TOTP_SECRET:
+    file: ../../.poc/docker-secrets/sistema/POC_MULTI_TRIBUNAL_TOTP_SECRET
   ORACLE_JUDICIAL_PASSWORD:
     file: ../../.poc/docker-secrets/bd/ORACLE_JUDICIAL_PASSWORD
   POC_KEK_V1:

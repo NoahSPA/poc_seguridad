@@ -54,7 +54,8 @@ public class AuditTrail {
             return false;
         }
         UUID sessionReference = sessionReference(request);
-        if ((sessionReference == null && action != Action.ACCESS_DENIED)
+        if ((sessionReference == null && action != Action.ACCESS_DENIED && action != Action.SESSION_LOGIN_FAILED
+                && action != Action.SESSION_LOGOUT)
                 || !(request.getAttribute(RequestCorrelation.REQUEST_ID) instanceof UUID requestId)) {
             return false;
         }
@@ -236,7 +237,13 @@ public class AuditTrail {
                     SELECT id_usuario FROM usuario
                     WHERE proveedor = 'POC' AND subject = :user AND estado = 'ACTIVO'
                     """).param("user", username).query(String.class).optional()
-                    .map(UUID::fromString).orElse(UUID.nameUUIDFromBytes(username.getBytes()));
+                    .map(value -> {
+                        try {
+                            return UUID.fromString(value);
+                        } catch (IllegalArgumentException rawOracleId) {
+                            return UUID.nameUUIDFromBytes(username.getBytes());
+                        }
+                    }).orElse(UUID.nameUUIDFromBytes(username.getBytes()));
         } catch (DataAccessException ausente) {
             return UUID.nameUUIDFromBytes(username.getBytes());
         }
@@ -338,6 +345,7 @@ public class AuditTrail {
 
     public enum Action {
         RESERVED_CONTENT_ACCESS, RESERVED_CONTENT_WRITE, AUDIT_QUERY_EXECUTED,
+        SESSION_LOGIN_SUCCEEDED, SESSION_LOGIN_FAILED, SESSION_LOGOUT,
         GRANT_CREATED, GRANT_REVOKED, EXCEPTIONAL_ACCESS_GRANTED, SIMULATION_ACCESS,
         PUBLIC_CASE_CREATED, RESERVED_CASE_CREATED,
         MODEL_CAUSA_CONSULTADA, MODEL_CAUSA_LISTADA, MODEL_CAUSA_CREADA, MODEL_CAUSA_MODIFICADA,

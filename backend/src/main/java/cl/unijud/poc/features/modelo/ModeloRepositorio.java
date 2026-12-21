@@ -7,18 +7,21 @@ import java.util.Set;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import jakarta.servlet.http.HttpServletRequest;
 
 @Repository
 class ModeloRepositorio {
     private final JdbcClient jdbc;
+    private final HttpServletRequest request;
 
     /**
      * Propósito: concentrar el SQL del modelo 1.0 fuera del controlador.
      * Detalle: guarda el cliente JDBC que ya apunta al esquema de la aplicación.
      * Observación: no abre transacciones propias; el servicio que lo llama delimita el corte.
      */
-    ModeloRepositorio(JdbcClient jdbc) {
+    ModeloRepositorio(JdbcClient jdbc, HttpServletRequest request) {
         this.jdbc = jdbc;
+        this.request = request;
     }
 
     /**
@@ -40,16 +43,27 @@ class ModeloRepositorio {
                 JOIN rol r ON r.id_rol = ur.id_rol
                 JOIN rol_permiso rp ON rp.id_rol = ur.id_rol
                 JOIN permiso p ON p.id_permiso = rp.id_permiso
+                JOIN ambito a ON a.id_ambito = ur.id_ambito
+                JOIN tribunal t ON t.id_tribunal = a.id_tribunal
                 WHERE ur.id_usuario = :id
+                  AND (:tribunal IS NULL OR t.codigo = :tribunal)
                   AND ur.inicio <= :ahora AND ur.fin IS NULL AND ur.revocado_en IS NULL
                   AND rp.inicio <= :ahora AND rp.fin IS NULL
                   AND r.estado = 'ACTIVO' AND p.estado = 'ACTIVO'
-                """).param("id", id.get()).param("ahora", ahora).query(String.class).list();
+                """).param("id", id.get()).param("ahora", ahora).param("tribunal", selectedTribunal()).query(String.class).list();
         List<String> tribunales = jdbc.sql("""
-                SELECT id_tribunal FROM usuario_tribunal
-                WHERE id_usuario = :id AND inicio <= :ahora AND fin IS NULL
-                """).param("id", id.get()).param("ahora", ahora).query(String.class).list();
+                SELECT ut.id_tribunal FROM usuario_tribunal ut
+                JOIN tribunal t ON t.id_tribunal = ut.id_tribunal
+                WHERE ut.id_usuario = :id AND ut.inicio <= :ahora AND ut.fin IS NULL
+                  AND (:tribunal IS NULL OR t.codigo = :tribunal)
+                """).param("id", id.get()).param("ahora", ahora).param("tribunal", selectedTribunal()).query(String.class).list();
         return Optional.of(new ModeloIdentidad(id.get(), usuario, List.copyOf(tribunales), Set.copyOf(permisos)));
+    }
+
+    private String selectedTribunal() {
+        var session = request.getSession(false);
+        Object selected = session == null ? null : session.getAttribute("UNIJUD_TRIBUNAL_ACTIVO");
+        return selected instanceof String value && !value.isBlank() ? value : null;
     }
 
     /**

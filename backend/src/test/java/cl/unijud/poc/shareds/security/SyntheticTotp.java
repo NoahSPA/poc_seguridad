@@ -16,6 +16,7 @@ public final class SyntheticTotp {
     public static final String TRIBUNAL = "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC";
     public static final String INGRESADOR = "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD";
     public static final String TRAMITADOR = "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE";
+    public static final String MULTI_TRIBUNAL = "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF";
 
     private final Map<String, Long> issued = new HashMap<>();
 
@@ -36,6 +37,7 @@ public final class SyntheticTotp {
             case "tribunal-demo" -> TRIBUNAL;
             case "ingresador-demo" -> INGRESADOR;
             case "tramitador-demo" -> TRAMITADOR;
+            case "multi-tribunal-demo" -> MULTI_TRIBUNAL;
             default -> throw new IllegalArgumentException("Cuenta sintética desconocida.");
         };
         byte[] secret = Totp.decodeBase32(encoded);

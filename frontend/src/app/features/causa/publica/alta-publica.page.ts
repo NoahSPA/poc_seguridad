@@ -20,12 +20,13 @@ export class AltaPublicaPage {
     nonNullable: true,
     validators: [Validators.required, Validators.maxLength(200)],
   });
+  protected readonly clasificacion = new FormControl<'PUBLICA' | 'RESERVADO'>('PUBLICA', { nonNullable: true });
   protected readonly result = signal<CausaModelo | null>(null);
 
   /**
    * Propósito: crear una causa con el permiso CAUSA_CREAR.
    * Detalle: envía RIT y carátula y muestra los metadatos que devuelve el servidor.
-   * Observación: el tribunal y la clasificación no se eligen aquí.
+   * Observación: el tribunal se resuelve en servidor y la clasificación se limita al catálogo permitido.
    */
   protected create(): void {
     const rit = this.prepared();
@@ -36,7 +37,7 @@ export class AltaPublicaPage {
       return;
     }
     this.activity.run(
-      this.modelo.crear(rit, caratula),
+      this.modelo.crear(rit, caratula, this.clasificacion.value),
       (cause) => {
         this.result.set(cause);
         this.activity.done(201, 'Causa creada.');

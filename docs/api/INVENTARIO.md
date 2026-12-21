@@ -8,7 +8,7 @@ Todas las rutas se sirven únicamente en HTTPS de loopback con el arranque docum
 | --- | --- | --- |
 | `GET /api/v1/modelo/permisos` | Cuenta en `USUARIO` | `200` con `usuario` y códigos. `403` si la cuenta no está en el modelo. |
 | `GET /api/v1/modelo/causas` | `CAUSA_LISTAR`, `CAUSA_BUSCAR` o `CAUSA_VISUALIZAR` | Lista o consulta. No devuelve carátula. `400` RIT inválido, `404` inexistente, `403` sin permiso. |
-| `POST /api/v1/modelo/causas` | `CAUSA_CREAR` | `201`. Tribunal y clasificación los fija el servidor. |
+| `POST /api/v1/modelo/causas` | `CAUSA_CREAR` | `201`. Cuerpo `rit`, `caratula` y `clasificacion` (`PUBLICA` o `RESERVADO`). El tribunal lo fija el servidor; la respuesta devuelve la clasificación efectiva sin carátula. `400` para clasificación inválida. |
 | `POST /api/v1/modelo/causas/modificacion` | `CAUSA_MODIFICAR` | Cambia el estado. No escribe carátula. |
 | `GET /api/v1/modelo/documentos` | `DOCUMENTO_LISTAR` | Lista sin contenido. |
 | `GET /api/v1/modelo/documentos/{id}/contenido` | `DOCUMENTO_DESCARGAR` | Entrega el contenido autorizado. |

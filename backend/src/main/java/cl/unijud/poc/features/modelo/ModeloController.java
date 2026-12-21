@@ -57,7 +57,7 @@ class ModeloController {
      */
     @PostMapping("/api/v1/modelo/causas")
     ResponseEntity<Object> crearCausa(Authentication autenticacion, @RequestBody AltaCausa cuerpo) {
-        return responder(modelo.crearCausa(autenticacion.getName(), cuerpo.rit(), cuerpo.caratula()));
+        return responder(modelo.crearCausa(autenticacion.getName(), cuerpo.rit(), cuerpo.caratula(), cuerpo.clasificacion()));
     }
 
     /**
@@ -267,7 +267,7 @@ class ModeloController {
         return respuesta.body(salida.body());
     }
 
-    record AltaCausa(String rit, String caratula) {}
+    record AltaCausa(String rit, String caratula, String clasificacion) {}
 
     record EstadoCausa(String rit, String estado) {}
 

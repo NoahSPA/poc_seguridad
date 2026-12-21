@@ -4,7 +4,7 @@ param(
     [string]$ContainerName = 'poc-oracle19c',
     [string]$DockerContext = 'desktop-linux',
     [string]$ServiceName = 'UNIJUDPDB',
-    [string]$JdbcHost = '127.0.0.1:1521'
+    [string]$JdbcHost = '127.0.0.1:11521'
 )
 
 $ErrorActionPreference = 'Stop'

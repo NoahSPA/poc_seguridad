@@ -8,6 +8,11 @@
     <label for="caratula">Carátula</label>
     <input id="caratula" type="text" [formControl]="caratula" [readOnly]="activity.pending()" maxlength="200" autocomplete="off" required>
   </div>
+  <fieldset>
+    <legend>Clasificación de la causa</legend>
+    <label><input type="radio" [formControl]="clasificacion" value="PUBLICA"> Pública</label>
+    <label><input type="radio" [formControl]="clasificacion" value="RESERVADO"> Reservada</label>
+  </fieldset>
   <button type="submit" [disabled]="activity.pending() || activity.authPending()">Crear causa</button>
 </form>
 <div class="results" role="status">

@@ -27,7 +27,8 @@ final class DemoIdentity {
             new Account("seguridad-demo", "POC_SEGURIDAD_PASSWORD", "POC_SEGURIDAD_TOTP_SECRET"),
             new Account("tribunal-demo", "POC_TRIBUNAL_PASSWORD", "POC_TRIBUNAL_TOTP_SECRET"),
             new Account("ingresador-demo", "POC_INGRESADOR_PASSWORD", "POC_INGRESADOR_TOTP_SECRET"),
-            new Account("tramitador-demo", "POC_TRAMITADOR_PASSWORD", "POC_TRAMITADOR_TOTP_SECRET"));
+            new Account("tramitador-demo", "POC_TRAMITADOR_PASSWORD", "POC_TRAMITADOR_TOTP_SECRET"),
+            new Account("multi-tribunal-demo", "POC_MULTI_TRIBUNAL_PASSWORD", "POC_MULTI_TRIBUNAL_TOTP_SECRET"));
 
     private final UserDetailsService users;
     private final LoginTotp totp;

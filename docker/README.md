@@ -4,7 +4,7 @@ El arranque del backend levanta dos contenedores con nombre fijo. Desde la raíz
 
 | Orden | Contenedor | Qué hace | Cuándo termina |
 | --- | --- | --- | --- |
-| 1 | `unijud-oracle` | Base Oracle 19c, servicio `UNIJUDPDB`, puerto `127.0.0.1:1521` | Sigue encendido. La primera creación tarda varios minutos. |
+| 1 | `unijud-oracle` | Base Oracle 19c, servicio `UNIJUDPDB`, puerto host `127.0.0.1:11521` → contenedor `1521` | Sigue encendido. La primera creación tarda varios minutos. |
 | 2 | `unijud-app` | Pantalla y API en [https://127.0.0.1:8443/](https://127.0.0.1:8443/) | Sigue encendido. |
 
 Requiere Docker Desktop con el motor Linux activo en el contexto `desktop-linux`, Docker Compose, PowerShell 7.4 o superior y una imagen Oracle 19c autorizada. Desde la raíz del proyecto:
@@ -64,7 +64,7 @@ Get-Content .poc/docker-secrets/bd/ORACLE_PASSWORD
 Get-Content .poc/docker-secrets/sistema/POC_LOGIN_PASSWORD
 ```
 
-Cadena JDBC típica para cliente local: `jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB`.
+Cadena JDBC típica para cliente local: `jdbc:oracle:thin:@//127.0.0.1:11521/UNIJUDPDB`.
 
 Si ya existe el volumen `unijud-poc_oracle_data` y falta un archivo, **no inventes** una clave nueva: recupera la copia original de `.poc/docker-secrets` o destruye el volumen sabiendo que pierdes los datos.
 
@@ -110,4 +110,4 @@ $oracle = @('--context', 'desktop-linux', 'compose', '--project-name', 'unijud-o
 docker @oracle logs -f oracle
 ```
 
-El mensaje `DATABASE IS READY TO USE` indica que el listener acepta conexiones en `127.0.0.1:1521/UNIJUDPDB`. Para detener el contenedor y conservar los datos, ejecuta `docker @oracle down`. Los scripts de `docker/oracle/setup` se montan en solo lectura y se ejecutan al crear la base.
+El mensaje `DATABASE IS READY TO USE` indica que el listener acepta conexiones en `127.0.0.1:11521/UNIJUDPDB`. Para detener el contenedor y conservar los datos, ejecuta `docker @oracle down`. Los scripts de `docker/oracle/setup` se montan en solo lectura y se ejecutan al crear la base.

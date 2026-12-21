@@ -142,11 +142,11 @@ Configúralas en la consola desde la que arrancas. Las credenciales y claves deb
 | Variable | Uso y valor predeterminado |
 |---|---|
 | `ORACLE_19C_IMAGE` | Obligatoria para Docker con backend. Registro autorizado |
-| `UNIJUD_ORACLE_PORT` | Puerto Oracle publicado en Docker. `1521` |
+| `UNIJUD_ORACLE_PORT` | Puerto Oracle publicado en Docker. `11521` (host) → `1521` (contenedor) |
 | `UNIJUD_PORT` / `SERVER_PORT` | Puerto del backend en Docker / Local. `8443` |
 | `UNIJUD_FRONTEND_PORT` / `OBSERVATORY_PORT` | Angular `4200` / observatorio `4173` |
 | `UNIJUD_BACKEND_URL` | Origen HTTPS del proxy Angular. Local usa `SERVER_PORT`; Docker usa `https://app:8443` |
-| `SPRING_DATASOURCE_URL` / `USERNAME` / `PASSWORD` | En Local, URL `jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB`, usuario `UNIJUD_APP` y clave de archivo `ORACLE_JUDICIAL_PASSWORD` como respaldo. Las variables de usuario y clave llevan prefijo completo `SPRING_DATASOURCE_` |
+| `SPRING_DATASOURCE_URL` / `USERNAME` / `PASSWORD` | En Local, URL `jdbc:oracle:thin:@//127.0.0.1:11521/UNIJUDPDB`, usuario `UNIJUD_APP` y clave de archivo `ORACLE_JUDICIAL_PASSWORD` como respaldo. Las variables de usuario y clave llevan prefijo completo `SPRING_DATASOURCE_` |
 | `POC_AUDIT_JDBC_URL` | En Local, misma URL que el catálogo salvo configuración explícita |
 | `POC_AUDIT_DB_WRITER_PASSWORD`, `POC_AUDIT_DB_READER_PASSWORD` | En Local, respaldo en archivos homónimos de `.poc/docker-secrets/bd/` |
 | `POC_LOGIN_PASSWORD`, `POC_LOGIN_TOTP_SECRET` | En Local, identidad de demostración. Si faltan, el lanzador usa o genera los archivos sintéticos |
@@ -160,7 +160,7 @@ Configúralas en la consola desde la que arrancas. Las credenciales y claves deb
 | Backend | `https://127.0.0.1:8443/` |
 | Frontend | `https://127.0.0.1:4200/` y, en Docker, `https://<ip-del-host>:4200/` |
 | Observatorio | `http://127.0.0.1:4173/` y, en Docker, `http://<ip-del-host>:4173/` |
-| Oracle aislado | Puerto `1521` en todas las interfaces del host, servicio `UNIJUDPDB`. Desde esta máquina sigue valiendo `127.0.0.1`. Desde otro equipo de la red privada usa la IPv4 de la Wi-Fi |
+| Oracle aislado | Puerto `11521` del host → `1521` del contenedor, servicio `UNIJUDPDB`. Desde esta máquina usa `127.0.0.1:11521` |
 
 ## 13. Ciclo de vida
 

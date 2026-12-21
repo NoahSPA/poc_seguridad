@@ -1,4 +1,21 @@
-[{
+[
+  {
+    "id": "SUITE-CORTE-ACTUAL-20261221",
+    "tool": "Maven Surefire contra el corte actual",
+    "xmlImported": false,
+    "executedAt": "2026-12-21T15:28:19-03:00",
+    "passed": 57,
+    "failed": 0,
+    "errors": 16,
+    "omitted": 1,
+    "tests": 74,
+    "mavenExit": 1,
+    "environment": "Docker build actual, Oracle 19c, código y datos vigentes del corte",
+    "revision": "árbol local actual sin commit",
+    "provenance": "ejecutado",
+    "source": "corte actual 2026-12-21; salida Maven del build RUN_ORACLE_TESTS=1"
+  },
+  {
     "id": "SUITE-ORACLE-AUDIT-20261218",
     "tool": "Maven Surefire en Docker contra Oracle aislado",
     "xmlImported": false,
@@ -34,23 +51,24 @@
     "id": "SUITE-SUREFIRE",
     "tool": "Maven Surefire",
     "xmlImported": true,
-    "executedAt": "2026-12-16T23:47:43-03:00",
-    "finishedAt": "2026-12-16T23:48:42-03:00",
-    "command": "mvn -B -ntp -f backend/pom.xml test",
+    "executedAt": "2026-12-21T12:35:38-03:00",
+    "finishedAt": "2026-12-21T12:36:00-03:00",
+    "command": "MAVEN_ARGS='-Dmaven.repo.local=.tools/cache/maven' .tools/apache-maven-3.10.3/bin/mvn.cmd -B -ntp -f backend/pom.xml test",
     "mavenExit": 1,
-    "tests": 141,
-    "passed": 70,
-    "failed": 12,
-    "errors": 59,
-    "skipped": 0,
-    "durationSeconds": 29.318,
+    "tests": 77,
+    "passed": 61,
+    "failed": 0,
+    "errors": 15,
+    "skipped": 1,
+    "durationSeconds": 15.308,
     "reports": [
-      "backend/target/surefire-reports/TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-      "backend/target/surefire-reports/TEST-cl.unijud.poc.TlsProtocolTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
-      "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-      "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.api.ApiContractComparatorTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.api.ApiContractDiscoveryTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.api.ApiRouteNormalizerTest.xml",
+      "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoMeasurementTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.cryptography.transit.OpenBaoTransitContractTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.cryptography.transit.OpenBaoTransitTransportTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.cryptography.transit.OracleActivationFenceTest.xml",
@@ -60,242 +78,11 @@
       "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.security.DemoIdentityTest.xml",
       "backend/target/surefire-reports/TEST-cl.unijud.poc.shareds.security.TotpTest.xml"
     ],
-    "environment": "openjdk version \"25.0.5.1\" 2026-11-17 LTS; Apache Maven 3.10.3 (4234abdc589185140e07bdddc1df8641e20288df); perfil test",
+    "environment": "Java 25.0.5.1+2; Apache Maven 3.10.3; perfil oracle (ModeloCasosTest); pruebas restantes sin perfil de aplicación",
     "revision": "SIN COMMIT",
     "provenance": "extraido",
     "source": "backend/target/surefire-reports",
     "cases": [
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "caseCreationRejectsAnonymousInvalidAndCrossRoleRequests",
-        "status": "error",
-        "secId": null,
-        "detail": "Failed to load ApplicationContext for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.poc.PublicCaseIntegrationTest, locations = [], classes = [cl"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec003DeniesSameCourtWithoutRequiredRoleAndConcealsAbsence",
-        "status": "error",
-        "secId": "SEC-003",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "profileDescribesOnlyTheServerAccount",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "profileFailsClosedWhenTheCatalogIsUnavailable",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "unknownPublicRitReturnsNoMetadata",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "rotatesSessionIdAndInvalidatesItOnLogout",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec030DeniesAdminRoleWithoutReservedReadPermission",
-        "status": "error",
-        "secId": "SEC-030",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec029ReevaluatesRoleChangeOnTheSameSession",
-        "status": "error",
-        "secId": "SEC-029",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec002ReturnsOnlyPublicFieldsForAuthenticatedRitLookup",
-        "status": "error",
-        "secId": "SEC-002",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "rejectsMissingOrInvalidRitWithoutReturningData",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "requiresCsrfForLoginAndLogout",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "reservedFixturesAreNotVisibleThroughPublicLookup",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "deniesUnlistedEndpoints",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec017ReadOnlyDatabaseAccountSeesOnlyEncryptedEnvelope",
-        "status": "error",
-        "secId": "SEC-017",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec026ReturnsUntrustedPublicTextAsJsonAndTheTemplateDoesNotInjectHtml",
-        "status": "error",
-        "secId": "SEC-026",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec018AuthenticatedDecryptionRejectsAnAlteredTagWithoutContent",
-        "status": "error",
-        "secId": "SEC-018",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "loginLimitIsBoundedAndReleasesAfterTheWindow",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec001RejectsPublicLookupWithoutSession",
-        "status": "error",
-        "secId": "SEC-001",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec019UnavailableKekFailsClosedWithoutChangingTheStoredEnvelope",
-        "status": "error",
-        "secId": "SEC-019",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "restrictedLookupFailsClosedIfPolicyDataIsUnavailable",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "loginRequiresTotpAndRejectsAReusedCode",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "absoluteSessionDeadlineRequiresReauthentication",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec016IgnoresClientSuppliedIdentityRoleAndCourt",
-        "status": "error",
-        "secId": "SEC-016",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec004AuthorizesReadersInTheirCourtWithOnlyAConfirmation",
-        "status": "error",
-        "secId": "SEC-004",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec013ExpiresIdleSessionsAndInvalidatesLogoutAndAdministrativeRevocation",
-        "status": "error",
-        "secId": "SEC-013",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "caseCreationFailsClosedWhenAuditIsUnavailable",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.PublicCaseIntegrationTest.xml",
-        "classname": "cl.unijud.poc.PublicCaseIntegrationTest",
-        "name": "sec005DeniesReadersInAnotherCourt",
-        "status": "error",
-        "secId": "SEC-005",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@25dacc5a testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.TlsProtocolTest.xml",
-        "classname": "cl.unijud.poc.TlsProtocolTest",
-        "name": "onlyTls12AndTls13AreEnabledAndTls13IsNegotiated",
-        "status": "error",
-        "secId": null,
-        "detail": "Failed to load ApplicationContext for [WebMergedContextConfiguration@233bfc46 testClass = cl.unijud.poc.TlsProtocolTest, locations = [], classes = [cl.unijud.po"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "cl.unijud.poc.architecture.ModuleBoundariesTest",
-        "name": "reservedDocumentTableIsNamedOnlyInsideCryptography",
-        "status": "passed",
-        "secId": null
-      },
       {
         "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
         "classname": "ModuleBoundariesTest",
@@ -311,466 +98,193 @@
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "sharedModulesDoNotDependOnFeatures",
+        "report": "TEST-cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest.xml",
+        "classname": "cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest",
+        "name": "lecturaAutorizadaEntregaBytes",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "supportDoesNotDependOnOtherModules",
+        "report": "TEST-cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest.xml",
+        "classname": "cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest",
+        "name": "escrituraConRolIncorrectoResponde403SinBytes",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "auditDoesNotDecideOrDecrypt",
+        "report": "TEST-cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest.xml",
+        "classname": "cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest",
+        "name": "lecturaConRolIncorrectoResponde403SinBytes",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "authorizationDoesNotDecryptOrServeHttp",
+        "report": "TEST-cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest.xml",
+        "classname": "cl.unijud.poc.features.documento.controllers.TransitDocumentAuthorizationTest",
+        "name": "escrituraAutorizadaConfirmaAlta",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "identityDoesNotCallPolicyOrCrypto",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "applicationRootDoesNotOrchestrateCases",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "envelopePrimitivesDoNotAuthorize",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "releaseIsTheOnlyCryptoFlowThatAuthorizes",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "envelopeTypesStayInsideCryptography",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "cipherStaysInsideCryptography",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "controllersDoNotTouchTheEnvelopeOrAuditStorage",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "onlyGrantsAndAuditShareTheAuditStore",
-        "status": "passed",
-        "secId": null
-      },
-      {
-        "report": "TEST-cl.unijud.poc.architecture.ModuleBoundariesTest.xml",
-        "classname": "ModuleBoundariesTest",
-        "name": "theSixModulesArePresent",
-        "status": "passed",
-        "secId": null
+        "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
+        "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
+        "name": "altaPermiteElegirPublicaOReservadaYElServidorConservaLaClasificacion",
+        "status": "error",
+        "secId": null,
+        "detail": "Failed to load ApplicationContext for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.poc.features.modelo.ModeloCasosTest, locations = [], classes "
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "puenteYConsultaDelModelo",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "altaYBajaDeUsuario",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
+        "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
+        "name": "falloForzadoDeAuditoriaRevierteGrant",
+        "status": "error",
+        "secId": null,
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "accesoPorTribunalYModificacion",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
+        "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
+        "name": "denegacionAnonimaQuedaEnLaBitacora",
+        "status": "error",
+        "secId": null,
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "pesquisaSoloDelAuditor",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
+        "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
+        "name": "auditoriaPersistidaIncluyeOperacionYContexto",
+        "status": "error",
+        "secId": null,
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "rolCerradoNiegaLaSiguienteLlamadaYElLogoutInvalida",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
-        "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
-        "name": "altaHistoricaPublicaYReservada",
-        "status": "failed",
-        "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "documentoCifradoYSuModificacion",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "mutacionSinCsrfQuedaDenegada",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "asignarRolPermisoYModificarAsignacionYBorrador",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "reservaAutorizacionYSimulacion",
-        "status": "failed",
+        "status": "error",
         "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
+      },
+      {
+        "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
+        "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
+        "name": "auditoriaPersistidaIncluyeLoginFallidoExitosoYLogout",
+        "status": "error",
+        "secId": null,
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
         "report": "TEST-cl.unijud.poc.features.modelo.ModeloCasosTest.xml",
         "classname": "cl.unijud.poc.features.modelo.ModeloCasosTest",
         "name": "crearRolConPermisosMarcados",
-        "status": "failed",
-        "secId": null,
-        "detail": "&#10;expected: 204&#10; but was: 401"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec027RejectsProofReuseAndBindsItToSessionActionResourceAndExpiry",
-        "status": "error",
-        "secId": "SEC-027",
-        "detail": "Failed to load ApplicationContext for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.poc.shareds.audit.AuditIntegrationTest, locations = [], clas"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "auditWriterCannotReadUpdateOrDeleteAndSearchReaderCannotAppend",
         "status": "error",
         "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
+        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@c1f0c7b testClass = cl.unijud.po"
       },
       {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "deliveryFailsClosedWhenAuditFlushIsDeferred",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec015RejectsUnknownDelegationFields",
-        "status": "error",
-        "secId": "SEC-015",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "publicCaseCreationStoresServerCourtAndAuditsTheInsert",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "unavailableAuditReaderRecordsItsFailureWithoutReturningEvents",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "exportRejectsCrossSiteFetchMetadataWithoutConsumingTheProof",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "measuresPublicAndDelegatedContentOverHttps",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec008DelegationEnablesOnlyTheGrantedCauseDuringAnExistingSession",
-        "status": "error",
-        "secId": "SEC-008",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "delegationIsReevaluatedWhenTheGrantorLosesAuthority",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "grantAndRevocationRollBackWhenTheDurableAuditEventCannotBeInserted",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "g6WithholdsAttachmentsDuringDocumentRepositoryOutage",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "g6BlocksNewProtectedSessionsDuringIdentityOutage",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "reservedCaseCreationStaysHiddenFromPublicLookup",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "startupReadinessRejectsMismatchedCredentialsAndMissingWritePermission",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec023FiltersSearchAndCommitsItsOwnCorrelatedEventBeforeReply",
-        "status": "error",
-        "secId": "SEC-023",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec035WithholdsContentWhenAnActiveGrantCannotBeRead",
-        "status": "error",
-        "secId": "SEC-035",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec010ConcurrentRevocationsEmitOneEventAndBlockSubsequentRequests",
-        "status": "error",
-        "secId": "SEC-010",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec006DeniesDirectContentLinkWithoutPermission",
-        "status": "error",
-        "secId": "SEC-006",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec024WithholdsDocumentAndSearchResultsWhenAuditWriteIsUnavailable(CapturedOutput)",
-        "status": "error",
-        "secId": "SEC-024",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec025CapsDeliveryAndChallengeRequestsAndResetsAfterTheWindow",
-        "status": "error",
-        "secId": "SEC-025",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec020SupportWithoutGrantGetsOnlyTheDefaultSyntheticFixture",
-        "status": "error",
-        "secId": "SEC-020",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec035WithholdsContentWhenThePolicyRepositoryIsUnavailable",
-        "status": "error",
-        "secId": "SEC-035",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec007DeniesAdministrativeGrantWithoutAuthority",
-        "status": "error",
-        "secId": "SEC-007",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec022DeniesSearchForUnauthenticatedAndNonAuditorSessions",
-        "status": "error",
-        "secId": "SEC-022",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec011DeniesSelfGrant",
-        "status": "error",
-        "secId": "SEC-011",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec009DelegationExpiresAtItsBoundaryWithoutChangingTheSession",
-        "status": "error",
-        "secId": "SEC-009",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec012DeniesDelegationOutsideScopeAndDuration",
-        "status": "error",
-        "secId": "SEC-012",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "sec021AdministrativeGrantUnlocksOnlyTheAuditedFixtureWithinItsWindow",
-        "status": "error",
-        "secId": "SEC-021",
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.audit.AuditIntegrationTest.xml",
-        "classname": "cl.unijud.poc.shareds.audit.AuditIntegrationTest",
-        "name": "delegateCannotSubdelegateAndGrantorCannotExceedScopeOrDuration",
-        "status": "error",
-        "secId": null,
-        "detail": "ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@42eaf47f testClass = cl.unijud.p"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
-        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest",
-        "name": "automaticTemporaryKekIsRejectedBeforeWritingEnvelopesToAPersistentDatabase(Path)",
-        "status": "failed",
-        "secId": null,
-        "detail": "&#10;Expecting message to be:&#10;  &quot;Una KEK temporal exige una base judicial en memoria.&quot;&#10;but was:&#10;  &quot;La KEK temporal y las fixtures efí"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
-        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest",
-        "name": "rotationPersistsNewWrappingAndAllowsReopeningWithOnlyTheNewKey(Path)",
-        "status": "error",
-        "secId": null,
-        "detail": "Failed to execute database script"
-      },
-      {
-        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
-        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest",
-        "name": "authenticatesPlaintextAndUsesDistinctDataKeysForSuccessiveContentVersions",
+        "report": "TEST-cl.unijud.poc.shareds.api.ApiContractComparatorTest.xml",
+        "classname": "cl.unijud.poc.shareds.api.ApiContractComparatorTest",
+        "name": "exigePermisoPruebaBflaYBola",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
-        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest",
-        "name": "rewrapRejectsReusingTheSameKekUnderANewVersion",
+        "report": "TEST-cl.unijud.poc.shareds.api.ApiContractComparatorTest.xml",
+        "classname": "cl.unijud.poc.shareds.api.ApiContractComparatorTest",
+        "name": "noBloqueaUnaRutaHistoricaAusente",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
-        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest",
-        "name": "rejectsAlteredCiphertextTagAndDifferentResourceOrVersion",
+        "report": "TEST-cl.unijud.poc.shareds.api.ApiContractComparatorTest.xml",
+        "classname": "cl.unijud.poc.shareds.api.ApiContractComparatorTest",
+        "name": "marcaErrorSiLaRutaRuntimeNoEstaInventariada",
         "status": "passed",
         "secId": null
       },
       {
-        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest.xml",
-        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoTest",
-        "name": "rewrapPreservesCiphertextAndUsesTheNewVersionAfterTheOldKeyIsRemoved",
+        "report": "TEST-cl.unijud.poc.shareds.api.ApiContractDiscoveryTest.xml",
+        "classname": "cl.unijud.poc.shareds.api.ApiContractDiscoveryTest",
+        "name": "exportaRuntimeYContrastaElInventarioAprobado",
         "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.shareds.api.ApiRouteNormalizerTest.xml",
+        "classname": "cl.unijud.poc.shareds.api.ApiRouteNormalizerTest",
+        "name": "canonicalizaMetodoBarrasQueryYParametro",
+        "status": "passed",
+        "secId": null
+      },
+      {
+        "report": "TEST-cl.unijud.poc.shareds.cryptography.EnvelopeCryptoMeasurementTest.xml",
+        "classname": "cl.unijud.poc.shareds.cryptography.EnvelopeCryptoMeasurementTest",
+        "name": "writesSyntheticCryptoPercentiles",
+        "status": "skipped",
         "secId": null
       },
       {

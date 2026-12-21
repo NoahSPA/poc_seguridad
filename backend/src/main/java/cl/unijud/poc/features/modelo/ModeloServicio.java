@@ -12,7 +12,9 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -125,12 +127,12 @@ public class ModeloServicio {
     }
 
     /**
-     * Propósito: crear una causa restringida en el tribunal del actor.
-     * Detalle: exige CAUSA_CREAR, cifra RIT y carátula, y guarda la primera versión con clasificación RESTRINGIDO.
-     * Observación: el tribunal y la clasificación del cuerpo se ignoran. La respuesta no devuelve la carátula.
+     * Propósito: crear una causa pública o reservada en el tribunal del actor.
+     * Detalle: exige CAUSA_CREAR, cifra RIT y carátula, y acepta solo PUBLICA o RESERVADO.
+     * Observación: el tribunal se resuelve en servidor. La respuesta no devuelve la carátula.
      */
     @Transactional
-    public Salida crearCausa(String usuario, String rit, String caratula) {
+    public Salida crearCausa(String usuario, String rit, String caratula, String clasificacionSolicitada) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
             if (!permitido(actor, "CAUSA_CREAR") || actor.tribunales().size() != 1) {
@@ -145,7 +147,11 @@ public class ModeloServicio {
             }
             ModeloRepositorio.Ubicacion ubicacion = repositorio.ubicacion(actor.tribunales().get(0)).orElse(null);
             String estado = id("estado_causa", "INGRESADA");
-            String clasificacion = id("clasificacion_seguridad", "RESTRINGIDO");
+            String codigoClasificacion = clasificacionSolicitada == null ? "RESTRINGIDO" : clasificacionSolicitada.strip().toUpperCase(Locale.ROOT);
+            if (!Set.of("PUBLICA", "RESERVADO", "RESTRINGIDO").contains(codigoClasificacion)) {
+                return Salida.vacio(400);
+            }
+            String clasificacion = id("clasificacion_seguridad", codigoClasificacion);
             String clave = id("clave_referencia", "unijud-causa-enc");
             if (ubicacion == null || estado == null || clasificacion == null || clave == null) {
                 return Salida.vacio(503);

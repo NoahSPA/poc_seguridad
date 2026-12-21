@@ -25,8 +25,8 @@ EXIT;
 '@
 
 $tests = @(
-    @{ Label = 'SYS sysdba PDB unijudpdb'; Connect = "sys/$password@localhost:1521/unijudpdb as sysdba" }
-    @{ Label = 'SYS sysdba CDB UNIJUD'; Connect = "sys/$password@localhost:1521/UNIJUD as sysdba" }
+    @{ Label = 'SYS sysdba PDB unijudpdb'; Connect = "sys/$password@localhost:11521/unijudpdb as sysdba" }
+    @{ Label = 'SYS sysdba CDB UNIJUD'; Connect = "sys/$password@localhost:11521/UNIJUD as sysdba" }
 )
 
 foreach ($test in $tests) {
@@ -35,7 +35,7 @@ foreach ($test in $tests) {
     Write-Host "$( $test.Label ): $(if ($ok) { 'OK' } else { 'FALLO' })"
 }
 
-$tcp = Test-NetConnection -ComputerName 127.0.0.1 -Port 1521 -WarningAction SilentlyContinue
-Write-Host "TCP 127.0.0.1:1521 desde Windows: $(if ($tcp.TcpTestSucceeded) { 'OK' } else { 'FALLO' })"
+$tcp = Test-NetConnection -ComputerName 127.0.0.1 -Port 11521 -WarningAction SilentlyContinue
+Write-Host "TCP 127.0.0.1:11521 desde Windows: $(if ($tcp.TcpTestSucceeded) { 'OK' } else { 'FALLO' })"
 Write-Host 'Clave en archivo: longitud' $password.Length '(esperado 24 hex para SYS generado por oracle.ps1)'
 Write-Host 'Guía cliente: docker/docs/CONNECT-ORACLE-ADMIN.md'

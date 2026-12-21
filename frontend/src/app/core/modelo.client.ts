@@ -18,12 +18,12 @@ export class ModeloCliente {
   }
 
   /**
-   * Propósito: crear una causa sin que el cliente elija tribunal ni clasificación.
-   * Detalle: publica RIT y carátula en el alta del modelo.
+   * Propósito: crear una causa con clasificación explícita.
+   * Detalle: publica RIT, carátula y clasificación; el tribunal lo resuelve el servidor.
    * Observación: la carátula no vuelve en la respuesta.
    */
-  crear(rit: string, caratula: string) {
-    return this.activity.csrfPost<CausaModelo>('/api/v1/modelo/causas', { rit, caratula });
+  crear(rit: string, caratula: string, clasificacion: 'PUBLICA' | 'RESERVADO' | 'RESTRINGIDO') {
+    return this.activity.csrfPost<CausaModelo>('/api/v1/modelo/causas', { rit, caratula, clasificacion });
   }
 
   /**

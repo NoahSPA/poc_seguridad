@@ -2,7 +2,33 @@
   <div class="masthead-content" [class.masthead-wide]="activity.session() === 'signedIn'">
     <span class="brand">UNIJUD</span>
     @if (activity.session() === 'signedIn') {
-      <button class="sign-out" type="button" title="Borra la cookie de sesión, localStorage y sessionStorage." [disabled]="activity.authPending() || activity.pending()" (click)="activity.signOut()">Cerrar sesión</button>
+      <div class="masthead-actions">
+        @if (activity.profile(); as account) {
+          <details class="profile-menu">
+            <summary aria-label="Abrir perfil de {{ account.nombre }}">
+              <span class="profile-icon" aria-hidden="true">{{ account.nombre.charAt(0) }}</span>
+              <span>{{ account.nombre }}</span>
+            </summary>
+            <div class="profile-card" role="group" aria-label="Datos del perfil">
+              <strong>{{ account.nombre }}</strong>
+              <dl>
+                <div><dt>Usuario</dt><dd>{{ account.usuario }}</dd></div>
+                <div><dt>Nacionalidad</dt><dd>{{ account.nacionalidad }}</dd></div>
+                <div><dt>Rol</dt><dd>{{ account.rol }}</dd></div>
+                <div><dt>Tribunal</dt><dd>{{ account.tribunal ?? 'Sin tribunal' }}</dd></div>
+              </dl>
+            </div>
+          </details>
+        }
+        @if (activity.tribunals().tribunales.length > 1) {
+          <label class="tribunal-switcher">Tribunal
+            <select [value]="activity.tribunals().activo" (change)="activity.changeTribunal($any($event.target).value)" [disabled]="activity.authPending() || activity.pending()">
+              @for (tribunal of activity.tribunals().tribunales; track tribunal) { <option [value]="tribunal">{{ tribunal }}</option> }
+            </select>
+          </label>
+        }
+        <button class="sign-out" type="button" title="Borra la cookie de sesión, localStorage y sessionStorage." [disabled]="activity.authPending() || activity.pending()" (click)="activity.signOut()">Cerrar sesión</button>
+      </div>
     } @else {
       <span class="environment">Entorno de prueba</span>
     }

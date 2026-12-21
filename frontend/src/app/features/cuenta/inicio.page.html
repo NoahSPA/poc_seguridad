@@ -2,6 +2,8 @@
   <section class="account-home" aria-labelledby="account-heading">
     <h2 id="account-heading">{{ account.usuario }}</h2>
     <dl>
+      <div><dt>Nombre</dt><dd>{{ account.nombre }}</dd></div>
+      <div><dt>Nacionalidad</dt><dd>{{ account.nacionalidad }}</dd></div>
       <div><dt>Rol</dt><dd>{{ account.rol }}</dd></div>
       <div><dt>Tribunal</dt><dd>{{ account.tribunal ?? 'Sin tribunal' }}</dd></div>
       <div><dt>Propósito</dt><dd>{{ account.proposito }}</dd></div>

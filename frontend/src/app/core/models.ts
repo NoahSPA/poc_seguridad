@@ -86,11 +86,15 @@ export interface AccountPermission {
 
 export interface AccountProfile {
   usuario: string;
+  nombre: string;
+  nacionalidad: string;
   rol: string;
   tribunal: string | null;
   proposito: string;
   permisos: AccountPermission[];
 }
+
+export interface TribunalState { activo: string | null; tribunales: string[]; }
 
 export interface GrantBody {
   rit: string;

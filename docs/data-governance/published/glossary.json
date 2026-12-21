@@ -449,11 +449,15 @@
       "Sin secretos en el catálogo publicado"
     ],
     "relations": [],
-    "syntheticCount": 4,
+    "syntheticCount": 5,
     "samples": [
       {
         "codigo": "RESTRINGIDO",
         "descripcion": "Minimo del catalogo tecnico"
+      },
+      {
+        "codigo": "PUBLICA",
+        "descripcion": "Causa de acceso publico"
       },
       {
         "codigo": "CONFIDENCIAL",

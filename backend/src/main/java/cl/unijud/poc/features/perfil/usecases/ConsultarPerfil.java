@@ -2,6 +2,7 @@ package cl.unijud.poc.features.perfil.usecases;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import cl.unijud.poc.features.perfil.repositories.PerfilRepository;
 import cl.unijud.poc.features.perfil.repositories.PerfilRepository.Assignment;
@@ -10,6 +11,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class ConsultarPerfil {
     private final PerfilRepository profiles;
+    private static final Map<String, IdentityData> IDENTITY_DATA = Map.ofEntries(
+            Map.entry("consulta-demo", new IdentityData("Amparo Valdés Rojas", "chilena")),
+            Map.entry("lector-civil", new IdentityData("Bruno Kovač Marin", "croata")),
+            Map.entry("lector-laboral", new IdentityData("Camila Okafor Silva", "nigeriana")),
+            Map.entry("auditor-demo", new IdentityData("Diego Tanaka Fuentes", "japonesa")),
+            Map.entry("admin-demo", new IdentityData("Elena Petrescu León", "rumana")),
+            Map.entry("soporte-demo", new IdentityData("Félix Haddad Muñoz", "libanesa")),
+            Map.entry("seguridad-demo", new IdentityData("Gabriela Ndlovu Pérez", "sudafricana")),
+            Map.entry("tribunal-demo", new IdentityData("Hugo Ibrahim Soto", "egipcia")),
+            Map.entry("ingresador-demo", new IdentityData("Inés Kowalski Vera", "polaca")),
+            Map.entry("tramitador-demo", new IdentityData("Julián Mensah Castro", "ghanesa"))
+    );
 
     /**
      * Propósito: preparar la consulta de perfil con su repositorio.
@@ -26,6 +39,7 @@ public class ConsultarPerfil {
      * Observación: la lectura histórica solo corre cuando el modelo no está en esa base.
      */
     public View execute(String username) {
+        IdentityData identity = IDENTITY_DATA.getOrDefault(username, new IdentityData("Usuario de prueba", "no informada"));
         if (profiles.modeloPresente()) {
             Assignment cuenta = profiles.modelo(username).orElse(null);
             String rol = cuenta == null ? "SIN_ROL" : cuenta.rol();
@@ -36,13 +50,14 @@ public class ConsultarPerfil {
             if (permisos.isEmpty()) {
                 permisos = List.of(new Permission("Sin permiso vigente", "Modelo", "Cerrado"));
             }
-            return new View(username, rol, tribunal, "Permisos vigentes leídos de ROL_PERMISO.", permisos);
+            return new View(username, identity.nombre(), identity.nacionalidad(), rol, tribunal,
+                    "Permisos vigentes leídos de ROL_PERMISO.", permisos);
         }
         Assignment judicial = profiles.judicial(username).orElse(null);
         Assignment simulation = profiles.simulation(username).orElse(null);
         boolean auditor = profiles.auditor(username);
         String tribunal = judicial != null ? judicial.tribunal() : simulation == null ? null : simulation.tribunal();
-        return new View(username, role(judicial, simulation, auditor), tribunal,
+        return new View(username, identity.nombre(), identity.nacionalidad(), role(judicial, simulation, auditor), tribunal,
                 purpose(judicial, simulation, auditor), permissions(judicial, simulation, auditor));
     }
 
@@ -134,7 +149,10 @@ public class ConsultarPerfil {
         return List.copyOf(rows);
     }
 
-    public record View(String usuario, String rol, String tribunal, String proposito, List<Permission> permisos) {}
+    private record IdentityData(String nombre, String nacionalidad) {}
+
+    public record View(String usuario, String nombre, String nacionalidad, String rol, String tribunal,
+                       String proposito, List<Permission> permisos) {}
 
     public record Permission(String nombre, String alcance, String estado) {}
 }
