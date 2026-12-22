@@ -1,0 +1,217 @@
+AYUDA MEMORIA — CIFRADO EN REPOSO
+UNIJUD Security PoC
+
+1. IDEA PRINCIPAL
+
+El cifrado en reposo protege los datos mientras están almacenados en la base de datos,
+archivos, respaldos o volúmenes persistentes.
+
+No es lo mismo que HTTPS:
+
+- HTTPS protege los datos en tránsito.
+- AES-GCM protege el contenido almacenado.
+- La autorización decide quién puede solicitar el descifrado.
+
+Frase para la presentación:
+
+“La base de datos nunca almacena el contenido reservado en claro. Cada contenido se
+cifra con una DEK AES-256 aleatoria; esa DEK se almacena envuelta con una KEK externa.
+AES-GCM protege confidencialidad e integridad.”
+
+2. ARCHIVOS PRINCIPALES
+
+EnvelopeCrypto.java
+
+Ubicación:
+backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvelopeCrypto.java
+
+Responsabilidad:
+
+- Generar una DEK AES-256.
+- Generar un nonce aleatorio de 12 bytes.
+- Configurar AES-GCM.
+- Construir el AAD con dominio, RIT y versión.
+- Cifrar y descifrar el contenido.
+- Validar el formato del sobre.
+- Rechazar alteraciones del ciphertext, nonce o contexto.
+
+Métodos para mostrar:
+
+- `encrypt(String rit, int contentVersion, byte[] plaintext)`: genera DEK y nonce,
+  configura AES-GCM, envuelve la DEK y produce el ciphertext.
+- `decrypt(String rit, int contentVersion, Envelope envelope)`: desenvuelve la DEK y
+  descifra el sobre validando el contexto.
+- `rewrap(String rit, int contentVersion, Envelope envelope, String targetVersion)`:
+  cambia la envoltura de la DEK sin cambiar el ciphertext.
+- `unwrap(Envelope envelope)`: valida la estructura del sobre y recupera la DEK.
+- `contentCipher(...)`: configura AES-GCM y agrega el AAD.
+
+EnvironmentKeyProvider.java
+
+Ubicación:
+backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvironmentKeyProvider.java
+
+Responsabilidad:
+
+- Leer la KEK desde configuración externa.
+- Validar la versión de la KEK.
+- Envolver la DEK usando AES-KW.
+- Desenvolver la DEK cuando el servidor autorizado necesita descifrar.
+- No registrar ni almacenar la KEK en el repositorio.
+
+Métodos para mostrar:
+
+- `activeVersion()`: obtiene la versión activa de la KEK.
+- `wrap(String version, SecretKey dataKey)`: envuelve la DEK con AES-KW.
+- `unwrap(String version, byte[] wrappedDataKey)`: desenvuelve la DEK.
+- `key(String version)`: carga y valida la KEK externa.
+- `checkedVersion(String version)`: rechaza versiones inválidas.
+
+KeyProvider.java
+
+Ubicación:
+backend/src/main/java/cl/unijud/poc/shareds/cryptography/KeyProvider.java
+
+Responsabilidad:
+
+- Definir el contrato para obtener la versión activa.
+- Envolver una DEK.
+- Desenvolver una DEK.
+
+Métodos del contrato:
+
+- `activeVersion()`
+- `wrap(String version, SecretKey dataKey)`
+- `unwrap(String version, byte[] wrappedDataKey)`
+
+ReservadoOperativo.java
+
+Ubicación:
+backend/src/main/java/cl/unijud/poc/shareds/cryptography/ReservadoOperativo.java
+
+Responsabilidad:
+
+- Recibir campos reservados.
+- Invocar EnvelopeCrypto antes de persistir.
+- Empaquetar nonce, DEK envuelta y ciphertext.
+- Abrir el campo solamente después de la autorización.
+
+Métodos para mostrar:
+
+- `cifrar(String contexto, byte[] claro)`: cifra el campo y empaqueta nonce, blob y
+  versión de clave.
+- `abrir(String contexto, byte[] nonce, byte[] blob, int versionClave)`: separa la
+  DEK envuelta del ciphertext y solicita el descifrado.
+
+ModeloServicio.java
+
+Ubicación:
+backend/src/main/java/cl/unijud/poc/features/modelo/ModeloServicio.java
+
+Responsabilidad:
+
+- Decidir qué campos deben protegerse.
+- Aplicar cifrado a RIT, carátula, nombre y contenido de documentos.
+- Coordinar la autorización antes de entregar contenido reservado.
+
+Métodos relevantes:
+
+- `crearCausa(...)`: cifra los campos reservados de la causa antes de persistir.
+- `crearDocumento(...)`: cifra nombre y contenido del documento.
+- `actualizarDocumento(...)`: cifra una nueva versión del contenido.
+- `descargar(...)`: autoriza, abre el contenido y prepara la entrega.
+
+ModeloRepositorio.java
+
+Ubicación:
+backend/src/main/java/cl/unijud/poc/features/modelo/ModeloRepositorio.java
+
+Responsabilidad:
+
+- Persistir el ciphertext.
+- Persistir la DEK envuelta.
+- Persistir el nonce.
+- Persistir la versión de KEK.
+- Persistir la versión de AAD.
+
+Métodos relevantes:
+
+- `crearCausa(...)`: persiste los campos cifrados de la causa.
+- `crearDocumento(...)`: persiste ciphertext, DEK envuelta, nonce y versiones.
+- `nuevaVersionDocumento(...)`: agrega una versión sin reemplazar la anterior.
+- `documento(...)`: recupera los metadatos cifrados para el servicio.
+
+3. FLUJO DE CIFRADO
+
+Texto claro
+    -> DEK AES-256 aleatoria
+    -> AES-GCM con nonce y AAD
+    -> ciphertext autenticado
+
+La DEK no se guarda directamente:
+
+DEK
+    -> AES-KW con KEK
+    -> DEK envuelta
+
+La base de datos recibe el sobre, no el texto claro.
+
+4. QUÉ SE GUARDA
+
+- ciphertext: contenido cifrado.
+- nonce: valor único usado por AES-GCM.
+- dek_envuelta: DEK protegida por la KEK.
+- version_kek: versión de la KEK utilizada.
+- version_aad: versión del formato de contexto autenticado.
+
+5. INTEGRIDAD Y AAD
+
+El AAD vincula el contenido a su contexto:
+
+unijud:documento-reservado:1
+RIT
+versión del contenido
+
+Si alguien cambia el ciphertext, el nonce, el RIT o la versión, AES-GCM falla y no
+entrega el contenido.
+
+6. DEMOSTRACIÓN RECOMENDADA
+
+1. Crear o seleccionar un fixture reservado sintético.
+2. Consultar directamente la fila de la base.
+3. Mostrar que la base contiene ciphertext y metadatos criptográficos.
+4. Mostrar que no aparece el texto reservado en claro.
+5. Solicitar el contenido con un usuario autorizado.
+6. Mostrar que el servidor descifra y entrega.
+7. Alterar un byte del ciphertext.
+8. Repetir la lectura.
+9. Mostrar que AES-GCM rechaza el contenido adulterado.
+
+7. DEFINICIONES RÁPIDAS
+
+AES-GCM:
+Algoritmo AES en modo GCM. Oculta el contenido y detecta modificaciones.
+
+Nonce:
+Valor usado una sola vez por operación criptográfica. No es secreto, pero debe ser
+único para una misma clave.
+
+DEK:
+Data Encryption Key. Clave de datos que cifra el contenido.
+
+KEK:
+Key Encryption Key. Clave que protege o envuelve la DEK.
+
+Envelope encryption:
+Patrón donde los datos se cifran con una DEK y la DEK se protege con una KEK.
+
+AAD:
+Additional Authenticated Data. Contexto autenticado que no necesariamente se cifra,
+pero queda vinculado al ciphertext.
+
+8. MENSAJE DE CIERRE
+
+“La confidencialidad no depende solamente de ocultar una columna. El flujo combina
+autorización server-side, cifrado envelope, claves externas, autenticación GCM y
+persistencia de ciphertext. La base puede almacenar el sobre, pero no puede leer por
+sí sola el contenido reservado.”

@@ -16,7 +16,7 @@ export class VisualizarPage {
   protected readonly pdfUrl = signal<SafeResourceUrl | null>(null);
   protected readonly id = new FormControl('', {
     nonNullable: true,
-    validators: [Validators.required, Validators.pattern(/^[0-9a-f]{32}$/)],
+    validators: [Validators.required, Validators.pattern(/^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i)],
   });
 
   /**
@@ -25,8 +25,18 @@ export class VisualizarPage {
    * Observación: no ofrece descarga; un fallo limpia la URL previa.
    */
   protected view(): void {
-    if (!this.activity.canRun()) return;
-    const id = this.id.value.trim().toLowerCase();
+    if (!this.activity.canRun()) {
+      this.activity.message.set(
+        this.activity.session() === 'signedIn'
+          ? 'Espera a que termine la operación anterior.'
+          : 'La sesión no está activa. Inicia sesión nuevamente y vuelve a intentar.'
+      );
+      return;
+    }
+    const compact = this.id.value.trim().toLowerCase().replaceAll('-', '');
+    const id = compact.length === 32
+      ? `${compact.slice(0, 8)}-${compact.slice(8, 12)}-${compact.slice(12, 16)}-${compact.slice(16, 20)}-${compact.slice(20)}`
+      : compact;
     this.id.setValue(id);
     if (this.id.invalid) {
       this.activity.message.set('Ingresa el identificador del documento.');

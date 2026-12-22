@@ -1,0 +1,222 @@
+AYUDA MEMORIA — PRESENTACIÓN DE SEGURIDAD
+UNIJUD Security PoC
+
+MENSAJE CENTRAL
+
+La PoC no solo declara controles: relaciona requisitos, código, pruebas, evidencia y
+riesgos residuales.
+
+ORDEN PARA EXPLICAR UN CONTROL
+
+1. Qué riesgo se quiere evitar.
+2. Qué decisión de diseño se tomó.
+3. Qué archivo implementa la decisión.
+4. Qué prueba o evidencia la respalda.
+5. Qué limitación permanece.
+
+MODELO DE CONFIANZA
+
+- El cliente no decide permisos.
+- El servidor reevalúa identidad, rol, atributos, recurso y contexto.
+- La autorización ocurre en cada request.
+- La ausencia de permiso produce denegación por defecto.
+
+AUTORIZACIÓN
+
+Conceptos:
+
+- RBAC: permisos asociados a roles.
+- ABAC: permisos condicionados por atributos.
+- Grant: concesión temporal y acotada.
+- TTL: tiempo de vigencia.
+- IDOR/BOLA: acceso indebido manipulando el identificador de un objeto.
+
+Estrategias:
+
+- Mínimo privilegio.
+- Deny by default.
+- Reevaluación por request.
+- Sin auto-otorgamiento.
+- Revocación efectiva aunque el frontend no se actualice.
+
+TÉCNICAS
+
+- Scope por causa y recurso.
+- Motivo y ticket para acceso excepcional.
+- Expiración por TTL.
+- Pruebas positivas y negativas 401/403.
+
+DEFINICIONES PARA EXPLICAR EN LA PRESENTACIÓN
+
+Deny by default
+
+Significa que una solicitud no autorizada se rechaza por defecto. El sistema no parte
+de la premisa “permitir salvo que alguien bloquee”; parte de “denegar salvo que exista
+una regla válida”.
+
+Cómo se logra:
+
+- El backend valida la sesión y el permiso antes de ejecutar la operación.
+- Las rutas sensibles no dependen del guard visual del frontend.
+- Si no se encuentra una política, rol, atributo o grant válido, se responde 401 o 403.
+- Los controladores no aceptan permisos enviados por el cliente como autoridad.
+
+Qué mostrar en código:
+
+- `ModeloServicio.exigir(...)`: exige una identidad válida.
+- `ModeloServicio.permitido(...)`: comprueba el permiso efectivo.
+- `ModeloServicio.causaVisible(...)` y `causaAdministrable(...)`: limitan el recurso.
+- `SecurityConfiguration`: deja una regla final de denegación para rutas no autorizadas.
+
+Reevaluación por request
+
+Significa que cada llamada a la API vuelve a comprobar la autorización usando el estado
+actual. No se confía en una decisión anterior guardada en el navegador, en una variable
+de sesión del frontend o en una autorización calculada una sola vez.
+
+Cómo se logra:
+
+- Cada endpoint protegido recibe la identidad de la sesión.
+- El backend consulta nuevamente rol, tribunal, causa, recurso y grants.
+- La expiración o revocación se evalúa en la llamada que intenta usar el permiso.
+
+Qué mostrar en código:
+
+- `ModeloServicio.autorizar(...)` y `revocar(...)` para el ciclo del grant.
+- `ModeloServicio.permitido(...)` para la comprobación del permiso.
+- `ModeloRepositorio.reglaVigente(...)` para verificar vigencia y revocación.
+- `ModeloServicio.descargar(...)` para comprobar antes de entregar contenido.
+
+Sin auto-otorgamiento
+
+Significa que un usuario no puede concederse permisos a sí mismo ni modificar el
+request para aparentar ser otro usuario, rol, tribunal o beneficiario.
+
+Cómo se logra:
+
+- El otorgante se obtiene de la sesión autenticada, no del JSON enviado por el cliente.
+- El beneficiario se valida como una identidad distinta y existente.
+- La operación exige un permiso administrativo independiente.
+- La concesión queda limitada por causa, recurso, motivo y vigencia.
+
+Qué mostrar en código:
+
+- `ModeloServicio.autorizar(...)`: recibe el actor desde la sesión.
+- `ModeloServicio.beneficiarioValido(...)`: valida al beneficiario.
+- `ModeloRepositorio.autorizar(...)`: persiste el grant con actor y beneficiario.
+- `ModeloServicio.permitido(...)`: comprueba que el actor tenga autorización para
+  conceder el permiso.
+
+Revocación efectiva aunque el frontend no se actualice
+
+Significa que quitar un permiso en el servidor invalida el acceso inmediatamente,
+aunque la pantalla del navegador todavía muestre el botón o conserve datos antiguos.
+
+Cómo se logra:
+
+- El servidor guarda la revocación y la fecha de vigencia.
+- Cada nueva request consulta el estado actual del grant.
+- Un grant revocado o expirado no vuelve a considerarse permiso efectivo.
+- El frontend solo refleja el estado; no tiene autoridad para mantener el acceso.
+
+Qué mostrar en código:
+
+- `ModeloServicio.revocar(...)`: registra y ejecuta la revocación.
+- `ModeloRepositorio.revocar(...)`: marca la revocación en persistencia.
+- `ModeloRepositorio.reglaVigente(...)`: excluye grants vencidos o revocados.
+- `ModeloServicio.descargar(...)`: vuelve a autorizar antes de entregar el contenido.
+
+Ejemplo oral:
+
+“Si el usuario B tenía permiso para leer una causa y el administrador lo revoca, B
+puede seguir viendo un botón antiguo en el navegador, pero la siguiente llamada a la
+API se evalúa contra el estado revocado y recibe una denegación. La seguridad ocurre
+en el servidor, no en la apariencia de la pantalla.”
+
+CIFRADO EN REPOSO
+
+- EnvelopeCrypto aplica AES-GCM.
+- EnvironmentKeyProvider administra KEK externas.
+- ReservadoOperativo protege campos reservados.
+- ModeloServicio decide qué campos cifrar.
+- ModeloRepositorio guarda ciphertext y metadatos.
+
+Métodos clave para señalar en el código:
+
+- `EnvelopeCrypto.encrypt(...)`: cifra y construye el sobre.
+- `EnvelopeCrypto.decrypt(...)`: abre el sobre autenticado.
+- `EnvelopeCrypto.rewrap(...)`: rota la envoltura de la DEK.
+- `EnvelopeCrypto.contentCipher(...)`: configura AES-GCM y AAD.
+- `EnvironmentKeyProvider.activeVersion()`: selecciona la KEK activa.
+- `EnvironmentKeyProvider.wrap(...)`: envuelve la DEK.
+- `EnvironmentKeyProvider.unwrap(...)`: recupera la DEK.
+- `ReservadoOperativo.cifrar(...)`: protege un campo antes de persistirlo.
+- `ReservadoOperativo.abrir(...)`: abre un campo después de autorizar.
+- `ModeloServicio.crearDocumento(...)`: cifra los campos del documento.
+- `ModeloServicio.descargar(...)`: autoriza y prepara la entrega.
+- `ModeloServicio.visualizar(...)`: autoriza y prepara la visualización.
+- `ModeloRepositorio.crearDocumento(...)`: persiste el sobre cifrado.
+- `ModeloRepositorio.nuevaVersionDocumento(...)`: agrega una versión cifrada.
+
+AUDITORÍA
+
+- Eventos server-side.
+- Actor, sesión, acción, recurso y resultado.
+- IP, User-Agent, dispositivo y UTC.
+- Registro antes de entregar contenido sensible.
+- Pesquisa restringida al rol auditor.
+
+EVIDENCIA
+
+Una afirmación no debe presentarse como verificada sin:
+
+- Comando de ejecución.
+- Fecha y entorno.
+- Versión o commit.
+- Resultado observable.
+- Alcance y limitaciones.
+
+FRASES ÚTILES
+
+“El frontend puede ocultar una opción, pero no autoriza.”
+
+“La autorización efectiva se calcula en el servidor en cada solicitud.”
+
+“La base observa ciphertext; el descifrado ocurre solo después de autorizar.”
+
+“Un control implementado no equivale automáticamente a un control verificado.”
+
+“El Observatorio conserva las brechas y no convierte pendientes en aprobaciones.”
+
+CIERRE
+
+La PoC demuestra una línea base de seguridad trazable y operable. El cierre final
+requiere repetir las evidencias sobre el árbol vigente, resolver riesgos residuales y
+obtener la aceptación humana.
+PEP, PDP, PIP Y PAP — EXPLICACIÓN BREVE
+
+En la PoC son roles de una arquitectura de autorización. No todos son clases con esas siglas.
+El PEP sí está explícito; PDP, PIP y PAP se distribuyen entre autorización, servicio y repositorio.
+
+PEP — Policy Enforcement Point: aplica la decisión.
+Archivo y método: backend/.../features/modelo/ModeloAuthorizationPep.java — decide(...).
+Qué mostrar: rechaza contexto inválido, sujeto no autenticado y fallos de lectura.
+
+PDP — Policy Decision Point: decide permitir o denegar.
+Archivos y métodos: ModeloServicio.java — permitido(...); ModeloAuthorizationPep.java — decide(...).
+Qué mostrar: la decisión vuelve a consultar la identidad y devuelve permitido o denegado.
+
+PIP — Policy Information Point: aporta los datos para decidir.
+Archivos y métodos: ModeloRepositorio.java — identidad(...), reglaVigente(...);
+ModeloServicio.java — causaVisible(...).
+Qué mostrar: identidad, permisos, causa, atributos y vigencia actuales.
+
+PAP — Policy Administration Point: administra la política y los grants.
+Archivos y métodos: ModeloServicio.java — autorizar(...), revocar(...);
+ModeloRepositorio.java — autorizar(...), revocar(...).
+Qué mostrar: quién otorga, a quién, con qué alcance, motivo y hasta cuándo; luego cómo se revoca.
+
+FRASE PARA EXPONER
+El cliente solicita; el PEP hace cumplir; el PDP decide; el PIP aporta atributos;
+el PAP administra la política; y la auditoría deja evidencia del resultado.
+

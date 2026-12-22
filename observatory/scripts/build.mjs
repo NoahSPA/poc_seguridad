@@ -64,10 +64,7 @@ function copyFigures(dist) {
   const to = path.join(dist, "imagenes");
   if (!fs.existsSync(from)) return;
   fs.mkdirSync(to, { recursive: true });
-  for (const name of fs.readdirSync(from)) {
-    if (!name.endsWith(".svg")) continue;
-    fs.copyFileSync(path.join(from, name), path.join(to, name));
-  }
+  fs.cpSync(from, to, { recursive: true, force: true });
 }
 
 function copyVendors(dist) {

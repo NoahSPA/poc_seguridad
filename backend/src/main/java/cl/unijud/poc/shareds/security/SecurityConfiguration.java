@@ -141,6 +141,7 @@ public class SecurityConfiguration {
             @Value("${poc.csp.report-only:false}") boolean cspReportOnly) throws Exception {
         var lifetime = new SessionLifetime(clock, maxAge, idle);
         return http
+                // Define qué rutas son públicas, autenticadas o rechazadas por defecto.
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(HttpMethod.GET, "/", "/index.html", "/main.js", "/styles.css",
                                 CSRF).permitAll()
@@ -160,6 +161,7 @@ public class SecurityConfiguration {
                                 "/api/v1/auditoria/eventos", "/api/v1/simulacion", "/api/v1/simulacion/excepcional/contenido").authenticated()
                         .requestMatchers("/api/v1/modelo/**").authenticated()
                         .anyRequest().denyAll())
+                // Configura la sesión de servidor, su renovación y sus tiempos de vida.
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                         .sessionFixation(fixation -> fixation.changeSessionId())
                         .addSessionAuthenticationStrategy((authentication, request, response) -> {
@@ -169,7 +171,9 @@ public class SecurityConfiguration {
                             AuditSession.initialize(session);
                             DevicePossession.initialize(session);
                         }))
+                // No guarda solicitudes pendientes para evitar conservar datos innecesarios.
                 .requestCache(cache -> cache.disable())
+                // Convierte falta de sesión en 401 y falta de permiso en 403, dejando auditoría.
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, denied) -> {
                             audit.record(request, null, AuditTrail.Action.ACCESS_DENIED,
@@ -185,6 +189,7 @@ public class SecurityConfiguration {
                             }
                             response.setStatus(HttpStatus.FORBIDDEN.value());
                         }))
+                // Procesa el formulario de login y registra éxito o fallo.
                 .formLogin(login -> login.loginPage("/").loginProcessingUrl(SESSION)
                         .authenticationDetailsSource(TotpDetails::new)
                         .successHandler((request, response, authentication) -> {
@@ -197,12 +202,14 @@ public class SecurityConfiguration {
                                     request.getRequestURI(), AuditTrail.Outcome.DENIED, null, "session-login");
                             response.setStatus(HttpStatus.UNAUTHORIZED.value());
                         }))
+                // Invalida la sesión, elimina la cookie y registra el logout.
                 .logout(logout -> logout.logoutUrl(SESSION + "/logout").deleteCookies(SESSION_COOKIE)
                         .logoutSuccessHandler((request, response, authentication) -> {
                             audit.record(request, authentication, AuditTrail.Action.SESSION_LOGOUT,
                                     request.getRequestURI(), AuditTrail.Outcome.COMPLETED, null, "session-logout");
                             response.setStatus(HttpStatus.NO_CONTENT.value());
                         }))
+                // Agrega políticas para el navegador: CSP, referrer y permisos de dispositivos.
                 .headers(headers -> {
                     if (cspReportOnly) {
                         headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY + " report-uri /api/v1/security/csp-report"));
@@ -212,6 +219,7 @@ public class SecurityConfiguration {
                     headers.referrerPolicy(referrer -> referrer.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER));
                     headers.permissionsPolicy(permissions -> permissions.policy("camera=(), microphone=(), geolocation=(), payment=()"));
                 })
+                // Agrega filtros transversales para vigencia, límites, metadatos y correlación.
                 .addFilterAfter(lifetime, SecurityContextHolderFilter.class)
                 .addFilterBefore(new RequestRateLimit(clock, maxAttempts, "POST", SESSION), UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(new RequestRateLimit(clock, maxContentRequests, "GET", RESERVED_CONTENT), AuthorizationFilter.class)

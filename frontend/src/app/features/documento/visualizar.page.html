@@ -1,7 +1,7 @@
 <form class="form-grid" novalidate (submit)="$event.preventDefault(); view()">
   <div>
     <label for="id-documento-visualizar">Identificador</label>
-    <input id="id-documento-visualizar" type="text" [formControl]="id" [readOnly]="activity.pending()" maxlength="32"
+    <input id="id-documento-visualizar" type="text" [formControl]="id" [readOnly]="activity.pending()" maxlength="36"
       autocomplete="off" spellcheck="false" required>
   </div>
   <button type="submit" [disabled]="activity.pending() || activity.authPending()">Visualizar PDF</button>

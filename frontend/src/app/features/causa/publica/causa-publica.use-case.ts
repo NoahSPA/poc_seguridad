@@ -9,13 +9,13 @@ export class CausaPublicaUseCase {
   private readonly activity = inject(Activity);
 
   /**
-   * Propósito: consultar una causa pública por RIT en la API histórica.
+   * Propósito: consultar una causa pública por RIT en la API del modelo.
    * Detalle: pide la proyección, la muestra y anuncia el hallazgo.
    * Observación: no pide ni muestra la carátula.
    */
   search(rit: string, show: (cause: PublicCase) => void, clear: () => void): void {
     this.activity.run(
-      this.http.get<PublicCase>('/api/v1/causas/publicas', { params: { rit } }),
+      this.http.get<PublicCase>('/api/v1/modelo/causas', { params: { rit } }),
       (cause) => {
         show(cause);
         this.activity.done(200, 'Causa pública encontrada.');
@@ -27,13 +27,13 @@ export class CausaPublicaUseCase {
   }
 
   /**
-   * Propósito: registrar una causa pública en la API histórica.
+   * Propósito: registrar una causa pública en la API del modelo.
    * Detalle: envía el cuerpo con CSRF, muestra la causa creada y anuncia el alta.
    * Observación: el tribunal lo resuelve el servidor.
    */
   create(body: PublicCaseBody, show: (cause: PublicCase) => void, clear: () => void): void {
     this.activity.run(
-      this.activity.csrfPost<PublicCase>('/api/v1/causas/publicas', body),
+      this.activity.csrfPost<PublicCase>('/api/v1/modelo/causas', body),
       (cause) => {
         show(cause);
         this.activity.done(201, 'Causa pública registrada.');

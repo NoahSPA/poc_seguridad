@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda memoria · Código de seguridad UNIJUD</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2d; --line:#29415c; --text:#e8f0f7; --muted:#9db1c4; --accent:#5eead4; --blue:#93c5fd; }
+    * { box-sizing:border-box; } body { margin:0; background:linear-gradient(135deg,#07111f,#10243a); color:var(--text); font:16px/1.5 system-ui,Segoe UI,sans-serif; }
+    main { width:min(1180px,94vw); margin:auto; padding:38px 0 80px; } header { border-bottom:1px solid var(--line); margin-bottom:28px; padding-bottom:22px; }
+    h1 { font-size:clamp(2rem,5vw,4rem); line-height:1; margin:.2rem 0 1rem; } h2 { color:var(--accent); margin:0 0 .35rem; } h3 { color:var(--blue); margin:0 0 .4rem; }
+    p { color:var(--muted); } .tag { color:var(--accent); font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; }
+    nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:20px 0 34px; } nav a { color:var(--text); border:1px solid var(--line); border-radius:999px; padding:.45rem .75rem; text-decoration:none; }
+    section { background:rgba(17,28,45,.9); border:1px solid var(--line); border-radius:14px; padding:22px; margin:18px 0; box-shadow:0 12px 30px #0003; }
+    .meta { color:var(--muted); font-size:.88rem; margin:.2rem 0 1rem; } .meta code { color:var(--blue); }
+    pre { overflow:auto; background:#07101c; border:1px solid #20364d; border-radius:9px; padding:16px; margin:12px 0 0; font:14px/1.55 Consolas,monospace; color:#d8e7f2; tab-size:4; }
+    .why { border-left:3px solid var(--accent); padding-left:14px; } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .hint { color:var(--muted); font-size:.9rem; } @media print { body { background:white; color:#111; } section { break-inside:avoid; box-shadow:none; } pre { color:#111; background:#f3f5f7; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="tag">UNIJUD · Presentación técnica</div>
+    <h1>Código de seguridad, explicado y visible</h1>
+    <p>Ayuda memoria autónoma: cada sección indica qué concepto explicar, qué archivo abrir y qué método mostrar. Se puede abrir directamente en Chrome, Edge o Cursor.</p>
+  </header>
+  <nav><a href="#cifrado">Cifrado en reposo</a><a href="#deny">Deny by default</a><a href="#request">Reevaluación</a><a href="#grant">Sin auto-otorgamiento</a><a href="#revoke">Revocación</a></nav>
+
+  <section id="cifrado">
+    <div class="tag">01 · Confidencialidad</div><h2>Cifrado en reposo</h2>
+    <p class="why">La base de datos conserva ciphertext, no el contenido reservado. La DEK cifra el dato y la KEK protege la DEK.</p>
+    <div class="grid">
+      <div><h3>EnvelopeCrypto.encrypt</h3><div class="meta"><code>backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvelopeCrypto.java:42</code></div><pre>SecretKey dataKey = generator.generateKey();
+byte[] nonce = new byte[NONCE_BYTES];
+random.nextBytes(nonce);
+
+Cipher cipher = contentCipher(
+    Cipher.ENCRYPT_MODE, dataKey, nonce, rit, contentVersion);
+
+return new Envelope(
+    AAD_VERSION, keyVersion, nonce,
+    keys.wrap(keyVersion, dataKey),
+    cipher.doFinal(plaintext));</pre></div>
+      <div><h3>EnvironmentKeyProvider.wrap</h3><div class="meta"><code>backend/src/main/java/cl/unijud/poc/shareds/cryptography/EnvironmentKeyProvider.java:45</code></div><pre>public byte[] wrap(String version, SecretKey dataKey)
+        throws GeneralSecurityException {
+    Cipher cipher = Cipher.getInstance(
+        "AES_256/KW/NoPadding");
+    cipher.init(Cipher.WRAP_MODE, key(version));
+    return cipher.wrap(dataKey);
+}</pre></div>
+    </div>
+  </section>
+
+  <section id="deny"><div class="tag">02 · Autorización</div><h2>Deny by default</h2><p class="why">Si no hay una autorización válida, la operación no continúa. El frontend no es la autoridad.</p><div class="meta"><code>ModeloServicio.java:1047</code> · <code>exigir(...)</code> y <code>ModeloServicio.java:1062</code> · <code>permitido(...)</code></div><pre>private ModeloIdentidad exigir(String usuario) {
+    return repositorio.identidad(usuario, ahora())
+        .orElseThrow(() -&gt; new AccessDeniedException("Identidad no válida"));
+}
+
+private boolean permitido(ModeloIdentidad actor, String permiso) {
+    return actor.permisos().contains(permiso);
+}</pre></section>
+
+  <section id="request"><div class="tag">03 · Autorización dinámica</div><h2>Reevaluación por request</h2><p class="why">Cada llamada consulta el estado actual del permiso, su vigencia, la causa y el recurso. No se reutiliza una decisión antigua del navegador.</p><div class="meta"><code>ModeloRepositorio.java:351</code> · <code>reglaVigente(...)</code> · <code>ModeloServicio.java:345</code> · <code>descargar(...)</code></div><pre>boolean reglaVigente(String causa, String usuario,
+        String efecto, OffsetDateTime ahora) {
+    // Consulta el estado vigente en persistencia:
+    // usuario, causa, efecto, inicio, fin y revocación.
+}
+
+public Salida descargar(String usuario, String documentoId,
+        HttpServletRequest request,
+        Authentication authentication) {
+    // Identidad, permiso y recurso se vuelven a comprobar
+    // antes de entregar el contenido.
+}</pre></section>
+
+  <section id="grant"><div class="tag">04 · Separación de funciones</div><h2>Sin auto-otorgamiento</h2><p class="why">El actor se obtiene de la sesión. El cliente no puede declararse otorgante, administrador o beneficiario autorizado.</p><div class="meta"><code>ModeloServicio.java:475</code> · <code>autorizar(...)</code> · <code>ModeloServicio.java:908</code> · <code>causaAdministrable(...)</code></div><pre>public Salida autorizar(String usuario, String rit,
+        String beneficiario, int minutos, String motivo) {
+    ModeloIdentidad actor = exigir(usuario);
+    Optional&lt;CausaAbierta&gt; causa =
+        causaAdministrable(actor, rit);
+    // El otorgante proviene de la sesión, no del JSON.
+    // El grant queda limitado por causa, beneficiario y TTL.
+}</pre></section>
+
+  <section id="revoke"><div class="tag">05 · Revocación</div><h2>Revocación efectiva aunque el frontend no cambie</h2><p class="why">Aunque el navegador conserve un botón o una pantalla antigua, la siguiente request consulta el estado revocado y deniega el acceso.</p><div class="meta"><code>ModeloServicio.java:532</code> · <code>revocar(...)</code> · <code>ModeloRepositorio.java:386</code> · <code>revocar(...)</code></div><pre>public Salida revocar(String usuario, String rit,
+        String beneficiario) {
+    ModeloIdentidad actor = exigir(usuario);
+    Optional&lt;CausaAbierta&gt; causa =
+        causaAdministrable(actor, rit);
+    repositorio.revocar(causa.get().id(),
+        beneficiario, actor.id(), ahora());
+    return Salida.vacio(204);
+}
+
+// La próxima request vuelve a pasar por reglaVigente(...)
+// y ya no considera activo el grant revocado.</pre></section>
+
+  <p class="hint">Presentación: abre este HTML en una ventana, usa Ctrl+ y Ctrl− para zoom, y vuelve a la navegación para saltar entre controles.</p>
+</main>
+</body>
+</html>

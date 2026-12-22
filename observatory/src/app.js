@@ -163,7 +163,9 @@
             h("span", { class: "text-line" }, "·"),
             h("span", {}, hora(snapshot.meta.generatedAt), " UTC-3"),
             h("span", { class: "text-line" }, "·"),
-            h("span", {}, snapshot.meta.revision.label)
+            h("span", {}, snapshot.meta.revision.label),
+            h("span", { class: "text-line" }, "·"),
+            h("span", { class: "observatory-version", title: "Versión generada del Observatorio" }, "Versión " + String(snapshot.meta.generatedAt || "sin versión").replace(/[^0-9]/g, "").slice(0, 12))
           ),
           h("h2", { class: "mb-2 mt-3 text-3xl font-semibold tracking-tight text-ink" }, "Estado actual de la PoC"),
           h("p", { class: "mb-0 mt-5 text-xs leading-5 text-muted" }, snapshot.meta.regeneration, " ", snapshot.meta.model)
@@ -1256,13 +1258,14 @@
       S12: ["Abrir Riesgos y revisar bloqueos abiertos.", "No ocultar fallos por ausencia de ejecución ni convertir un gate no evaluado en aprobación.", "#/amenazas"],
       S13: ["Abrir Pilares o Suministro.", "IdP, KMS, G5 ampliado, CI/CD, SBOM verificable y mediciones faltantes son evolución.", "#/suministro"],
       S14: ["Volver al Inicio y cerrar con el veredicto.", "La decisión de aceptación corresponde al equipo humano.", "#/dictamen"]
+      ,S15: ["Mostrar la tabla por flujo.", "La cookie viaja automáticamente; CSRF y las pruebas adicionales se agregan según la operación.", "#/arquitectura?vista=security"]
     };
     const technical = {
-      S01: { mecanicas: ["Vertical slice", "Evidencia por control", "Datos sintéticos"], conceptos: ["Zero Trust", "Mínimo privilegio", "Trazabilidad"], estrategias: ["Defensa en profundidad", "Cortes pequeños", "Riesgo explícito"], tecnicas: ["UC-01 a UC-07", "Matriz control-prueba", "Gates de calidad"] },
+      S01: { mecanicas: ["Vertical slice", "Evidencia por control", "Datos sintéticos"], conceptos: ["Confianza cero", "Mínimo privilegio", "Trazabilidad"], estrategias: ["Defensa en profundidad: varias capas protegen y evidencian el acceso", "Cortes pequeños: cambios acotados con código, prueba y evidencia", "Riesgo explícito: separar controles implementados de pendientes y limitaciones"], tecnicas: ["UC-01 a UC-07", "Matriz control-prueba", "Gates de calidad"] },
       S02: { mecanicas: ["Consulta pública", "Reserva/sensibilidad", "Pesquisa"], conceptos: ["Caso de uso", "Actor y recurso", "Resultado auditable"], estrategias: ["Flujo positivo + denegación", "Revalidación", "Fixtures sintéticos"], tecnicas: ["401/403", "TTL de grants", "Filtros de auditoría"] },
-      S03: { mecanicas: ["Frontend Angular", "API Spring Boot", "Persistencia aislada"], conceptos: ["Frontera de confianza", "PEP/PDP", "Monolito modular"], estrategias: ["Servidor como autoridad", "Separación de canales", "Dependencias justificadas"], tecnicas: ["Cookie HttpOnly", "DTO mínimo", "H2/Oracle aislado"] },
-      S04: { mecanicas: ["Evaluación por request", "Deny by default", "Contexto de causa"], conceptos: ["RBAC + ABAC", "Permiso efectivo", "Confianza cero"], estrategias: ["No confiar en el cliente", "Menor privilegio", "Política centralizable"], tecnicas: ["Sujeto-acción-recurso", "Atributos server-side", "Protección BOLA/IDOR"] },
-      S05: { mecanicas: ["Concesión", "Expiración", "Revocación"], conceptos: ["Grant temporal", "Delegación", "Separación de funciones"], estrategias: ["Reevaluar siempre", "No cachear autorización", "Sin auto-otorgamiento"], tecnicas: ["TTL", "Motivo/ticket", "Scope por causa y recurso"] },
+      S03: { mecanicas: ["Frontend Angular", "API Spring Boot", "Persistencia Oracle aislada"], conceptos: ["Frontera de confianza", "Monolito modular", "Cifrado en reposo"], estrategias: ["Servidor como autoridad", "Separación de canales: cada canal cumple una función y no suplanta a otro", "Dependencias justificadas: cada componente externo tiene propósito y límite"], tecnicas: ["Cookie HttpOnly", "DTO mínimo", "Oracle aislado"], pendientes: ["Autorización end-to-end integrada: validar identidad, permiso y recurso hasta la operación final", "KMS institucional"] },
+      S04: { mecanicas: ["Evaluación por request", "Deny by default", "Contexto de causa"], conceptos: ["Sujeto: quién pide", "Acción: qué quiere hacer", "Recurso: sobre qué lo quiere hacer", "Permiso efectivo", "Confianza cero"], estrategias: ["No confiar en el cliente", "Menor privilegio", "Atributos server-side: el servidor toma los datos para decidir"], tecnicas: ["Protección BOLA", "Protección IDOR"] },
+      S05: { mecanicas: ["Concesión", "Expiración", "Revocación", "Validación CSRF"], conceptos: ["Grant temporal", "Delegación", "Separación de funciones", "CSRF: petición falsa con una sesión válida"], estrategias: ["Reevaluar siempre", "No cachear autorización", "Sin auto-otorgamiento: el usuario no puede darse permisos", "Exigir prueba CSRF en mutaciones del navegador"], tecnicas: ["TTL", "Motivo/ticket", "Scope por causa y recurso", "Protección IDOR/BOLA", "Cookie + token CSRF"] },
       S06: { mecanicas: ["Envoltorio de DEK", "Descifrado autorizado", "Fallo cerrado"], conceptos: ["Confidencialidad", "Integridad autenticada", "Custodia de claves"], estrategias: ["Ciphertext en BD", "Claves fuera del código", "Separar dato y clave"], tecnicas: ["AES-GCM", "AAD", "KEK/DEK", "Rotación"] },
       S07: { mecanicas: ["Evento antes de entrega", "Append-only", "Pesquisa restringida"], conceptos: ["No repudio operativo", "Cadena de custodia", "Correlación"], estrategias: ["Auditar éxito y denegación", "Separar logs", "Registrar contexto"], tecnicas: ["Request ID", "UTC/IP/UA", "Catálogo de eventos"] },
       S08: { mecanicas: ["Precondición", "Flujo principal", "Flujo alterno"], conceptos: ["Aceptación verificable", "Abuso controlado", "Recurso protegido"], estrategias: ["Probar positivo y negativo", "Demostrar ataque", "Recorrer por riesgo"], tecnicas: ["SEC-001–SEC-035", "IDOR", "Replay", "Deep link"] },
@@ -1271,15 +1274,16 @@
       S11: { mecanicas: ["Nivel acumulativo", "Mínimo crítico", "Objetivo por dimensión"], conceptos: ["Madurez", "Brecha", "Mejora continua"], estrategias: ["No promediar riesgos críticos", "Subir con evidencia", "Aceptar límites"], tecnicas: ["Niveles 0–5", "Gates G1–G8", "Indicadores calculados"] },
       S12: { mecanicas: ["Registrar hallazgo", "Asignar impacto", "Definir remediación"], conceptos: ["Riesgo residual", "Limitación", "Bloqueo"], estrategias: ["Transparencia", "Priorizar brechas críticas", "No convertir pendiente en verde"], tecnicas: ["SEC-2001/2002/2004", "Gates no evaluados", "Registro de inconsistencias"] },
       S13: { mecanicas: ["Revalidar", "Integrar", "Ensayar recuperación"], conceptos: ["Operabilidad", "Evolución segura", "Aceptación humana"], estrategias: ["Cerrar antes de ampliar", "Reducir superficie", "Transferir conocimiento"], tecnicas: ["IdP", "KMS/Transit", "CI/SCA/DAST", "Restore"] },
-      S14: { mecanicas: ["Demostrar", "Medir", "Aceptar o condicionar"], conceptos: ["Dictamen", "Confianza", "Responsabilidad humana"], estrategias: ["Cierre honesto", "Fortalezas y brechas", "Siguiente corte ejecutable"], tecnicas: ["Veredicto de gates", "Evidencia enlazada", "Plan de remediación"] }
+      S14: { mecanicas: ["Demostrar", "Medir", "Aceptar o condicionar"], conceptos: ["Dictamen", "Confianza", "Responsabilidad humana"], estrategias: ["Cierre honesto", "Fortalezas y brechas", "Siguiente corte ejecutable"], tecnicas: ["Veredicto de gates", "Evidencia enlazada", "Plan de remediación"] },
+      S15: { conceptos: ["Cabecera de petición", "Cabecera de respuesta", "Control server-side"], estrategias: ["Aplicar por flujo", "No confiar en el cliente", "Fallo cerrado"], tecnicas: ["Cookie HttpOnly", "CSRF", "Fetch Metadata", "Prueba de posesión"] }
     };
     const glossary = {
       S01: [["PoC", "Prueba de concepto"], ["UC", "Caso de uso"], ["Zero Trust", "Ningún componente se confía por defecto"], ["Gate", "Criterio de salida evaluable"]],
       S02: [["UC", "Use Case / caso de uso"], ["TTL", "Tiempo de vida"], ["403", "Autenticado, pero sin autorización"], ["401", "Sin autenticación válida"]],
-      S03: [["PEP", "Policy Enforcement Point: aplica la decisión"], ["PDP", "Policy Decision Point: decide la política"], ["DTO", "Objeto de transferencia mínimo"], ["API", "Interfaz de programación"]],
-      S04: [["RBAC", "Control de acceso basado en roles"], ["ABAC", "Control basado en atributos"], ["BOLA/IDOR", "Acceso a objeto por identificador no autorizado"], ["Deny default", "Denegar si no existe una autorización explícita"]],
-      S05: [["Grant", "Concesión temporal de permiso"], ["TTL", "Time To Live / vigencia"], ["Scope", "Alcance de causa, acción o recurso"], ["Revocación", "Invalidación efectiva antes del vencimiento"]],
-      S06: [["AES-GCM", "Cifrado autenticado con AES"], ["AAD", "Datos autenticados asociados al ciphertext"], ["DEK", "Data Encryption Key / clave de datos"], ["KEK", "Key Encryption Key / clave envolvente"]],
+      S03: [["PEP", "Policy Enforcement Point: aplica la decisión"], ["PDP", "Policy Decision Point: decide la política"], ["Cifrado en reposo", "Protege los datos almacenados, no solo los que viajan"], ["DTO", "Objeto de transferencia mínimo"], ["API", "Interfaz de programación"]],
+      S04: [["PEP", "Policy Enforcement Point: aplica la decisión en el borde del servicio"], ["PDP", "Policy Decision Point: decide permitir o denegar"], ["PIP", "Policy Information Point: aporta identidad y atributos actuales"], ["PAP", "Policy Administration Point: administra permisos y reglas"], ["RBAC", "Acceso basado en roles"], ["ABAC", "Acceso basado en atributos y contexto"], ["BOLA", "Broken Object Level Authorization: acceso a un objeto sin autorización suficiente"], ["IDOR", "Insecure Direct Object Reference: usar un identificador para acceder a un objeto que no corresponde"], ["Deny default", "Denegar si no existe una autorización explícita"]],
+      S05: [["Grant", "Concesión temporal de permiso"], ["TTL", "Time To Live / vigencia"], ["Scope", "Alcance de causa, acción o recurso"], ["CSRF", "Falsificación de una petición usando una sesión válida del navegador"], ["Token CSRF", "Valor que el servidor exige en una mutación para comprobar que la petición fue iniciada por la aplicación"], ["Motivo", "Explicación de por qué se entrega el acceso"], ["Ticket", "Referencia de gestión que permite rastrear la solicitud"], ["IDOR", "Identificador usado para intentar acceder a un objeto ajeno"], ["BOLA", "Falta de autorización sobre el objeto solicitado"], ["Auto-otorgamiento", "El usuario no puede asignarse a sí mismo un permiso"], ["Revocación", "Invalidación efectiva antes del vencimiento"]],
+      S06: [["AES-GCM", "Cifrado autenticado con AES"], ["AAD", "Datos autenticados asociados al ciphertext"], ["DEK", "Data Encryption Key / clave de datos"], ["KEK", "Key Encryption Key / clave envolvente"], ["Ciphertext", "Resultado cifrado que se guarda en la base y no se lee sin la clave"], ["OpenBao Transit", "Motor de secretos que custodia la KEK y permite generar, desenvolver y reenvolver DEK sin exponer la KEK"], ["Transit", "Nombre del motor porque permite operaciones criptográficas sobre datos sin entregar la clave maestra a la aplicación"]],
       S07: [["UTC", "Tiempo universal coordinado"], ["UA", "User-Agent del cliente"], ["Append-only", "Registro al que no se agregan modificaciones destructivas"], ["Request ID", "Identificador de correlación de la solicitud"]],
       S08: [["SEC", "Identificador del caso de seguridad"], ["Replay", "Reutilización de un desafío o mensaje"], ["Deep link", "Entrada directa a una ruta interna"], ["IDOR", "Acceso directo inseguro a un objeto"]],
       S09: [["SBOM", "Software Bill of Materials / inventario de componentes"], ["SCA", "Análisis de composición de software"], ["SAST", "Análisis estático de código"], ["DAST", "Pruebas dinámicas de seguridad"]],
@@ -1287,13 +1291,14 @@
       S11: [["ASVS", "Estándar de verificación de seguridad de aplicaciones"], ["G1–G8", "Quality gates del Observatorio"], ["Madurez", "Nivel acumulativo de capacidad demostrada"], ["Mínimo crítico", "Menor nivel entre dimensiones críticas"]],
       S12: [["ASVS", "Application Security Verification Standard"], ["Residual", "Riesgo que permanece después de controles"], ["Bloqueado", "No verificable por una dependencia pendiente"], ["SEC-2001", "Identificador de hallazgo de seguridad"]],
       S13: [["IdP", "Identity Provider / proveedor de identidad"], ["KMS", "Key Management System"], ["CI/CD", "Integración y entrega continuas"], ["Restore", "Restauración controlada de una copia"]],
-      S14: [["NO APTO", "No se cumplen todos los gates de cierre"], ["Evidencia", "Registro reproducible que respalda una afirmación"], ["Dictamen", "Conclusión condicionada al estado evaluado"], ["Aceptación humana", "Decisión final del equipo responsable"]]
+      S14: [["NO APTO", "No se cumplen todos los gates de cierre"], ["Evidencia", "Registro reproducible que respalda una afirmación"], ["Dictamen", "Conclusión condicionada al estado evaluado"], ["Aceptación humana", "Decisión final del equipo responsable"]],
+      S15: [["HttpOnly", "La cookie no puede ser leída por JavaScript"], ["CSRF", "Token que protege mutaciones con una sesión válida"], ["Fetch Metadata", "Cabeceras que indican el origen y destino de la petición"], ["X-Device-Proof", "Firma de posesión para contenido sensible"], ["Idempotency-Key", "UUID para evitar duplicar una escritura Transit"], ["CSP", "Limita desde dónde se pueden cargar scripts, estilos, conexiones y marcos"], ["HSTS", "Obliga al navegador a usar HTTPS durante el plazo configurado"], ["X-Content-Type-Options", "Evita que el navegador intente adivinar otro tipo de contenido"], ["X-Frame-Options", "Impide que la aplicación se muestre dentro de un frame ajeno"], ["Referrer-Policy", "No envía la URL de origen como referente"], ["Permissions-Policy", "Deshabilita cámara, micrófono, geolocalización y pagos"], ["Cache-Control / Pragma", "Evita guardar en caché respuestas sensibles"], ["X-Request-ID", "Permite correlacionar la respuesta con la auditoría"]]
     };
     const technicalSections = {
-      S01: ["conceptos", "estrategias"], S02: [], S03: ["conceptos", "estrategias", "tecnicas"], S04: ["conceptos", "estrategias", "tecnicas"],
+      S01: ["conceptos", "estrategias"], S02: [], S03: ["conceptos", "estrategias", "tecnicas", "pendientes"], S04: ["conceptos", "estrategias", "tecnicas"],
       S05: ["estrategias", "tecnicas"], S06: ["mecanicas", "estrategias", "tecnicas"], S07: ["mecanicas", "estrategias", "tecnicas"],
       S08: ["estrategias", "tecnicas"], S09: ["mecanicas", "estrategias", "tecnicas"], S10: ["estrategias", "tecnicas"],
-      S11: ["conceptos", "estrategias", "tecnicas"], S12: ["estrategias", "tecnicas"], S13: ["estrategias", "tecnicas"], S14: ["conceptos", "estrategias"]
+      S11: ["conceptos", "estrategias", "tecnicas"], S12: ["estrategias", "tecnicas"], S13: ["estrategias", "tecnicas"], S14: ["conceptos", "estrategias"], S15: ["conceptos", "estrategias", "tecnicas"]
     };
     let index = 0;
     const box = h("section", { class: "presentation-stage" });
@@ -1312,6 +1317,7 @@
       box.replaceChildren(
         h("div", { class: "presentation-topline" },
           h("span", { class: "presentation-kicker" }, "UNIJUD · OBSERVATORIO"),
+          h("span", { class: "presentation-version", title: "Versión generada del Observatorio" }, "v" + String(snapshot.meta.generatedAt || "sin-versión").replace(/[^0-9]/g, "").slice(0, 12)),
           h("span", { class: "presentation-counter" }, String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0") + " · " + slide.minutes),
           h("span", { class: "presentation-status " + status[1] }, status[0])
         ),
@@ -1322,26 +1328,104 @@
               h("span", { class: "thumb-number" }, String(itemIndex + 1).padStart(2, "0")), h("span", {}, item.title));
           })),
           h("main", { class: "presentation-content" },
+            h("div", { class: "presentation-main" },
             h("div", { class: "presentation-eyebrow" }, (slide.panels || []).map(panelLabel).join("  ·  ")),
             h("h2", { class: "presentation-title" }, slide.title),
             h("p", { class: "presentation-notes" }, slide.notes),
             slide.points ? h("div", { class: "presentation-points" }, slide.points.map(function (point, pointIndex) { return h("div", {}, h("span", {}, String(pointIndex + 1).padStart(2, "0")), h("p", {}, point)); })) : "",
-            slide.id === "S02" ? h("section", { class: "usecase-list" }, h("h3", {}, "Casos de uso del catálogo"), h("div", { class: "usecase-columns" }, catalog.useCases.map(function (item) { return h("div", {}, h("b", {}, item.id), h("span", {}, item.nombre || item.title || item.objetivo || item.name || "Caso registrado")); }))) : "",
-            technical[slide.id] && technicalSections[slide.id] && technicalSections[slide.id].length ? h("div", { class: "presentation-tech-grid" }, technicalSections[slide.id].map(function (key) { return h("section", {}, h("h3", {}, key), h("div", { class: "tech-tags" }, technical[slide.id][key].map(function (item) { return h("span", {}, item); }))); })) : "",
+            slide.id === "S02" ? h("section", { class: "usecase-list" }, h("div", { class: "usecase-columns" },
+              h("div", { class: "usecase-column mandatory" }, h("h3", {}, "Obligatorios · UC-01 a UC-07"), catalog.useCases.filter(function (item) { return item.obligatorio; }).map(function (item) { return h("div", {}, h("b", {}, item.id), h("span", {}, item.nombre || item.title || item.objetivo || item.name || "Caso registrado")); })),
+              h("div", { class: "usecase-column optional" }, h("h3", {}, "Opcionales"), catalog.useCases.filter(function (item) { return !item.obligatorio; }).map(function (item) { return h("div", {}, h("b", {}, item.id), h("span", {}, item.nombre || item.title || item.objetivo || item.name || "Caso registrado")); }))
+            )) : "",
+            slide.id === "S03" ? h("section", { class: "channel-map" }, h("h3", {}, "Separación de canales"), h("div", { class: "channel-flow" },
+              h("div", { class: "channel-node" }, h("b", {}, "Angular"), h("span", {}, "muestra")),
+              h("div", { class: "channel-arrow" }, "→"),
+              h("div", { class: "channel-node authority" }, h("b", {}, "Spring"), h("span", {}, "valida y decide")),
+              h("div", { class: "channel-arrow" }, "→"),
+              h("div", { class: "channel-node" }, h("b", {}, "Oracle"), h("span", {}, "guarda")),
+              h("div", { class: "channel-node audit" }, h("b", {}, "Auditoría"), h("span", {}, "registra el resultado"))
+            )) : "",
+            slide.id === "S04" ? h("section", { class: "security-table-map" }, h("h3", {}, "Modelo de datos que soporta la decisión"), h("div", { class: "table-map" },
+              h("div", { class: "table-node identity" }, h("b", {}, "IDENTIDAD"), h("span", {}, "usuario · usuario_rol")),
+              h("div", { class: "table-arrow" }, "→"),
+              h("div", { class: "table-node policy" }, h("b", {}, "POLÍTICA"), h("span", {}, "rol · permiso · rol_permiso")),
+              h("div", { class: "table-arrow" }, "→"),
+              h("div", { class: "table-node resource" }, h("b", {}, "RECURSO"), h("span", {}, "causa · causa_version")),
+              h("div", { class: "table-arrow" }, "→"),
+              h("div", { class: "table-node grant" }, h("b", {}, "GRANT"), h("span", {}, "regla_acceso · revocación · vigencia")),
+              h("div", { class: "table-arrow" }, "→"),
+              h("div", { class: "table-node protected" }, h("b", {}, "PROTECCIÓN"), h("span", {}, "documento_version · ciphertext")),
+              h("div", { class: "table-node audit" }, h("b", {}, "AUDITORÍA"), h("span", {}, "audit_event · actor · resultado"))
+            )) : "",
+            slide.id === "S04" ? h("section", { class: "policy-engine-map" }, h("h3", {}, "Motor de políticas: quién pide, quién decide y qué se consulta"), h("img", { class: "policy-figure policy-figure-large", src: "imagenes/PEP PDP.svg", alt: "Flujo PEP, PDP, PIP, PAP y auditoría", onclick: function (event) { event.currentTarget.classList.toggle("expanded"); document.body.classList.toggle("policy-zoom-open"); } }), h("button", { type: "button", class: "policy-zoom-button", onclick: function () { var image = document.querySelector(".policy-figure-large"); if (image) image.classList.toggle("expanded"); document.body.classList.toggle("policy-zoom-open"); } }, "Ampliar figura"), h("button", { type: "button", class: "policy-close-button", onclick: function () { var image = document.querySelector(".policy-figure-large"); if (image) image.classList.remove("expanded"); document.body.classList.remove("policy-zoom-open"); } }, "Cerrar ampliación")) : "",
+            slide.id === "S05" ? h("section", { class: "ttl-table" }, h("h3", {}, "Tabla de TTL y vigencias"), h("div", { class: "ttl-grid" },
+              h("div", { class: "ttl-head" }, h("span", {}, "Control"), h("span", {}, "Vigencia"), h("span", {}, "Referencia")),
+              h("div", {}, h("span", {}, "Grant del modelo"), h("span", {}, "1 a 1440 minutos en el código"), h("span", {}, "ModeloServicio.autorizar")),
+              h("div", {}, h("span", {}, "Regla de acceso"), h("span", {}, "inicio / fin y sin revocación"), h("span", {}, "ModeloRepositorio.reglaVigente")),
+              h("div", {}, h("span", {}, "Sesión máxima"), h("span", {}, "8 horas por defecto"), h("span", {}, "SecurityConfiguration")),
+              h("div", {}, h("span", {}, "Inactividad"), h("span", {}, "15 minutos por defecto"), h("span", {}, "SecurityConfiguration")),
+              h("div", {}, h("span", {}, "Código TOTP"), h("span", {}, "30 segundos por período"), h("span", {}, "Totp.PERIOD_SECONDS"))
+            ), h("p", { class: "ttl-note" }, "Nota: la documentación ADR habla de grants de 1 a 30 minutos; el código actual admite hasta 1440. Queda pendiente alinear ambos valores.")) : "",
+            slide.id === "S06" ? h("section", { class: "crypto-envelope-map" }, h("h3", {}, "Figura: cifrado envelope en reposo"), h("div", { class: "crypto-flow" },
+              h("div", { class: "crypto-node" }, h("b", {}, "Contenido reservado"), h("span", {}, "texto original · ReservadoOperativo.cifrar")),
+              h("div", { class: "crypto-arrow" }, "→"),
+              h("div", { class: "crypto-node primary" }, h("b", {}, "DEK + AES-GCM"), h("span", {}, "EnvelopeCrypto.encrypt")),
+              h("div", { class: "crypto-arrow" }, "→"),
+              h("div", { class: "crypto-node" }, h("b", {}, "Base de datos"), h("span", {}, "ciphertext + nonce + DEK envuelta · persistencia")),
+              h("div", { class: "crypto-key" }, h("b", {}, "KEK"), h("span", {}, "EnvironmentKeyProvider.wrap · fuera de la base y del código")),
+              h("p", { class: "crypto-caption" }, "Lectura autorizada: ReservadoOperativo.abrir → EnvelopeCrypto.decrypt"),
+              h("img", { class: "crypto-openbao-figure", src: "imagenes/openbao%20transit/envelope.svg", alt: "Cifrado por envoltura con OpenBao Transit, aplicación y Oracle", onclick: function () { document.body.classList.add("openbao-zoom-open"); } }),
+              h("button", { type: "button", class: "openbao-zoom-button", onclick: function () { document.body.classList.add("openbao-zoom-open"); } }, "Ampliar figura OpenBao"),
+              h("div", { class: "openbao-modal" }, h("button", { type: "button", class: "openbao-close-button", onclick: function () { document.body.classList.remove("openbao-zoom-open"); } }, "Cerrar ampliación"), h("img", { src: "imagenes/openbao%20transit/envelope.svg", alt: "Cifrado por envoltura ampliado" })),
+              h("p", { class: "crypto-caption" }, "Figura complementaria: explica el flujo conceptual; las cajas anteriores muestran los métodos reales y el flujo local de la PoC.")
+            )) : "",
+            slide.id === "S09" ? h("section", { class: "presentation-results-table" },
+              h("h3", {}, "Resumen de pruebas y aprendizaje"),
+              h("div", { class: "performance-table evidence-table" },
+                h("div", { class: "performance-row performance-head" }, h("span", {}, "Indicador"), h("span", {}, "Resultado"), h("span", {}, "Qué aprendimos")),
+                h("div", { class: "performance-row" }, h("span", {}, "Operaciones medidas"), h("span", {}, "640"), h("span", {}, "La medición se puede repetir con controles activos.")),
+                h("div", { class: "performance-row" }, h("span", {}, "Carga evaluada"), h("span", {}, "1 y 10 sesiones"), h("span", {}, "La cobertura inicial sirve como línea base; falta ampliar carga.")),
+                h("div", { class: "performance-row" }, h("span", {}, "Errores / eventos faltantes"), h("span", {}, "0"), h("span", {}, "La corrida no perdió eventos, dentro del escenario evaluado.")),
+                h("div", { class: "performance-row" }, h("span", {}, "Suite vigente"), h("span", {}, "43 pruebas aprobadas"), h("span", {}, "Aun así, implementado no equivale a verificado en todos los escenarios."))
+              ),
+              h("p", { class: "results-learning" }, "Aprendizaje: los controles críticos se pudieron recorrer y medir; las evidencias históricas, la ampliación de carga y algunos escenarios E2E todavía deben repetirse.")
+            ) : "",
+            slide.id === "S10" ? h("section", { class: "presentation-results-table" },
+              h("h3", {}, "Valores capturados de rendimiento"),
+              h("div", { class: "performance-table" },
+                h("div", { class: "performance-row performance-head" }, h("span", {}, "Operación"), h("span", {}, "Qué significa"), h("span", {}, "Carga / condición"), h("span", {}, "p95")),
+                h("div", { class: "performance-row" }, h("span", {}, "Consulta pública"), h("span", {}, "Lee metadatos no reservados de una causa"), h("span", {}, "1–10 sesiones"), h("span", {}, "2.779–3.772 ms")),
+                h("div", { class: "performance-row" }, h("span", {}, "Consulta reservada"), h("span", {}, "Valida permiso, tribunal y acceso a contenido reservado"), h("span", {}, "1–10 sesiones"), h("span", {}, "49.542–240.601 ms")),
+                h("div", { class: "performance-row" }, h("span", {}, "Autorización"), h("span", {}, "Reevalúa la política y los grants"), h("span", {}, "corrida optimizada"), h("span", {}, "13,03 ms")),
+                h("div", { class: "performance-row" }, h("span", {}, "Auditoría"), h("span", {}, "Registra y consulta eventos de seguridad"), h("span", {}, "corrida optimizada"), h("span", {}, "16,13 ms"))
+              ),
+              h("p", { class: "results-learning" }, "Son valores de una corrida concreta, con controles activos. Falta ampliar la medición a 25 y 50 sesiones y registrar CPU, memoria y recuperación.")
+            ) : "",
+            slide.id === "S15" ? h("section", { class: "presentation-results-table headers-table" },
+              h("h3", {}, "Cabeceras por flujo"),
+              h("div", { class: "performance-table" },
+                h("div", { class: "performance-row performance-head" }, h("span", {}, "Cabecera"), h("span", {}, "Dónde se usa"), h("span", {}, "Qué controla"), h("span", {}, "Quién la envía")),
+                h("div", { class: "performance-row" }, h("span", {}, "Cookie de sesión"), h("span", {}, "Todas las peticiones autenticadas"), h("span", {}, "Mantiene la sesión opaca; HttpOnly, Secure y SameSite"), h("span", {}, "Navegador")),
+                h("div", { class: "performance-row" }, h("span", {}, "Cabecera CSRF dinámica"), h("span", {}, "POST, logout y multipart"), h("span", {}, "Evita falsificación de peticiones"), h("span", {}, "Angular")),
+                h("div", { class: "performance-row" }, h("span", {}, "Sec-Fetch-Site / Mode / Dest"), h("span", {}, "GET de contenido reservado y pesquisa"), h("span", {}, "Exige una llamada del mismo origen"), h("span", {}, "Navegador")),
+                h("div", { class: "performance-row" }, h("span", {}, "X-Device-Proof"), h("span", {}, "Descarga o entrega sensible"), h("span", {}, "Prueba posesión Ed25519; es de un solo uso"), h("span", {}, "Cliente de prueba")),
+                h("div", { class: "performance-row" }, h("span", {}, "Content-Type"), h("span", {}, "JSON o multipart"), h("span", {}, "Indica cómo interpretar el cuerpo"), h("span", {}, "Cliente / navegador")),
+                h("div", { class: "performance-row" }, h("span", {}, "Idempotency-Key"), h("span", {}, "POST Transit opcional"), h("span", {}, "Evita repetir una escritura"), h("span", {}, "Cliente Transit")),
+              h("div", { class: "performance-row" }, h("span", {}, "X-Request-ID"), h("span", {}, "Respuesta del servidor"), h("span", {}, "Correlaciona la petición con auditoría"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row performance-subhead" }, h("span", {}, "Cabeceras de respuesta"), h("span", {}, "Protecciones del servidor"), h("span", {}, "El navegador aplica estas reglas"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "Cache-Control / Pragma"), h("span", {}, "Contenido sensible y tokens"), h("span", {}, "No guardar ni reutilizar respuestas"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "Content-Security-Policy"), h("span", {}, "Toda la aplicación"), h("span", {}, "Limita scripts, estilos, conexiones, marcos y objetos"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "Strict-Transport-Security"), h("span", {}, "Conexión HTTPS"), h("span", {}, "Obliga HTTPS durante el plazo configurado"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "X-Content-Type-Options"), h("span", {}, "Respuestas HTTP"), h("span", {}, "Evita interpretar otro tipo de contenido"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "X-Frame-Options"), h("span", {}, "Navegación embebida"), h("span", {}, "Impide mostrar la aplicación dentro de un frame ajeno"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "Referrer-Policy"), h("span", {}, "Navegación"), h("span", {}, "No filtra la URL de origen como referente"), h("span", {}, "Servidor")),
+              h("div", { class: "performance-row" }, h("span", {}, "Permissions-Policy"), h("span", {}, "Capacidades del navegador"), h("span", {}, "Deshabilita cámara, micrófono, geolocalización y pagos"), h("span", {}, "Servidor"))
+              ),
+              h("p", { class: "results-learning" }, "La cabecera ayuda al control, pero la decisión final siempre la toma Spring en el servidor.")
+            ) : "",
+            technical[slide.id] && technicalSections[slide.id] && technicalSections[slide.id].length ? h("div", { class: "presentation-tech-grid" }, technicalSections[slide.id].map(function (key) { return h("section", { class: "tech-section-" + key }, h("h3", {}, key === "pendientes" ? "Pendientes" : key), h("div", { class: "tech-tags" }, technical[slide.id][key].map(function (item) { return h("span", {}, item); }))); })) : "",
+            ),
             glossary[slide.id] ? h("section", { class: "presentation-glossary" }, h("h3", {}, "Glosario de esta lámina"), h("div", { class: "glossary-grid" }, glossary[slide.id].map(function (entry) { return h("div", {}, h("b", {}, entry[0]), h("span", {}, entry[1])); }))) : "",
-            h("div", { class: "presentation-visual" },
-              slide.panels.indexOf("verdict") >= 0 ? h("div", { class: "presentation-verdict" }, h("span", { class: "verdict-orb" }), h("div", {}, h("span", { class: "text-muted text-xs uppercase tracking-widest" }, "Estado del snapshot"), h("strong", {}, String(snapshot.verdict.value || "NO EVALUADO")))) : "",
-              slide.panels.indexOf("usecases") >= 0 ? h("div", { class: "presentation-chip-grid" }, catalog.useCases.slice(0, 7).map(function (item) { return h("span", { class: "presentation-chip" }, item.id + " · " + item.estado); })) : "",
-              slide.panels.indexOf("risks") >= 0 ? h("div", { class: "presentation-risk-grid" }, catalog.risks.slice(0, 4).map(function (item) { return h("article", {}, h("strong", {}, item.name), h("span", {}, item.detail)); })) : "",
-              !["verdict", "usecases", "risks"].some(function (name) { return slide.panels.indexOf(name) >= 0; }) ? h("div", { class: "presentation-orbit" }, h("span", {}, "◆"), h("span", {}, "◆"), h("span", {}, "◆"), h("b", {}, "Control · evidencia · decisión")) : ""
-            ),
-            h("div", { class: "presentation-metrics" },
-              h("article", {}, h("span", {}, "01 · Medida"), h("strong", {}, slide.panels.indexOf("architecture") >= 0 ? "Fronteras claras" : slide.panels.indexOf("crypto") >= 0 ? "Envelope AES-GCM" : slide.panels.indexOf("audit") >= 0 ? "Trazabilidad" : slide.panels.indexOf("risks") >= 0 ? "Riesgo visible" : "Mínimo privilegio"), h("small", {}, "Control diseñado para este recorrido")),
-              h("article", {}, h("span", {}, "02 · Prueba"), h("strong", {}, slide.panels.indexOf("usecases") >= 0 ? "UC-01 → UC-07" : slide.panels.indexOf("performance") >= 0 ? "G7 · latencia" : slide.panels.indexOf("maturity") >= 0 ? "Nivel crítico" : "Evidencia trazable"), h("small", {}, "Cada afirmación debe apuntar a una fuente")),
-              h("article", {}, h("span", {}, "03 · Decisión"), h("strong", {}, slide.panels.indexOf("verdict") >= 0 ? "Equipo humano" : slide.panels.indexOf("next") >= 0 ? "Siguiente corte" : "No ocultar brechas"), h("small", {}, "Estado actual del Observatorio"))
-            ),
-            guide[slide.id] ? h("details", { class: "presentation-speaker" }, h("summary", {}, "Abrir guía del presentador"), h("div", { class: "speaker-grid" }, h("section", {}, h("b", {}, "Qué mostrar"), h("p", {}, guide[slide.id][0])), h("section", {}, h("b", {}, "Qué observar"), h("p", {}, guide[slide.id][1])), h("section", {}, h("b", {}, "Ruta"), link(guide[slide.id][2], guide[slide.id][2])))) : "",
-            h("div", { class: "presentation-actions" }, h("button", { type: "button", class: buttonClass, disabled: index === 0, onclick: function () { index = Math.max(0, index - 1); draw(); } }, "← Anterior"), h("button", { type: "button", class: "presentation-next", onclick: function () { index = Math.min(slides.length - 1, index + 1); draw(); } }, index === slides.length - 1 ? "Volver al inicio" : "Siguiente →"), h("button", { type: "button", class: buttonClass, onclick: function () { document.body.classList.toggle("executive"); } }, "Ejecutivo / técnico"), h("button", { type: "button", class: buttonClass, onclick: close }, "Salir")),
             h("p", { class: "presentation-hint" }, "← → navegar · Enter avanzar · Esc salir · " + titles[index])
           )
         )
@@ -1349,6 +1433,16 @@
       paintIcons(box);
     }
     function onKey(event) {
+      if (event.key === "Escape" && document.body.classList.contains("policy-zoom-open")) {
+        var image = document.querySelector(".policy-figure-large");
+        if (image) image.classList.remove("expanded");
+        document.body.classList.remove("policy-zoom-open");
+        return;
+      }
+      if (event.key === "Escape" && document.body.classList.contains("openbao-zoom-open")) {
+        document.body.classList.remove("openbao-zoom-open");
+        return;
+      }
       if (event.key === "ArrowRight") index = Math.min(slides.length - 1, index + 1);
       if (event.key === "ArrowLeft") index = Math.max(0, index - 1);
       if (event.key === "Enter") index = Math.min(slides.length - 1, index + 1);

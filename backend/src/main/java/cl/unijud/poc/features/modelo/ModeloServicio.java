@@ -485,38 +485,49 @@ public class ModeloServicio {
     public Salida autorizar(String usuario, String rit, String beneficiario, int minutos, String motivo,
             HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
+            // Recupera al usuario real desde la sesión; no toma la identidad desde el cuerpo.
             ModeloIdentidad actor = exigir(usuario);
+            // Solo un actor con el permiso específico puede crear una autorización.
             if (!permitido(actor, "CAUSA_AUTORIZAR_ACCESO")) {
                 return Salida.vacio(403);
             }
+            // Valida la duración, el motivo y el formato del beneficiario.
             if (minutos < 1 || minutos > 1440 || !texto(motivo, 200) || beneficiario == null || !USUARIO.matcher(beneficiario).matches()) {
                 return Salida.vacio(400);
             }
+            // Evita que una persona se otorgue el permiso a sí misma.
             if (actor.usuario().equals(beneficiario)) {
                 return Salida.vacio(403);
             }
+            // Busca una causa que el actor pueda administrar y un beneficiario activo.
             Optional<CausaAbierta> causa = causaAdministrable(actor, rit);
             String destino = repositorio.usuarioActivo(beneficiario).orElse(null);
             if (causa.isEmpty() || destino == null) {
                 return Salida.vacio(404);
             }
+            // Resuelve el recurso raíz, el ámbito y la referencia de clave que necesita la regla.
             String raiz = repositorio.raiz(causa.get().id()).orElse(null);
             String ambito = repositorio.ambito(causa.get().tribunal()).orElse(null);
             String clave = id("clave_referencia", "unijud-politica-enc");
             if (raiz == null || ambito == null || clave == null) {
                 return Salida.vacio(503);
             }
+            // Cifra el motivo antes de guardarlo; el texto claro solo vive durante esta operación.
             byte[] motivoClaro = motivo.strip().getBytes(StandardCharsets.UTF_8);
             try {
                 ReservadoOperativo.Campo campo = reservado.cifrar("motivo:" + causa.get().rit(), motivoClaro);
+                // Fija el inicio y calcula el vencimiento del grant con el reloj del servidor.
                 OffsetDateTime inicio = ahora();
+                // Persiste la regla ALLOW con beneficiario, otorgante, vigencia y motivo cifrado.
                 repositorio.autorizar(nuevo(), causa.get().id(), raiz, destino, ambito, actor.id(), inicio,
                         inicio.plusMinutes(minutos), campo.blob(), campo.nonce(), clave);
+                // Registra la creación del grant antes de confirmar la transacción.
                 if (request != null && !auditoria.record(request, authentication, AuditTrail.Action.GRANT_CREATED,
                         causa.get().id(), AuditTrail.Outcome.COMPLETED, null, "modelo-1.0-grant")) {
                     throw new DataAccessResourceFailureException("La auditoría del grant no pudo confirmarse.");
                 }
             } finally {
+                // Limpia de memoria el motivo en texto claro aunque ocurra un error.
                 Arrays.fill(motivoClaro, (byte) 0);
             }
             return Salida.vacio(204);
