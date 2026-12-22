@@ -38,29 +38,54 @@ public class SecurityConfiguration {
             + "base-uri 'self'; form-action 'self'; frame-src 'self' blob:; object-src 'self' blob:; frame-ancestors 'none'; "
             + "require-trusted-types-for 'script'; trusted-types angular angular#bundler";
 
+    /**
+     * Propósito: dar un reloj UTC único a identidad, TOTP y vigencia de sesión.
+     * Detalle: publica el reloj del sistema en UTC como bean.
+     * Observación: no admite un reloj de prueba desde esta configuración.
+     */
     @Bean
     Clock identityClock() {
         return Clock.systemUTC();
     }
 
+    /**
+     * Propósito: verificar claves con un derivador lento y sal propia.
+     * Detalle: construye un codificador PBKDF2 con HMAC-SHA256, sal de 16 bytes y 600000 iteraciones.
+     * Observación: el secreto del codificador queda vacío; la sal se genera por hash.
+     */
     @Bean
     PasswordEncoder passwordEncoder() {
         return new Pbkdf2PasswordEncoder("", 16, 600_000,
                 Pbkdf2PasswordEncoder.SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256);
     }
 
+    /**
+     * Propósito: cargar las cuentas de demostración cuando no hay perfil Oracle.
+     * Detalle: delega en DemoIdentity.load con el entorno y el codificador de claves.
+     * Observación: si falta un secreto de arranque el proceso no levanta este bean.
+     */
     @Bean
     @Profile("!oracle")
     DemoIdentity identities(Environment environment, PasswordEncoder passwordEncoder) {
         return DemoIdentity.load(environment, passwordEncoder);
     }
 
+    /**
+     * Propósito: exponer el directorio en memoria de las cuentas de demostración.
+     * Detalle: devuelve el UserDetailsService ya cargado por DemoIdentity.
+     * Observación: solo existe fuera del perfil Oracle.
+     */
     @Bean
     @Profile("!oracle")
     UserDetailsService demoIdentity(DemoIdentity identities) {
         return identities.users();
     }
 
+    /**
+     * Propósito: verificar TOTP con las semillas cargadas en memoria.
+     * Detalle: devuelve el verificador que DemoIdentity construyó al arrancar.
+     * Observación: solo existe fuera del perfil Oracle; no lee la base.
+     */
     @Bean
     @Profile("!oracle")
     LoginTotp memoryTotp(DemoIdentity identities) {
@@ -70,7 +95,7 @@ public class SecurityConfiguration {
     /**
      * Propósito: comprobar el TOTP leyendo la semilla de esa cuenta en Oracle.
      * Detalle: cada ingreso pide una sola semilla al repositorio.
-     * Observación: no recibe el mapa de las diez cuentas de arranque.
+     * Observación: no recibe el mapa de las cuentas de arranque.
      */
     @Bean
     @Profile("oracle")
@@ -78,6 +103,11 @@ public class SecurityConfiguration {
         return new LoginTotp(credenciales::semilla);
     }
 
+    /**
+     * Propósito: exigir clave y TOTP en el mismo intento de ingreso.
+     * Detalle: arma un proveedor de contraseña con el directorio y el codificador, y lo envuelve con la comprobación TOTP y el reloj.
+     * Observación: un TOTP inválido rechaza el ingreso aunque la clave haya sido correcta.
+     */
     @Bean
     AuthenticationProvider loginAuthentication(UserDetailsService users, PasswordEncoder passwordEncoder, LoginTotp totp,
             Clock clock) {
@@ -86,6 +116,11 @@ public class SecurityConfiguration {
         return new MfaAuthenticationProvider(passwords, totp, clock);
     }
 
+    /**
+     * Propósito: llevar el registro en memoria de las sesiones abiertas por cuenta.
+     * Detalle: crea un AccountSessions vacío para registrar y revocar sesiones.
+     * Observación: el mapa no se persiste; un reinicio pierde el índice de sesiones.
+     */
     @Bean
     AccountSessions accountSessions() {
         return new AccountSessions();

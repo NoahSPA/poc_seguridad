@@ -10,6 +10,11 @@ export class DocumentoUseCase {
   private readonly http = inject(HttpClient);
   private readonly activity = inject(Activity);
 
+  /**
+   * Propósito: pedir al servidor que autentique el documento reservado histórico.
+   * Detalle: consulta la verificación por RIT y anuncia el resultado con el código HTTP.
+   * Observación: no descarga el contenido.
+   */
   verify(rit: string): void {
     this.activity.run(
       this.http.get('/api/v1/causas/reservadas/contenido/verificacion', {
@@ -23,6 +28,11 @@ export class DocumentoUseCase {
     );
   }
 
+  /**
+   * Propósito: descargar contenido reservado o excepcional tras probar posesión de la clave.
+   * Detalle: pide un desafío, lo firma, exige una prueba de largo fijo y obtiene el binario con la cabecera de prueba.
+   * Observación: un desafío vacío o una firma de largo distinto aborta sin entregar el archivo.
+   */
   download(rit: string, operation: 'RESERVADO' | 'EXCEPCIONAL', key: CryptoKey, show: (response: HttpResponse<ArrayBuffer>) => void, clear: () => void): void {
     const path = operation === 'EXCEPCIONAL'
       ? '/api/v1/simulacion/excepcional/contenido'

@@ -1,4 +1,4 @@
-# UNIJUD Security PoC — paquete de skills para Codex
+# UNIJUD Security PoC — paquete de skills
 
 Versión 1.0.0 · 10 de diciembre de 2026 · Instrucciones en español.
 

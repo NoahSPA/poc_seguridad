@@ -44,6 +44,11 @@ export class ModeloCliente {
     return this.activity.csrfPost<DocumentoModelo>('/api/v1/modelo/documentos', { rit, nombre, contenido });
   }
 
+  /**
+   * Propósito: incorporar un PDF a una causa mediante carga de archivo.
+   * Detalle: arma el formulario con RIT y archivo y lo envía con CSRF.
+   * Observación: el archivo viaja en claro solo en esta solicitud.
+   */
   crearArchivo(rit: string, archivo: File) {
     const form = new FormData();
     form.append('rit', rit);
@@ -69,6 +74,11 @@ export class ModeloCliente {
     return this.http.get<{ contenido: string }>(`/api/v1/modelo/documentos/${id}/contenido`);
   }
 
+  /**
+   * Propósito: pedir el contenido de un documento para el visor.
+   * Detalle: consulta la ruta de visualización con el identificador.
+   * Observación: quien no tiene el permiso recibe denegación; no descarga el archivo.
+   */
   visualizar(id: string) {
     return this.http.get<{ contenido: string; contenidoBase64: string }>(`/api/v1/modelo/documentos/${id}/visualizacion`);
   }
@@ -164,11 +174,6 @@ export class ModeloCliente {
   }
 
   /**
-   * Propósito: asignar un permiso a un rol.
-   * Detalle: envía el rol y el código de permiso.
-   * Observación: DOCUMENTO_EXPORTAR se rechaza en el servidor.
-   */
-  /**
    * Propósito: listar los permisos que se pueden marcar en un rol nuevo.
    * Detalle: pide el catálogo activo.
    * Observación: sin ROL_ADMINISTRAR el servidor responde 403.
@@ -186,6 +191,11 @@ export class ModeloCliente {
     return this.activity.csrfPost<{ codigo: string; permisos: string[] }>('/api/v1/modelo/roles/definicion', { codigo, nombre, permisos });
   }
 
+  /**
+   * Propósito: asignar un permiso a un rol.
+   * Detalle: envía el rol y el código de permiso.
+   * Observación: DOCUMENTO_EXPORTAR se rechaza en el servidor.
+   */
   asignarPermiso(rol: string, permiso: string) {
     return this.activity.csrfPost<void>('/api/v1/modelo/permisos', { rol, permiso });
   }

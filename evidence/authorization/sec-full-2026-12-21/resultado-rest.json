@@ -1,0 +1,187 @@
+{
+  "utc": "2026-12-21T20:40:34Z",
+  "rit": "C-720235-2026",
+  "docId": "b35274ea-eb6d-4b53-93ce-96e1b13d7548",
+  "marcaPresente": true,
+  "notas": {
+    "sec003": {
+      "bytes": 93,
+      "status": 200
+    },
+    "sec015": "El DTO aceptó el alta e ignoró el campo extra.",
+    "cierreJuez": 204,
+    "sec023bytes": 0,
+    "sec027": 404,
+    "docId": "b35274ea-eb6d-4b53-93ce-96e1b13d7548",
+    "sec031": [
+      {
+        "value": 204,
+        "PSComputerName": "localhost",
+        "RunspaceId": "56d04880-d104-465f-921c-15c88b5a6074",
+        "PSShowComputerName": false
+      },
+      {
+        "value": 409,
+        "PSComputerName": "localhost",
+        "RunspaceId": "6d4b60bb-c413-41e4-a139-a3727a3c4337",
+        "PSShowComputerName": false
+      }
+    ],
+    "sec029": {
+      "restaura": 204,
+      "despues": 403,
+      "cierre": 204,
+      "antes": 200
+    },
+    "rit": "C-720235-2026",
+    "laborAntesReinicio": 200
+  },
+  "filas": 18,
+  "fallos": 4,
+  "filasDetalle": [
+    {
+      "sec": "SEC-003",
+      "caso": "consulta-restringida",
+      "esperado": 403,
+      "obtenido": 200,
+      "bytes": 93,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-015",
+      "caso": "campo-extra-ingresador",
+      "esperado": 400,
+      "obtenido": 201,
+      "bytes": 92,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-007",
+      "caso": "consulta-asigna-rol",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-028",
+      "caso": "autenticado-no-catalogada",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-023",
+      "caso": "pesquisa-auditor",
+      "esperado": 200,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-027",
+      "caso": "desafio-autenticado",
+      "esperado": 404,
+      "obtenido": 404,
+      "bytes": 127,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-006",
+      "caso": "alta-documento-vivo",
+      "esperado": 201,
+      "obtenido": 201,
+      "bytes": 87,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-006",
+      "caso": "descarga-documento-vivo",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 78,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-006",
+      "caso": "consulta-sin-descarga",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-030",
+      "caso": "admin-sin-descarga",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-009",
+      "caso": "grant-un-minuto",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-009",
+      "caso": "antes-de-expirar",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 92,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-009",
+      "caso": "despues-de-expirar",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-031",
+      "caso": "grant-concurrente",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-031",
+      "caso": "tras-revocacion-concurrente",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-031",
+      "caso": "estados-revocacion",
+      "esperado": "al-menos-un-204",
+      "obtenido": "204,409",
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-029",
+      "caso": "cierre-rol-sesion-activa",
+      "esperado": "reevaluacion",
+      "obtenido": "200/204/403/204",
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-034",
+      "caso": "grant-antes-reinicio",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    }
+  ]
+}

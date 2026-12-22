@@ -34,6 +34,11 @@ class OpenBaoTransitTransportTest {
             "auto_rotate_period":0,"latest_version":1}}
             """;
 
+    /**
+     * Propósito: impedir que el cliente Transit arranque con diagnóstico HTTP o TLS activo.
+     * Detalle: activa cada propiedad de traza, intenta construir el cliente y restaura el valor previo.
+     * Observación: el rechazo ocurre antes de leer el token o el certificado.
+     */
     @Test void refusesHttpAndTlsTracingBeforeLoadingSecrets(@TempDir Path directory) {
         for (String key : new String[]{"jdk.httpclient.HttpClient.log", "javax.net.debug"}) {
             String previous = System.setProperty(key, "all");
@@ -48,6 +53,11 @@ class OpenBaoTransitTransportTest {
         }
     }
 
+    /**
+     * Propósito: verificar TLS, recambio de token y diagnósticos que no filtran el cuerpo.
+     * Detalle: levanta un HTTPS local, prueba identidad, política, tamaño, host, tiempo de espera y backoff, y revisa eventos JFR.
+     * Observación: no usa la instancia real de OpenBao; el token de prueba no se escribe en la excepción.
+     */
     @Test void verifiesTlsAndAppliesTokenReplacementAndSafeDiagnostics(@TempDir Path directory) throws Exception {
         var keytool = Path.of(System.getProperty("java.home"), "bin", "keytool");
         var secret = "synthetic-fixture-password";
@@ -133,6 +143,11 @@ class OpenBaoTransitTransportTest {
         }
     }
 
+    /**
+     * Propósito: responder al cliente de prueba con un estado y un cuerpo JSON.
+     * Detalle: fija el tipo de contenido, envía las cabeceras y escribe los bytes del cuerpo.
+     * Observación: no registra el cuerpo ni el token de la petición.
+     */
     private static void reply(HttpExchange exchange, int status, String body) throws IOException {
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -140,6 +155,11 @@ class OpenBaoTransitTransportTest {
         exchange.getResponseBody().write(bytes);
     }
 
+    /**
+     * Propósito: exigir un fallo Transit tipado sin filtrar el diagnóstico del servidor.
+     * Detalle: ejecuta la operación, espera el mensaje genérico, sin causa, y la razón esperada.
+     * Observación: no acepta un éxito parcial ni un mensaje del cuerpo remoto.
+     */
     private static void rejected(Runnable operation, OpenBaoTransit.Failure expected) {
         assertThatExceptionOfType(OpenBaoTransit.TransitFailure.class).isThrownBy(operation::run)
                 .withMessage("Gestor de claves no disponible.").withNoCause()

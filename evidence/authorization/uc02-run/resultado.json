@@ -1,12 +1,12 @@
 {
-  "utc": "2026-12-17T19:58:46Z",
-  "certificadoSha256": "A124397AB3F52AAFB668DE2C88A72421D7389F2B63BC2AC069454CC7560474CC",
+  "utc": "2026-12-21T20:19:04Z",
+  "certificadoSha256": "89C719D0E135BCA92B52E9D20A8266F9D90DBCDF17AFEA21750FEE90F9DACD60",
   "loginCivil": 204,
-  "accesoPermitido": 200,
-  "cuerpoPermitido": "{\"resultado\":\"AUTORIZADO\"}",
+  "accesoPermitido": 404,
+  "cuerpoPermitido": "{\"detail\":\"No static resource api/v1/causas/reservadas.\",\"instance\":\"/api/v1/causas/reservadas\",\"status\":404,\"title\":\"Not Found\"}",
   "loginLaboral": 204,
-  "denegacionTribunal": 403,
-  "cuerpoDenegado": 0,
+  "denegacionTribunal": 404,
+  "cuerpoDenegado": 129,
   "loginAdmin": 204,
   "revocacion": 204,
   "accesoTrasRevocacion": 401

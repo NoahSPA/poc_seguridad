@@ -22,10 +22,20 @@ class AuditSearchController {
     private static final String POLICY = "UC-07-v1";
     private final AuditTrail audit;
 
+    /**
+     * Propósito: exponer la pesquisa de la bitácora a quien puede consultarla.
+     * Detalle: guarda el rastro de auditoría que autoriza, busca y registra.
+     * Observación: no consulta eventos durante la construcción.
+     */
     AuditSearchController(AuditTrail audit) {
         this.audit = audit;
     }
 
+    /**
+     * Propósito: buscar eventos de auditoría con filtros acotados.
+     * Detalle: si la cuenta no puede pesquisar, registra DENIED y responde 403. Si puede, valida filtros, offset y límite, busca, registra COMPLETED y devuelve la lista.
+     * Observación: un filtro inválido responde 400. Si la bitácora no confirma el registro, responde 503. El cuerpo de error queda vacío.
+     */
     @GetMapping("/api/v1/auditoria/eventos")
     ResponseEntity<List<AuditTrail.Event>> search(Authentication authentication, HttpServletRequest request,
             @RequestParam(name = "usuario", required = false) String user,
@@ -82,10 +92,20 @@ class AuditSearchController {
         return value;
     }
 
+    /**
+     * Propósito: interpretar un instante de filtro de la pesquisa.
+     * Detalle: si el valor es nulo devuelve nulo; si no, lo parsea como Instant.
+     * Observación: un texto mal formado lanza excepción y el endpoint responde 400.
+     */
     private static Instant instant(String value) {
         return value == null ? null : Instant.parse(value);
     }
 
+    /**
+     * Propósito: responder un estado HTTP sin cuerpo de eventos y sin caché.
+     * Detalle: arma la respuesta con el estado pedido y Cache-Control no-store.
+     * Observación: no agrega un mensaje que distinga denegación, formato o indisponibilidad.
+     */
     private static ResponseEntity<List<AuditTrail.Event>> empty(HttpStatus status) {
         return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).build();
     }

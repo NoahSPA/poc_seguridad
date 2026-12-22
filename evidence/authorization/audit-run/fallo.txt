@@ -1,2 +1,0 @@
-delivery=503 bytes=0 request=86f309f2-3286-4ac4-9a9a-f0d6b94aeb41
-EVENTOS=0

@@ -8,6 +8,11 @@ export class AuditoriaUseCase {
   private readonly http = inject(HttpClient);
   private readonly activity = inject(Activity);
 
+  /**
+   * Propósito: consultar la bitácora con los filtros ya validados.
+   * Detalle: pide los eventos, los muestra y resume el conteo o el vacío.
+   * Observación: un 403 deja el aviso de sesión sin permiso de pesquisa.
+   */
   search(params: HttpParams, show: (events: AuditEvent[]) => void, clear: () => void): void {
     this.activity.run(
       this.http.get<AuditEvent[]>('/api/v1/auditoria/eventos', { params }),

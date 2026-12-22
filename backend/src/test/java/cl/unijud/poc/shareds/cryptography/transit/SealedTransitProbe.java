@@ -11,6 +11,11 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Comprobación de la instancia OpenBao de laboratorio antes de su ceremonia humana. */
 public final class SealedTransitProbe {
+    /**
+     * Propósito: comprobar que Transit permanece cerrado mientras OpenBao está sellado.
+     * Detalle: exige sello activo, un 503 en metadatos y rechazo de cifrado y descifrado, y borra el archivo temporal.
+     * Observación: no usa un token real; el archivo temporal solo aporta un valor sintético.
+     */
     public static void main(String[] args) throws Exception {
         URI origin = URI.create("https://openbao:8200");
         var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
@@ -40,6 +45,11 @@ public final class SealedTransitProbe {
         }
     }
 
+    /**
+     * Propósito: exigir que una operación Transit falle porque el gestor no está disponible.
+     * Detalle: ejecuta la operación y acepta solo el fallo de estado con el mensaje genérico.
+     * Observación: un éxito o un mensaje distinto se trata como error de la sonda.
+     */
     private static void requireClosed(Runnable operation) {
         try {
             operation.run();

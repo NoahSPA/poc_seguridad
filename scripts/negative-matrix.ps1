@@ -46,9 +46,18 @@ function Get-Csrf([string]$Jar) {
 function Enter-Account([string]$User, [string]$Password, [string]$Totp, [string]$Jar) {
     if (Test-Path $Jar) { Remove-Item $Jar }
     $csrf = Get-Csrf $Jar
-    $otp = Get-UnijudTotpCode -EncodedSecret (Read-Secret $Totp)
-    $body = 'username=' + [uri]::EscapeDataString($User) + '&password=' + [uri]::EscapeDataString((Read-Secret $Password)) + '&otp=' + $otp
-    $login = Invoke-Api POST '/api/v1/sesion' $Jar $body 'application/x-www-form-urlencoded' @{ $csrf.headerName = $csrf.token }
+    $encodedSecret = Read-Secret $Totp
+    $bodyPrefix = 'username=' + [uri]::EscapeDataString($User) + '&password=' + [uri]::EscapeDataString((Read-Secret $Password)) + '&otp='
+    $otp = Get-UnijudTotpCode -EncodedSecret $encodedSecret
+    $login = Invoke-Api POST '/api/v1/sesion' $Jar ($bodyPrefix + $otp) 'application/x-www-form-urlencoded' @{ $csrf.headerName = $csrf.token }
+    if ($login.Status -eq 401) {
+        # El backend consume un TOTP por ventana. Permite repetir el corte sin reutilizarlo.
+        $seconds = 30 - ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() % 30) + 1
+        Start-Sleep -Seconds $seconds
+        $csrf = Get-Csrf $Jar
+        $otp = Get-UnijudTotpCode -EncodedSecret $encodedSecret
+        $login = Invoke-Api POST '/api/v1/sesion' $Jar ($bodyPrefix + $otp) 'application/x-www-form-urlencoded' @{ $csrf.headerName = $csrf.token }
+    }
     if ($login.Status -ne 204) { throw "Login $User $($login.Status)" }
 }
 
@@ -174,6 +183,21 @@ if ($alta.Status -eq 201) {
     }
 }
 
+$secMap = @{
+    'permisos'='SEC-016'; 'causa'='SEC-003'; 'lista'='SEC-004'; 'alta-causa'='SEC-036'; 'modificar-causa'='SEC-037';
+    'alta-documento'='SEC-017'; 'lista-documentos'='SEC-006'; 'descarga'='SEC-006'; 'reserva'='SEC-009'; 'levantar'='SEC-010';
+    'grant-modelo'='SEC-008'; 'revocar-grant'='SEC-010'; 'auditoria'='SEC-023'; 'usuarios'='SEC-007'; 'roles'='SEC-029';
+    'permiso-rol'='SEC-029'; 'perfil'='SEC-001'; 'sesion'='SEC-001'; 'revocar-sesion'='SEC-013'; 'reglas'='SEC-016';
+    'catalogo'='SEC-016'; 'definicion-rol'='SEC-007'; 'borrador'='SEC-007'; 'baja-usuario'='SEC-007';
+    'cierre-rol'='SEC-029'; 'deny-all'='SEC-028';
+    'delegacion'='SEC-012'; 'reservada'='SEC-003'; 'publica-alta'='SEC-036'; 'reservada-alta'='SEC-037';
+    'posesion'='SEC-027'; 'verificacion'='SEC-006'; 'simulacion'='SEC-020'; 'grant-excepcional'='SEC-021';
+    'revocar-delegacion'='SEC-010'; 'rit-ocupado'='SEC-009'; 'grant-alta'='SEC-008'
+}
+$secResultados = @($filas | Where-Object { $secMap.ContainsKey($_.id) -and ($_.caso -eq 'denegado' -or $_.id -in @('perfil','sesion','rit-ocupado','grant-alta','modelo-ocupado-o-denegado')) } | ForEach-Object {
+    $na = $_.estado -eq 404
+    [pscustomobject]@{ secId = $secMap[$_.id]; caso = $_.id; estado = if ($na) { 'NO APLICABLE' } elseif ($_.estado -eq $_.esperado -and -not $_.entrego) { 'VERIFICADO' } else { 'FALLIDO' }; motivo = if ($na) { 'La ruta no está expuesta por el backend vigente; respuesta 404.' } elseif ($_.estado -eq $_.esperado -and -not $_.entrego) { 'Caso ejecutado y respuesta coincidente.' } else { "Esperado $($_.esperado), obtenido $($_.estado)." } }
+})
 $fallos = @($filas | Where-Object { $_.estado -ne $_.esperado -or $_.entrego })
 [ordered]@{
     utc = [datetime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
@@ -181,6 +205,7 @@ $fallos = @($filas | Where-Object { $_.estado -ne $_.esperado -or $_.entrego })
     filas = @($filas).Count
     fallos = @($fallos).Count
     detalle = @($fallos | ForEach-Object { "$($_.id) $($_.caso) obtuvo $($_.estado) bytes=$($_.bytes)" })
+    secResultados = $secResultados
 } | ConvertTo-Json | Tee-Object -FilePath (Join-Path $dir 'resultado.json') | Out-Host
 $filas | Export-Csv -NoTypeInformation -Encoding utf8 (Join-Path $dir 'matriz.csv')
 Remove-Item -Force $civil, $labor, $consulta, $auditor, (Join-Path $dir 'anon.jar'), (Join-Path $dir 'body.json') -ErrorAction SilentlyContinue

@@ -19,6 +19,11 @@ export class VisualizarPage {
     validators: [Validators.required, Validators.pattern(/^[0-9a-f]{32}$/)],
   });
 
+  /**
+   * Propósito: mostrar el PDF autorizado dentro del visor del navegador.
+   * Detalle: valida el identificador, pide la visualización, arma un blob y lo asigna a la URL segura.
+   * Observación: no ofrece descarga; un fallo limpia la URL previa.
+   */
   protected view(): void {
     if (!this.activity.canRun()) return;
     const id = this.id.value.trim().toLowerCase();

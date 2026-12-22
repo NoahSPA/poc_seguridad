@@ -52,6 +52,11 @@ export class DelegacionPage {
   }
 }
 
+/**
+ * Propósito: aceptar solo texto plano acotado para el motivo u otro campo libre.
+ * Detalle: permite vacío si no es obligatorio y rechaza controles, exceso de largo o solo espacios.
+ * Observación: no sanea HTML; solo decide si el valor es aceptable.
+ */
 export function plainText(value: string, max: number, required: boolean): boolean {
   if (!required && value.length === 0) return true;
   return value.length > 0 && value.length <= max && !/[\u0000-\u001F\u007F]/.test(value) && value.trim().length > 0;

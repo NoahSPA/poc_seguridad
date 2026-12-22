@@ -33,6 +33,11 @@ export class PublicaPage {
       () => this.result.set(null));
   }
 
+  /**
+   * Propósito: obtener un RIT usable antes de consultar la causa.
+   * Detalle: exige sesión, recorta el valor y valida el formato.
+   * Observación: un RIT inválido deja el aviso y no consulta.
+   */
   private prepared(): string | null {
     if (!this.activity.canRun()) return null;
     this.rit.setValue(this.rit.value.trim());

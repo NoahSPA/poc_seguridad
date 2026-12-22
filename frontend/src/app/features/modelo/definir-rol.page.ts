@@ -22,6 +22,11 @@ export class DefinirRolPage {
     validators: [Validators.required, Validators.maxLength(200)],
   });
 
+  /**
+   * Propósito: cargar el catálogo de permisos al abrir la pantalla de alta de rol.
+   * Detalle: pide el catálogo y oculta DOCUMENTO_EXPORTAR; si falla, deja el aviso de sesión.
+   * Observación: no crea el rol en este paso.
+   */
   constructor() {
     this.modelo.catalogoPermisos().subscribe({
       next: (items) => this.catalogo.set(items.filter((item) => item.codigo !== 'DOCUMENTO_EXPORTAR')),

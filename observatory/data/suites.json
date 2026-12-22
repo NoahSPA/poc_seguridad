@@ -1,5 +1,21 @@
 [
   {
+    "id": "SUITE-SEC-DOCKER-20261221",
+    "tool": "curl, Docker y sqlplus",
+    "xmlImported": false,
+    "executedAt": "2026-12-21T20:51:00Z",
+    "passed": 27,
+    "failed": 3,
+    "errors": 0,
+    "omitted": 7,
+    "tests": 37,
+    "mavenExit": null,
+    "environment": "Docker Desktop, unijud-app, Oracle UNIJUDPDB",
+    "revision": "a4ea243 con cambios locales",
+    "provenance": "ejecutado",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md"
+  },
+  {
     "id": "SUITE-CORTE-ACTUAL-20261221",
     "tool": "Maven Surefire contra el corte actual",
     "xmlImported": false,

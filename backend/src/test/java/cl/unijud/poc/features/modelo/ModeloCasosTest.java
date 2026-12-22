@@ -25,6 +25,7 @@ import cl.unijud.poc.shareds.cryptography.ReservadoOperativo;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -46,9 +47,9 @@ import static org.assertj.core.api.Assertions.assertThat;
                 "poc.crypto.rotate-keys=false", "poc.crypto.ephemeral-kek=false",
                 "poc.login.sync-startup-credentials=true",
                 "spring.profiles.active=oracle", "spring.flyway.enabled=false",
-                "spring.datasource.url=jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB",
+                "spring.datasource.url=jdbc:oracle:thin:@//127.0.0.1:11521/UNIJUDPDB",
                 "spring.datasource.username=UNIJUD_APP",
-                "POC_AUDIT_JDBC_URL=jdbc:oracle:thin:@//127.0.0.1:1521/UNIJUDPDB"})
+                "POC_AUDIT_JDBC_URL=jdbc:oracle:thin:@//127.0.0.1:11521/UNIJUDPDB"})
 @Import(ModeloCasosTest.TimeConfiguration.class)
 class ModeloCasosTest {
     private static final String PASSWORD = UUID.randomUUID().toString();
@@ -89,10 +90,16 @@ class ModeloCasosTest {
 
     private final SyntheticTotp totp = new SyntheticTotp();
 
+    /**
+     * Propósito: inyectar en el contexto las propiedades sintéticas del laboratorio Oracle.
+     * Detalle: registra URL, claves de las cuentas demo, semillas TOTP, versión de KEK y secretos de base de datos.
+     * Observación: no imprime secretos; las claves de esta suite se generan al cargar la clase.
+     */
     @DynamicPropertySource
     static void cuentas(DynamicPropertyRegistry registry) {
         String oracleHost = System.getenv().getOrDefault("POC_TEST_ORACLE_HOST", "127.0.0.1");
-        String oracleUrl = "jdbc:oracle:thin:@//" + oracleHost + ":1521/UNIJUDPDB";
+        String oraclePort = System.getenv().getOrDefault("POC_TEST_ORACLE_PORT", "11521");
+        String oracleUrl = "jdbc:oracle:thin:@//" + oracleHost + ":" + oraclePort + "/UNIJUDPDB";
         registry.add("spring.datasource.url", () -> oracleUrl);
         registry.add("POC_AUDIT_JDBC_URL", () -> oracleUrl);
         registry.add("POC_LOGIN_PASSWORD", () -> PASSWORD);
@@ -105,6 +112,7 @@ class ModeloCasosTest {
         registry.add("POC_TRIBUNAL_PASSWORD", () -> TRIBUNAL_PASSWORD);
         registry.add("POC_INGRESADOR_PASSWORD", () -> INGRESADOR_PASSWORD);
         registry.add("POC_TRAMITADOR_PASSWORD", () -> TRAMITADOR_PASSWORD);
+        registry.add("POC_MULTI_TRIBUNAL_PASSWORD", () -> secreto("sistema/POC_MULTI_TRIBUNAL_PASSWORD"));
         registry.add("POC_LOGIN_TOTP_SECRET", () -> SyntheticTotp.LOGIN);
         registry.add("POC_RESERVED_CIVIL_TOTP_SECRET", () -> SyntheticTotp.CIVIL);
         registry.add("POC_RESERVED_LABOR_TOTP_SECRET", () -> SyntheticTotp.LABOR);
@@ -115,6 +123,7 @@ class ModeloCasosTest {
         registry.add("POC_TRIBUNAL_TOTP_SECRET", () -> SyntheticTotp.TRIBUNAL);
         registry.add("POC_INGRESADOR_TOTP_SECRET", () -> SyntheticTotp.INGRESADOR);
         registry.add("POC_TRAMITADOR_TOTP_SECRET", () -> SyntheticTotp.TRAMITADOR);
+        registry.add("POC_MULTI_TRIBUNAL_TOTP_SECRET", () -> SyntheticTotp.MULTI_TRIBUNAL);
         registry.add("POC_ACTIVE_KEK_VERSION", () -> "V1");
         registry.add("POC_KEK_V1", KEK::get);
         registry.add("SPRING_DATASOURCE_PASSWORD", () -> secreto("bd/ORACLE_JUDICIAL_PASSWORD"));
@@ -124,14 +133,15 @@ class ModeloCasosTest {
     }
 
     /**
-     * Propósito: confirmar que el laboratorio Oracle ya tiene las cuentas del modelo.
-     * Detalle: exige al menos las nueve cuentas POC y deja los dos borradores de política si faltan.
-     * Observación: no crea roles ni permisos. El catálogo lo sembró el DDL.
+     * Propósito: dejar el laboratorio listo y aislado antes de cada caso.
+     * Detalle: guarda JDBC y encoder para el cierre, restaura fixtures mutables, exige cuentas activas, cierra asignaciones residuales, asegura políticas y la clasificación pública.
+     * Observación: no crea el catálogo de roles; si faltan cuentas activas la preparación falla.
      */
     @BeforeEach
     void preparar() {
         jdbcCierre = jdbc;
         clavesCierre = claves;
+        restaurarFixturesMutables();
         assertThat(jdbc.sql("SELECT COUNT(*) FROM usuario WHERE proveedor = 'POC' AND estado = 'ACTIVO'")
                 .query(Number.class).single().longValue()).isGreaterThanOrEqualTo(9);
         jdbc.sql("""
@@ -159,6 +169,57 @@ class ModeloCasosTest {
     }
 
     /**
+     * Propósito: aislar cada caso contra el Oracle persistente del laboratorio.
+     * Detalle: restaura únicamente las dos asignaciones sintéticas que esta suite
+     * modifica para probar revocación y expiración.
+     * Observación: no toca roles, permisos ni datos fuera de esos fixtures.
+     */
+    @AfterEach
+    void restaurarDespuesDeCadaCaso() {
+        restaurarFixturesMutables();
+    }
+
+    /**
+     * Propósito: devolver las dos asignaciones sintéticas que la suite puede alterar.
+     * Detalle: cierra vigencias abiertas de JUEZ en ingresador-demo y de CAUSA_LISTAR en AUDITOR, y reabre la fila histórica de cada una.
+     * Observación: no toca otras cuentas, roles ni permisos.
+     */
+    private void restaurarFixturesMutables() {
+        jdbc.sql("""
+                UPDATE usuario_rol
+                   SET fin = SYSTIMESTAMP, revocado_en = SYSTIMESTAMP
+                 WHERE fin IS NULL
+                   AND id_usuario = (SELECT id_usuario FROM usuario WHERE subject = 'ingresador-demo')
+                   AND id_rol = (SELECT id_rol FROM rol WHERE codigo = 'JUEZ')
+                """).update();
+        jdbc.sql("""
+                UPDATE usuario_rol
+                   SET fin = NULL, revocado_en = NULL
+                 WHERE ROWID = (
+                     SELECT MIN(ROWID) FROM usuario_rol
+                      WHERE id_usuario = (SELECT id_usuario FROM usuario WHERE subject = 'ingresador-demo')
+                        AND id_rol = (SELECT id_rol FROM rol WHERE codigo = 'JUEZ')
+                 )
+                """).update();
+        jdbc.sql("""
+                UPDATE rol_permiso
+                   SET fin = SYSTIMESTAMP
+                 WHERE fin IS NULL
+                   AND id_rol = (SELECT id_rol FROM rol WHERE codigo = 'AUDITOR')
+                   AND id_permiso = (SELECT id_permiso FROM permiso WHERE codigo = 'CAUSA_LISTAR')
+                """).update();
+        jdbc.sql("""
+                UPDATE rol_permiso
+                   SET fin = NULL
+                 WHERE ROWID = (
+                     SELECT MIN(ROWID) FROM rol_permiso
+                      WHERE id_rol = (SELECT id_rol FROM rol WHERE codigo = 'AUDITOR')
+                        AND id_permiso = (SELECT id_permiso FROM permiso WHERE codigo = 'CAUSA_LISTAR')
+                 )
+                """).update();
+    }
+
+    /**
      * Propósito: dejar una política en borrador y otra publicada para el caso de modificación.
      * Detalle: inserta cada código solo si no existe, firmado por la semilla del catálogo.
      * Observación: no reescribe una versión publicada.
@@ -171,6 +232,11 @@ class ModeloCasosTest {
         politica("POLITICA_PUBLICADA", "Texto cerrado", "PUBLICADA", fijo(222), fijo(223), autor, hash);
     }
 
+    /**
+     * Propósito: insertar una política de reserva y su primera versión si aún no existe.
+     * Detalle: cuenta el código, sale si ya hay fila, e inserta cabecera y versión con el autor y el hash dados.
+     * Observación: no actualiza una política ya presente.
+     */
     private void politica(String codigo, String proposito, String estado, String politica, String version,
             String autor, byte[] hash) {
         Integer ya = jdbc.sql("SELECT COUNT(*) FROM politica_reserva WHERE codigo = :codigo")
@@ -225,6 +291,11 @@ class ModeloCasosTest {
                 .param("usuario", usuario).update();
     }
 
+    /**
+     * Propósito: leer un secreto de laboratorio desde el directorio aislado de la PoC.
+     * Detalle: abre el archivo relativo, recorta el texto y lo devuelve.
+     * Observación: si falta el archivo, corta sin continuar; no registra el valor.
+     */
     private static String secreto(String relativo) {
         try {
             return Files.readString(Path.of("..", ".poc", "docker-secrets", relativo)).trim();
@@ -233,6 +304,11 @@ class ModeloCasosTest {
         }
     }
 
+    /**
+     * Propósito: cargar un fixture de texto del classpath para las aserciones.
+     * Detalle: abre el recurso, lee todos los bytes y devuelve el texto recortado.
+     * Observación: si el recurso no existe o no se puede leer, corta la prueba.
+     */
     private static String fixture(String relativo) {
         try (var stream = ModeloCasosTest.class.getClassLoader().getResourceAsStream(relativo)) {
             if (stream == null) throw new IllegalStateException("Fixture no encontrado: " + relativo);
@@ -242,12 +318,22 @@ class ModeloCasosTest {
         }
     }
 
+    /**
+     * Propósito: fabricar un RIT sintético distinto por caso dentro del lote de la suite.
+     * Detalle: suma el salto al lote y arma el identificador con el año fijo de laboratorio.
+     * Observación: no consulta si el RIT ya existe en Oracle.
+     */
     private static String rit(int salto) {
         return "C-" + (LOTE + salto) + "-2026";
     }
 
+    /**
+     * Propósito: comprobar el puente de permisos, el alta restringida y la consulta autorizada del modelo.
+     * Detalle: niega el anónimo y el alta sin permiso, crea la causa con tribunal del servidor, exige carátula cifrada y consulta, y rechaza RIT inexistente, mal formado o roles sin lectura.
+     * Observación: la respuesta no devuelve la carátula; ausencia y falta de permiso no se distinguen en todos los casos.
+     */
     @Test
-    void puenteYConsultaDelModelo() throws Exception {
+    void SEC_002_puenteYConsultaDelModelo() throws Exception {
         String rit = rit(10);
         assertEmpty(get("/api/v1/modelo/permisos", null), 401);
         var permisos = json(get("/api/v1/modelo/permisos", entrar("consulta-demo", PASSWORD)));
@@ -277,6 +363,11 @@ class ModeloCasosTest {
         assertEmpty(jsonGet("/api/v1/modelo/causas?rit=" + rit, entrar("auditor-demo", AUDITOR_PASSWORD)), 403);
     }
 
+    /**
+     * Propósito: comprobar que el alta conserva la clasificación pública o reservada elegida.
+     * Detalle: crea ambas causas, consulta la pública y la reservada con consulta-demo, y niega la reservada a un lector de otro tribunal.
+     * Observación: el servidor no reescribe la clasificación enviada en estos dos valores.
+     */
     @Test
     void altaPermiteElegirPublicaOReservadaYElServidorConservaLaClasificacion() throws Exception {
         String publica = rit(90);
@@ -299,8 +390,13 @@ class ModeloCasosTest {
                 entrar("lector-laboral", LABOR_PASSWORD)), 403);
     }
 
+    /**
+     * Propósito: comprobar el corte por tribunal y quién puede modificar el estado.
+     * Detalle: niega la lectura laboral, permite la civil, rechaza modificación de consulta e ingresador, y acepta el cambio del tramitador.
+     * Observación: no altera la carátula.
+     */
     @Test
-    void accesoPorTribunalYModificacion() throws Exception {
+    void SEC_005_accesoPorTribunalYModificacion() throws Exception {
         String rit = rit(11);
         crear(rit);
         assertEmpty(jsonGet("/api/v1/modelo/causas?rit=" + rit, entrar("lector-laboral", LABOR_PASSWORD)), 403);
@@ -315,8 +411,13 @@ class ModeloCasosTest {
         assertThat(modificado.getString("estado")).isEqualTo("EN_TRAMITE");
     }
 
+    /**
+     * Propósito: comprobar que un rol cerrado niega la siguiente llamada y que el logout invalida la sesión.
+     * Detalle: cierra el rol de tramitador, exige 403 al modificar, restaura el rol, cierra sesión y exige 401 al pedir permisos.
+     * Observación: la restauración del rol ocurre aunque falle la aserción.
+     */
     @Test
-    void rolCerradoNiegaLaSiguienteLlamadaYElLogoutInvalida() throws Exception {
+    void SEC_013_rolCerradoNiegaLaSiguienteLlamadaYElLogoutInvalida() throws Exception {
         String rit = rit(12);
         crear(rit);
         try {
@@ -339,6 +440,11 @@ class ModeloCasosTest {
         assertEmpty(get("/api/v1/modelo/permisos", sesion), 401);
     }
 
+    /**
+     * Propósito: comprobar el alta cifrada de un documento, su descarga autorizada y la modificación.
+     * Detalle: crea el documento, lista sin contenido, niega descarga a consulta e ingresador, descarga con lector civil, exige cifrado en Oracle y acepta el cambio del tramitador.
+     * Observación: el texto claro no debe aparecer en lista, almacenamiento ni respuesta de modificación.
+     */
     @Test
     void documentoCifradoYSuModificacion() throws Exception {
         String rit = rit(13);
@@ -370,6 +476,11 @@ class ModeloCasosTest {
         assertThat(segunda.getString("contenido")).isEqualTo("OTRO-TEXTO-RESERVADO");
     }
 
+    /**
+     * Propósito: recorrer reserva, levantamiento, autorización, simulación, revocación y una denegación explícita.
+     * Detalle: niega reserva al ingresador, reserva y levanta, autoriza a otra cuenta, simula, consulta, revoca, lista reglas sin motivo e inserta un DENY temporal.
+     * Observación: borra la regla DENY al terminar; la simulación no concede acceso por sí sola.
+     */
     @Test
     void reservaAutorizacionYSimulacion() throws Exception {
         String rit = rit(14);
@@ -434,6 +545,11 @@ class ModeloCasosTest {
         }
     }
 
+    /**
+     * Propósito: comprobar asignación y cierre de rol, asignación de permiso y edición de borrador de política.
+     * Detalle: niega autoasignación y roles ajenos, asigna JUEZ, cierra el rol, niega permiso al admin, rechaza exportación, asigna CAUSA_LISTAR, cierra esa vigencia, edita el borrador y rechaza cambiar una publicada.
+     * Observación: no deja el permiso de auditor abierto; la vigencia se cierra en el mismo caso.
+     */
     @Test
     void asignarRolPermisoYModificarAsignacionYBorrador() throws Exception {
         assertEmpty(jsonPost("/api/v1/modelo/roles", "{\"usuario\":\"admin-demo\",\"rol\":\"JUEZ\"}",
@@ -474,16 +590,6 @@ class ModeloCasosTest {
     }
 
     /**
-     * Propósito: comprobar el alta histórica pública y reservada sobre Oracle.
-     * Detalle: exige 201 con el tribunal del servidor, niega el rol cruzado y el campo extra, responde 409 si el RIT existe y oculta la reservada en la consulta pública.
-     * Observación: escribe en las tablas históricas por sinónimo. No reemplaza el alta del modelo.
-     */
-    /**
-     * Propósito: comprobar el alta y la baja de una cuenta que no entra por secreto.
-     * Detalle: niega a seguridad y a la propia cuenta, crea el subject, impide repetirlo activo, lo cierra y lo vuelve a abrir.
-     * Observación: no escribe clave ni TOTP. Reabrir no devuelve los roles que cerró la baja.
-     */
-    /**
      * Propósito: comprobar que un rol nuevo nace con los permisos marcados.
      * Detalle: niega al administrador de sistema, crea el rol y rechaza el código repetido y DOCUMENTO_EXPORTAR.
      * Observación: no asigna el rol a una cuenta.
@@ -507,6 +613,11 @@ class ModeloCasosTest {
                 entrar("seguridad-demo", SEGURIDAD_PASSWORD)), 409);
     }
 
+    /**
+     * Propósito: comprobar el alta y la baja de una cuenta que no entra por secreto.
+     * Detalle: niega a seguridad y a la propia cuenta, crea el subject, impide repetirlo activo, lo cierra y lo vuelve a abrir.
+     * Observación: no escribe clave ni TOTP. Reabrir no devuelve los roles que cerró la baja.
+     */
     @Test
     void altaYBajaDeUsuario() throws Exception {
         String cuenta = "cuenta-" + LOTE;
@@ -539,7 +650,7 @@ class ModeloCasosTest {
      * Observación: no recorre todas las mutaciones del modelo. El alta usa la ruta histórica.
      */
     @Test
-    void mutacionSinCsrfQuedaDenegada() throws Exception {
+    void SEC_014_mutacionSinCsrfQuedaDenegada() throws Exception {
         Csrf previo = csrf(null);
         assertEmpty(post("/api/v1/sesion", form("consulta-demo", PASSWORD) + "&otp=" + totp.codeFor("consulta-demo", fixtureNow), previo.cookie(), null), 403);
         String sesion = entrar("consulta-demo", PASSWORD);
@@ -552,12 +663,22 @@ class ModeloCasosTest {
                 .build()), 403);
     }
 
+    /**
+     * Propósito: restringir la pesquisa de auditoría a la cuenta auditora.
+     * Detalle: exige 403 para consulta-demo y un estado distinto de 403 para auditor-demo.
+     * Observación: no afirma el contenido de los eventos.
+     */
     @Test
-    void pesquisaSoloDelAuditor() throws Exception {
+    void SEC_022_pesquisaSoloDelAuditor() throws Exception {
         assertEmpty(auditoria(entrar("consulta-demo", PASSWORD)), 403);
         assertThat(auditoria(entrar("auditor-demo", AUDITOR_PASSWORD)).statusCode()).isNotEqualTo(403);
     }
 
+    /**
+     * Propósito: comprobar que una consulta permitida deja rastro con contexto de origen.
+     * Detalle: crea y consulta una causa, y cuenta eventos de consulta permitida con IP y agente.
+     * Observación: no exige un identificador de evento concreto.
+     */
     @Test
     void auditoriaPersistidaIncluyeOperacionYContexto() throws Exception {
         String rit = rit(95);
@@ -574,6 +695,11 @@ class ModeloCasosTest {
         assertThat(eventos.longValue()).isGreaterThan(0);
     }
 
+    /**
+     * Propósito: comprobar que login fallido, login correcto y logout quedan en la bitácora.
+     * Detalle: intenta un ingreso inválido, entra, cierra sesión y cuenta los tres tipos de evento.
+     * Observación: no inspecciona el cuerpo de la bitácora más allá del conteo.
+     */
     @Test
     void auditoriaPersistidaIncluyeLoginFallidoExitosoYLogout() throws Exception {
         Csrf token = csrf(null);
@@ -589,6 +715,11 @@ class ModeloCasosTest {
                 .query(Number.class).single().longValue()).isGreaterThan(0);
     }
 
+    /**
+     * Propósito: comprobar que una denegación anónima queda registrada.
+     * Detalle: pide permisos sin sesión, exige 401 y cuenta eventos ACCESS_DENIED denegados.
+     * Observación: no identifica al actor porque no hay sesión.
+     */
     @Test
     void denegacionAnonimaQuedaEnLaBitacora() throws Exception {
         assertEmpty(get("/api/v1/modelo/permisos", null), 401);
@@ -600,8 +731,13 @@ class ModeloCasosTest {
         assertThat(eventos.longValue()).isGreaterThan(0);
     }
 
+    /**
+     * Propósito: comprobar que un fallo forzado de auditoría revierte el otorgamiento.
+     * Detalle: reserva la causa, cuenta delegaciones, fuerza el fallo, exige 503 y compara el conteo posterior.
+     * Observación: limpia la propiedad de fallo aunque la aserción no se cumpla.
+     */
     @Test
-    void falloForzadoDeAuditoriaRevierteGrant() throws Exception {
+    void SEC_024_falloForzadoDeAuditoriaRevierteGrant() throws Exception {
         String rit = rit(96);
         crear(rit);
         assertThat(json(jsonPost("/api/v1/modelo/reservas", "{\"rit\":\"" + rit + "\"}",
@@ -635,6 +771,11 @@ class ModeloCasosTest {
         assertThat(alta.statusCode()).isEqualTo(201);
     }
 
+    /**
+     * Propósito: resolver el identificador interno de una causa a partir de su RIT sintético.
+     * Detalle: lee versiones vigentes, descifra el RIT, compara y borra el claro de memoria.
+     * Observación: si no hay coincidencia, falla la aserción; no registra el RIT descifrado.
+     */
     private String causaIdPorRit(String esperado) throws Exception {
         var filas = jdbc.sql("""
                 SELECT cv.id_causa, cv.rit_cifrado, cv.rit_nonce, cv.version_clave
@@ -657,6 +798,11 @@ class ModeloCasosTest {
 
     private int secuenciaPermiso = 600;
 
+    /**
+     * Propósito: insertar permisos de laboratorio sobre un rol ya existente.
+     * Detalle: recorre los códigos y escribe una vigencia abierta con identificadores sintéticos.
+     * Observación: no cierra vigencias previas ni comprueba duplicados.
+     */
     private void asignar(String rol, String... permisos) {
         for (String permiso : permisos) {
             jdbc.sql("""
@@ -669,6 +815,11 @@ class ModeloCasosTest {
         }
     }
 
+    /**
+     * Propósito: sembrar una cuenta de laboratorio con rol y, si aplica, tribunal.
+     * Detalle: inserta el usuario activo, la asignación de rol y la de tribunal cuando el identificador no es nulo.
+     * Observación: no escribe clave ni semilla TOTP.
+     */
     private void cuenta(int id, String usuario, int rol, int ambito, Integer tribunal, String semilla, OffsetDateTime inicio) {
         String usuarioId = fijo(id);
         insertarUsuario(usuarioId, usuario, "ACTIVO", inicio);
@@ -686,6 +837,11 @@ class ModeloCasosTest {
         }
     }
 
+    /**
+     * Propósito: insertar una fila de usuario POC para fixtures de laboratorio.
+     * Detalle: escribe identificador, proveedor, subject, estado y fecha de creación.
+     * Observación: no crea credenciales de ingreso.
+     */
     private void insertarUsuario(String id, String subject, String estado, OffsetDateTime inicio) {
         jdbc.sql("""
                 INSERT INTO usuario (id_usuario, proveedor, subject, estado, creado_en)
@@ -693,6 +849,11 @@ class ModeloCasosTest {
                 """).param("id", id).param("subject", subject).param("estado", estado).param("inicio", inicio).update();
     }
 
+    /**
+     * Propósito: sembrar la pareja tribunal-competencia del laboratorio.
+     * Detalle: inserta la vigencia con identificadores sintéticos y el asignador dado.
+     * Observación: no cierra una pareja previa.
+     */
     private void pareja(int id, int tribunal, int competencia, String semilla, OffsetDateTime inicio) {
         jdbc.sql("""
                 INSERT INTO tribunal_competencia (id_tribunal_competencia, id_tribunal, id_competencia, inicio, asignador)
@@ -701,6 +862,11 @@ class ModeloCasosTest {
                 .param("inicio", inicio).param("asignador", semilla).update();
     }
 
+    /**
+     * Propósito: sembrar un ámbito de tribunal para fixtures de autorización.
+     * Detalle: inserta tipo TRIBUNAL con tribunal, competencia e inicio.
+     * Observación: no asocia usuarios en esta llamada.
+     */
     private void ambito(int id, int tribunal, int competencia, OffsetDateTime inicio) {
         jdbc.sql("""
                 INSERT INTO ambito (id_ambito, tipo, id_tribunal, id_competencia, inicio)
@@ -709,16 +875,31 @@ class ModeloCasosTest {
                 .param("inicio", inicio).update();
     }
 
+    /**
+     * Propósito: insertar un estado de causa de laboratorio.
+     * Detalle: escribe identificador sintético, código y la misma cadena como descripción.
+     * Observación: no actualiza un código ya existente.
+     */
     private void estado(int id, String codigo) {
         jdbc.sql("INSERT INTO estado_causa (id_estado_causa, codigo, descripcion) VALUES (:id, :codigo, :codigo)")
                 .param("id", fijo(id)).param("codigo", codigo).update();
     }
 
+    /**
+     * Propósito: insertar una clasificación de seguridad de laboratorio.
+     * Detalle: escribe identificador sintético, código y la misma cadena como descripción.
+     * Observación: no actualiza un código ya existente.
+     */
     private void clasificacion(int id, String codigo) {
         jdbc.sql("INSERT INTO clasificacion_seguridad (id_clasificacion, codigo, descripcion) VALUES (:id, :codigo, :codigo)")
                 .param("id", fijo(id)).param("codigo", codigo).update();
     }
 
+    /**
+     * Propósito: insertar una referencia de clave de laboratorio.
+     * Detalle: escribe código, propósito, proveedor Transit, ambiente de laboratorio y estado activa.
+     * Observación: no genera ni guarda material criptográfico.
+     */
     private void clave(int id, String codigo) {
         jdbc.sql("""
                 INSERT INTO clave_referencia (id_clave, codigo, proposito, proveedor, mount, identidad_clave, ambiente, estado)
@@ -726,11 +907,20 @@ class ModeloCasosTest {
                 """).param("id", fijo(id)).param("codigo", codigo).update();
     }
 
-    /** IDs sintéticos estables para pruebas del modelo textual UUID. */
+    /**
+     * Propósito: fabricar un UUID sintético estable a partir de un entero.
+     * Detalle: formatea el valor en el último grupo de un UUID de laboratorio.
+     * Observación: no consulta la base ni garantiza unicidad fuera de esta convención.
+     */
     private static String fijo(int valor) {
         return "00000000-0000-0000-0000-%012d".formatted(valor);
     }
 
+    /**
+     * Propósito: abrir una sesión de prueba y devolver la cookie de sesión.
+     * Detalle: avanza el reloj, pide CSRF, envía usuario, clave y TOTP, exige 204 y extrae la cookie.
+     * Observación: no registra la clave ni el código; un login distinto de 204 hace fallar la prueba.
+     */
     private String entrar(String usuario, String clave) throws Exception {
         fixtureNow.updateAndGet(ahora -> ahora.plus(Duration.ofMinutes(2)));
         Csrf token = csrf(null);
@@ -752,20 +942,40 @@ class ModeloCasosTest {
         return send(request.GET().build());
     }
 
+    /**
+     * Propósito: hacer un GET autenticado que las aserciones tratan como JSON.
+     * Detalle: delega en el GET de la suite con la ruta y la cookie de sesión.
+     * Observación: no comprueba el código de estado; eso lo hace el llamador.
+     */
     private HttpResponse<String> jsonGet(String path, String sesion) throws Exception {
         return get(path, sesion);
     }
 
+    /**
+     * Propósito: hacer un POST JSON autenticado con token CSRF de la sesión.
+     * Detalle: obtiene el token, arma cabeceras JSON y CSRF, y envía el cuerpo.
+     * Observación: no interpreta la respuesta.
+     */
     private HttpResponse<String> jsonPost(String path, String body, String sesion) throws Exception {
         Csrf token = csrf(sesion);
         var request = request(path, sesion).header("Content-Type", "application/json").header(token.header(), token.token());
         return send(request.POST(HttpRequest.BodyPublishers.ofString(body)).build());
     }
 
+    /**
+     * Propósito: enviar un GET de laboratorio contra el puerto local de la prueba.
+     * Detalle: arma la petición con la sesión opcional y la despacha.
+     * Observación: una sesión nula deja la llamada anónima.
+     */
     private HttpResponse<String> get(String path, String sesion) throws Exception {
         return send(request(path, sesion).GET().build());
     }
 
+    /**
+     * Propósito: enviar un POST de formulario, con CSRF solo si el caso lo entrega.
+     * Detalle: fija el tipo de formulario, añade el token cuando no es nulo y despacha el cuerpo.
+     * Observación: permite probar mutaciones sin token.
+     */
     private HttpResponse<String> post(String path, String body, String sesion, Csrf token) throws Exception {
         var request = request(path, sesion).header("Content-Type", "application/x-www-form-urlencoded");
         if (token != null) {
@@ -774,6 +984,11 @@ class ModeloCasosTest {
         return send(request.POST(HttpRequest.BodyPublishers.ofString(body)).build());
     }
 
+    /**
+     * Propósito: obtener el token CSRF vigente para una sesión o para el arranque anónimo.
+     * Detalle: pide el endpoint CSRF, exige 200 y arma el registro con cabecera, token y cookie.
+     * Observación: no registra el valor del token.
+     */
     private Csrf csrf(String sesion) throws Exception {
         var response = get("/api/v1/csrf", sesion);
         assertThat(response.statusCode()).isEqualTo(200);
@@ -781,12 +996,22 @@ class ModeloCasosTest {
         return new Csrf(body.getString("headerName"), body.getString("token"), sesion == null ? cookie(response) : sesion);
     }
 
+    /**
+     * Propósito: extraer la cookie de sesión de laboratorio de la respuesta.
+     * Detalle: busca la cookie de host esperada y devuelve solo el par nombre-valor.
+     * Observación: si no aparece, la prueba falla; no registra el valor.
+     */
     private String cookie(HttpResponse<String> response) {
         return response.headers().allValues("Set-Cookie").stream()
                 .filter(value -> value.startsWith("__Host-UNIJUD="))
                 .findFirst().orElseThrow().split(";", 2)[0];
     }
 
+    /**
+     * Propósito: armar una petición HTTP de laboratorio hacia el servidor local.
+     * Detalle: fija URI, tiempo de espera, agente, referencia de dispositivo y cookie si hay sesión.
+     * Observación: no añade CSRF; eso lo hace el POST que lo necesita.
+     */
     private HttpRequest.Builder request(String path, String sesion) {
         var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).timeout(Duration.ofSeconds(15))
                 .header("User-Agent", "unijud-test/1.0")
@@ -797,28 +1022,53 @@ class ModeloCasosTest {
         return request;
     }
 
+    /**
+     * Propósito: despachar una petición y devolver el cuerpo como texto.
+     * Detalle: abre un cliente HTTP, envía y cierra el cliente.
+     * Observación: no reintenta ni sigue redirecciones de forma especial.
+     */
     private HttpResponse<String> send(HttpRequest request) throws IOException, InterruptedException {
         try (var client = HttpClient.newHttpClient()) {
             return client.send(request, HttpResponse.BodyHandlers.ofString());
         }
     }
 
+    /**
+     * Propósito: interpretar una respuesta exitosa como objeto JSON.
+     * Detalle: exige código 2xx, Cache-Control sin almacén y parsea el cuerpo.
+     * Observación: no acepta un 4xx aunque el cuerpo sea JSON.
+     */
     private static JSONObject json(HttpResponse<String> response) throws Exception {
         assertThat(response.statusCode()).isBetween(200, 299);
         assertThat(response.headers().firstValue("Cache-Control")).hasValueSatisfying(valor -> assertThat(valor).contains("no-store"));
         return new JSONObject(response.body());
     }
 
+    /**
+     * Propósito: exigir un código de estado y un cuerpo vacío.
+     * Detalle: compara el estado y afirma que el cuerpo no tiene texto.
+     * Observación: no inspecciona cabeceras.
+     */
     private static void assertEmpty(HttpResponse<String> response, int status) {
         assertThat(response.statusCode()).isEqualTo(status);
         assertThat(response.body()).isEmpty();
     }
 
+    /**
+     * Propósito: armar el formulario de ingreso con usuario y clave codificados.
+     * Detalle: concatena los dos campos con URLEncoder.
+     * Observación: no incluye el TOTP; el llamador lo añade. No registra los valores.
+     */
     private static String form(String usuario, String clave) {
         return "username=" + URLEncoder.encode(usuario, StandardCharsets.UTF_8)
                 + "&password=" + URLEncoder.encode(clave, StandardCharsets.UTF_8);
     }
 
+    /**
+     * Propósito: fabricar una clave simétrica sintética estable para laboratorio.
+     * Detalle: llena 32 bytes con un patrón fijo y los codifica en Base64.
+     * Observación: no es la KEK del Oracle aislado; no debe usarse fuera de esta suite.
+     */
     private static String llaveEstable() {
         byte[] key = new byte[32];
         for (int indice = 0; indice < key.length; indice++) {
@@ -831,25 +1081,50 @@ class ModeloCasosTest {
 
     @TestConfiguration(proxyBeanMethods = false)
     static class TimeConfiguration {
+        /**
+         * Propósito: publicar el instante mutable que gobierna el reloj de la prueba.
+         * Detalle: crea la referencia con un instante fijo de laboratorio.
+         * Observación: el bean es compartido por el contexto de esta suite.
+         */
         @Bean
         AtomicReference<Instant> fixtureNow() {
             return new AtomicReference<>(Instant.parse("2026-06-01T12:00:00Z"));
         }
 
+        /**
+         * Propósito: sustituir el reloj de la aplicación por uno controlado por la prueba.
+         * Detalle: devuelve un reloj anónimo en UTC cuyo instante sale de la referencia mutable.
+         * Observación: avanzar la referencia cambia el tiempo visto por TOTP y caducidades.
+         */
         @Bean
         @Primary
         Clock fixtureClock(AtomicReference<Instant> fixtureNow) {
             return new Clock() {
+                /**
+                 * Propósito: fijar la zona del reloj de prueba en UTC.
+                 * Detalle: devuelve el desplazamiento UTC sin consultar el sistema.
+                 * Observación: no cambia cuando se pide otra zona en withZone.
+                 */
                 @Override
                 public ZoneId getZone() {
                     return ZoneOffset.UTC;
                 }
 
+                /**
+                 * Propósito: ofrecer una vista del mismo instante en otra zona.
+                 * Detalle: congela el instante actual de la prueba en la zona pedida.
+                 * Observación: el reloj resultante ya no sigue la referencia mutable.
+                 */
                 @Override
                 public Clock withZone(ZoneId zone) {
                     return Clock.fixed(instant(), zone);
                 }
 
+                /**
+                 * Propósito: entregar el instante que la prueba tiene vigente.
+                 * Detalle: lee la referencia mutable inyectada.
+                 * Observación: no avanza solo; el login de la suite es quien la mueve.
+                 */
                 @Override
                 public Instant instant() {
                     return fixtureNow.get();

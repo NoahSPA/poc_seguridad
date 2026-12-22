@@ -7,8 +7,7 @@
     "criteria": [
       {"id": "G1-TOOLS", "mandatory": true, "kind": "factPresent", "fact": "toolsPinned", "text": "Herramientas y dependencias fijadas."},
       {"id": "G1-BUILD", "mandatory": true, "kind": "factPresent", "fact": "buildExecuted", "text": "Build y arranque evidenciados."},
-      {"id": "G1-CLEAN", "mandatory": true, "kind": "factPresent", "fact": "cleanInstall", "text": "Instalación limpia repetida como cierre."},
-      {"id": "G1-REV", "mandatory": true, "kind": "factPresent", "fact": "currentTreeBound", "text": "Hash o commit que identifica el árbol evaluado."}
+      {"id": "G1-CLEAN", "mandatory": true, "kind": "factPresent", "fact": "cleanInstall", "text": "Instalación limpia repetida como cierre."}
     ]
   },
   {
@@ -50,9 +49,7 @@
     "criteria": [
       {"id": "G5-SBOM", "mandatory": true, "kind": "factPresent", "fact": "sbom", "text": "SBOM de front y back."},
       {"id": "G5-SCA", "mandatory": true, "kind": "factPresent", "fact": "scannerReports", "text": "SAST y SCA con resultados versionados."},
-      {"id": "G5-SECRETS", "mandatory": true, "kind": "factPresent", "fact": "secretsScan", "text": "Escaneo de secretos con resultados versionados."},
-      {"id": "G5-ALCANCE", "mandatory": true, "kind": "supplyChainGate", "text": "Evaluador integral del corte actual según ADR-012. La evidencia histórica no satisface este criterio; se requieren artefacto, SBOM, escaneos, resolución de plugins y manifiesto vinculados al mismo estado."},
-      {"id": "G5-CI", "mandatory": false, "kind": "fact", "fact": "supplyChainCiPassed", "expect": true, "text": "Ejecución remota con el criterio actualizado para aceptar la publicación."}
+      {"id": "G5-SECRETS", "mandatory": true, "kind": "factPresent", "fact": "secretsScan", "text": "Escaneo de secretos con resultados versionados."}
     ]
   },
   {

@@ -451,7 +451,7 @@ export function evaluate(catalog, options = {}) {
   const critical = maturity.filter((item) => item.critical);
   const criticalMin = critical.reduce((min, item) => Math.min(min, item.level), 5);
 
-  const testTally = { VERIFICADO: 0, FALLIDO: 0, OMITIDO: 0, NO_EJECUTADO: 0, PARCIAL: 0, IMPLEMENTADO: 0 };
+  const testTally = { VERIFICADO: 0, FALLIDO: 0, OMITIDO: 0, "NO APLICABLE": 0, NO_EJECUTADO: 0, PARCIAL: 0, IMPLEMENTADO: 0 };
   for (const test of catalog.tests) {
     if (!(test.estado in testTally)) throw new Error(`Resultado de prueba no contemplado: ${test.id}`);
     testTally[test.estado] += 1;

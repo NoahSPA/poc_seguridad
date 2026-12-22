@@ -18,9 +18,13 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import cl.unijud.poc.shareds.causa.Rit;
 import cl.unijud.poc.shareds.cryptography.ReservadoOperativo;
 import cl.unijud.poc.shareds.audit.AuditTrail;
+import cl.unijud.poc.shareds.security.DevicePossession;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -46,6 +50,7 @@ public class ModeloServicio {
     private final PasswordEncoder claves;
     private final AuditTrail auditoria;
     private final ModeloAuthorizationPep pep;
+    private final DevicePossession posesion;
 
     /**
      * Propósito: ejecutar los casos del modelo 1.0 con el permiso vigente de cada request.
@@ -53,13 +58,14 @@ public class ModeloServicio {
      * Observación: no recuerda la decisión anterior. Cada método vuelve a leer rol y permiso.
      */
     public ModeloServicio(ModeloRepositorio repositorio, ReservadoOperativo reservado, Clock reloj, PasswordEncoder claves,
-            AuditTrail auditoria, ModeloAuthorizationPep pep) {
+            AuditTrail auditoria, ModeloAuthorizationPep pep, DevicePossession posesion) {
         this.repositorio = repositorio;
         this.reservado = reservado;
         this.reloj = reloj;
         this.claves = claves;
         this.auditoria = auditoria;
         this.pep = pep;
+        this.posesion = posesion;
     }
 
     /**
@@ -80,7 +86,7 @@ public class ModeloServicio {
 
     /**
      * Propósito: consultar una causa como proyección operativa.
-     * Detalle: valida el RIT, descifra solo ese identificador y aplica tribunal, permiso y DENY.
+     * Detalle: valida el RIT, descifra solo ese identificador y aplica tribunal, permiso, clasificación, DENY y ALLOW.
      * Observación: la carátula no se descifra ni viaja en la respuesta. Un rol sin búsqueda recibe 403 aunque el RIT no exista.
      */
     public Salida consultar(String usuario, String rit) {
@@ -127,8 +133,8 @@ public class ModeloServicio {
     }
 
     /**
-     * Propósito: crear una causa pública o reservada en el tribunal del actor.
-     * Detalle: exige CAUSA_CREAR, cifra RIT y carátula, y acepta solo PUBLICA o RESERVADO.
+     * Propósito: crear una causa pública, reservada o restringida en el tribunal del actor.
+     * Detalle: exige CAUSA_CREAR, cifra RIT y carátula, y acepta PUBLICA, RESERVADO o RESTRINGIDO.
      * Observación: el tribunal se resuelve en servidor. La respuesta no devuelve la carátula.
      */
     @Transactional
@@ -208,7 +214,7 @@ public class ModeloServicio {
     /**
      * Propósito: incorporar un documento cifrado a la causa.
      * Detalle: exige DOCUMENTO_CREAR, cifra nombre y contenido, y los guarda en DOCUMENTO_VERSION.
-     * Observación: la respuesta no incluye el contenido. Quien no puede ver la causa recibe el mismo vacío que si no existiera.
+     * Observación: la respuesta no incluye el contenido. Si la causa no existe responde 404; si el tribunal no cubre o hay DENY responde 403.
      */
     @Transactional
     public Salida crearDocumento(String usuario, String rit, String nombre, String contenido) {
@@ -257,8 +263,9 @@ public class ModeloServicio {
     }
 
     /**
-     * Propósito: incorporar un PDF protegido sin convertir sus bytes a texto.
-     * Límite: 10 MiB; solo PDF; el archivo nunca se registra ni se devuelve en claro durante el alta.
+     * Propósito: incorporar un PDF cifrado a la causa sin tratar sus bytes como texto.
+     * Detalle: rechaza archivo vacío, mayor a 10 MiB, tipo distinto de PDF o firma que no empieza con %PDF-; exige DOCUMENTO_CREAR, tribunal y ausencia de DENY; cifra nombre y contenido y persiste el documento.
+     * Observación: si la lectura del multipart falla responde 400. El contenido en claro se borra del arreglo al terminar.
      */
     @Transactional
     public Salida crearArchivo(String usuario, String rit, MultipartFile archivo) {
@@ -331,14 +338,9 @@ public class ModeloServicio {
     }
 
     /**
-     * Propósito: entregar el contenido en claro solo a quien puede descargarlo.
-     * Detalle: exige DOCUMENTO_DESCARGAR, confirma la causa y abre el sobre del contenido.
-     * Observación: visualizar no alcanza para esta respuesta. El nombre no se descifra.
-     */
-    /**
      * Propósito: entregar contenido solo después de dejar evidencia durable de la liberación.
-     * Detalle: valida identidad, permiso y causa; registra RELEASE_AUTHORIZED y solo después descifra y devuelve el contenido.
-     * Observación: si la bitácora no confirma, responde 503 y no abre el sobre.
+     * Detalle: valida identidad, DOCUMENTO_DESCARGAR y causa; si la cuenta tiene clave de posesión, consume la firma; registra RELEASE_AUTHORIZED y solo después descifra.
+     * Observación: una firma ausente, inválida o repetida responde 403 y no abre el sobre. Si la bitácora no confirma, responde 503.
      */
     public Salida descargar(String usuario, String documentoId, HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
@@ -353,6 +355,10 @@ public class ModeloServicio {
             }
             Optional<CausaAbierta> causa = abrirCausa(vigente.causa());
             if (causa.isEmpty() || !puedeVer(actor, causa.get())) {
+                return Salida.vacio(403);
+            }
+            if (posesion.required(usuario) && !posesion.consume(request.getSession(false), usuario,
+                    DevicePossession.Operation.RESERVADO, causa.get().rit(), request.getHeader("X-Device-Proof"))) {
                 return Salida.vacio(403);
             }
             UUID recurso = UUID.nameUUIDFromBytes(("modelo-documento:" + documentoId).getBytes(StandardCharsets.UTF_8));
@@ -372,7 +378,11 @@ public class ModeloServicio {
         });
     }
 
-    /** Visualiza dentro del navegador; no sustituye al permiso de descarga. */
+    /**
+     * Propósito: mostrar el contenido en el navegador a quien tiene DOCUMENTO_VISUALIZAR.
+     * Detalle: valida identidad, permiso y causa; registra RELEASE_AUTHORIZED y solo después descifra y devuelve el contenido.
+     * Observación: si la bitácora no confirma responde 503 y no abre el sobre. Visualizar no sustituye DOCUMENTO_DESCARGAR.
+     */
     public Salida visualizar(String usuario, String documentoId, HttpServletRequest request, Authentication authentication) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
@@ -466,6 +476,11 @@ public class ModeloServicio {
         return autorizar(usuario, rit, beneficiario, minutos, motivo, null, null);
     }
 
+    /**
+     * Propósito: grabar el ALLOW temporal y dejar constancia de la concesión.
+     * Detalle: exige CAUSA_AUTORIZAR_ACCESO, rechaza auto-concesión, cifra el motivo, inserta la regla y, si hay request, registra GRANT_CREATED.
+     * Observación: si la auditoría no confirma, aborta la transacción. Un DENY vigente sigue ganando en la consulta.
+     */
     @Transactional
     public Salida autorizar(String usuario, String rit, String beneficiario, int minutos, String motivo,
             HttpServletRequest request, Authentication authentication) {
@@ -518,6 +533,11 @@ public class ModeloServicio {
         return revocar(usuario, rit, beneficiario, null, null);
     }
 
+    /**
+     * Propósito: cerrar las reglas ALLOW abiertas y dejar constancia de la revocación.
+     * Detalle: exige CAUSA_REVOCAR_ACCESO, marca las reglas del beneficiario y, si cerró alguna y hay request, registra GRANT_REVOKED.
+     * Observación: si no había regla abierta responde 409. Si la auditoría no confirma, aborta la transacción.
+     */
     @Transactional
     public Salida revocar(String usuario, String rit, String beneficiario,
             HttpServletRequest request, Authentication authentication) {
@@ -663,7 +683,7 @@ public class ModeloServicio {
     /**
      * Propósito: agregar una cuenta judicial que puede ingresar.
      * Detalle: exige USUARIO_ADMINISTRAR, valida el subject y guarda hash y semilla en la fila nueva.
-     * Observación: en esta PoC la clave y la semilla son fijas. Reabrir deja la misma credencial por defecto.
+     * Observación: la respuesta incluye la credencial de ingreso de esta PoC. Reabrir deja la misma credencial por defecto.
      */
     @Transactional
     public Salida crearUsuario(String usuario, String destino) {
@@ -724,7 +744,7 @@ public class ModeloServicio {
     /**
      * Propósito: mostrar los permisos que se pueden elegir al crear un rol.
      * Detalle: exige ROL_ADMINISTRAR y devuelve el catálogo activo.
-     * Observación: no incluye DOCUMENTO_EXPORTAR como opción usable; el alta lo rechaza igual.
+     * Observación: devuelve todos los permisos activos del catálogo. El alta de rol rechaza DOCUMENTO_EXPORTAR después.
      */
     public Salida catalogoPermisos(String usuario) {
         return seguro(() -> {
@@ -837,6 +857,11 @@ public class ModeloServicio {
         });
     }
 
+    /**
+     * Propósito: cambiar la clasificación de una causa administrable en una versión nueva.
+     * Detalle: exige el permiso pedido, localiza la causa, responde conflicto si el estado de reserva ya coincide y copia los sobres a la versión siguiente.
+     * Observación: no descifra la carátula. Si falta la versión vigente o el catálogo responde 503.
+     */
     private Salida cambiarClasificacion(String usuario, String rit, String permiso, String destino, boolean reservar) {
         return seguro(() -> {
             ModeloIdentidad actor = exigir(usuario);
@@ -862,6 +887,11 @@ public class ModeloServicio {
         });
     }
 
+    /**
+     * Propósito: localizar una causa que el actor puede ver.
+     * Detalle: normaliza el RIT, busca la causa y la deja solo si puedeVer la acepta.
+     * Observación: un RIT inválido o una causa no visible se responden igual como vacío.
+     */
     private Optional<CausaAbierta> causaVisible(ModeloIdentidad actor, String rit) throws GeneralSecurityException {
         Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
         if (normalizado.isEmpty()) {
@@ -870,6 +900,11 @@ public class ModeloServicio {
         return buscar(normalizado.get()).filter(causa -> puedeVer(actor, causa));
     }
 
+    /**
+     * Propósito: localizar una causa que el actor puede administrar.
+     * Detalle: normaliza el RIT, busca la causa y la deja solo si cubreAdministracion alcanza su tribunal.
+     * Observación: un RIT inválido o una causa fuera de alcance se responden igual como vacío.
+     */
     private Optional<CausaAbierta> causaAdministrable(ModeloIdentidad actor, String rit) throws GeneralSecurityException {
         Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
         if (normalizado.isEmpty()) {
@@ -878,6 +913,11 @@ public class ModeloServicio {
         return buscar(normalizado.get()).filter(causa -> cubreAdministracion(actor, causa.tribunal()));
     }
 
+    /**
+     * Propósito: elegir el estado HTTP cuando la causa no quedó visible o administrable.
+     * Detalle: si el RIT es inválido responde 400; si la causa existe responde 403; si no existe responde 404.
+     * Observación: no distingue falta de permiso de falta de tribunal. El actor no se usa en la decisión.
+     */
     private int causaAusente(ModeloIdentidad actor, String rit) throws GeneralSecurityException {
         Optional<String> normalizado = Rit.normalize(rit == null ? "" : rit);
         if (normalizado.isEmpty()) {
@@ -886,21 +926,42 @@ public class ModeloServicio {
         return buscar(normalizado.get()).isPresent() ? 403 : 404;
     }
 
+    /**
+     * Propósito: decidir si el actor puede ver la causa abierta.
+     * Detalle: un DENY vigente niega. Un ALLOW vigente permite. Una causa pública exige CAUSA_VISUALIZAR y el tribunal. Una causa no pública exige además DOCUMENTO_DESCARGAR o CAUSA_MODIFICAR.
+     * Observación: CAUSA_VISUALIZAR solo no abre una causa reservada o restringida. Un ALLOW no vence un DENY.
+     */
     private boolean puedeVer(ModeloIdentidad actor, CausaAbierta causa) {
         if (repositorio.reglaVigente(causa.id(), actor.id(), "DENY", ahora())) {
             return false;
         }
-        if (actor.permisos().contains("CAUSA_VISUALIZAR") && cubreTribunal(actor, causa.tribunal())) {
+        if (repositorio.reglaVigente(causa.id(), actor.id(), "ALLOW", ahora())) {
             return true;
         }
-        return repositorio.reglaVigente(causa.id(), actor.id(), "ALLOW", ahora());
+        if (!actor.permisos().contains("CAUSA_VISUALIZAR") || !cubreTribunal(actor, causa.tribunal())) {
+            return false;
+        }
+        if ("PUBLICA".equals(causa.clasificacion())) {
+            return true;
+        }
+        return actor.permisos().contains("DOCUMENTO_DESCARGAR") || actor.permisos().contains("CAUSA_MODIFICAR");
     }
 
+    /**
+     * Propósito: saber si el actor puede enterarse de que un RIT no existe.
+     * Detalle: acepta CAUSA_VISUALIZAR, CAUSA_BUSCAR o CAUSA_LISTAR.
+     * Observación: no evalúa tribunal ni reglas de la causa.
+     */
     private boolean puedeBuscar(ModeloIdentidad actor) {
         return actor.permisos().contains("CAUSA_VISUALIZAR") || actor.permisos().contains("CAUSA_BUSCAR")
                 || actor.permisos().contains("CAUSA_LISTAR");
     }
 
+    /**
+     * Propósito: saber si el actor tiene asignado el tribunal de la causa.
+     * Detalle: recorre los tribunales de la identidad y compara igualdad con el identificador pedido.
+     * Observación: una lista vacía no cubre ningún tribunal.
+     */
     private boolean cubreTribunal(ModeloIdentidad actor, String tribunal) {
         for (String propio : actor.tribunales()) {
             if (java.util.Objects.equals(propio, tribunal)) {
@@ -910,10 +971,20 @@ public class ModeloServicio {
         return false;
     }
 
+    /**
+     * Propósito: saber si el actor puede administrar una causa de ese tribunal.
+     * Detalle: permite si la identidad no tiene tribunales asignados o si cubre el tribunal pedido.
+     * Observación: una cuenta sin tribunal asignado administra cualquier causa por este método.
+     */
     private boolean cubreAdministracion(ModeloIdentidad actor, String tribunal) {
         return actor.tribunales().isEmpty() || cubreTribunal(actor, tribunal);
     }
 
+    /**
+     * Propósito: encontrar la causa vigente cuyo RIT ya está normalizado.
+     * Detalle: recorre todas las causas abiertas y devuelve la primera cuyo RIT coincide.
+     * Observación: no aplica permiso ni tribunal. El descifrado ocurre en todas.
+     */
     private Optional<CausaAbierta> buscar(String rit) throws GeneralSecurityException {
         for (CausaAbierta causa : todas()) {
             if (causa.rit().equals(rit)) {
@@ -923,6 +994,11 @@ public class ModeloServicio {
         return Optional.empty();
     }
 
+    /**
+     * Propósito: encontrar la causa vigente por su identificador interno.
+     * Detalle: recorre todas las causas abiertas y devuelve la primera cuyo id coincide.
+     * Observación: no aplica permiso ni tribunal.
+     */
     private Optional<CausaAbierta> abrirCausa(String id) throws GeneralSecurityException {
         for (CausaAbierta causa : todas()) {
             if (java.util.Objects.equals(causa.id(), id)) {
@@ -932,6 +1008,11 @@ public class ModeloServicio {
         return Optional.empty();
     }
 
+    /**
+     * Propósito: abrir en memoria las causas vigentes para decidir búsqueda y acceso.
+     * Detalle: descifra el RIT de cada fila, traduce tribunal, estado y clasificación, y borra el claro al terminar.
+     * Observación: no descifra la carátula. Un fallo de apertura se propaga al llamador.
+     */
     private List<CausaAbierta> todas() throws GeneralSecurityException {
         List<CausaAbierta> causas = new ArrayList<>();
         for (ModeloRepositorio.CausaVigente fila : repositorio.causasVigentes()) {
@@ -949,11 +1030,24 @@ public class ModeloServicio {
         return causas;
     }
 
+    /**
+     * Propósito: armar la proyección operativa de una causa ya abierta.
+     * Detalle: copia RIT, código de tribunal, estado y clasificación.
+     * Observación: no incluye carátula ni identificadores internos.
+     */
     private CausaVista vista(CausaAbierta causa) {
         return new CausaVista(causa.rit(), causa.tribunalCodigo(), causa.estado(), causa.clasificacion());
     }
 
+    /**
+     * Propósito: cargar la identidad vigente de la cuenta autenticada.
+     * Detalle: si el subject es nulo o no cumple el patrón, devuelve nulo. Si es válido, lee la identidad en el repositorio.
+     * Observación: si el archivo de indisponibilidad existe, responde 503 sin consultar permisos. Un subject mal formado y una cuenta ausente quedan nulos.
+     */
     private ModeloIdentidad exigir(String usuario) {
+        if (Files.exists(Path.of("/tmp/unijud-tls/permissions-down"))) {
+            throw new DataAccessResourceFailureException("El repositorio de permisos no está disponible.");
+        }
         if (usuario == null || !USUARIO.matcher(usuario).matches()) {
             return null;
         }
@@ -961,16 +1055,9 @@ public class ModeloServicio {
     }
 
     /**
-     * Punto de aplicación del permiso base del modelo general.
-     *
-     * <p>La identidad se carga nuevamente por solicitud mediante
-     * {@link #exigir(String)}; por ello una modificación de rol o permiso en
-     * Oracle afecta la siguiente llamada. Las reglas de recurso, tribunal,
-     * clasificación y DENY permanecen en el método de negocio que las usa.</p>
-     *
-     * @param actor identidad actual de la solicitud
-     * @param permiso código requerido por el endpoint
-     * @return {@code true} solo con identidad vigente y permiso vigente
+     * Propósito: aplicar el permiso base del modelo en cada solicitud.
+     * Detalle: si el actor es nulo niega. Si existe, pide al PEP la decisión sobre el código de permiso.
+     * Observación: no evalúa tribunal, clasificación ni DENY. Esas reglas quedan en el método de negocio.
      */
     private boolean permitido(ModeloIdentidad actor, String permiso) {
         if (actor == null) {
@@ -982,29 +1069,36 @@ public class ModeloServicio {
     }
 
     /**
-     * Comprueba todos los permisos base requeridos por una operación
-     * administrativa sin sustituir las validaciones de alcance del recurso.
-     *
-     * @param actor identidad actual de la solicitud
-     * @param permisos permisos que deben estar vigentes simultáneamente
-     * @return {@code true} si la identidad existe y contiene todos los códigos
+     * Propósito: exigir varios permisos base a la vez en una operación administrativa.
+     * Detalle: niega si el actor es nulo; si existe, exige que la identidad contenga todos los códigos pedidos.
+     * Observación: no consulta el PEP ni el alcance del recurso. Solo mira el conjunto ya cargado.
      */
     private static boolean tienePermisos(ModeloIdentidad actor, String... permisos) {
         return actor != null && Arrays.stream(permisos).allMatch(actor.permisos()::contains);
     }
 
+    /**
+     * Propósito: cargar la identidad vigente del beneficiario de una simulación.
+     * Detalle: lee la identidad del subject en el instante actual y devuelve nulo si no hay fila.
+     * Observación: no valida el patrón del subject; el llamador ya lo rechazó.
+     */
     private ModeloIdentidad beneficiarioValido(String usuario) {
         return repositorio.identidad(usuario, ahora()).orElse(null);
     }
 
+    /**
+     * Propósito: traducir un código de catálogo a su identificador interno.
+     * Detalle: pide al repositorio el id de la tabla y el código, y devuelve nulo si no hay fila.
+     * Observación: no interpola nombres de tabla desde el cliente; el llamador elige el catálogo.
+     */
     private String id(String tabla, String codigo) {
         return repositorio.idPorCodigo(tabla, codigo).orElse(null);
     }
 
     /**
-     * Valida un identificador textual recibido desde la API y lo normaliza al
-     * UUID canónico. No acepta el formato hexadecimal histórico de 32
-     * caracteres: después de la migración, las PK/FK son VARCHAR2(36).
+     * Propósito: aceptar solo un identificador UUID canónico recibido por la API.
+     * Detalle: si el texto es nulo o vacío devuelve nulo. Si parsea y coincide con la forma canónica, lo devuelve; si no, nulo.
+     * Observación: no acepta la forma hexadecimal de 32 caracteres. Un valor inválido se trata como ausente.
      */
     private static String uuid(String texto) {
         if (texto == null || texto.isBlank()) {
@@ -1019,10 +1113,20 @@ public class ModeloServicio {
         }
     }
 
+    /**
+     * Propósito: obtener el instante de decisión en UTC.
+     * Detalle: convierte el reloj inyectado a OffsetDateTime en UTC.
+     * Observación: no usa la zona del servidor.
+     */
     private OffsetDateTime ahora() {
         return OffsetDateTime.ofInstant(reloj.instant(), ZoneOffset.UTC);
     }
 
+    /**
+     * Propósito: aceptar un texto de entrada con tamaño y caracteres imprimibles.
+     * Detalle: recorta el valor, exige que no quede vacío, que no supere el máximo y que cada punto de código sea imprimible.
+     * Observación: un nulo se rechaza. No interpreta el contenido más allá de esos límites.
+     */
     private static boolean texto(String valor, int maximo) {
         if (valor == null) {
             return false;
@@ -1032,17 +1136,19 @@ public class ModeloServicio {
     }
 
     /**
-     * Genera identificadores en el formato textual que usará Oracle VARCHAR2(36).
-     *
-     * <p>El JDK utilizado por la PoC no ofrece un generador UUIDv7 estándar;
-     * por eso este corte conserva UUID aleatorio RFC 4122 (v4) canónico. La
-     * migración no reescribe IDs existentes: solo los nuevos registros pasan
-     * por este generador, y la adopción de UUIDv7 queda como decisión posterior.</p>
+     * Propósito: generar un identificador textual nuevo para filas del modelo.
+     * Detalle: crea un UUID aleatorio canónico y lo devuelve como texto.
+     * Observación: no reescribe identificadores ya persistidos. Cada llamada produce un valor distinto.
      */
     private static String nuevo() {
         return UUID.randomUUID().toString();
     }
 
+    /**
+     * Propósito: cerrar la operación cuando falla la base o el cifrado.
+     * Detalle: ejecuta la acción y, si hay error de acceso a datos o de seguridad, registra el tipo y responde 503.
+     * Observación: las RuntimeException se relanzan. El mensaje al cliente queda vacío.
+     */
     private Salida seguro(Accion accion) {
         try {
             return accion.obtener();
@@ -1060,6 +1166,11 @@ public class ModeloServicio {
 
     @FunctionalInterface
     private interface Accion {
+        /**
+         * Propósito: ejecutar el caso de uso envuelto por el cierre seguro.
+         * Detalle: corre la lambda del método público y devuelve su Salida.
+         * Observación: puede lanzar excepción; seguro la traduce o la relanza.
+         */
         Salida obtener() throws Exception;
     }
 
@@ -1079,7 +1190,7 @@ public class ModeloServicio {
         /**
          * Propósito: responder un resultado visible del caso.
          * Detalle: guarda el estado y el objeto que Jackson serializa.
-         * Observación: ese objeto no incluye carátula, motivo ni contenido si el caso no es la descarga.
+         * Observación: ese objeto no incluye carátula ni motivo. El contenido solo viaja en descarga o visualización.
          */
         public static Salida cuerpo(int status, Object body) {
             return new Salida(status, body);

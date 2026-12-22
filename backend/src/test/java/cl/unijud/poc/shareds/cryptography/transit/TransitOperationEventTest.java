@@ -12,6 +12,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class TransitOperationEventTest {
+    /**
+     * Propósito: comprobar que el evento Transit solo registra campos agregados de la operación.
+     * Detalle: emite un evento de escritura denegada, lo lee del JFR y exige operación, resultado, versión y el conjunto de campos.
+     * Observación: no incluye material de clave, token ni identificador de documento.
+     */
     @Test
     void recordsOnlyAggregateOperationFields(@TempDir Path directory) throws Exception {
         Path file = directory.resolve("transit.jfr");

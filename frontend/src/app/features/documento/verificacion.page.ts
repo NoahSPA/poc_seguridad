@@ -38,6 +38,11 @@ export class VerificacionPage {
     );
   }
 
+  /**
+   * Propósito: obtener un RIT usable antes de levantar la reserva.
+   * Detalle: exige sesión, recorta el valor y valida el formato.
+   * Observación: un RIT inválido deja el aviso y no envía el levantamiento.
+   */
   private prepared(): string | null {
     if (!this.activity.canRun()) return null;
     this.rit.setValue(this.rit.value.trim());

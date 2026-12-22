@@ -10,9 +10,18 @@ import java.util.UUID;
 
 /** Ejecutable de mantenimiento. Un registro por transacción. */
 public final class OracleTransitRewrap {
+    /**
+     * Propósito: impedir instancias de este ejecutable de mantenimiento.
+     * Detalle: el constructor privado no recibe dependencias ni guarda estado.
+     * Observación: el trabajo ocurre solo en main, con la identidad de rewrap.
+     */
     private OracleTransitRewrap() {}
 
-    /** Ejecuta un rewrap unitario o por lote usando únicamente identidad y configuración sintéticas autorizadas. */
+    /**
+     * Propósito: reenvolver una DEK o un lote acotado usando identidad y configuración de mantenimiento.
+     * Detalle: exige dos argumentos, construye el cliente Transit y el registro firmado, abre Oracle con la cuenta de rewrap y ejecuta lote o documento único.
+     * Observación: cualquier fallo imprime un mensaje genérico y termina con código 1; no revela URL, token ni contraseña.
+     */
     public static void main(String[] args) {
         try {
             if (args.length != 2) throw new IllegalArgumentException();
@@ -44,7 +53,11 @@ public final class OracleTransitRewrap {
 
     private record Document(UUID id, int version) {}
 
-    /** Selecciona un lote acotado de documentos antiguos y procesa cada uno con fence. */
+    /**
+     * Propósito: reenvolver un lote acotado de documentos cuya KEK quedó atrás de la aprobación.
+     * Detalle: exige un límite entre 1 y 1000, lee la aprobación observada, selecciona filas antiguas y procesa cada documento con fence.
+     * Observación: un límite fuera de rango aborta el lote; cada documento se confirma en su propia transacción.
+     */
     private static void batch(Connection db, TransitRewrap keys, SignedActivation registry, int limit) throws Exception {
         if (limit < 1 || limit > 1000) throw new IllegalArgumentException();
         var approval = registry.observedApproval();
@@ -65,7 +78,11 @@ public final class OracleTransitRewrap {
         System.out.println("Filas procesadas: " + documents.size());
     }
 
-    /** Registra el resultado JFR del rewrap y diferencia idempotencia de denegación. */
+    /**
+     * Propósito: registrar el resultado de un rewrap unitario y distinguir idempotencia de denegación.
+     * Detalle: inicia el evento JFR, aplica la actualización y marca confirmado o ya aplicado; si el fence niega, registra denegación y relanza.
+     * Observación: el evento se confirma siempre; el resultado por defecto permanece en fallo si no se asigna otro.
+     */
     private static boolean rewrap(Connection db, TransitRewrap keys, SignedActivation registry,
             SignedActivation.Approval approval, UUID id, int version) throws Exception {
         var event = TransitOperationEvent.start(TransitOperationEvent.Operation.REWRAP);
@@ -82,7 +99,11 @@ public final class OracleTransitRewrap {
         }
     }
 
-    /** Actualiza la envoltura con control optimista de revisión y rollback ante cualquier fallo. */
+    /**
+     * Propósito: sustituir la envoltura de una DEK solo si la revisión y la activación siguen vigentes.
+     * Detalle: valida la versión de contenido, lee metadatos, pide el rewrap, revalida la aprobación y actualiza con control optimista de revisión.
+     * Observación: si la versión ya es la aprobada no escribe; ante cualquier fallo hace rollback y, si el rollback falla, deja autocommit apagado.
+     */
     private static boolean updateWrapper(Connection db, TransitRewrap keys, SignedActivation registry,
             SignedActivation.Approval approval, UUID id, int version) throws Exception {
         if (version < 1) throw new IllegalArgumentException();
@@ -136,7 +157,11 @@ public final class OracleTransitRewrap {
         return true;
     }
 
-    /** Lee y valida el fence Oracle dentro de la conexión que protege la operación. */
+    /**
+     * Propósito: exigir que la activación Oracle coincida con la aprobación firmada dentro de la misma conexión.
+     * Detalle: lee la fila de activación y delega la comparación de estado, secuencia, digest, versión y expiración.
+     * Observación: una fila ausente o un pin distinto cierra la operación sin actualizar envolturas.
+     */
     private static void requirePin(Connection db, SignedActivation.Approval approval) throws Exception {
         try (var select = db.prepareStatement(OracleActivationFence.READ); var row = select.executeQuery()) {
             if (!row.next()) throw new IllegalStateException("Activación de Oracle ausente.");
@@ -144,14 +169,22 @@ public final class OracleTransitRewrap {
         }
     }
 
-    /** Obtiene una variable de entorno obligatoria sin revelar su valor en errores. */
+    /**
+     * Propósito: obtener una variable de entorno obligatoria sin filtrar su contenido.
+     * Detalle: lee el nombre indicado y exige un valor no vacío ni en blanco.
+     * Observación: la ausencia o el vacío se convierten en argumento inválido sin incluir el valor en el error.
+     */
     private static String required(String name) {
         String value = System.getenv(name);
         if (value == null || value.isBlank()) throw new IllegalArgumentException();
         return value;
     }
 
-    /** Resuelve una ruta a partir de una variable obligatoria de entorno. */
+    /**
+     * Propósito: resolver una ruta de archivo a partir de una variable de entorno obligatoria.
+     * Detalle: exige la variable y construye la ruta con el valor obtenido.
+     * Observación: no comprueba existencia ni permisos; el fallo aparece al abrir el archivo.
+     */
     private static Path path(String name) {
         return Path.of(required(name));
     }

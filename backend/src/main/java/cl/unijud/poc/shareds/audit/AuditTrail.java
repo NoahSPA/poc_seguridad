@@ -31,6 +31,11 @@ public class AuditTrail {
     private final Clock clock;
     private final Environment environment;
 
+    /**
+     * Propósito: reunir las dependencias de persistencia, reloj y configuración de la bitácora.
+     * Detalle: guarda el cliente judicial, el reloj, el almacén de auditoría y el entorno.
+     * Observación: no abre conexiones por su cuenta; el fallo de escritura se decide en cada registro.
+     */
     AuditTrail(JdbcClient judicial, Clock clock, AuditStorage storage, Environment environment) {
         this.judicial = judicial;
         this.clock = clock;
@@ -38,15 +43,20 @@ public class AuditTrail {
         this.environment = environment;
     }
 
+    /**
+     * Propósito: registrar un evento de auditoría cuando no hay identificador de delegación.
+     * Detalle: reenvía la solicitud, la autenticación, la acción, el recurso, el resultado, la decisión y la política, y deja la delegación vacía.
+     * Observación: el éxito o el fallo cerrado lo decide el registro completo; este atajo no añade columnas.
+     */
     public boolean record(HttpServletRequest request, Authentication authentication, Action action, String resource,
             Outcome outcome, UUID decisionId, String policyVersion) {
         return record(request, authentication, action, resource, outcome, decisionId, policyVersion, null);
     }
 
     /**
-     * Propósito: dejar el evento en la bitácora del modelo 1.0 antes de confirmar la operación.
-     * Detalle: exige sesión y correlación, traduce el resultado al catálogo PERMIT/DENY/ERROR e inserta una fila con hash propio.
-     * Observación: no guarda IP, agente ni RIT. El identificador de delegación, si viene, ocupa decision_id. Si la inserción falla, responde falso.
+     * Propósito: dejar el evento en la bitácora del modelo antes de confirmar la operación.
+     * Detalle: exige correlación y, salvo denegación, fallo de ingreso o cierre de sesión, también la referencia de sesión; traduce el resultado, recorta IP, agente y dispositivo, e inserta una fila con hash propio.
+     * Observación: si el almacén no escribe, hay fallo forzado, falta correlación o la inserción no confirma una fila, responde falso. El identificador de delegación, si viene, ocupa decision_id. Un recurso que no es UUID no se persiste como RIT.
      */
     public boolean record(HttpServletRequest request, Authentication authentication, Action action, String resource,
             Outcome outcome, UUID decisionId, String policyVersion, UUID delegationId) {
@@ -94,6 +104,11 @@ public class AuditTrail {
         }
     }
 
+    /**
+     * Propósito: recuperar la referencia de sesión que la bitácora asocia al evento.
+     * Detalle: lee la sesión existente sin crearla y devuelve el UUID guardado al iniciar la sesión.
+     * Observación: una sesión ausente o ya invalidada se trata como nula y no se inventa un identificador.
+     */
     private static UUID sessionReference(HttpServletRequest request) {
         try {
             var session = request.getSession(false);
@@ -105,8 +120,8 @@ public class AuditTrail {
 
     /**
      * Propósito: dejar la pesquisa solo en quien tiene el permiso de auditoría vigente.
-     * Detalle: si la consulta al modelo responde, exige AUDITORIA_CONSULTAR; si la tabla no existe, usa el perfil histórico.
-     * Observación: un error de la tabla nueva no abre la pesquisa. El perfil histórico sigue cubriendo la suite anterior.
+     * Detalle: cuenta las asignaciones activas de AUDITORIA_CONSULTAR para el subject POC activo y autoriza solo si el conteo es mayor que cero.
+     * Observación: un error de acceso a datos cierra en falso; no hay perfil histórico de respaldo.
      */
     public boolean maySearch(String username) {
         try {
@@ -127,9 +142,9 @@ public class AuditTrail {
     }
 
     /**
-     * Propósito: devolver la pesquisa desde la bitácora vigente, sin las columnas que el modelo retiró.
-     * Detalle: filtra actor, intervalo, acción y resultado traducido, y arma el evento con IP, agente y dispositivo vacíos.
-     * Observación: un filtro de IP o dispositivo responde vacío porque esas columnas ya no existen. El usuario visible sale del actor cuando el directorio responde.
+     * Propósito: devolver la pesquisa desde la bitácora vigente con los filtros pedidos.
+     * Detalle: filtra actor, intervalo, acción, IP, dispositivo y resultado traducido, ordena por instante e identificador, y arma cada evento con el usuario del directorio cuando responde.
+     * Observación: la sesión y la delegación del evento salen nulas. Si el directorio no resuelve el actor, el usuario visible queda vacío.
      */
     public List<Event> search(Filter filter) {
         String table = "auditoria_seguridad";
@@ -168,7 +183,7 @@ public class AuditTrail {
     /**
      * Propósito: traducir el resultado de la aplicación al catálogo cerrado de la bitácora.
      * Detalle: denegado pasa a DENY, no disponible a ERROR y el resto a PERMIT.
-     * Observación: NOT_APPLICABLE e INDETERMINATE no salen de este mapeo.
+     * Observación: el valor persistido queda en PERMIT, DENY o ERROR; el nombre original se conserva en el motivo.
      */
     private static String storedOutcome(Outcome outcome) {
         return switch (outcome) {
@@ -217,6 +232,11 @@ public class AuditTrail {
         return space < 0 ? null : motivo.substring(space + 1);
     }
 
+    /**
+     * Propósito: recortar un texto de red antes de persistirlo o filtrarlo en la bitácora.
+     * Detalle: si el valor es nulo o en blanco devuelve nulo; si no, sustituye saltos y tabulaciones, recorta espacios y limita la longitud.
+     * Observación: no valida el formato de IP ni de agente; solo evita controles y desbordes de columna.
+     */
     private static String safe(String value, int max) {
         if (value == null || value.isBlank()) return null;
         String normalized = value.replaceAll("[\\r\\n\\t]", " ").trim();
@@ -285,7 +305,7 @@ public class AuditTrail {
     /**
      * Propósito: fijar el hash propio del evento con los campos que no cambian.
      * Detalle: resume identificador, correlación, acción, resultado e instante.
-     * Observación: el hash anterior queda nulo porque la cuenta de escritura no puede leer la cadena.
+     * Observación: no encadena con un hash previo; si SHA-256 no está disponible, cierra con error de estado.
      */
     private static byte[] hash(UUID id, UUID correlation, String action, String outcome, Instant when) {
         try {
@@ -301,10 +321,20 @@ public class AuditTrail {
         }
     }
 
+    /**
+     * Propósito: entregar el identificador en el tipo que espera el cliente JDBC.
+     * Detalle: si el UUID es nulo devuelve nulo; si no, devuelve su representación textual.
+     * Observación: no valida que el texto corresponda a una fila existente.
+     */
     private Object databaseId(UUID value) {
         return value == null ? null : value.toString();
     }
 
+    /**
+     * Propósito: serializar un UUID a dieciséis bytes para el hash del evento.
+     * Detalle: escribe los bits altos y bajos en un búfer y devuelve el arreglo.
+     * Observación: asume un UUID no nulo; no incluye otros campos del evento.
+     */
     private static byte[] uuidBytes(UUID value) {
         ByteBuffer buffer = ByteBuffer.allocate(16);
         buffer.putLong(value.getMostSignificantBits());
@@ -332,10 +362,20 @@ public class AuditTrail {
         return UUID.fromString(value.toString());
     }
 
+    /**
+     * Propósito: pasar un instante de filtro al desfase UTC que usa la consulta.
+     * Detalle: si el instante es nulo devuelve nulo; si no, lo convierte a OffsetDateTime en UTC.
+     * Observación: no aplica zona local ni redondea el instante.
+     */
     private static OffsetDateTime toOffset(Instant instant) {
         return instant == null ? null : instant.atOffset(ZoneOffset.UTC);
     }
 
+    /**
+     * Propósito: añadir un predicado de pesquisa solo cuando el filtro trae valor.
+     * Detalle: si el valor no es nulo, concatena la condición AND y registra el parámetro con su nombre.
+     * Observación: un valor nulo deja la consulta sin ese filtro; no interpola el valor en el SQL.
+     */
     private static void addFilter(StringBuilder sql, Map<String, Object> parameters, String condition, String name, Object value) {
         if (value != null) {
             sql.append(" AND ").append(condition);

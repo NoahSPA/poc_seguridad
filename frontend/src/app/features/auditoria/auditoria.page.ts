@@ -43,6 +43,11 @@ export class AuditoriaPage {
     limite: new FormControl(25, { nonNullable: true, validators: [Validators.min(1), Validators.max(100)] }),
   });
 
+  /**
+   * Propósito: lanzar la pesquisa con los filtros de la pantalla.
+   * Detalle: exige sesión, arma los parámetros y muestra los eventos o limpia la lista.
+   * Observación: un filtro inválido no llama al servidor.
+   */
   protected search(): void {
     if (!this.activity.canRun()) return;
     const params = this.params();
@@ -57,6 +62,11 @@ export class AuditoriaPage {
     });
   }
 
+  /**
+   * Propósito: avanzar o retroceder la página de la pesquisa.
+   * Detalle: calcula el siguiente desplazamiento con el límite vigente y, si cabe, vuelve a buscar.
+   * Observación: no sale del rango 0 a 10000.
+   */
   protected step(direction: -1 | 1): void {
     const limit = Number(this.audit.controls.limite.value);
     const offset = Number(this.audit.controls.offset.value);
@@ -67,6 +77,11 @@ export class AuditoriaPage {
     this.search();
   }
 
+  /**
+   * Propósito: traducir el formulario a parámetros de consulta válidos.
+   * Detalle: valida fechas, orden del intervalo, límite y desplazamiento, y añade solo filtros con texto.
+   * Observación: si algo falla, deja el aviso y no devuelve parámetros.
+   */
   private params(): HttpParams | null {
     if (this.audit.invalid) {
       this.activity.message.set('Revisa los filtros de la pesquisa.');
@@ -105,6 +120,11 @@ export class AuditoriaPage {
   }
 }
 
+/**
+ * Propósito: convertir una fecha del formulario a instante ISO.
+ * Detalle: trata el vacío como ausencia y una fecha inválida como nulo.
+ * Observación: no aplica zona horaria propia; usa la del navegador al interpretar el valor.
+ */
 function instant(value: string): string | null {
   if (!value.trim()) return null;
   const parsed = new Date(value);

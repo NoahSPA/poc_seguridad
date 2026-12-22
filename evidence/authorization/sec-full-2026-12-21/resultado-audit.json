@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-21T20:42:02Z",
+  "pesquisaBytes": 2021,
+  "filasDetalle": [
+    {
+      "sec": "SEC-022",
+      "caso": "pesquisa-consulta-con-fetch",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-023",
+      "caso": "pesquisa-auditor-con-fetch",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 2021,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-023",
+      "caso": "pesquisa-sin-fetch",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-006",
+      "caso": "descarga-base64",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 78,
+      "estado": "VERIFICADO"
+    }
+  ],
+  "fallos": 0
+}

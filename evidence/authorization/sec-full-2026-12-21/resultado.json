@@ -1,0 +1,280 @@
+{
+  "utc": "2026-12-21T20:34:04Z",
+  "rit": "C-867472-2026",
+  "filas": 34,
+  "fallos": 7,
+  "filasDetalle": [
+    {
+      "sec": "SEC-001",
+      "caso": "anon-modelo",
+      "esperado": 401,
+      "obtenido": 401,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-027",
+      "caso": "posesion-sin-controlador",
+      "esperado": 404,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-028",
+      "caso": "ruta-no-catalogada",
+      "esperado": 403,
+      "obtenido": 401,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-002",
+      "caso": "publica-modelo",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 92,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-022",
+      "caso": "pesquisa-sin-rol",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-014",
+      "caso": "sin-csrf",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-015",
+      "caso": "campo-extra",
+      "esperado": 400,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-016",
+      "caso": "rol-cliente",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-036",
+      "caso": "alta-publica",
+      "esperado": 201,
+      "obtenido": 201,
+      "bytes": 92,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-036",
+      "caso": "rit-ocupado",
+      "esperado": 409,
+      "obtenido": 409,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-036",
+      "caso": "consulta-no-crea",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-037",
+      "caso": "reserva",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 94,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-037",
+      "caso": "consulta-no-reserva",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-005",
+      "caso": "otro-tribunal-antes",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-011",
+      "caso": "auto-otorgamiento",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-012",
+      "caso": "consulta-delega",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-008",
+      "caso": "grant",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-008",
+      "caso": "acceso-sin-relogin",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 94,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-020",
+      "caso": "simulacion-sin-permiso",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-021",
+      "caso": "simulacion-con-permiso",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 18,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-009",
+      "caso": "grant-expirado",
+      "esperado": 403,
+      "obtenido": 200,
+      "bytes": 94,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-010",
+      "caso": "regrant",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-010",
+      "caso": "revocado",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-010",
+      "caso": "tras-revocacion",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-004",
+      "caso": "lector-civil",
+      "esperado": 200,
+      "obtenido": 200,
+      "bytes": 93,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-006",
+      "caso": "descarga-autorizada",
+      "esperado": 200,
+      "obtenido": 503,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-006",
+      "caso": "descarga-sin-permiso",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-023",
+      "caso": "pesquisa",
+      "esperado": 200,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-030",
+      "caso": "admin-pendiente",
+      "esperado": 0,
+      "obtenido": 0,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-007",
+      "caso": "admin-sin-autoridad-rol",
+      "esperado": 403,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "FALLIDO"
+    },
+    {
+      "sec": "SEC-029",
+      "caso": "consulta-no-cierra-rol",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-030",
+      "caso": "admin-sin-lectura",
+      "esperado": 403,
+      "obtenido": 403,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-013",
+      "caso": "logout",
+      "esperado": 204,
+      "obtenido": 204,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    },
+    {
+      "sec": "SEC-013",
+      "caso": "tras-logout",
+      "esperado": 401,
+      "obtenido": 401,
+      "bytes": 0,
+      "estado": "VERIFICADO"
+    }
+  ]
+}

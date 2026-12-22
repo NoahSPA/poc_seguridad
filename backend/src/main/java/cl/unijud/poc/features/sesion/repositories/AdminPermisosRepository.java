@@ -7,6 +7,11 @@ import org.springframework.stereotype.Repository;
 public class AdminPermisosRepository {
     private final JdbcClient jdbc;
 
+    /**
+     * Propósito: consultar si una cuenta tiene el perfil de administración de permisos.
+     * Detalle: guarda el cliente JDBC que usará la lectura parametrizada.
+     * Observación: no consulta perfiles durante la construcción.
+     */
     public AdminPermisosRepository(JdbcClient jdbc) {
         this.jdbc = jdbc;
     }

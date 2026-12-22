@@ -1,6 +1,0 @@
-utc=2026-12-10T19:00:37.491802400Z
-os=Windows 11 10.0 amd64
-java=21.0.13.1+2-LTS
-procesadores=16
-ram_bytes=16824262656
-heap_max_bytes=4206886912

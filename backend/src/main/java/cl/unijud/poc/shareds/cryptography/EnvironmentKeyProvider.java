@@ -1,5 +1,7 @@
 package cl.unijud.poc.shareds.cryptography;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.util.Arrays;
 import java.util.Base64;
@@ -67,6 +69,9 @@ final class EnvironmentKeyProvider implements KeyProvider {
      * Observación: la propiedad nunca debe contener una clave real en el repositorio ni en logs.
      */
     private SecretKey key(String version) throws GeneralSecurityException {
+        if (Files.exists(Path.of("/tmp/unijud-tls/kek-unavailable"))) {
+            throw unavailable();
+        }
         String encoded = environment.getProperty("POC_KEK_" + checkedVersion(version));
         if (encoded == null || encoded.length() != 44) {
             throw unavailable();

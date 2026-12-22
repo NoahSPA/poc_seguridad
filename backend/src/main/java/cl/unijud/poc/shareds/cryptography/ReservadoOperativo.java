@@ -10,9 +10,9 @@ public class ReservadoOperativo {
     private final EnvelopeCrypto crypto;
 
     /**
-     * Propósito: cifrar un campo del modelo sin abrir el sobre a otros módulos.
-     * Detalle: pide un sobre AES-GCM al cifrado ya existente y junta la DEK envuelta con el ciphertext.
-     * Observación: el texto claro no se conserva; el llamador debe borrarlo. El contexto entra al AAD y no se guarda en claro.
+     * Propósito: conectar el servicio de campos reservados con el cifrado envelope ya configurado.
+     * Detalle: recibe EnvelopeCrypto y lo conserva para cifrar y abrir campos en operaciones posteriores.
+     * Observación: no carga claves ni material secreto durante la construcción.
      */
     public ReservadoOperativo(EnvelopeCrypto crypto) {
         this.crypto = crypto;

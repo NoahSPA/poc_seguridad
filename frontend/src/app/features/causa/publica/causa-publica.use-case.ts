@@ -8,6 +8,11 @@ export class CausaPublicaUseCase {
   private readonly http = inject(HttpClient);
   private readonly activity = inject(Activity);
 
+  /**
+   * Propósito: consultar una causa pública por RIT en la API histórica.
+   * Detalle: pide la proyección, la muestra y anuncia el hallazgo.
+   * Observación: no pide ni muestra la carátula.
+   */
   search(rit: string, show: (cause: PublicCase) => void, clear: () => void): void {
     this.activity.run(
       this.http.get<PublicCase>('/api/v1/causas/publicas', { params: { rit } }),
@@ -21,6 +26,11 @@ export class CausaPublicaUseCase {
     );
   }
 
+  /**
+   * Propósito: registrar una causa pública en la API histórica.
+   * Detalle: envía el cuerpo con CSRF, muestra la causa creada y anuncia el alta.
+   * Observación: el tribunal lo resuelve el servidor.
+   */
   create(body: PublicCaseBody, show: (cause: PublicCase) => void, clear: () => void): void {
     this.activity.run(
       this.activity.csrfPost<PublicCase>('/api/v1/causas/publicas', body),

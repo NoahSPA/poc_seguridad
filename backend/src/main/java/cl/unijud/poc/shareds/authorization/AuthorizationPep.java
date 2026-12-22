@@ -16,13 +16,9 @@ import org.springframework.security.core.Authentication;
 public interface AuthorizationPep {
 
     /**
-     * Evalúa una solicitud completa contra la política vigente.
-     *
-     * @param subject identidad autenticada de la solicitud
-     * @param action acción que se intenta ejecutar
-     * @param resource referencia del recurso, normalizada por el servidor
-     * @param context atributos derivados del servidor, nunca autoridad del cliente
-     * @return decisión con resultado, razón, versión e identificador único
+     * Propósito: reevaluar la política vigente antes de permitir una operación sobre un recurso.
+     * Detalle: recibe el sujeto autenticado, la acción, el recurso normalizado y el contexto del servidor, y devuelve una decisión correlacionable.
+     * Observación: no acepta permisos enviados por el cliente ni cachea la decisión entre solicitudes.
      */
     PepDecision decide(Authentication subject, String action, String resource, Map<String, String> context);
 

@@ -16,6 +16,11 @@ export class SesionPage {
     otp: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^[0-9]{6}$/)] }),
   });
 
+  /**
+   * Propósito: enviar el formulario de ingreso con usuario, clave y código.
+   * Detalle: recorta y valida, borra clave y código del formulario y delega el envío; un rechazo deja el aviso según el estado.
+   * Observación: no conserva la clave ni el código en el formulario tras enviar.
+   */
   protected signIn(): void {
     if (this.activity.authPending() || this.activity.session() !== 'signedOut') return;
     const username = this.credentials.controls.username.value.trim();

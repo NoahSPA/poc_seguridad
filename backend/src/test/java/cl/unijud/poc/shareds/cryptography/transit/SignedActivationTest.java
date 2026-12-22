@@ -49,6 +49,11 @@ class SignedActivationTest {
     private SignedActivation activation;
     private final AtomicReference<String> liveCluster = new AtomicReference<>("cluster");
 
+    /**
+     * Propósito: preparar un verificador de activación con clave de confianza y reloj fijo.
+     * Detalle: genera un par Ed25519, escribe la clave pública y construye SignedActivation sobre el directorio temporal.
+     * Observación: no firma todavía el manifiesto; cada caso decide el contenido del paquete.
+     */
     @BeforeEach
     void setup() throws Exception {
         trusted = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
@@ -60,6 +65,11 @@ class SignedActivationTest {
         activation = new SignedActivation(bundle, key, expected, liveCluster::get, clock);
     }
 
+    /**
+     * Propósito: leer la aprobación firmada exacta y rechazarla si cambia el clúster vivo.
+     * Detalle: firma el manifiesto válido, comprueba versión, secuencia, caducidad y digest, y cambia el identificador de clúster.
+     * Observación: no consulta OpenBao; el clúster vivo es una referencia en memoria.
+     */
     @Test
     void reportsTheExactSignedApprovalAndChecksLiveCluster() throws Exception {
         sign(VALID);
@@ -73,6 +83,11 @@ class SignedActivationTest {
         assertThrows(IllegalStateException.class, activation::observedApproval);
     }
 
+    /**
+     * Propósito: aceptar una caducidad con precisión de microsegundos como la de Oracle.
+     * Detalle: firma el manifiesto con esa marca temporal y exige el mismo instante al leer la aprobación.
+     * Observación: no redondea al segundo.
+     */
     @Test
     void acceptsOracleMicrosecondPrecision() throws Exception {
         String expiry = "2026-12-14T12:00:00.123456Z";
@@ -80,6 +95,11 @@ class SignedActivationTest {
         assertEquals(Instant.parse(expiry), activation.approval().expiresAt());
     }
 
+    /**
+     * Propósito: rechazar manifiestos firmados cuyos atributos no cumplen el contrato.
+     * Detalle: sustituye un fragmento válido por uno inválido, firma y exige fallo al leer la aprobación.
+     * Observación: la firma intacta no basta si el contenido es inválido.
+     */
     @ParameterizedTest
     @CsvSource(delimiter = '|', quoteCharacter = '\'', textBlock = """
             "manifestVersion":2|"manifestVersion":1
@@ -113,6 +133,11 @@ class SignedActivationTest {
         assertThrows(IllegalStateException.class, activation::approval);
     }
 
+    /**
+     * Propósito: rechazar paquetes sin firma autorizada intacta.
+     * Detalle: prueba ausencia de archivo útil, manifiesto alterado, otra clave y un paquete incompleto.
+     * Observación: no acepta una firma de un par distinto al de confianza.
+     */
     @Test
     void rejectsBundlesWithoutAnIntactAuthorizedSignature() throws Exception {
         assertThrows(IllegalStateException.class, activation::approval);
@@ -125,6 +150,11 @@ class SignedActivationTest {
         assertThrows(IllegalStateException.class, activation::approval);
     }
 
+    /**
+     * Propósito: rechazar documentos sobredimensionados o con cola después del JSON.
+     * Detalle: firma manifiestos con relleno o JSON extra y escribe paquetes con cola o tamaño excesivo.
+     * Observación: un manifiesto válido deja de aceptarse si el archivo del paquete crece después.
+     */
     @Test
     void rejectsOversizedAndTrailingDocuments() throws Exception {
         sign(VALID + " ".repeat(16_384));
@@ -138,10 +168,20 @@ class SignedActivationTest {
         assertThrows(IllegalStateException.class, activation::approval);
     }
 
+    /**
+     * Propósito: firmar un manifiesto con la clave de confianza y escribir el paquete.
+     * Detalle: calcula la firma Ed25519 y delega la escritura del archivo temporal.
+     * Observación: no verifica el manifiesto; solo lo deja listo para el lector.
+     */
     private void sign(String manifest) throws Exception {
         write(manifest, signature(manifest, trusted));
     }
 
+    /**
+     * Propósito: escribir el paquete de activación con manifiesto y firma en Base64.
+     * Detalle: serializa ambos campos al archivo temporal del caso.
+     * Observación: no comprueba tamaño ni firma; eso lo hace el lector bajo prueba.
+     */
     private void write(String manifest, byte[] signature) throws Exception {
         var encoder = Base64.getEncoder();
         Files.write(bundle, new ObjectMapper().writeValueAsBytes(Map.of(
@@ -149,6 +189,11 @@ class SignedActivationTest {
                 "signature", encoder.encodeToString(signature))));
     }
 
+    /**
+     * Propósito: producir la firma Ed25519 de un manifiesto de prueba.
+     * Detalle: inicializa el firmante con la clave privada y firma los bytes UTF-8.
+     * Observación: no escribe el archivo ni valida el contenido.
+     */
     private static byte[] signature(String manifest, KeyPair key) throws Exception {
         var signer = Signature.getInstance("Ed25519");
         signer.initSign(key.getPrivate());

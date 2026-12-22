@@ -45,6 +45,11 @@ public final class SignedActivation implements IntSupplier {
     /** Identidad y evidencias que deben coincidir exactamente con el manifiesto firmado. */
     public record Expected(String environment, String managerId, String clusterId, String signerId,
             String sealGeneration, String snapshotId, String snapshotSha256) {
+        /**
+         * Propósito: impedir que una identidad esperada mal formada llegue a la verificación de la aprobación.
+         * Detalle: valida cada identificador con el patrón acotado y exige un digest SHA-256 hexadecimal de 64 caracteres.
+         * Observación: cualquier valor nulo o fuera de formato cierra la construcción con el mismo error genérico.
+         */
         public Expected {
             requireId(environment);
             requireId(managerId);
@@ -59,13 +64,21 @@ public final class SignedActivation implements IntSupplier {
     /** Resultado mínimo de una aprobación: digest, secuencia, versión y expiración operativa. */
     public record Approval(String digest, long sequence, int version, Instant expiresAt) {}
 
-    /** Carga el bundle firmado y usa el reloj UTC del proceso para evaluar su vigencia. */
+    /**
+     * Propósito: cargar el bundle firmado usando el reloj UTC del proceso para evaluar vigencia.
+     * Detalle: delega en el constructor con reloj inyectable y deja la clave pública y las expectativas ya validadas.
+     * Observación: no verifica todavía el manifiesto; esa comprobación ocurre al pedir la aprobación.
+     */
     public SignedActivation(Path bundle, Path publicKeyDer, Expected expected, Supplier<String> observedCluster)
             throws IOException, GeneralSecurityException {
         this(bundle, publicKeyDer, expected, observedCluster, Clock.systemUTC());
     }
 
-    /** Constructor inyectable para pruebas deterministas de expiración y validación. */
+    /**
+     * Propósito: construir el verificador con un reloj controlable para pruebas de expiración.
+     * Detalle: lee la clave pública Ed25519 con límite de 128 bytes y conserva bundle, expectativas, clúster observado y reloj.
+     * Observación: una clave ausente, demasiado grande o mal formada impide crear el verificador.
+     */
     SignedActivation(Path bundle, Path publicKeyDer, Expected expected, Supplier<String> observedCluster, Clock clock)
             throws IOException, GeneralSecurityException {
         this.bundle = bundle;
@@ -76,7 +89,11 @@ public final class SignedActivation implements IntSupplier {
         this.clock = clock;
     }
 
-    /** Validación local. El digest identifica una aprobación exacta para la comparación transaccional. */
+    /**
+     * Propósito: validar localmente los bytes exactos de la aprobación firmada y devolver su digest operativo.
+     * Detalle: lee el bundle acotado, verifica Ed25519, exige campos y valores esperados, copias, custodios y ventana temporal, y calcula el digest del manifiesto.
+     * Observación: cualquier fallo criptográfico, de formato o de vigencia se traduce al mismo error genérico; el fence de Oracle sigue siendo obligatorio para operar.
+     */
     public Approval approval() {
         try {
             JsonNode outer = JSON.readTree(readBounded(bundle, MAX_BUNDLE_BYTES));
@@ -132,7 +149,11 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
-    /** Revalida la aprobación y además comprueba que el clúster remoto siga siendo el esperado. */
+    /**
+     * Propósito: revalidar la aprobación y confirmar que el clúster remoto sigue siendo el esperado.
+     * Detalle: obtiene la aprobación local, compara el identificador de clúster observado y exige que la expiración siga en el futuro.
+     * Observación: un clúster distinto o una aprobación vencida cierra la operación con el mismo error genérico.
+     */
     public Approval observedApproval() {
         Approval approval = approval();
         if (!expected.clusterId().equals(observedCluster.get()) || !approval.expiresAt().isAfter(clock.instant())) {
@@ -141,13 +162,21 @@ public final class SignedActivation implements IntSupplier {
         return approval;
     }
 
-    /** Expone la versión aprobada para integrarse con {@link IntSupplier}. */
+    /**
+     * Propósito: exponer la versión de KEK aprobada y observada para consumidores que solo necesitan un entero.
+     * Detalle: revalida la aprobación contra el clúster y devuelve únicamente la versión de clave.
+     * Observación: no entrega digest, secuencia ni expiración; un fallo de activación se propaga cerrado.
+     */
     @Override
     public int getAsInt() {
         return observedApproval().version();
     }
 
-    /** Exige copias suficientes, únicas y con dominios y evidencias diferenciados. */
+    /**
+     * Propósito: exigir copias de respaldo suficientes, únicas y con dominios y evidencias diferenciados.
+     * Detalle: acepta entre 2 y 8 copias, valida identificadores y rechaza duplicados de copia, dominio o evidencia.
+     * Observación: un arreglo ausente, corto, largo o repetido invalida toda la aprobación.
+     */
     private static void validateCopies(JsonNode copies) {
         if (!copies.isArray() || copies.size() < 2 || copies.size() > 8) throw invalid();
         var ids = new HashSet<String>();
@@ -160,7 +189,11 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
-    /** Exige un conjunto acotado de custodios únicos para la aprobación. */
+    /**
+     * Propósito: exigir un conjunto acotado de custodios únicos para la aprobación.
+     * Detalle: acepta entre 3 y 5 cadenas, valida cada identificador y rechaza duplicados.
+     * Observación: un custodio repetido o mal formado invalida la aprobación completa.
+     */
     private static void validateCustodians(JsonNode custodians) {
         if (!custodians.isArray() || custodians.size() < 3 || custodians.size() > 5) throw invalid();
         var ids = new HashSet<String>();
@@ -169,6 +202,11 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
+    /**
+     * Propósito: leer un archivo de activación sin aceptar contenidos por encima del límite.
+     * Detalle: abre el archivo, lee como máximo un byte más que el tope y rechaza si se supera.
+     * Observación: no interpreta el contenido; el exceso de tamaño se trata como activación inválida.
+     */
     private static byte[] readBounded(Path file, int maximum) throws IOException {
         try (var input = Files.newInputStream(file)) {
             byte[] bytes = input.readNBytes(maximum + 1);
@@ -177,6 +215,11 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
+    /**
+     * Propósito: exigir un objeto JSON con exactamente los campos esperados.
+     * Detalle: rechaza nulos, no objetos, tamaño distinto y cualquier nombre ausente.
+     * Observación: campos extra o faltantes cierran la validación sin listar cuáles fallaron.
+     */
     private static void requireFields(JsonNode node, String... names) {
         if (node == null || !node.isObject() || node.size() != names.length) throw invalid();
         for (String name : names) {
@@ -184,12 +227,22 @@ public final class SignedActivation implements IntSupplier {
         }
     }
 
+    /**
+     * Propósito: extraer un campo de texto obligatorio del manifiesto o del bundle.
+     * Detalle: exige que el nodo exista y sea cadena, y devuelve su valor.
+     * Observación: un tipo distinto o un campo ausente se trata como activación inválida.
+     */
     private static String string(JsonNode node, String name) {
         JsonNode value = node.get(name);
         if (value == null || !value.isString()) throw invalid();
         return value.asString();
     }
 
+    /**
+     * Propósito: extraer un entero positivo obligatorio del manifiesto.
+     * Detalle: exige un número integral convertible a long y mayor o igual que 1.
+     * Observación: cero, negativos o tipos no enteros invalidan la aprobación.
+     */
     private static long positiveInteger(JsonNode node, String name) {
         JsonNode value = node.get(name);
         if (value == null || !value.isIntegralNumber() || !value.canConvertToLong() || value.asLong() < 1) {
@@ -198,17 +251,32 @@ public final class SignedActivation implements IntSupplier {
         return value.asLong();
     }
 
+    /**
+     * Propósito: interpretar una marca temporal del manifiesto con precisión acotada.
+     * Detalle: parsea el texto como Instant y exige que los nanosegundos sean múltiplos de mil.
+     * Observación: un formato inválido o una precisión más fina cierra la validación.
+     */
     private static Instant instant(JsonNode node, String name) {
         Instant value = Instant.parse(string(node, name));
         if (value.getNano() % 1_000 != 0) throw invalid();
         return value;
     }
 
+    /**
+     * Propósito: impedir identificadores ambiguos o desbordados en la aprobación.
+     * Detalle: acepta solo el patrón acotado de letras, dígitos y separadores permitidos.
+     * Observación: un valor nulo o fuera de formato se convierte en el error genérico de activación.
+     */
     private static String requireId(String id) {
         if (id == null || !ID.matcher(id).matches()) throw invalid();
         return id;
     }
 
+    /**
+     * Propósito: crear el error uniforme cuando la aprobación no puede verificarse.
+     * Detalle: devuelve un estado ilegal con un mensaje genérico de activación de KEK sin verificar.
+     * Observación: no incluye ruta, firma, digest ni el motivo concreto del rechazo.
+     */
     private static IllegalStateException invalid() {
         return new IllegalStateException("Activación de KEK sin verificar.");
     }

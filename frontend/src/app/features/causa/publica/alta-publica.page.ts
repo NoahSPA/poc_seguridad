@@ -48,6 +48,11 @@ export class AltaPublicaPage {
     );
   }
 
+  /**
+   * Propósito: obtener un RIT usable antes de crear la causa.
+   * Detalle: exige sesión, recorta el valor y valida el formato.
+   * Observación: un RIT inválido deja el aviso y no envía el alta.
+   */
   private prepared(): string | null {
     if (!this.activity.canRun()) return null;
     this.rit.setValue(this.rit.value.trim());

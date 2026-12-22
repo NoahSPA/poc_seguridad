@@ -13,14 +13,19 @@ import org.springframework.context.event.EventListener;
 @SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 public class UnijudApplication {
     /**
-     * Propósito: iniciar la aplicación o ejecutar el aprovisionamiento de auditoría solicitado.
-     * Detalle: interpreta el argumento operacional y, cuando no está presente, delega el arranque a Spring Boot.
-     * Observación: el modo de aprovisionamiento termina antes de iniciar el servidor web.
+     * Propósito: arrancar el servidor de la PoC con la configuración de Spring Boot.
+     * Detalle: delega el arranque a SpringApplication y no interpreta argumentos propios.
+     * Observación: no crea el archivo de disponibilidad; esa señal queda para el evento de aplicación lista.
      */
     public static void main(String[] args) {
         SpringApplication.run(UnijudApplication.class, args);
     }
 
+    /**
+     * Propósito: avisar al entorno de prueba que el proceso ya acepta tráfico.
+     * Detalle: si existe la variable de archivo de disponibilidad, crea ese archivo vacío.
+     * Observación: si la variable no está definida no escribe nada; un fallo de E/S se propaga y no se silencia.
+     */
     @EventListener(ApplicationReadyEvent.class)
     void signalReadiness() throws IOException {
         String readyFile = System.getenv("POC_READY_FILE");

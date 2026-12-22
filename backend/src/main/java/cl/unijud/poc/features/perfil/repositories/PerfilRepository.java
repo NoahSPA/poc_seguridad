@@ -83,6 +83,11 @@ public class PerfilRepository {
                 """).param("usuario", username).param("tribunal", selectedTribunal()).query(String.class).list();
     }
 
+    /**
+     * Propósito: acotar el perfil al tribunal elegido en la sesión.
+     * Detalle: lee el atributo de sesión del tribunal activo y devuelve el código si es un texto no vacío.
+     * Observación: sin sesión o con un valor inutilizable devuelve nulo y la consulta no filtra por tribunal.
+     */
     private String selectedTribunal() {
         var session = request.getSession(false);
         Object selected = session == null ? null : session.getAttribute("UNIJUD_TRIBUNAL_ACTIVO");

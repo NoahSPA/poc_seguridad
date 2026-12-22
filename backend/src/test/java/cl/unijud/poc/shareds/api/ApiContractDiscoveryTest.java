@@ -19,6 +19,11 @@ class ApiContractDiscoveryTest {
             "cl.unijud.poc.features.perfil.controllers.ProfileController",
             "cl.unijud.poc.features.sesion.controllers.SessionController");
 
+    /**
+     * Propósito: exportar las rutas vivas y contrastarlas con el inventario aprobado.
+     * Detalle: instancia controladores, escribe OpenAPI y reportes de evidencia, y exige más de veinte rutas.
+     * Observación: el fallo por errores del informe solo ocurre si el proceso lo pide con una propiedad.
+     */
     @Test
     void exportaRuntimeYContrastaElInventarioAprobado() throws Exception {
         List<Object> handlers = new ArrayList<>();
@@ -45,6 +50,11 @@ class ApiContractDiscoveryTest {
         }
     }
 
+    /**
+     * Propósito: construir un controlador sin contenedor Spring para leer sus mapeos.
+     * Detalle: carga la clase, abre el primer constructor y pasa argumentos nulos.
+     * Observación: no inicia el servidor ni inyecta dependencias reales.
+     */
     private static Object instantiate(String name) throws Exception {
         Class<?> type = Class.forName(name);
         Constructor<?> constructor = type.getDeclaredConstructors()[0];
@@ -53,6 +63,11 @@ class ApiContractDiscoveryTest {
         return constructor.newInstance(args);
     }
 
+    /**
+     * Propósito: extraer las claves método-ruta del documento OpenAPI exportado.
+     * Detalle: recorre paths y métodos y normaliza cada par con el mismo criterio del inventario.
+     * Observación: no valida esquemas de cuerpo ni códigos de respuesta.
+     */
     private static List<String> openApiKeys(byte[] document) {
         JsonNode paths = JsonMapper.builder().build().readTree(document).path("paths");
         List<String> keys = new ArrayList<>();
@@ -61,6 +76,11 @@ class ApiContractDiscoveryTest {
         return keys;
     }
 
+    /**
+     * Propósito: localizar la raíz del repositorio desde el directorio de trabajo.
+     * Detalle: sube por los padres hasta encontrar el inventario aprobado de APIs.
+     * Observación: si el archivo no aparece, corta con un error de estado.
+     */
     private static Path repoRoot() {
         Path cursor = Path.of("").toAbsolutePath();
         while (cursor != null && !Files.exists(cursor.resolve("docs/api/endpoints.approved.json"))) {
@@ -72,6 +92,11 @@ class ApiContractDiscoveryTest {
         return cursor;
     }
 
+    /**
+     * Propósito: serializar las rutas runtime para la evidencia del contraste.
+     * Detalle: escribe método, ruta, controlador, método Java y origen de cada fila.
+     * Observación: no incluye cuerpos de petición ni datos de sesión.
+     */
     private static String jsonRoutes(List<RuntimeRoute> routes) {
         StringBuilder builder = new StringBuilder("[");
         for (int i = 0; i < routes.size(); i++) {
@@ -86,6 +111,11 @@ class ApiContractDiscoveryTest {
         return builder.append(']').toString();
     }
 
+    /**
+     * Propósito: serializar el informe del comparador para la evidencia.
+     * Detalle: escribe conteos por severidad y cada hallazgo con código, clave y mensaje.
+     * Observación: sustituye comillas del mensaje para no romper el JSON.
+     */
     private static String jsonReport(ApiContractComparator.Report report) {
         StringBuilder builder = new StringBuilder();
         builder.append("{\"openApi\":").append(report.openApiRoutes()).append(",\"runtime\":")
@@ -106,6 +136,11 @@ class ApiContractDiscoveryTest {
         return builder.append("]}").toString();
     }
 
+    /**
+     * Propósito: resumir los errores del contraste para el mensaje de aserción.
+     * Detalle: concatena código y clave de cada hallazgo de error, o indica que no hay errores.
+     * Observación: omite advertencias e informaciones.
+     */
     private static String summary(ApiContractComparator.Report report) {
         return report.findings().stream().filter(finding -> finding.severity().equals("ERROR"))
                 .map(finding -> finding.code() + " " + finding.key()).reduce((left, right) -> left + "; " + right)

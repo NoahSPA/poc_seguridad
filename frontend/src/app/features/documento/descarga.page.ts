@@ -39,11 +39,21 @@ export class DescargaPage {
     );
   }
 
+  /**
+   * Propósito: recordar el PDF elegido para incorporarlo después.
+   * Detalle: lee el primer archivo del control o deja la selección vacía.
+   * Observación: no envía el archivo en este paso.
+   */
   protected chooseFile(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.selectedFile.set(input.files?.[0] ?? null);
   }
 
+  /**
+   * Propósito: incorporar el PDF seleccionado a la causa.
+   * Detalle: exige RIT y archivo, envía la carga y anuncia el alta cifrada.
+   * Observación: sin archivo o RIT válido no llama al servidor.
+   */
   protected upload(): void {
     const rit = this.prepared();
     const archivo = this.selectedFile();
@@ -57,6 +67,11 @@ export class DescargaPage {
       'No hay una causa para ese RIT.');
   }
 
+  /**
+   * Propósito: obtener un RIT usable antes de listar o incorporar documentos.
+   * Detalle: exige sesión, recorta el valor y valida el formato.
+   * Observación: un RIT inválido deja el aviso y no consulta.
+   */
   private prepared(): string | null {
     if (!this.activity.canRun()) return null;
     this.rit.setValue(this.rit.value.trim());

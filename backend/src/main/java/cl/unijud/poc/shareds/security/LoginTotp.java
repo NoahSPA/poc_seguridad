@@ -19,6 +19,11 @@ final class LoginTotp {
         this.secrets = secrets;
     }
 
+    /**
+     * Propósito: aceptar un código TOTP una sola vez por ventana y cuenta.
+     * Detalle: carga la semilla, exige seis dígitos, prueba el paso actual y los adyacentes, y registra el paso aceptado si es posterior al último usado.
+     * Observación: borra las copias de la semilla al terminar. Un código repetido o fuera de ventana cierra en falso. El rechazo no distingue semilla ausente de código mal formado.
+     */
     boolean consume(String username, String presented, Instant now) {
         byte[] loaded = secrets.secret(username);
         if (loaded == null || !sixDigits(presented)) {
@@ -58,9 +63,19 @@ final class LoginTotp {
      * Observación: el llamador borra el arreglo después de usarlo.
      */
     interface SecretSource {
+        /**
+         * Propósito: resolver la semilla TOTP de la cuenta que intenta ingresar.
+         * Detalle: devuelve los bytes de esa cuenta o nulo si no hay secreto disponible.
+         * Observación: el verificador borra el arreglo después de usarlo.
+         */
         byte[] secret(String username);
     }
 
+    /**
+     * Propósito: rechazar un código presentado que no tenga exactamente seis dígitos.
+     * Detalle: exige longitud fija y que cada carácter esté entre 0 y 9.
+     * Observación: no comprueba el valor criptográfico; solo el formato.
+     */
     private static boolean sixDigits(String presented) {
         if (presented == null || presented.length() != Totp.DIGITS) {
             return false;

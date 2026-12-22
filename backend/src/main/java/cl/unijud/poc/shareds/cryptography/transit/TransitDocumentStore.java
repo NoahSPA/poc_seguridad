@@ -26,6 +26,11 @@ public class TransitDocumentStore {
     private final SignedActivation active;
     private final TransactionTemplate transaction;
 
+    /**
+     * Propósito: conectar el almacén de documentos Transit con JDBC, cifrado, activación y transacciones.
+     * Detalle: conserva las dependencias y crea una plantilla transaccional con propagación nueva e independiente.
+     * Observación: no abre conexiones ni cifra en la construcción; cada escritura usa su propia transacción.
+     */
     public TransitDocumentStore(JdbcClient jdbc, TransitEnvelope crypto, SignedActivation active,
             PlatformTransactionManager transactions) {
         this.jdbc = jdbc;
@@ -38,6 +43,11 @@ public class TransitDocumentStore {
     public record Binding(String documentId, String writer) {}
     public static final class Conflict extends RuntimeException {}
 
+    /**
+     * Propósito: resolver el documento y el escritor asociados a un RIT sintético.
+     * Detalle: consulta el caso por RIT y devuelve el vínculo si existe una fila.
+     * Observación: no descifra contenido; la ausencia se expresa como Optional vacío.
+     */
     public Optional<Binding> binding(String rit) {
         return jdbc.sql("SELECT doc_id, escritor FROM crypto_owner.crypto_caso WHERE rit=:rit")
                 .param("rit", rit).query((row, index) -> new Binding(row.getString(1), row.getString(2))).optional();
@@ -45,6 +55,11 @@ public class TransitDocumentStore {
 
     private record Row(TransitPayload payload, String request) {}
 
+    /**
+     * Propósito: reconstruir un sobre Transit desde la fila persistida sin aceptar longitudes fuera de límite.
+     * Detalle: lee el BLOB, exige un tamaño entre 17 bytes y el máximo más el tag, arma el payload y libera el BLOB.
+     * Observación: una longitud inválida falla cerrado; el BLOB se libera aunque la reconstrucción falle.
+     */
     static TransitPayload payload(ResultSet row) throws SQLException {
         var blob = row.getBlob("contenido");
         try {
@@ -60,6 +75,11 @@ public class TransitDocumentStore {
         }
     }
 
+    /**
+     * Propósito: cargar el sobre y el identificador de solicitud de una versión de documento.
+     * Detalle: consulta por identificador y versión y mapea la fila a payload más solicitud.
+     * Observación: no descifra; la ausencia se devuelve como Optional vacío.
+     */
     private Optional<Row> row(String documentId, int version) {
         return jdbc.sql("""
                 SELECT formato,alias_kek,version_kek,dek_envuelta,nonce,contenido,solicitud
@@ -68,6 +88,11 @@ public class TransitDocumentStore {
                 .query((rs, index) -> new Row(payload(rs), rs.getString("solicitud"))).optional();
     }
 
+    /**
+     * Propósito: recuperar el texto claro de un documento Transit ya autorizado para lectura.
+     * Detalle: inicia el evento JFR, busca la fila, descifra si existe y marca confirmado o no encontrado.
+     * Observación: el evento se confirma siempre; un fallo de autenticación se propaga sin devolver bytes parciales.
+     */
     public Optional<byte[]> read(String documentId, int version) {
         var event = TransitOperationEvent.start(TransitOperationEvent.Operation.READ);
         try {
@@ -79,6 +104,11 @@ public class TransitDocumentStore {
         }
     }
 
+    /**
+     * Propósito: persistir un documento cifrado y registrar el resultado de la escritura.
+     * Detalle: inicia el evento JFR, delega la persistencia y marca confirmado, ya aplicado, denegación de activación o conflicto.
+     * Observación: el evento se confirma siempre; denegación y conflicto se relanzan después de registrarlos.
+     */
     public boolean write(String id, int version, UUID request, UUID decision, byte[] plain) {
         var event = TransitOperationEvent.start(TransitOperationEvent.Operation.WRITE);
         try {
@@ -96,6 +126,11 @@ public class TransitDocumentStore {
         }
     }
 
+    /**
+     * Propósito: cifrar y guardar una versión nueva solo si la activación sigue vigente, o reintentar si ya existe.
+     * Detalle: valida tamaño y versión, reintenta si hay fila, exige aprobación y pin, cifra, revalida y inserta en transacción nueva.
+     * Observación: un choque de clave única reintenta contra la fila concurrente; el texto claro no se persiste.
+     */
     private boolean persist(String id, int version, UUID request, UUID decision, byte[] plain, TransitOperationEvent event) {
         if (plain.length == 0 || plain.length > MAX_BYTES || version < 1) {
             throw new IllegalArgumentException("Versión o tamaño inválido.");
@@ -130,11 +165,21 @@ public class TransitDocumentStore {
         return true;
     }
 
+    /**
+     * Propósito: exigir que la activación Oracle coincida con la aprobación usada para cifrar.
+     * Detalle: lee el pin de activación y delega la comparación de estado, secuencia, digest, versión y expiración.
+     * Observación: una fila ausente o un pin distinto aborta la escritura sin confirmar el documento.
+     */
     private void requirePin(SignedActivation.Approval approval) {
         jdbc.sql(OracleActivationFence.READ).query((row, index) -> OracleActivationFence.read(row))
                 .single().require(approval);
     }
 
+    /**
+     * Propósito: tratar un reintento idempotente solo si la solicitud y el contenido coinciden.
+     * Detalle: exige el mismo identificador de solicitud, descifra el sobre previo, compara en tiempo constante y limpia el texto previo.
+     * Observación: una solicitud distinta o un contenido distinto se traduce en conflicto; el texto previo se borra siempre.
+     */
     private boolean retry(String id, int version, UUID request, byte[] plain, Row prior) {
         if (!request.toString().equals(prior.request())) {
             throw new Conflict();

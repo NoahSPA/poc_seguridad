@@ -1,2 +1,0 @@
-Gitleaks: hallazgos históricos o evidencia incompleta.
-OSV: avisos activos altos, críticos o pendientes de clasificar: GHSA-2fvj-hgj9-j2gr, GHSA-355h-qmc2-wpwf, GHSA-xxph-c9ww-hj94.

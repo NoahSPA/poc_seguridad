@@ -15,9 +15,19 @@ final class Totp {
 
     private static final String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
+    /**
+     * Propósito: impedir instancias de una utilidad TOTP estática.
+     * Detalle: mantiene el constructor inaccesible.
+     * Observación: la clase no mantiene estado.
+     */
     private Totp() {
     }
 
+    /**
+     * Propósito: convertir una semilla Base32 sintética en bytes usables por TOTP.
+     * Detalle: recorta, quita relleno, exige alfabeto válido y longitud decodificada entre 16 y 64 bytes.
+     * Observación: una entrada nula, vacía, demasiado larga o con símbolos ajenos devuelve nulo y no lanza.
+     */
     static byte[] decodeBase32(String raw) {
         if (raw == null) {
             return null;
@@ -51,10 +61,20 @@ final class Totp {
         return secret;
     }
 
+    /**
+     * Propósito: calcular el código TOTP de seis dígitos para un instante dado.
+     * Detalle: deriva el paso de 30 segundos y delega el cálculo HMAC.
+     * Observación: no borra la semilla; el llamador conserva esa responsabilidad.
+     */
     static String code(byte[] secret, Instant instant) {
         return code(secret, Math.floorDiv(instant.getEpochSecond(), PERIOD_SECONDS), DIGITS);
     }
 
+    /**
+     * Propósito: calcular el código de un solo uso para un paso y una cantidad de dígitos.
+     * Detalle: rechaza dígitos fuera de 6 a 8 o un paso negativo, aplica HMAC-SHA1 al contador y trunca el resultado.
+     * Observación: un fallo criptográfico cierra con error de estado; no devuelve un código de relleno.
+     */
     static String code(byte[] secret, long step, int digits) {
         if (digits < 6 || digits > 8 || step < 0) {
             throw new IllegalArgumentException("El código TOTP no admite esos parámetros.");
@@ -82,6 +102,11 @@ final class Totp {
         return String.format(Locale.ROOT, "%0" + digits + "d", binary % modulus);
     }
 
+    /**
+     * Propósito: comparar el código presentado con el esperado para un paso, sin atajos de tiempo.
+     * Detalle: calcula el código de seis dígitos y, si la longitud coincide, usa comparación de tiempo constante.
+     * Observación: una longitud distinta o un valor nulo cierra en falso sin comparar bytes.
+     */
     static boolean matches(byte[] secret, String presented, long step) {
         String expected = code(secret, step, DIGITS);
         if (presented == null || presented.length() != expected.length()) {

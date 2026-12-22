@@ -1,0 +1,8 @@
+{
+  "ok": 200,
+  "challenge": 200,
+  "missing": 403,
+  "proofLen": 86,
+  "reuse": 403,
+  "pubLen": 60
+}

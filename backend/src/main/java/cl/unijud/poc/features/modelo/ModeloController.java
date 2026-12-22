@@ -52,8 +52,8 @@ class ModeloController {
 
     /**
      * Propósito: crear una causa con el rol que tiene CAUSA_CREAR.
-     * Detalle: envía RIT y carátula al servicio y descarta el resto del cuerpo.
-     * Observación: tribunal y clasificación que mande el cliente no se reenvían.
+     * Detalle: envía RIT, carátula y clasificación al servicio.
+     * Observación: el tribunal no viaja en el cuerpo. El servicio decide si la clasificación es aceptable.
      */
     @PostMapping("/api/v1/modelo/causas")
     ResponseEntity<Object> crearCausa(Authentication autenticacion, @RequestBody AltaCausa cuerpo) {
@@ -80,6 +80,11 @@ class ModeloController {
         return responder(modelo.crearDocumento(autenticacion.getName(), cuerpo.rit(), cuerpo.nombre(), cuerpo.contenido()));
     }
 
+    /**
+     * Propósito: incorporar un archivo PDF a la causa.
+     * Detalle: pasa el RIT y el multipart al servicio.
+     * Observación: no lee ni valida el PDF en el controlador.
+     */
     @PostMapping(value = "/api/v1/modelo/documentos/archivo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     ResponseEntity<Object> crearArchivo(Authentication autenticacion,
             @RequestParam("rit") String rit, @RequestPart("archivo") MultipartFile archivo) {
@@ -98,7 +103,7 @@ class ModeloController {
 
     /**
      * Propósito: descargar el contenido para quien tiene ese permiso.
-     * Detalle: identifica el documento por el hex de 32 caracteres.
+     * Detalle: pasa el identificador del documento, el request y la autenticación al servicio.
      * Observación: un identificador mal formado lo resuelve el servicio como ausente.
      */
     @GetMapping("/api/v1/modelo/documentos/{id}/contenido")
@@ -106,6 +111,11 @@ class ModeloController {
         return responder(modelo.descargar(autenticacion.getName(), id, request, autenticacion));
     }
 
+    /**
+     * Propósito: visualizar el contenido para quien tiene ese permiso.
+     * Detalle: pasa el identificador del documento, el request y la autenticación al servicio.
+     * Observación: no exige el permiso de descarga en el controlador.
+     */
     @GetMapping("/api/v1/modelo/documentos/{id}/visualizacion")
     ResponseEntity<Object> visualizar(Authentication autenticacion, HttpServletRequest request, @PathVariable("id") String id) {
         return responder(modelo.visualizar(autenticacion.getName(), id, request, autenticacion));
@@ -197,7 +207,7 @@ class ModeloController {
     /**
      * Propósito: agregar un subject judicial.
      * Detalle: pasa el nombre de la cuenta nueva.
-     * Observación: la respuesta no incluye clave ni semilla.
+     * Observación: el cuerpo de éxito lo arma el servicio, incluida la credencial de esta PoC.
      */
     @PostMapping("/api/v1/modelo/usuarios")
     ResponseEntity<Object> crearUsuario(Authentication autenticacion, @RequestBody Cuenta cuerpo) {
@@ -244,6 +254,11 @@ class ModeloController {
         return responder(modelo.crearRol(autenticacion.getName(), cuerpo.codigo(), cuerpo.nombre(), cuerpo.permisos()));
     }
 
+    /**
+     * Propósito: asignar un permiso a un rol.
+     * Detalle: pasa el código de rol y el de permiso al servicio.
+     * Observación: no decide si el permiso está prohibido; eso lo resuelve el servicio.
+     */
     @PostMapping("/api/v1/modelo/permisos")
     ResponseEntity<Object> asignarPermiso(Authentication autenticacion, @RequestBody AsignacionPermiso cuerpo) {
         return responder(modelo.asignarPermiso(autenticacion.getName(), cuerpo.rol(), cuerpo.permiso()));
@@ -259,6 +274,11 @@ class ModeloController {
         return responder(modelo.modificarPolitica(autenticacion.getName(), cuerpo.codigo(), cuerpo.proposito()));
     }
 
+    /**
+     * Propósito: traducir la salida del servicio a una respuesta HTTP sin caché.
+     * Detalle: usa el estado de la salida y, si el cuerpo es nulo, responde vacío; si no, serializa el cuerpo.
+     * Observación: no agrega un mensaje de error. Cache-Control queda en no-store.
+     */
     private static ResponseEntity<Object> responder(ModeloServicio.Salida salida) {
         var respuesta = ResponseEntity.status(salida.status()).cacheControl(CacheControl.noStore());
         if (salida.body() == null) {

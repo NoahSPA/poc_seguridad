@@ -23,20 +23,40 @@ class SessionController {
     private static final Pattern USERNAME = Pattern.compile("[a-z0-9][a-z0-9-]{0,63}");
     private final RevocarSesion revocacion;
 
+    /**
+     * Propósito: exponer el token CSRF, la sesión viva y la revocación administrativa.
+     * Detalle: guarda el caso de uso que revoca sesiones.
+     * Observación: no revoca nada durante la construcción.
+     */
     SessionController(RevocarSesion revocacion) {
         this.revocacion = revocacion;
     }
 
+    /**
+     * Propósito: entregar el token CSRF de la sesión actual.
+     * Detalle: copia el nombre de cabecera y el valor que Spring ya emitió.
+     * Observación: este método no genera el token. El valor viaja en el cuerpo de la respuesta.
+     */
     @GetMapping(CSRF)
     Token csrf(CsrfToken csrfToken) {
         return new Token(csrfToken.getHeaderName(), csrfToken.getToken());
     }
 
+    /**
+     * Propósito: confirmar que la sesión autenticada sigue aceptada.
+     * Detalle: responde 204 sin cuerpo.
+     * Observación: no consulta ni renueva la sesión en este método. El filtro de seguridad ya la exigió.
+     */
     @GetMapping(SESSION)
     ResponseEntity<Void> session() {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * Propósito: revocar las sesiones de otra cuenta cuando el actor puede hacerlo.
+     * Detalle: exige un cuerpo con solo el campo usuario y un subject válido; luego traduce FORBIDDEN, UNAVAILABLE o REVOKED a 403, 503 o 204.
+     * Observación: un cuerpo inválido responde 400. La respuesta no lleva cuerpo.
+     */
     @PostMapping(SESSION + "/revocacion")
     ResponseEntity<Void> revoke(@RequestBody Map<String, Object> body, Authentication authentication) {
         if (body == null || !Set.of("usuario").containsAll(body.keySet()) || !(body.get("usuario") instanceof String username)
@@ -50,6 +70,11 @@ class SessionController {
         };
     }
 
+    /**
+     * Propósito: responder un estado HTTP sin cuerpo y sin caché.
+     * Detalle: arma la respuesta con el estado pedido y Cache-Control no-store.
+     * Observación: no agrega un mensaje que distinga el motivo del rechazo.
+     */
     private static ResponseEntity<Void> empty(HttpStatus status) {
         return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).build();
     }

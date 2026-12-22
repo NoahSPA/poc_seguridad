@@ -8,6 +8,11 @@ import java.util.Locale;
  * Observación: no interpreta el cuerpo ni los permisos; solo la identidad de la ruta.
  */
 public final class ApiRouteNormalizer {
+    /**
+     * Propósito: impedir instancias de un normalizador estático de rutas.
+     * Detalle: mantiene el constructor inaccesible para que solo se usen key, method y path.
+     * Observación: la clase no mantiene estado.
+     */
     private ApiRouteNormalizer() {
     }
 

@@ -80,6 +80,11 @@ public class CredencialRepositorio implements UserDetailsService {
                 """).param("hash", hash).param("semilla", semilla).param("usuario", username).update();
     }
 
+    /**
+     * Propósito: leer el hash de clave de una cuenta POC activa.
+     * Detalle: consulta la fila activa del subject y devuelve el hash si existe.
+     * Observación: una cuenta cerrada o inexistente queda vacía; no distingue esos dos casos hacia el llamador de ingreso.
+     */
     private Optional<String> hashActivo(String username) {
         return jdbc.sql("""
                 SELECT clave_hash FROM usuario

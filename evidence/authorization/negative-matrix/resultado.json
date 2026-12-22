@@ -1,7 +1,243 @@
 {
-  "utc": "2026-12-17T23:17:00Z",
-  "certificadoSha256": "10F48430BB125BF81E90554E9AE992DFAC4A0B210A03604BF77EBAE677AE68FC",
-  "filas": 84,
-  "fallos": 0,
-  "detalle": []
+  "utc": "2026-12-21T20:18:48Z",
+  "certificadoSha256": "89C719D0E135BCA92B52E9D20A8266F9D90DBCDF17AFEA21750FEE90F9DACD60",
+  "filas": 81,
+  "fallos": 11,
+  "detalle": [
+    "delegacion denegado obtuvo 404 bytes=119",
+    "reservada denegado obtuvo 404 bytes=129",
+    "publica-alta denegado obtuvo 404 bytes=125",
+    "reservada-alta denegado obtuvo 404 bytes=129",
+    "posesion denegado obtuvo 404 bytes=127",
+    "verificacion denegado obtuvo 404 bytes=175",
+    "simulacion denegado obtuvo 404 bytes=115",
+    "grant-excepcional denegado obtuvo 404 bytes=129",
+    "revocar-delegacion denegado obtuvo 404 bytes=215",
+    "rit-ocupado 409 obtuvo 404 bytes=125",
+    "grant-alta 503-o-201 obtuvo 404 bytes=119"
+  ],
+  "secResultados": [
+    {
+      "secId": "SEC-016",
+      "caso": "permisos",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-003",
+      "caso": "causa",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-004",
+      "caso": "lista",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-036",
+      "caso": "alta-causa",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-037",
+      "caso": "modificar-causa",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-017",
+      "caso": "alta-documento",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-006",
+      "caso": "lista-documentos",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-006",
+      "caso": "descarga",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-009",
+      "caso": "reserva",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-010",
+      "caso": "levantar",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-008",
+      "caso": "grant-modelo",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-010",
+      "caso": "revocar-grant",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-012",
+      "caso": "delegacion",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-003",
+      "caso": "reservada",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-023",
+      "caso": "auditoria",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-007",
+      "caso": "usuarios",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-029",
+      "caso": "roles",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-029",
+      "caso": "permiso-rol",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-036",
+      "caso": "publica-alta",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-037",
+      "caso": "reservada-alta",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-027",
+      "caso": "posesion",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-006",
+      "caso": "verificacion",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-020",
+      "caso": "simulacion",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-021",
+      "caso": "grant-excepcional",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-010",
+      "caso": "revocar-delegacion",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-001",
+      "caso": "perfil",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-001",
+      "caso": "sesion",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-013",
+      "caso": "revocar-sesion",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-016",
+      "caso": "reglas",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-016",
+      "caso": "catalogo",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-007",
+      "caso": "definicion-rol",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-007",
+      "caso": "borrador",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-007",
+      "caso": "baja-usuario",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-029",
+      "caso": "cierre-rol",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-028",
+      "caso": "deny-all",
+      "estado": "VERIFICADO",
+      "motivo": "Caso ejecutado y respuesta coincidente."
+    },
+    {
+      "secId": "SEC-009",
+      "caso": "rit-ocupado",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    },
+    {
+      "secId": "SEC-008",
+      "caso": "grant-alta",
+      "estado": "NO APLICABLE",
+      "motivo": "La ruta no está expuesta por el backend vigente; respuesta 404."
+    }
+  ]
 }

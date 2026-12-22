@@ -10,6 +10,11 @@ import cl.unijud.poc.shareds.security.SecurityConfiguration;
  * Observación: no copia patrones sueltos del código; si cambia la constante SESSION, estas filas cambian con ella.
  */
 public final class SecurityRouteSupplement {
+    /**
+     * Propósito: impedir instancias de un complemento estático de rutas de seguridad.
+     * Detalle: mantiene el constructor inaccesible para que solo se use routes.
+     * Observación: la clase no consulta el filtro en tiempo de ejecución.
+     */
     private SecurityRouteSupplement() {
     }
 

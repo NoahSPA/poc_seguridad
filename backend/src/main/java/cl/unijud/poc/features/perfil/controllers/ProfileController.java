@@ -16,10 +16,20 @@ class ProfileController {
     private static final Pattern USERNAME = Pattern.compile("[a-z0-9][a-z0-9-]{0,63}");
     private final ConsultarPerfil perfil;
 
+    /**
+     * Propósito: exponer el perfil de la cuenta autenticada.
+     * Detalle: guarda el caso de uso que arma la vista.
+     * Observación: no consulta el perfil durante la construcción.
+     */
     ProfileController(ConsultarPerfil perfil) {
         this.perfil = perfil;
     }
 
+    /**
+     * Propósito: devolver el perfil de quien inició sesión.
+     * Detalle: rechaza una autenticación ausente o un nombre fuera de patrón con 403. Si es válido, pide la vista y responde sin caché.
+     * Observación: un fallo de base responde 503. El cliente no elige el usuario consultado.
+     */
     @GetMapping("/api/v1/perfil")
     ResponseEntity<ConsultarPerfil.View> profile(Authentication authentication) {
         if (authentication == null || !USERNAME.matcher(authentication.getName()).matches()) {

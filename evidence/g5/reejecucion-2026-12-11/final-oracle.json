@@ -1,9 +1,0 @@
-{
-  "start": "2026-12-11T19:20:36.3120229Z",
-  "end": "2026-12-11T19:20:44.7483703Z",
-  "imageId": "sha256:4fed3250c757a168a29485774b82163248bbd974b1d1607e4ce67ed4c949b613",
-  "exitCode": 0,
-  "pdb": "UNIJUDG1",
-  "synonyms": 6,
-  "kind": "reaprovisionamiento idempotente"
-}

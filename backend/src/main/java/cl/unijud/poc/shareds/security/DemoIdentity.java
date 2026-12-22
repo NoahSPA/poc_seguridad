@@ -33,22 +33,37 @@ final class DemoIdentity {
     private final UserDetailsService users;
     private final LoginTotp totp;
 
+    /**
+     * Propósito: retener el directorio y el verificador TOTP ya validados al arrancar.
+     * Detalle: guarda el servicio de usuarios y el LoginTotp construidos por load.
+     * Observación: no vuelve a leer el entorno.
+     */
     private DemoIdentity(UserDetailsService users, LoginTotp totp) {
         this.users = users;
         this.totp = totp;
     }
 
+    /**
+     * Propósito: entregar el directorio en memoria de las cuentas de demostración.
+     * Detalle: devuelve el UserDetailsService cargado al arrancar.
+     * Observación: no recarga claves ni crea usuarios nuevos.
+     */
     UserDetailsService users() {
         return users;
     }
 
+    /**
+     * Propósito: entregar el verificador TOTP ligado a las semillas de demostración.
+     * Detalle: devuelve el LoginTotp que resuelve la semilla por nombre de cuenta.
+     * Observación: no expone el mapa de secretos al llamador.
+     */
     LoginTotp totp() {
         return totp;
     }
 
     /**
      * Propósito: exigir clave y TOTP distintos en cada cuenta de prueba antes de abrir el ingreso.
-     * Detalle: recorre las diez cuentas, rechaza una clave ausente o repetida y registra el secreto Base32 de esa misma cuenta.
+     * Detalle: recorre el catálogo de arranque, rechaza una clave ausente o repetida y registra el secreto Base32 de esa misma cuenta.
      * Observación: no hay cuenta opcional; si falta un secreto el proceso no arranca y el login no queda a medias.
      */
     static DemoIdentity load(Environment environment, PasswordEncoder passwordEncoder) {
@@ -76,6 +91,11 @@ final class DemoIdentity {
         }));
     }
 
+    /**
+     * Propósito: registrar una cuenta de demostración solo si su clave sintética es válida y única.
+     * Detalle: exige entre 15 y 128 caracteres, rechaza una clave repetida y crea el usuario en memoria con el hash y el rol de consulta.
+     * Observación: no registra la clave en claro; un fallo aborta el arranque.
+     */
     private static void addUser(InMemoryUserDetailsManager users, Set<String> passwords, String password,
             String username, String property, PasswordEncoder passwordEncoder) {
         int characters = password.codePointCount(0, password.length());
@@ -92,11 +112,21 @@ final class DemoIdentity {
     }
 
     private record SecretKey(byte[] value) {
+        /**
+         * Propósito: detectar semillas TOTP repetidas al cargar las cuentas de prueba.
+         * Detalle: compara el arreglo de bytes con igualdad de contenido cuando el otro objeto es SecretKey.
+         * Observación: no usa igualdad de referencia; dos arreglos distintos con los mismos bytes cuentan como el mismo secreto.
+         */
         @Override
         public boolean equals(Object other) {
             return other instanceof SecretKey key && Arrays.equals(value, key.value);
         }
 
+        /**
+         * Propósito: permitir usar SecretKey como clave de un conjunto al detectar secretos repetidos.
+         * Detalle: calcula el hash a partir del contenido del arreglo de bytes.
+         * Observación: el hash no sustituye la comparación de equals.
+         */
         @Override
         public int hashCode() {
             return Arrays.hashCode(value);

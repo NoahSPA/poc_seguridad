@@ -32,7 +32,7 @@ class SemillaInicial implements ApplicationRunner {
     private final CredencialRepositorio credenciales;
 
     /**
-     * Propósito: completar en Oracle las diez cuentas que ya tienen secreto de arranque.
+     * Propósito: completar en Oracle las cuentas de arranque que ya tienen secreto de entorno.
      * Detalle: guarda el codificador, el entorno y el repositorio de credenciales.
      * Observación: no construye el catálogo que usa el ingreso.
      */
@@ -44,8 +44,8 @@ class SemillaInicial implements ApplicationRunner {
 
     /**
      * Propósito: copiar a la base la clave y la semilla de las cuentas de arranque.
-     * Detalle: recorre las diez cuentas y completa la fila sin hash, o la reemplaza si el laboratorio pide sincronizar.
-     * Observación: una cuenta creada después conserva su propia credencial.
+     * Detalle: recorre el catálogo de arranque, exige clave y semilla Base32, y completa la fila sin hash o la reemplaza si el laboratorio pide sincronizar o si la cuenta es la de varios tribunales.
+     * Observación: una cuenta creada después conserva su propia credencial. Si falta un secreto de arranque el proceso no continúa.
      */
     @Override
     public void run(org.springframework.boot.ApplicationArguments arguments) {

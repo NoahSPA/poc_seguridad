@@ -44,7 +44,7 @@ class ModeloRepositorio {
                 JOIN rol_permiso rp ON rp.id_rol = ur.id_rol
                 JOIN permiso p ON p.id_permiso = rp.id_permiso
                 JOIN ambito a ON a.id_ambito = ur.id_ambito
-                JOIN tribunal t ON t.id_tribunal = a.id_tribunal
+                LEFT JOIN tribunal t ON t.id_tribunal = a.id_tribunal
                 WHERE ur.id_usuario = :id
                   AND (:tribunal IS NULL OR t.codigo = :tribunal)
                   AND ur.inicio <= :ahora AND ur.fin IS NULL AND ur.revocado_en IS NULL
@@ -60,6 +60,11 @@ class ModeloRepositorio {
         return Optional.of(new ModeloIdentidad(id.get(), usuario, List.copyOf(tribunales), Set.copyOf(permisos)));
     }
 
+    /**
+     * Propósito: acotar las consultas al tribunal elegido en la sesión.
+     * Detalle: lee el atributo de sesión del tribunal activo y devuelve el código si es un texto no vacío.
+     * Observación: sin sesión o con un valor inutilizable devuelve nulo y la consulta no filtra por tribunal.
+     */
     private String selectedTribunal() {
         var session = request.getSession(false);
         Object selected = session == null ? null : session.getAttribute("UNIJUD_TRIBUNAL_ACTIVO");
@@ -354,9 +359,9 @@ class ModeloRepositorio {
     }
 
     /**
-     * Propósito: dejar constancia de un ALLOW o de su cierre.
+     * Propósito: dejar constancia de un ALLOW temporal sobre la causa.
      * Detalle: inserta la regla sobre el recurso raíz de la causa, con motivo ya cifrado.
-     * Observación: el servicio ya impidió que el otorgante sea el beneficiario.
+     * Observación: el servicio ya impidió que el otorgante sea el beneficiario. El cierre de la regla lo hace revocar.
      */
     void autorizar(String regla, String causa, String recurso, String beneficiario, String ambito, String otorgante,
             OffsetDateTime inicio, OffsetDateTime fin, byte[] motivoBlob, byte[] motivoNonce, String clave) {
@@ -479,11 +484,6 @@ class ModeloRepositorio {
     }
 
     /**
-     * Propósito: crear una cuenta judicial sintética sin clave ni semilla.
-     * Detalle: inserta el subject POC en estado ACTIVO y sin fecha de cierre.
-     * Observación: no escribe contraseña. El ingreso sigue saliendo de los secretos de arranque.
-     */
-    /**
      * Propósito: crear una cuenta judicial con su credencial de ingreso.
      * Detalle: inserta el subject activo junto con el hash de la clave y la semilla TOTP.
      * Observación: no guarda la clave en claro. La semilla queda solo en esta fila.
@@ -553,11 +553,6 @@ class ModeloRepositorio {
     }
 
     /**
-     * Propósito: asignar un permiso a un rol de la matriz.
-     * Detalle: cierra la asignación abierta del mismo par e inserta una vigencia nueva.
-     * Observación: el fin queda después del inicio aunque el reloj de prueba retroceda. DOCUMENTO_EXPORTAR se rechaza antes.
-     */
-    /**
      * Propósito: listar los permisos activos que se pueden marcar en un rol nuevo.
      * Detalle: devuelve código y operación, ordenados por código.
      * Observación: no incluye permisos retirados.
@@ -582,6 +577,11 @@ class ModeloRepositorio {
                 """).param("id", id).param("codigo", codigo).param("nombre", nombre).update();
     }
 
+    /**
+     * Propósito: asignar un permiso a un rol de la matriz.
+     * Detalle: cierra la asignación abierta del mismo par e inserta una vigencia nueva.
+     * Observación: el fin queda después del inicio aunque el reloj de prueba retroceda. El rechazo de un permiso concreto lo decide el servicio.
+     */
     void asignarPermiso(String fila, String rol, String permiso, String asignador, OffsetDateTime ahora) {
         jdbc.sql("""
                 UPDATE rol_permiso

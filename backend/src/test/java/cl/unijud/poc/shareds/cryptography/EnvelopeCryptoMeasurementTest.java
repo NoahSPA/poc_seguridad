@@ -26,7 +26,11 @@ class EnvelopeCryptoMeasurementTest {
     private static final int SAMPLES = 100;
     private static final String RIT = "C-310-2026";
 
-    /** Ejecuta la medición solo cuando el proceso lo solicita explícitamente. */
+    /**
+     * Propósito: medir percentiles locales de cifrado y descifrado del sobre AES-GCM.
+     * Detalle: omite la prueba si no se pidió, calienta, toma muestras sintéticas y escribe el JSON de métricas.
+     * Observación: no mide Oracle, OpenBao, HTTP ni autorización; borra el texto claro al terminar.
+     */
     @Test
     void writesSyntheticCryptoPercentiles() throws Exception {
         assumeTrue(Boolean.getBoolean("poc.crypto.measurement"),
@@ -77,7 +81,11 @@ class EnvelopeCryptoMeasurementTest {
                 percentile(decryptNanos, 0.50), percentile(decryptNanos, 0.95), percentile(decryptNanos, 0.99)));
     }
 
-    /** Calcula un percentil superior sin interpolar tiempos de muestras discretas. */
+    /**
+     * Propósito: obtener un percentil de las muestras de tiempo sin interpolar.
+     * Detalle: clona y ordena los nanosegundos y devuelve el valor del índice superior.
+     * Observación: no modifica el arreglo original ni descarta valores atípicos.
+     */
     private static long percentile(long[] values, double quantile) {
         long[] sorted = values.clone();
         Arrays.sort(sorted);
@@ -85,7 +93,11 @@ class EnvelopeCryptoMeasurementTest {
         return sorted[index];
     }
 
-    /** Genera una KEK sintética solo para el proceso de medición local. */
+    /**
+     * Propósito: generar una KEK sintética solo para esta medición local.
+     * Detalle: llena 32 bytes aleatorios y los codifica en Base64.
+     * Observación: no lee la KEK del laboratorio ni la persiste.
+     */
     private static String key() {
         byte[] bytes = new byte[32];
         new SecureRandom().nextBytes(bytes);

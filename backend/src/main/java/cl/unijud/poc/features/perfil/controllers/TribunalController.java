@@ -18,8 +18,18 @@ class TribunalController {
     private static final String ACTIVE = "UNIJUD_TRIBUNAL_ACTIVO";
     private final JdbcClient jdbc;
 
+    /**
+     * Propósito: consultar y elegir el tribunal activo de la sesión.
+     * Detalle: guarda el cliente JDBC que leerá las asignaciones de la cuenta.
+     * Observación: no consulta tribunales durante la construcción.
+     */
     TribunalController(JdbcClient jdbc) { this.jdbc = jdbc; }
 
+    /**
+     * Propósito: mostrar el tribunal activo y los asignados a la cuenta.
+     * Detalle: lee el atributo de sesión; si no hay selección y la cuenta tiene un solo tribunal, lo deja activo.
+     * Observación: no comprueba un permiso extra. La lista sale de las asignaciones abiertas.
+     */
     @GetMapping
     ResponseEntity<View> current(Authentication auth, HttpSession session) {
         String selected = (String) session.getAttribute(ACTIVE);
@@ -28,6 +38,11 @@ class TribunalController {
         return ResponseEntity.ok(new View(selected, tribunals));
     }
 
+    /**
+     * Propósito: listar los códigos de tribunal abiertos de la cuenta autenticada.
+     * Detalle: une usuario, asignación y tribunal vigentes y ordena por código.
+     * Observación: una asignación con fin no entra. No filtra por el tribunal ya elegido.
+     */
     private List<String> assignedTribunals(Authentication auth) {
         return jdbc.sql("""
                 SELECT t.codigo FROM usuario u
@@ -39,6 +54,11 @@ class TribunalController {
                 """).param("usuario", auth.getName()).query(String.class).list();
     }
 
+    /**
+     * Propósito: dejar en sesión un tribunal que la cuenta tiene asignado.
+     * Detalle: cuenta la asignación abierta de ese código; si no hay fila responde 403. Si hay, guarda el código y devuelve la vista.
+     * Observación: no acepta un tribunal ajeno. El cuerpo no se valida más allá de esa cuenta.
+     */
     @PostMapping
     ResponseEntity<View> select(Authentication auth, HttpSession session, @RequestBody Selection body) {
         boolean allowed = jdbc.sql("""

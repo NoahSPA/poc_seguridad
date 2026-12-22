@@ -15,6 +15,11 @@ import tools.jackson.databind.json.JsonMapper;
 public final class OpenApiDocumentWriter {
     private static final ObjectMapper MAPPER = JsonMapper.builder().build();
 
+    /**
+     * Propósito: impedir instancias de un escritor estático de OpenAPI.
+     * Detalle: mantiene el constructor inaccesible para que solo se use write.
+     * Observación: la clase no mantiene estado de documento entre llamadas.
+     */
     private OpenApiDocumentWriter() {
     }
 

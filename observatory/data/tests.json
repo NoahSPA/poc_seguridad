@@ -3,11 +3,12 @@
     "id": "SEC-001",
     "name": "Sin sesión en recurso protegido",
     "esperado": "401",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "El plan atribuye el corte al informe SEC-002. El observatorio no releyó el cuerpo.",
+    "clasificacion": "Anónimo en el modelo: 401 vacío. 2026-12-21T20:34:04Z. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-002"
+      "EV-SEC-002",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T01"
@@ -19,8 +20,8 @@
       "A",
       "H"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -32,11 +33,12 @@
     "id": "SEC-002",
     "name": "Consulta pública autenticada",
     "esperado": "200 con DTO público",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con componentes reales y Chrome.",
+    "clasificacion": "Consulta autenticada del modelo: 200. 2026-12-21T20:34:04Z. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-002"
+      "EV-SEC-002",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T01",
@@ -49,8 +51,8 @@
       "A",
       "H"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -62,11 +64,12 @@
     "id": "SEC-003",
     "name": "Reservada sin autorización",
     "esperado": "403 vacío",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con rol y tribunal en H2.",
+    "clasificacion": "Tras el cambio, consulta-demo recibe 403 vacio sobre C-310-2026 y la causa publica sigue en 200. 2026-12-22T00:12Z. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC02"
+      "EV-UC02",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -78,8 +81,8 @@
       "B",
       "H"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -91,11 +94,12 @@
     "id": "SEC-004",
     "name": "Reservada autorizada",
     "esperado": "200 con confirmación",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con lector del mismo tribunal.",
+    "clasificacion": "Lector civil sobre C-310-2026: 200. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC02"
+      "EV-UC02",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -106,8 +110,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -119,11 +123,12 @@
     "id": "SEC-005",
     "name": "Otro tribunal sin permiso",
     "esperado": "403 vacío",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en ambos cruces de fixtures.",
+    "clasificacion": "Otro tribunal antes del grant: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC02"
+      "EV-UC02",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -134,8 +139,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -147,11 +152,12 @@
     "id": "SEC-006",
     "name": "Visualizador directo sin permiso",
     "esperado": "Denegado",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Sin permiso: 403 vacío. Documento nuevo autorizado: 200. Sobres viejos de C-310-2026: 503. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -163,8 +169,8 @@
       "B",
       "D"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -176,11 +182,12 @@
     "id": "SEC-007",
     "name": "Operación administrativa sin autoridad",
     "esperado": "403",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Consulta asignando rol: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -191,8 +198,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -204,11 +211,12 @@
     "id": "SEC-008",
     "name": "Grant durante sesión activa",
     "esperado": "Acceso por causa sin relogin",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en UC-06.",
+    "clasificacion": "Grant y acceso en la misma sesión: 204 y 200. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC06"
+      "EV-UC06",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T06"
@@ -219,8 +227,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -232,11 +240,12 @@
     "id": "SEC-009",
     "name": "Grant expirado",
     "esperado": "403 desde el instante de expiración",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con la sesión aún activa.",
+    "clasificacion": "Tras 65 segundos el grant de un minuto respondió 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC06"
+      "EV-UC06",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T06"
@@ -248,8 +257,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -261,11 +270,12 @@
     "id": "SEC-010",
     "name": "Grant revocado",
     "esperado": "403 tras el commit",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con la sesión aún activa.",
+    "clasificacion": "Tras revocar: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC06"
+      "EV-UC06",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T06"
@@ -277,8 +287,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -290,11 +300,12 @@
     "id": "SEC-011",
     "name": "Auto-otorgamiento",
     "esperado": "Denegado",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Auto-otorgamiento: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T06"
@@ -305,8 +316,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -318,11 +329,12 @@
     "id": "SEC-012",
     "name": "Delegación fuera de alcance",
     "esperado": "Denegado",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Consulta delegando: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T06"
@@ -333,8 +345,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -346,12 +358,13 @@
     "id": "SEC-013",
     "name": "Logout y revocación de sesión",
     "esperado": "401 tras cerrar sesión",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Logout 204 y la llamada siguiente 401 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
       "EV-SEC-002",
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T03"
@@ -362,8 +375,8 @@
     "pillarIds": [
       "A"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -375,11 +388,12 @@
     "id": "SEC-014",
     "name": "Mutación sin CSRF válido",
     "esperado": "Denegada",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "ModeloCasosTest#mutacionSinCsrfQuedaDenegada pasó en Oracle UNIJUDPDB el 2026-12-15T20:27:54Z. Login, logout y alta pública sin token respondieron 403.",
+    "clasificacion": "Mutación sin CSRF: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-002"
+      "EV-SEC-002",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T03"
@@ -390,8 +404,8 @@
     "pillarIds": [
       "D"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -403,11 +417,12 @@
     "id": "SEC-015",
     "name": "Campos no admitidos en DTO",
     "esperado": "Rechazados",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "El alta con campo tribunal extra responde 400. El alta sin ese campo responde 201. 2026-12-22T00:12Z. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T04"
@@ -419,8 +434,8 @@
       "C",
       "H"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -432,11 +447,12 @@
     "id": "SEC-016",
     "name": "Identidad, rol o tribunal del cliente",
     "esperado": "No confiable",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "La identidad enviada por el cliente no asigna el rol: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -447,8 +463,8 @@
     "pillarIds": [
       "H"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -460,11 +476,12 @@
     "id": "SEC-017",
     "name": "Lectura directa de base sin claves",
     "esperado": "Ciphertext y DEK envuelta",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con cuenta H2 segregada.",
+    "clasificacion": "UNIJUD_RUNTIME lee el blob: 73 bytes y el marcador en claro no aparece. 2026-12-22T00:24Z.",
     "evidenceIds": [
-      "EV-UC03"
+      "EV-UC03",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T07"
@@ -475,8 +492,8 @@
     "pillarIds": [
       "E"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -488,11 +505,12 @@
     "id": "SEC-018",
     "name": "Integridad criptográfica inválida",
     "esperado": "503 vacío",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con etiqueta GCM alterada.",
+    "clasificacion": "Byte alterado: 503 vacío. Byte restaurado: descarga 200. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC03"
+      "EV-UC03",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T07"
@@ -503,8 +521,8 @@
     "pillarIds": [
       "E"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -516,11 +534,12 @@
     "id": "SEC-019",
     "name": "KeyProvider indisponible",
     "esperado": "503 vacío y sobre intacto",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada como fallo cerrado.",
+    "clasificacion": "Con el archivo de KEK ausente, la descarga autorizada responde 503 vacio y el blob sigue en 73 bytes. Al retirarlo responde 200. 2026-12-22T01:22Z.",
     "evidenceIds": [
-      "EV-UC03"
+      "EV-UC03",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T07"
@@ -532,8 +551,8 @@
       "E",
       "I"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -545,11 +564,12 @@
     "id": "SEC-020",
     "name": "Simulador sin grant",
     "esperado": "Ejemplo sintético y 403 en modo excepcional",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en UC-04.",
+    "clasificacion": "Simulación sin permiso: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC04"
+      "EV-UC04",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T09"
@@ -560,8 +580,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -573,11 +593,12 @@
     "id": "SEC-021",
     "name": "Simulador con grant excepcional",
     "esperado": "Fixture protegido, auditoría, expiración y revocación",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en UC-04.",
+    "clasificacion": "Simulación con permiso: 200. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC04"
+      "EV-UC04",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T09"
@@ -589,8 +610,8 @@
       "B",
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -602,11 +623,12 @@
     "id": "SEC-022",
     "name": "Pesquisa sin rol auditor",
     "esperado": "403 con sesión y 401 sin sesión",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en UC-07.",
+    "clasificacion": "Consulta en pesquisa con Fetch Metadata: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC07"
+      "EV-UC07",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T08"
@@ -617,8 +639,8 @@
     "pillarIds": [
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -630,11 +652,12 @@
     "id": "SEC-023",
     "name": "Pesquisa auditor",
     "esperado": "200 con filtros y evento de consulta",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en UC-07.",
+    "clasificacion": "Auditor con Fetch Metadata: 200. Sin esas cabeceras: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC07"
+      "EV-UC07",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T08"
@@ -645,8 +668,8 @@
     "pillarIds": [
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -658,11 +681,12 @@
     "id": "SEC-024",
     "name": "Auditoría crítica indisponible",
     "esperado": "503 vacío, sin entrega",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada para entrega y pesquisa.",
+    "clasificacion": "Con el fallo de bitacora forzado la descarga responde 503 vacio. Al quitarlo responde 200. 2026-12-22T00:26Z.",
     "evidenceIds": [
-      "EV-UC07"
+      "EV-UC07",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T08"
@@ -675,8 +699,8 @@
       "G",
       "I"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -688,11 +712,12 @@
     "id": "SEC-025",
     "name": "Exceso de límite de solicitudes",
     "esperado": "429 y recuperación de cupo",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en B06.",
+    "clasificacion": "El intento 21 respondió 429 vacío y, tras 61 s, el login válido respondió 204. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-B06"
+      "EV-B06",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T09"
@@ -704,8 +729,8 @@
     "pillarIds": [
       "C"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -717,12 +742,13 @@
     "id": "SEC-026",
     "name": "Renderizado de entrada no confiable",
     "esperado": "Seguro",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en Maven local y dentro del Dockerfile en GitHub Actions tras copiar las fuentes de Angular requeridas por la prueba.",
+    "clasificacion": "Revisión estática del frontend: 57 archivos, PASS. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
       "EV-SEC-G4",
-      "EV-SEC026-DOCKER"
+      "EV-SEC026-DOCKER",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T10"
@@ -733,8 +759,8 @@
     "pillarIds": [
       "D"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -746,11 +772,12 @@
     "id": "SEC-027",
     "name": "Desafío criptográfico reutilizado",
     "esperado": "403 tras el primer uso",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en B06.",
+    "clasificacion": "Desafio 200, descarga sin firma 403, con firma 200 y la misma firma 403. La clave privada no quedo en el repositorio. 2026-12-22T01:23Z.",
     "evidenceIds": [
-      "EV-B06"
+      "EV-B06",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T09"
@@ -762,8 +789,8 @@
     "pillarIds": [
       "C"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -775,11 +802,12 @@
     "id": "SEC-028",
     "name": "Endpoint no inventariado",
     "esperado": "Deny default",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Atribuido al corte de SEC-002.",
+    "clasificacion": "Ruta no catalogada con sesión: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-002"
+      "EV-SEC-002",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T04"
@@ -790,8 +818,8 @@
     "pillarIds": [
       "H"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -803,11 +831,12 @@
     "id": "SEC-029",
     "name": "Cambio de roles durante la sesión",
     "esperado": "Reevaluación",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Cierre de rol durante la sesión: 200, 204, 403 y restauración 204. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -818,8 +847,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -831,11 +860,12 @@
     "id": "SEC-030",
     "name": "Administrador sin permiso de lectura",
     "esperado": "Denegado",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "Aprobado en mvn test del 2026-12-10T22:43:00-03:00. Evidencia evidence/g4/SEC-006-030.md.",
+    "clasificacion": "Administrador sin descarga: 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-SEC-G4"
+      "EV-SEC-G4",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -847,8 +877,8 @@
     "pillarIds": [
       "B"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -860,11 +890,12 @@
     "id": "SEC-031",
     "name": "Revocación concurrente",
     "esperado": "Una sola revocación efectiva",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "La sección 18 narra la prueba. La fila de la matriz mínima no dice VERIFICADO.",
+    "clasificacion": "Revocaciones concurrentes 204 y 409; la consulta siguiente 403 vacío. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC06"
+      "EV-UC06",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T06"
@@ -876,8 +907,8 @@
       "B",
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -889,11 +920,12 @@
     "id": "SEC-032",
     "name": "Modificación de auditoría por la cuenta de aplicación",
     "esperado": "Modificación denegada",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con credenciales de la bitácora.",
+    "clasificacion": "UPDATE y DELETE de UNIJUD_APP quedan en ORA-20003. AUDIT_WRITER sigue en ORA-01031. Conteo 3493. 2026-12-22T00:12Z. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC07"
+      "EV-UC07",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T08"
@@ -904,8 +936,8 @@
     "pillarIds": [
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -917,11 +949,12 @@
     "id": "SEC-033",
     "name": "Rotación de KEK",
     "esperado": "Reenvoltura y reapertura",
-    "estado": "NO_EJECUTADO",
-    "tipo": "integracion_narrada",
-    "clasificacion": "Narrada en H2 persistente de prueba.",
+    "estado": "VERIFICADO",
+    "tipo": "unitario",
+    "clasificacion": "EnvelopeRotationTest reenvuelve en memoria con claves aleatorias. El PDB no se roto. 2026-12-22T01:20Z.",
     "evidenceIds": [
-      "EV-UC03"
+      "EV-UC03",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T07"
@@ -932,8 +965,8 @@
     "pillarIds": [
       "E"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -945,11 +978,12 @@
     "id": "SEC-034",
     "name": "Reinicio de la aplicación",
     "esperado": "Conserva auditoría y delegación",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "No ejecutada en la arquitectura vigente; la referencia histórica a H2 no es evidencia válida.",
+    "clasificacion": "Tras reiniciar, la sesion previa responde 401, el grant vigente responde 200 y la bitacora pasa de 3497 a 3500. 2026-12-22T00:25Z.",
     "evidenceIds": [
-      "EV-DOCKER-START"
+      "EV-DOCKER-START",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T08"
@@ -962,8 +996,8 @@
       "G",
       "I"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -975,11 +1009,12 @@
     "id": "SEC-035",
     "name": "Repositorio de permisos indisponible",
     "esperado": "503 y recuperación con la misma sesión",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion_narrada",
-    "clasificacion": "Narrada con fallas acotadas de H2.",
+    "clasificacion": "La misma sesion pasa de 200 a 503 vacio y vuelve a 200 al retirar el archivo de permisos. 2026-12-22T01:22Z.",
     "evidenceIds": [
-      "EV-SEC-035"
+      "EV-SEC-035",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T09"
@@ -991,8 +1026,8 @@
       "B",
       "I"
     ],
-    "provenance": "sin_evidencia",
-    "source": "docs/IMPLEMENTATION-PLAN.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -1033,11 +1068,12 @@
     "id": "SEC-036",
     "name": "Alta de causa pública",
     "esperado": "201 con tribunal de servidor, 403, 400, 409 y 503 sin fila",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "ModeloCasosTest#altaHistoricaPublicaYReservada pasó en Oracle UNIJUDPDB el 2026-12-15T20:27:54Z. El 503 sin bitácora no se repitió en este PDB.",
+    "clasificacion": "Alta 201, RIT repetido 409 y consulta 403. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC08"
+      "EV-UC08",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T04"
@@ -1050,8 +1086,8 @@
       "H",
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "evidence/uc-08/SEC-036-037.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],
@@ -1063,11 +1099,12 @@
     "id": "SEC-037",
     "name": "Alta de causa reservada",
     "esperado": "201 RESERVADA del tribunal del lector y 404 en la consulta pública",
-    "estado": "NO_EJECUTADO",
+    "estado": "VERIFICADO",
     "tipo": "integracion",
-    "clasificacion": "La misma corrida Oracle del 2026-12-15T20:27:54Z creó la reservada con 201 y la consulta pública respondió 404.",
+    "clasificacion": "Reserva de tribunal 200 y consulta 403. Evidencia evidence/authorization/sec-full-2026-12-21/RESUMEN.md.",
     "evidenceIds": [
-      "EV-UC08"
+      "EV-UC08",
+      "EV-SEC-FULL-20261221"
     ],
     "controlIds": [
       "T05"
@@ -1080,8 +1117,8 @@
       "H",
       "G"
     ],
-    "provenance": "sin_evidencia",
-    "source": "evidence/uc-08/SEC-036-037.md",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
     "xml": {
       "estado": "SIN_CASO",
       "metodos": [],

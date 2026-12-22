@@ -9,6 +9,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class TotpTest {
     private static final byte[] RFC_SECRET = "12345678901234567890".getBytes(StandardCharsets.US_ASCII);
 
+    /**
+     * Propósito: comprobar que el TOTP coincide con los vectores SHA-1 del RFC 6238.
+     * Detalle: calcula códigos de ocho y seis dígitos en instantes conocidos y decodifica semillas Base32 de prueba.
+     * Observación: usa la semilla pública del RFC; no toca cuentas del laboratorio.
+     */
     @Test
     void matchesRfc6238Sha1Vectors() {
         assertThat(Totp.code(RFC_SECRET, 59L / 30, 8)).isEqualTo("94287082");
@@ -25,6 +30,11 @@ class TotpTest {
         assertThat(Totp.decodeBase32("7".repeat(32))).isEqualTo(ones);
     }
 
+    /**
+     * Propósito: impedir reutilizar un código TOTP ya aceptado en el mismo paso.
+     * Detalle: consume el código vigente, rechaza el reintento, el código vacío y el de otra cuenta, y acepta el paso siguiente.
+     * Observación: el rechazo no distingue código inválido de paso ya usado.
+     */
     @Test
     void rejectsAConsumedStepAndAcceptsTheFollowingOne() {
         byte[] secret = Totp.decodeBase32(SyntheticTotp.LOGIN);

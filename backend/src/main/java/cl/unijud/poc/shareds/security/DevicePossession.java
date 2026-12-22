@@ -23,15 +23,40 @@ public class DevicePossession {
     private final Clock clock;
     private final Environment environment;
 
+    /**
+     * Propósito: reunir el reloj y el entorno de las claves públicas de posesión.
+     * Detalle: guarda el reloj y el entorno para emitir y verificar desafíos.
+     * Observación: no carga las claves al construir; las lee al emitir o consumir.
+     */
     DevicePossession(Clock clock, Environment environment) {
         this.clock = clock;
         this.environment = environment;
     }
 
+    /**
+     * Propósito: preparar el estado de posesión al autenticar la sesión.
+     * Detalle: guarda un estado vacío en el atributo de la sesión.
+     * Observación: no emite desafío; una sesión nula falla de inmediato.
+     */
     static void initialize(HttpSession session) {
         session.setAttribute(ATTRIBUTE, new State());
     }
 
+    /**
+     * Propósito: saber si esta cuenta tiene una clave pública de posesión provisionada.
+     * Detalle: lee la propiedad de la cuenta y acepta solo el largo de una clave Ed25519 en Base64.
+     * Observación: sin esa clave la descarga no exige firma. No devuelve el material.
+     */
+    public boolean required(String username) {
+        String encoded = key(username);
+        return encoded != null && encoded.length() == 60;
+    }
+
+    /**
+     * Propósito: emitir un desafío de posesión ligado a la cuenta, la operación y el RIT.
+     * Detalle: si hay estado de sesión y clave pública, genera un nonce, arma el mensaje con vencimiento de 60 segundos y lo deja pendiente.
+     * Observación: sin sesión inicializada o sin clave configurada devuelve vacío. Un desafío nuevo reemplaza el pendiente.
+     */
     public Optional<Challenge> issue(HttpSession session, String username, Operation operation, String rit) {
         var state = state(session);
         if (state == null || key(username) == null) {
@@ -49,6 +74,11 @@ public class DevicePossession {
         }
     }
 
+    /**
+     * Propósito: aceptar una prueba de posesión solo si coincide con el desafío pendiente.
+     * Detalle: exige estado, prueba de longitud fija, desafío vigente y mismos usuario, operación y RIT; verifica la firma Ed25519 y, si es válida, borra el pendiente.
+     * Observación: cualquier desajuste, clave mal formada o firma inválida cierra en falso. El desafío se consume solo tras una firma correcta.
+     */
     public boolean consume(HttpSession session, String username, Operation operation, String rit, String proof) {
         var state = state(session);
         if (state == null || proof == null || proof.length() != 86) {
@@ -81,10 +111,20 @@ public class DevicePossession {
         }
     }
 
+    /**
+     * Propósito: leer la clave pública de posesión configurada para la cuenta.
+     * Detalle: arma el nombre de propiedad a partir del usuario en mayúsculas y consulta el entorno.
+     * Observación: no registra el valor de la clave; si falta, el llamador trata el resultado como ausencia.
+     */
     private String key(String username) {
         return environment.getProperty("POC_POSSESSION_" + username.toUpperCase(Locale.ROOT).replace('-', '_'));
     }
 
+    /**
+     * Propósito: recuperar el estado de posesión de la sesión sin crear una nueva.
+     * Detalle: si la sesión es nula o ya invalidada devuelve nulo; si no, lee el atributo de estado.
+     * Observación: no inicializa el estado; eso ocurre al autenticar.
+     */
     private static State state(HttpSession session) {
         try {
             return session == null ? null : (State) session.getAttribute(ATTRIBUTE);

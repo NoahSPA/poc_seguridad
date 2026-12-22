@@ -18,6 +18,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 class RequestCorrelation extends OncePerRequestFilter {
     static final String REQUEST_ID = RequestCorrelation.class.getName() + ".id";
 
+    /**
+     * Propósito: correlacionar cada solicitud con un identificador único de extremo a extremo.
+     * Detalle: genera un UUID, lo deja en el atributo de la petición y en la cabecera de respuesta, lo publica en el MDC y continúa la cadena.
+     * Observación: el identificador del MDC se retira al salir; no reutiliza un valor enviado por el cliente.
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {

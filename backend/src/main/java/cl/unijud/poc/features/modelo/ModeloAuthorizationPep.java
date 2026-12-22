@@ -21,11 +21,21 @@ final class ModeloAuthorizationPep implements AuthorizationPep {
     private final Clock reloj;
     private final AuthenticationTrustResolver trust = new AuthenticationTrustResolverImpl();
 
+    /**
+     * Propósito: decidir el permiso base del modelo con la identidad vigente.
+     * Detalle: guarda el repositorio y el reloj que usará cada decisión.
+     * Observación: no cachea permisos. Cada llamada vuelve a leer la identidad.
+     */
     ModeloAuthorizationPep(ModeloRepositorio repositorio, Clock reloj) {
         this.repositorio = repositorio;
         this.reloj = reloj;
     }
 
+    /**
+     * Propósito: autorizar o negar una acción según el permiso abierto de la cuenta.
+     * Detalle: si el sujeto no está autenticado o faltan acción o recurso, niega. Si la identidad existe y contiene el código de la acción, permite. Un fallo de lectura niega.
+     * Observación: no evalúa tribunal, DENY ni clasificación. Esos recortes quedan en el servicio.
+     */
     @Override
     public PepDecision decide(Authentication subject, String action, String resource, Map<String, String> context) {
         UUID decisionId = UUID.randomUUID();

@@ -17,6 +17,11 @@ import tools.jackson.databind.json.JsonMapper;
 public final class ApprovedEndpointLoader {
     private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
+    /**
+     * Propósito: impedir instancias de un cargador estático del inventario.
+     * Detalle: mantiene el constructor inaccesible para que solo se use load.
+     * Observación: la clase no cachea el archivo leído.
+     */
     private ApprovedEndpointLoader() {
     }
 

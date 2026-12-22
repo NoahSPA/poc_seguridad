@@ -1,22 +1,32 @@
-[{
-  "id": "EV-API-ENDPOINT-MATRIX-20261218",
-  "type": "matriz_pruebas_api",
-  "tool": "Docker BuildKit, Maven Surefire y Oracle aislado",
-  "command": "docker build --network host --build-arg RUN_ORACLE_TESTS=1 --build-arg POC_TEST_ORACLE_HOST=host.docker.internal -f docker/image/Dockerfile -t unijud-poc:oracle-test-current .",
-  "path": "evidence/api/API-ENDPOINT-MATRIX-2026-12-18.md",
-  "result": "BUILD SUCCESS. Matriz individual creada para 21 rutas previamente sin asociación; las pruebas positivas y negativas corresponden a métodos Oracle de ModeloCasosTest.",
-  "executedAt": "2026-12-18T18:00:00Z",
-  "revision": "árbol de trabajo con cambios locales; no se creó commit",
-  "environment": "Docker Desktop desktop-linux, Oracle UNIJUDPDB aislado",
-  "toolVersion": "Java 25.0.5.1, Maven 3.10.3, Spring Boot 4.0.10",
-  "owner": "equipo de la PoC",
-  "controlIds": ["T04", "T05", "T06", "T07", "T08", "T09", "T10"],
-  "sha256": null,
-  "validation": "endpoint_to_test_matrix_oracle_current_cut",
-  "vigencia": "CORTE_ACTUAL",
-  "provenance": "extraido",
-  "source": "evidence/api/API-ENDPOINT-MATRIX-2026-12-18.md"
-}, {
+[
+  {
+    "id": "EV-API-ENDPOINT-MATRIX-20261218",
+    "type": "matriz_pruebas_api",
+    "tool": "Docker BuildKit, Maven Surefire y Oracle aislado",
+    "command": "docker build --network host --build-arg RUN_ORACLE_TESTS=1 --build-arg POC_TEST_ORACLE_HOST=host.docker.internal -f docker/image/Dockerfile -t unijud-poc:oracle-test-current .",
+    "path": "evidence/api/API-ENDPOINT-MATRIX-2026-12-18.md",
+    "result": "BUILD SUCCESS. Matriz individual creada para 21 rutas previamente sin asociación; las pruebas positivas y negativas corresponden a métodos Oracle de ModeloCasosTest.",
+    "executedAt": "2026-12-18T18:00:00Z",
+    "revision": "árbol de trabajo con cambios locales; no se creó commit",
+    "environment": "Docker Desktop desktop-linux, Oracle UNIJUDPDB aislado",
+    "toolVersion": "Java 25.0.5.1, Maven 3.10.3, Spring Boot 4.0.10",
+    "owner": "equipo de la PoC",
+    "controlIds": [
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "sha256": null,
+    "validation": "endpoint_to_test_matrix_oracle_current_cut",
+    "vigencia": "CORTE_ACTUAL",
+    "provenance": "extraido",
+    "source": "evidence/api/API-ENDPOINT-MATRIX-2026-12-18.md"
+  },
+  {
     "id": "EV-API-MODEL-E2E-20261218",
     "type": "prueba",
     "tool": "Docker BuildKit, Maven Surefire y Oracle aislado",
@@ -28,7 +38,14 @@
     "environment": "Docker Desktop desktop-linux, Oracle UNIJUDPDB aislado",
     "toolVersion": "Java 25.0.5.1, Maven 3.10.3, Spring Boot 4.0.10",
     "owner": "equipo de la PoC",
-    "controlIds": ["T04", "T05", "T06", "T07", "T08", "T09"],
+    "controlIds": [
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09"
+    ],
     "sha256": null,
     "validation": "oracle_model_e2e_current_cut",
     "vigencia": "CORTE_ACTUAL",
@@ -1063,7 +1080,10 @@
     "environment": "Docker Desktop, Oracle 19c aislado, esquema UNIJUD_APP",
     "toolVersion": "Java 25.0.5.1, Spring Boot 4.0.10, Maven Surefire 3.5.6",
     "owner": "equipo de la PoC",
-    "controlIds": ["T08", "T10"],
+    "controlIds": [
+      "T08",
+      "T10"
+    ],
     "sha256": null,
     "validation": "suite_oracle_e2e_auditoria_y_flyway_v10_runtime",
     "vigencia": "CORTE_ACTUAL_PARCIAL",
@@ -1082,7 +1102,10 @@
     "environment": "Frontend Docker local en https://localhost:4200",
     "toolVersion": "PowerShell 7 y curl",
     "owner": "equipo de la PoC",
-    "controlIds": ["T04", "T10"],
+    "controlIds": [
+      "T04",
+      "T10"
+    ],
     "sha256": null,
     "validation": "static_routes_http_200_content_type",
     "vigencia": "CORTE_ACTUAL",
@@ -1101,11 +1124,40 @@
     "environment": "Docker Desktop, Oracle aislado, esquema UNIJUD_APP",
     "toolVersion": "Java 25.0.5.1, Spring Boot 4.0.10, Maven Surefire 3.5.6",
     "owner": "equipo de la PoC",
-    "controlIds": ["T08", "T10"],
+    "controlIds": [
+      "T08",
+      "T10"
+    ],
     "sha256": null,
     "validation": "session_audit_login_failure_login_success_logout_oracle",
     "vigencia": "CORTE_ACTUAL",
     "provenance": "extraido",
     "source": "evidence/audit/AUDIT-SESSION-E2E-2026-12-18.md"
+  },
+  {
+    "id": "EV-SEC-FULL-20261221",
+    "type": "matriz_sec",
+    "tool": "curl, Docker y sqlplus",
+    "command": "pwsh evidence/authorization/sec-full-2026-12-21/run.ps1 y las sondas posteriores del mismo directorio",
+    "path": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md",
+    "result": "2026-12-22T01:23Z. SEC-019 responde 503 y conserva el blob de 73 bytes, SEC-027 niega la firma reutilizada, SEC-033 reenvuelve en memoria y SEC-035 recupera la misma sesion.",
+    "executedAt": "2026-12-22T01:23:00Z",
+    "revision": "a4ea243 con cambios locales; no se creó commit",
+    "environment": "Docker Desktop, unijud-app, Oracle UNIJUDPDB, observatorio y OpenBao sellado",
+    "toolVersion": "Java 25, Spring Boot 4.0.10, PowerShell 7",
+    "owner": "equipo de la PoC",
+    "controlIds": [
+      "T01",
+      "T04",
+      "T05",
+      "T07",
+      "T08",
+      "T09"
+    ],
+    "sha256": null,
+    "validation": "sec_live_docker_20261221",
+    "vigencia": "CORTE_ACTUAL",
+    "provenance": "extraido",
+    "source": "evidence/authorization/sec-full-2026-12-21/RESUMEN.md"
   }
 ]

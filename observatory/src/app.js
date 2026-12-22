@@ -1257,27 +1257,93 @@
       S13: ["Abrir Pilares o Suministro.", "IdP, KMS, G5 ampliado, CI/CD, SBOM verificable y mediciones faltantes son evolución.", "#/suministro"],
       S14: ["Volver al Inicio y cerrar con el veredicto.", "La decisión de aceptación corresponde al equipo humano.", "#/dictamen"]
     };
+    const technical = {
+      S01: { mecanicas: ["Vertical slice", "Evidencia por control", "Datos sintéticos"], conceptos: ["Zero Trust", "Mínimo privilegio", "Trazabilidad"], estrategias: ["Defensa en profundidad", "Cortes pequeños", "Riesgo explícito"], tecnicas: ["UC-01 a UC-07", "Matriz control-prueba", "Gates de calidad"] },
+      S02: { mecanicas: ["Consulta pública", "Reserva/sensibilidad", "Pesquisa"], conceptos: ["Caso de uso", "Actor y recurso", "Resultado auditable"], estrategias: ["Flujo positivo + denegación", "Revalidación", "Fixtures sintéticos"], tecnicas: ["401/403", "TTL de grants", "Filtros de auditoría"] },
+      S03: { mecanicas: ["Frontend Angular", "API Spring Boot", "Persistencia aislada"], conceptos: ["Frontera de confianza", "PEP/PDP", "Monolito modular"], estrategias: ["Servidor como autoridad", "Separación de canales", "Dependencias justificadas"], tecnicas: ["Cookie HttpOnly", "DTO mínimo", "H2/Oracle aislado"] },
+      S04: { mecanicas: ["Evaluación por request", "Deny by default", "Contexto de causa"], conceptos: ["RBAC + ABAC", "Permiso efectivo", "Confianza cero"], estrategias: ["No confiar en el cliente", "Menor privilegio", "Política centralizable"], tecnicas: ["Sujeto-acción-recurso", "Atributos server-side", "Protección BOLA/IDOR"] },
+      S05: { mecanicas: ["Concesión", "Expiración", "Revocación"], conceptos: ["Grant temporal", "Delegación", "Separación de funciones"], estrategias: ["Reevaluar siempre", "No cachear autorización", "Sin auto-otorgamiento"], tecnicas: ["TTL", "Motivo/ticket", "Scope por causa y recurso"] },
+      S06: { mecanicas: ["Envoltorio de DEK", "Descifrado autorizado", "Fallo cerrado"], conceptos: ["Confidencialidad", "Integridad autenticada", "Custodia de claves"], estrategias: ["Ciphertext en BD", "Claves fuera del código", "Separar dato y clave"], tecnicas: ["AES-GCM", "AAD", "KEK/DEK", "Rotación"] },
+      S07: { mecanicas: ["Evento antes de entrega", "Append-only", "Pesquisa restringida"], conceptos: ["No repudio operativo", "Cadena de custodia", "Correlación"], estrategias: ["Auditar éxito y denegación", "Separar logs", "Registrar contexto"], tecnicas: ["Request ID", "UTC/IP/UA", "Catálogo de eventos"] },
+      S08: { mecanicas: ["Precondición", "Flujo principal", "Flujo alterno"], conceptos: ["Aceptación verificable", "Abuso controlado", "Recurso protegido"], estrategias: ["Probar positivo y negativo", "Demostrar ataque", "Recorrer por riesgo"], tecnicas: ["SEC-001–SEC-035", "IDOR", "Replay", "Deep link"] },
+      S09: { mecanicas: ["Importar reportes", "Conservar procedencia", "Enlazar evidencia"], conceptos: ["Reproducibilidad", "Estado verificable", "Confianza de fuente"], estrategias: ["No fabricar cifras", "Separar histórico/vigente", "Trazabilidad bidireccional"], tecnicas: ["Surefire", "SBOM", "Manifiesto de ejecución", "Hash/commit"] },
+      S10: { mecanicas: ["Medir p95", "Comparar concurrencia", "Observar coste"], conceptos: ["Rendimiento proporcional", "Presupuesto de latencia", "Resiliencia"], estrategias: ["Controles siempre activos", "Medir antes de optimizar", "No degradar authz"], tecnicas: ["1/10 sesiones", "25/50 como ampliación", "AES-GCM 1 MiB"] },
+      S11: { mecanicas: ["Nivel acumulativo", "Mínimo crítico", "Objetivo por dimensión"], conceptos: ["Madurez", "Brecha", "Mejora continua"], estrategias: ["No promediar riesgos críticos", "Subir con evidencia", "Aceptar límites"], tecnicas: ["Niveles 0–5", "Gates G1–G8", "Indicadores calculados"] },
+      S12: { mecanicas: ["Registrar hallazgo", "Asignar impacto", "Definir remediación"], conceptos: ["Riesgo residual", "Limitación", "Bloqueo"], estrategias: ["Transparencia", "Priorizar brechas críticas", "No convertir pendiente en verde"], tecnicas: ["SEC-2001/2002/2004", "Gates no evaluados", "Registro de inconsistencias"] },
+      S13: { mecanicas: ["Revalidar", "Integrar", "Ensayar recuperación"], conceptos: ["Operabilidad", "Evolución segura", "Aceptación humana"], estrategias: ["Cerrar antes de ampliar", "Reducir superficie", "Transferir conocimiento"], tecnicas: ["IdP", "KMS/Transit", "CI/SCA/DAST", "Restore"] },
+      S14: { mecanicas: ["Demostrar", "Medir", "Aceptar o condicionar"], conceptos: ["Dictamen", "Confianza", "Responsabilidad humana"], estrategias: ["Cierre honesto", "Fortalezas y brechas", "Siguiente corte ejecutable"], tecnicas: ["Veredicto de gates", "Evidencia enlazada", "Plan de remediación"] }
+    };
+    const glossary = {
+      S01: [["PoC", "Prueba de concepto"], ["UC", "Caso de uso"], ["Zero Trust", "Ningún componente se confía por defecto"], ["Gate", "Criterio de salida evaluable"]],
+      S02: [["UC", "Use Case / caso de uso"], ["TTL", "Tiempo de vida"], ["403", "Autenticado, pero sin autorización"], ["401", "Sin autenticación válida"]],
+      S03: [["PEP", "Policy Enforcement Point: aplica la decisión"], ["PDP", "Policy Decision Point: decide la política"], ["DTO", "Objeto de transferencia mínimo"], ["API", "Interfaz de programación"]],
+      S04: [["RBAC", "Control de acceso basado en roles"], ["ABAC", "Control basado en atributos"], ["BOLA/IDOR", "Acceso a objeto por identificador no autorizado"], ["Deny default", "Denegar si no existe una autorización explícita"]],
+      S05: [["Grant", "Concesión temporal de permiso"], ["TTL", "Time To Live / vigencia"], ["Scope", "Alcance de causa, acción o recurso"], ["Revocación", "Invalidación efectiva antes del vencimiento"]],
+      S06: [["AES-GCM", "Cifrado autenticado con AES"], ["AAD", "Datos autenticados asociados al ciphertext"], ["DEK", "Data Encryption Key / clave de datos"], ["KEK", "Key Encryption Key / clave envolvente"]],
+      S07: [["UTC", "Tiempo universal coordinado"], ["UA", "User-Agent del cliente"], ["Append-only", "Registro al que no se agregan modificaciones destructivas"], ["Request ID", "Identificador de correlación de la solicitud"]],
+      S08: [["SEC", "Identificador del caso de seguridad"], ["Replay", "Reutilización de un desafío o mensaje"], ["Deep link", "Entrada directa a una ruta interna"], ["IDOR", "Acceso directo inseguro a un objeto"]],
+      S09: [["SBOM", "Software Bill of Materials / inventario de componentes"], ["SCA", "Análisis de composición de software"], ["SAST", "Análisis estático de código"], ["DAST", "Pruebas dinámicas de seguridad"]],
+      S10: [["p95", "Percentil 95 de latencia"], ["G7", "Gate de rendimiento"], ["AES-GCM", "Cifrado autenticado medido"], ["CPU/RAM", "Consumo de procesador y memoria"]],
+      S11: [["ASVS", "Estándar de verificación de seguridad de aplicaciones"], ["G1–G8", "Quality gates del Observatorio"], ["Madurez", "Nivel acumulativo de capacidad demostrada"], ["Mínimo crítico", "Menor nivel entre dimensiones críticas"]],
+      S12: [["ASVS", "Application Security Verification Standard"], ["Residual", "Riesgo que permanece después de controles"], ["Bloqueado", "No verificable por una dependencia pendiente"], ["SEC-2001", "Identificador de hallazgo de seguridad"]],
+      S13: [["IdP", "Identity Provider / proveedor de identidad"], ["KMS", "Key Management System"], ["CI/CD", "Integración y entrega continuas"], ["Restore", "Restauración controlada de una copia"]],
+      S14: [["NO APTO", "No se cumplen todos los gates de cierre"], ["Evidencia", "Registro reproducible que respalda una afirmación"], ["Dictamen", "Conclusión condicionada al estado evaluado"], ["Aceptación humana", "Decisión final del equipo responsable"]]
+    };
+    const technicalSections = {
+      S01: ["conceptos", "estrategias"], S02: [], S03: ["conceptos", "estrategias", "tecnicas"], S04: ["conceptos", "estrategias", "tecnicas"],
+      S05: ["estrategias", "tecnicas"], S06: ["mecanicas", "estrategias", "tecnicas"], S07: ["mecanicas", "estrategias", "tecnicas"],
+      S08: ["estrategias", "tecnicas"], S09: ["mecanicas", "estrategias", "tecnicas"], S10: ["estrategias", "tecnicas"],
+      S11: ["conceptos", "estrategias", "tecnicas"], S12: ["estrategias", "tecnicas"], S13: ["estrategias", "tecnicas"], S14: ["conceptos", "estrategias"]
+    };
     let index = 0;
-    const box = h("section", { class: cardClass });
+    const box = h("section", { class: "presentation-stage" });
+    const titles = slides.map(function (item) { return item.title; });
+    function panelLabel(name) {
+      return ({ purpose: "Propósito", verdict: "Veredicto", scope: "Alcance", architecture: "Arquitectura", boundaries: "Frontera", grants: "Autorización", crypto: "Cifrado", audit: "Auditoría", usecases: "Casos", evidence: "Evidencia", performance: "Rendimiento", maturity: "Madurez", risks: "Riesgos", next: "Evolución" })[name] || name;
+    }
+    function statusFor(slide) {
+      if (slide.panels.indexOf("risks") >= 0) return ["Atención", "amber"];
+      if (slide.panels.indexOf("verdict") >= 0) return [String(snapshot.verdict.value || "Snapshot"), "teal"];
+      return ["En foco", "blue"];
+    }
     function draw() {
       const slide = slides[index];
+      const status = statusFor(slide);
       box.replaceChildren(
-        h("p", { class: "m-0 text-xs uppercase tracking-wide text-muted" }, "Diapositiva " + (index + 1) + " de " + slides.length + " · " + slide.minutes),
-        h("h2", {}, slide.title),
-        h("p", {}, slide.notes),
-        guide[slide.id] ? h("div", { class: "mt-4 grid gap-3 md:grid-cols-3" },
-          h("section", { class: "rounded-lg border border-line bg-paper p-3" }, h("h3", { class: "m-0 text-sm font-semibold" }, "Qué mostrar"), h("p", { class: "mb-0 mt-2 text-sm" }, guide[slide.id][0])),
-          h("section", { class: "rounded-lg border border-line bg-paper p-3" }, h("h3", { class: "m-0 text-sm font-semibold" }, "Qué observar"), h("p", { class: "mb-0 mt-2 text-sm" }, guide[slide.id][1])),
-          h("section", { class: "rounded-lg border border-line bg-paper p-3" }, h("h3", { class: "m-0 text-sm font-semibold" }, "Ruta en observatorio"), link(guide[slide.id][2], guide[slide.id][2]))
-        ) : "",
-        slide.panels.indexOf("verdict") >= 0 ? h("p", {}, pill(snapshot.verdict.value)) : "",
-        slide.panels.indexOf("risks") >= 0 ? list(catalog.risks.map(function (item) { return item.name + ": " + item.detail; })) : "",
-        slide.panels.indexOf("usecases") >= 0 ? h("p", {}, catalog.useCases.map(function (item) { return item.id + " " + item.estado; }).join(" · ")) : "",
-        h("div", { class: "mt-4 flex flex-wrap gap-2" },
-          h("button", { type: "button", class: buttonClass, onclick: function () { index = Math.max(0, index - 1); draw(); } }, "Anterior"),
-          h("button", { type: "button", class: buttonClass, onclick: function () { index = Math.min(slides.length - 1, index + 1); draw(); } }, "Siguiente"),
-          h("button", { type: "button", class: buttonClass, id: "modo", onclick: function () { document.body.classList.toggle("executive"); } }, "Ejecutivo / técnico"),
-          h("button", { type: "button", class: buttonClass, id: "cerrar", onclick: close }, "Cerrar")
+        h("div", { class: "presentation-topline" },
+          h("span", { class: "presentation-kicker" }, "UNIJUD · OBSERVATORIO"),
+          h("span", { class: "presentation-counter" }, String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0") + " · " + slide.minutes),
+          h("span", { class: "presentation-status " + status[1] }, status[0])
+        ),
+        h("div", { class: "presentation-progress" }, h("span", { style: "width:" + (((index + 1) / slides.length) * 100) + "%" })),
+        h("div", { class: "presentation-layout" },
+          h("aside", { class: "presentation-rail", "aria-label": "Navegación de láminas" }, slides.map(function (item, itemIndex) {
+            return h("button", { type: "button", class: "presentation-thumb" + (itemIndex === index ? " active" : ""), onclick: function () { index = itemIndex; draw(); } },
+              h("span", { class: "thumb-number" }, String(itemIndex + 1).padStart(2, "0")), h("span", {}, item.title));
+          })),
+          h("main", { class: "presentation-content" },
+            h("div", { class: "presentation-eyebrow" }, (slide.panels || []).map(panelLabel).join("  ·  ")),
+            h("h2", { class: "presentation-title" }, slide.title),
+            h("p", { class: "presentation-notes" }, slide.notes),
+            slide.points ? h("div", { class: "presentation-points" }, slide.points.map(function (point, pointIndex) { return h("div", {}, h("span", {}, String(pointIndex + 1).padStart(2, "0")), h("p", {}, point)); })) : "",
+            slide.id === "S02" ? h("section", { class: "usecase-list" }, h("h3", {}, "Casos de uso del catálogo"), h("div", { class: "usecase-columns" }, catalog.useCases.map(function (item) { return h("div", {}, h("b", {}, item.id), h("span", {}, item.nombre || item.title || item.objetivo || item.name || "Caso registrado")); }))) : "",
+            technical[slide.id] && technicalSections[slide.id] && technicalSections[slide.id].length ? h("div", { class: "presentation-tech-grid" }, technicalSections[slide.id].map(function (key) { return h("section", {}, h("h3", {}, key), h("div", { class: "tech-tags" }, technical[slide.id][key].map(function (item) { return h("span", {}, item); }))); })) : "",
+            glossary[slide.id] ? h("section", { class: "presentation-glossary" }, h("h3", {}, "Glosario de esta lámina"), h("div", { class: "glossary-grid" }, glossary[slide.id].map(function (entry) { return h("div", {}, h("b", {}, entry[0]), h("span", {}, entry[1])); }))) : "",
+            h("div", { class: "presentation-visual" },
+              slide.panels.indexOf("verdict") >= 0 ? h("div", { class: "presentation-verdict" }, h("span", { class: "verdict-orb" }), h("div", {}, h("span", { class: "text-muted text-xs uppercase tracking-widest" }, "Estado del snapshot"), h("strong", {}, String(snapshot.verdict.value || "NO EVALUADO")))) : "",
+              slide.panels.indexOf("usecases") >= 0 ? h("div", { class: "presentation-chip-grid" }, catalog.useCases.slice(0, 7).map(function (item) { return h("span", { class: "presentation-chip" }, item.id + " · " + item.estado); })) : "",
+              slide.panels.indexOf("risks") >= 0 ? h("div", { class: "presentation-risk-grid" }, catalog.risks.slice(0, 4).map(function (item) { return h("article", {}, h("strong", {}, item.name), h("span", {}, item.detail)); })) : "",
+              !["verdict", "usecases", "risks"].some(function (name) { return slide.panels.indexOf(name) >= 0; }) ? h("div", { class: "presentation-orbit" }, h("span", {}, "◆"), h("span", {}, "◆"), h("span", {}, "◆"), h("b", {}, "Control · evidencia · decisión")) : ""
+            ),
+            h("div", { class: "presentation-metrics" },
+              h("article", {}, h("span", {}, "01 · Medida"), h("strong", {}, slide.panels.indexOf("architecture") >= 0 ? "Fronteras claras" : slide.panels.indexOf("crypto") >= 0 ? "Envelope AES-GCM" : slide.panels.indexOf("audit") >= 0 ? "Trazabilidad" : slide.panels.indexOf("risks") >= 0 ? "Riesgo visible" : "Mínimo privilegio"), h("small", {}, "Control diseñado para este recorrido")),
+              h("article", {}, h("span", {}, "02 · Prueba"), h("strong", {}, slide.panels.indexOf("usecases") >= 0 ? "UC-01 → UC-07" : slide.panels.indexOf("performance") >= 0 ? "G7 · latencia" : slide.panels.indexOf("maturity") >= 0 ? "Nivel crítico" : "Evidencia trazable"), h("small", {}, "Cada afirmación debe apuntar a una fuente")),
+              h("article", {}, h("span", {}, "03 · Decisión"), h("strong", {}, slide.panels.indexOf("verdict") >= 0 ? "Equipo humano" : slide.panels.indexOf("next") >= 0 ? "Siguiente corte" : "No ocultar brechas"), h("small", {}, "Estado actual del Observatorio"))
+            ),
+            guide[slide.id] ? h("details", { class: "presentation-speaker" }, h("summary", {}, "Abrir guía del presentador"), h("div", { class: "speaker-grid" }, h("section", {}, h("b", {}, "Qué mostrar"), h("p", {}, guide[slide.id][0])), h("section", {}, h("b", {}, "Qué observar"), h("p", {}, guide[slide.id][1])), h("section", {}, h("b", {}, "Ruta"), link(guide[slide.id][2], guide[slide.id][2])))) : "",
+            h("div", { class: "presentation-actions" }, h("button", { type: "button", class: buttonClass, disabled: index === 0, onclick: function () { index = Math.max(0, index - 1); draw(); } }, "← Anterior"), h("button", { type: "button", class: "presentation-next", onclick: function () { index = Math.min(slides.length - 1, index + 1); draw(); } }, index === slides.length - 1 ? "Volver al inicio" : "Siguiente →"), h("button", { type: "button", class: buttonClass, onclick: function () { document.body.classList.toggle("executive"); } }, "Ejecutivo / técnico"), h("button", { type: "button", class: buttonClass, onclick: close }, "Salir")),
+            h("p", { class: "presentation-hint" }, "← → navegar · Enter avanzar · Esc salir · " + titles[index])
+          )
         )
       );
       paintIcons(box);
@@ -1285,6 +1351,7 @@
     function onKey(event) {
       if (event.key === "ArrowRight") index = Math.min(slides.length - 1, index + 1);
       if (event.key === "ArrowLeft") index = Math.max(0, index - 1);
+      if (event.key === "Enter") index = Math.min(slides.length - 1, index + 1);
       if (event.key === "Escape") return close();
       draw();
     }

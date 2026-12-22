@@ -24,6 +24,11 @@ export class Activity {
   readonly tribunals = signal<TribunalState>({ activo: null, tribunales: [] });
   label = 'Consulta';
 
+  /**
+   * Propósito: comprobar al arrancar si ya hay una sesión válida.
+   * Detalle: pide el estado de sesión, carga perfil y tribunales o marca la sesión cerrada.
+   * Observación: un error distinto de 401 deja un aviso genérico y no abre Inicio.
+   */
   constructor() {
     this.http.get<void>(SESSION).subscribe({
       next: () => {
@@ -40,6 +45,11 @@ export class Activity {
     });
   }
 
+  /**
+   * Propósito: cambiar el tribunal activo de la sesión.
+   * Detalle: ignora un valor vacío o una petición en curso, envía el cambio con CSRF y recarga el perfil.
+   * Observación: un fallo deja el aviso y no altera el tribunal mostrado si el servidor no responde.
+   */
   changeTribunal(tribunal: string): void {
     if (!tribunal || this.authPending() || this.pending()) return;
     this.authPending.set(true);
@@ -49,14 +59,29 @@ export class Activity {
     });
   }
 
+  /**
+   * Propósito: cargar los tribunales que la sesión puede usar.
+   * Detalle: pide el estado al servidor y lo guarda en la señal.
+   * Observación: un error de esta lectura no cierra la sesión.
+   */
   private loadTribunals(): void {
     this.http.get<TribunalState>('/api/v1/tribunal').subscribe({ next: state => this.tribunals.set(state) });
   }
 
+  /**
+   * Propósito: decidir si la pantalla puede lanzar una prueba.
+   * Detalle: exige sesión iniciada y que no haya otra petición de autenticación o de prueba.
+   * Observación: no comprueba permisos; eso lo hace el servidor.
+   */
   canRun(): boolean {
     return !this.pending() && !this.authPending() && this.session() === 'signedIn';
   }
 
+  /**
+   * Propósito: enviar un POST protegido con el token CSRF vigente.
+   * Detalle: pide el token, lo pone en la cabecera indicada y despacha el cuerpo y los parámetros.
+   * Observación: no reintenta si el token caducó.
+   */
   csrfPost<T>(path: string, body: HttpParams | object | null, params?: HttpParams) {
     return this.http.get<CsrfToken>('/api/v1/csrf').pipe(
       switchMap(({ headerName, token }) => this.http.post<T>(path, body, {
@@ -66,6 +91,11 @@ export class Activity {
     );
   }
 
+  /**
+   * Propósito: enviar un formulario multipart con el token CSRF vigente.
+   * Detalle: pide el token y publica el FormData en la cabecera CSRF.
+   * Observación: no fija Content-Type; el navegador arma el límite multipart.
+   */
   csrfUpload<T>(path: string, form: FormData) {
     return this.http.get<CsrfToken>('/api/v1/csrf').pipe(
       switchMap(({ headerName, token }) => this.http.post<T>(path, form, { headers: { [headerName]: token } })),
@@ -91,6 +121,11 @@ export class Activity {
     });
   }
 
+  /**
+   * Propósito: mostrar el resultado de una prueba y dejarlo en la evidencia local.
+   * Detalle: escribe el mensaje de pantalla y registra el intento con su estado.
+   * Observación: no persiste la evidencia fuera de la sesión del navegador.
+   */
   done(status: number, text: string): void {
     this.message.set(`Respuesta ${status}. ${text}`);
     this.note(status, text);
@@ -116,6 +151,11 @@ export class Activity {
     });
   }
 
+  /**
+   * Propósito: cerrar la sesión en el servidor y limpiar la pantalla.
+   * Detalle: ignora un cierre si hay petición en curso, envía el logout con CSRF y limpia el estado local.
+   * Observación: un fallo deja el aviso y no borra la sesión local.
+   */
   signOut(): void {
     if (this.authPending() || this.pending()) return;
     this.authMessage.set('');
@@ -126,6 +166,11 @@ export class Activity {
     });
   }
 
+  /**
+   * Propósito: registrar un intento reciente para la evidencia de la pantalla.
+   * Detalle: clasifica el estado, arma la fila y conserva como máximo veinte entradas.
+   * Observación: no envía la evidencia al servidor.
+   */
   private note(status: number, text: string): void {
     const at = new Intl.DateTimeFormat('es-CL', {
       hour: '2-digit', minute: '2-digit', second: '2-digit',

@@ -48,6 +48,11 @@ class DemoIdentityTest {
         assertThatCode(() -> identity.users().loadUserByUsername("seguridad-demo")).doesNotThrowAnyException();
     }
 
+    /**
+     * Propósito: armar un entorno sintético con las once cuentas de arranque.
+     * Detalle: carga clave y semilla TOTP de cada cuenta demo en propiedades de laboratorio.
+     * Observación: no persiste las credenciales ni las imprime.
+     */
     private static MockEnvironment completo() {
         var environment = new MockEnvironment();
         environment.setProperty("POC_LOGIN_PASSWORD", "clave-sintetica-login-01");
@@ -75,13 +80,28 @@ class DemoIdentityTest {
         return environment;
     }
 
+    /**
+     * Propósito: ofrecer un codificador de prueba que no aplica un hash real.
+     * Detalle: devuelve un encoder anónimo cuyas operaciones de alta y coincidencia comparan el texto.
+     * Observación: solo sirve en esta prueba; no protege claves fuera del laboratorio.
+     */
     private static PasswordEncoder encoder() {
         return new PasswordEncoder() {
+            /**
+             * Propósito: aceptar la clave de prueba sin transformarla.
+             * Detalle: convierte el texto recibido a cadena y lo devuelve.
+             * Observación: no genera sal ni hash; el valor queda en claro en memoria de la prueba.
+             */
             @Override
             public String encode(CharSequence rawPassword) {
                 return rawPassword.toString();
             }
 
+            /**
+             * Propósito: comprobar la clave de prueba por igualdad de texto.
+             * Detalle: compara la clave recibida con el valor ya codificado por este encoder.
+             * Observación: no usa comparación de tiempo constante; no es el encoder de producción.
+             */
             @Override
             public boolean matches(CharSequence rawPassword, String encodedPassword) {
                 return rawPassword.toString().equals(encodedPassword);

@@ -7,6 +7,11 @@ import java.util.Arrays;
 
 /** Verifica el adaptador contra la instancia desechable montada por test-transit-java.ps1. */
 public final class OpenBaoTransitLiveProbe {
+    /**
+     * Propósito: comprobar el adaptador Transit contra la instancia desechable del laboratorio.
+     * Detalle: lee metadatos, genera una DEK, la desenvuelve, la reenvuelve y exige que el material no cambie.
+     * Observación: borra las copias de la clave al terminar; no imprime secretos.
+     */
     public static void main(String[] args) throws Exception {
         URI origin = URI.create("https://localhost:8200");
         Path ca = Path.of(args[0]);
@@ -33,5 +38,10 @@ public final class OpenBaoTransitLiveProbe {
         }
     }
 
+    /**
+     * Propósito: impedir instanciar la sonda, que solo se ejecuta por main.
+     * Detalle: el constructor privado no inicializa estado.
+     * Observación: no abre conexiones ni lee archivos.
+     */
     private OpenBaoTransitLiveProbe() {}
 }

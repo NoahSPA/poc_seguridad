@@ -39,6 +39,11 @@ export class App {
     return this.tasks.find((item) => item.path === path) ?? this.tasks[0];
   });
 
+  /**
+   * Propósito: sincronizar la etiqueta de la prueba con la ruta visible.
+   * Detalle: escucha el fin de navegación, actualiza la etiqueta de la tarea y limpia el mensaje.
+   * Observación: no cambia la sesión ni recarga el perfil.
+   */
   constructor() {
     this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)).subscribe((event) => {
       const path = event.urlAfterRedirects.replace(/^\//, '').split('?')[0];
@@ -47,6 +52,11 @@ export class App {
     });
   }
 
+  /**
+   * Propósito: abrir otra pantalla de la PoC desde el menú.
+   * Detalle: ignora el clic si hay una petición en curso, actualiza la etiqueta y navega a la ruta.
+   * Observación: no cancela una petición ya enviada.
+   */
   protected open(path: string): void {
     if (this.activity.pending() || this.activity.authPending()) return;
     this.activity.label = this.tasks.find((item) => item.path === path)?.label ?? this.activity.label;

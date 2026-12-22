@@ -21,13 +21,28 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 class AuditWebConfig implements WebMvcConfigurer {
     private final AuditTrail audit;
 
+    /**
+     * Propósito: conectar la auditoría transversal con el registro de la bitácora.
+     * Detalle: guarda el servicio de auditoría que usará el interceptor.
+     * Observación: no registra rutas por sí mismo; eso ocurre al añadir interceptores.
+     */
     AuditWebConfig(AuditTrail audit) {
         this.audit = audit;
     }
 
+    /**
+     * Propósito: auditar al terminar las operaciones del modelo y la revocación de sesión.
+     * Detalle: registra un interceptor que, tras completar la respuesta, clasifica la acción y el resultado HTTP y pide el asiento si hay autenticación.
+     * Observación: omite la pesquisa, el contenido reservado y las rutas de autorización que ya auditan por su cuenta, para no duplicar el evento.
+     */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new HandlerInterceptor() {
+            /**
+             * Propósito: asentar el resultado de la operación cuando la respuesta ya salió.
+             * Detalle: si la ruta tiene acción y no está excluida, y hay autenticación, traduce el código HTTP a resultado y registra el evento con un UUID derivado de la URI.
+             * Observación: una petición anónima o una ruta sin acción no genera fila; el identificador de recurso no es el RIT.
+             */
             @Override
             public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
                     Object handler, Exception exception) {
@@ -55,6 +70,11 @@ class AuditWebConfig implements WebMvcConfigurer {
         }).addPathPatterns("/api/v1/modelo/**", "/api/v1/sesion/revocacion");
     }
 
+    /**
+     * Propósito: traducir la ruta y el verbo HTTP a la acción de bitácora del modelo.
+     * Detalle: compara la URI y, cuando hace falta, el método o un parámetro de consulta, y devuelve la acción correspondiente.
+     * Observación: una ruta no reconocida devuelve nulo y el interceptor no registra el evento.
+     */
     private static AuditTrail.Action action(HttpServletRequest request) {
         String path = request.getRequestURI();
         if (path.equals("/api/v1/modelo/causas")) {
