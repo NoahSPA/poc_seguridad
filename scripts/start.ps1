@@ -53,7 +53,7 @@ try {
         $buildFrontend = (New-Item -ItemType Directory -Path (Join-Path $buildParent $buildName)).FullName
         try {
             # Keep npm ci away from native binaries used by a running Angular dev server.
-            foreach ($entry in 'package.json', 'package-lock.json', 'angular.json', 'tsconfig.json', 'src') {
+            foreach ($entry in 'package.json', 'package-lock.json', 'angular.json', 'tsconfig.json', 'scripts', 'src') {
                 Copy-Item -LiteralPath (Join-Path $frontend $entry) -Destination $buildFrontend -Recurse
             }
             Push-Location -LiteralPath $buildFrontend
